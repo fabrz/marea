@@ -1082,26 +1082,6 @@ button:hover .badge10 {
 #panel .choice11 button.wide11 {
   grid-column: 1/-1;
 }
-#panel.chat11 .choice11 button.topic11 {
-  text-align: left;
-  padding-left: 30px;
-  position: relative;
-}
-#panel.chat11 .choice11 button.topic11:before {
-  position: absolute;
-  left: 11px;
-  content: '▸';
-}
-#panel.chat11 .choice11 button.known11:before {
-  content: '✓';
-}
-#panel.chat11 .choice11 button:nth-last-child(-n + 2) {
-  background: #183454;
-  color: #acf1dc;
-  box-shadow: inset 0 0 0 2px #487695;
-  min-height: 36px;
-  font-size: 16px;
-}
 #panel .choice11 button:only-child {
   grid-column: 1/-1;
   justify-self: end;
@@ -1791,10 +1771,6 @@ nav .shortcut:hover {
   margin: 8px auto 14px;
   box-shadow: var(--rim);
 }
-#panel .extra18 {
-  color: #ffe19d;
-  background: #216668;
-}
 #panel.onAir18 {
   bottom: 5%;
   padding: 10px 18px 15px;
@@ -2469,36 +2445,10 @@ body.rest20 :is(nav, #quickTools):is(:hover, :focus-within) {
     transform: translateY(-3px);
   }
 }
-#panel.chat11 .choice11 button.topic11:not(.known11):before {
-  content: '';
-}
-#panel.chat11 .choice11 button.topic11:focus-visible:before,
-#panel.chat11 .choice11:not(:has(:focus-visible)) button.topic11:hover:before {
-  content: '▸';
-  animation: voice20 0.65s steps(2) infinite;
-}
 #panel .speech11 .face10 {
   width: 120px;
   height: 120px;
   border-color: var(--voice20);
-}
-@media (max-width: 570px) {
-  #panel:is(.chat11, .dialog):has(.face10) h2 {
-    min-height: 78px;
-    padding-left: 86px;
-    align-content: center;
-  }
-  #panel .speech11 .face10 {
-    position: absolute;
-    left: 14px;
-    top: 13px;
-    width: 68px;
-    height: 68px;
-  }
-  #panel .speech11 {
-    display: block;
-    margin: 10px 0;
-  }
 }
 /* Travel journal */
 #panel.paper10 {
@@ -2688,26 +2638,12 @@ body.rest20 :is(nav, #quickTools):is(:hover, :focus-within) {
 @media (prefers-reduced-motion: reduce) {
   #disc20,
   #panel.start9 h2:after,
-  #panel.chat11 .choice11 button.topic11:before,
   #panel.speaking20 h2:before,
   #quickTools #fishTool.strike {
     animation: none;
   }
   #panel.start9 h2:after {
     display: none;
-  }
-}
-@media (max-width: 570px) and (max-height: 730px) {
-  #panel.chat11 .choice11 {
-    gap: 7px;
-    margin-top: 10px;
-  }
-  #panel.chat11 .choice11 button {
-    padding-block: 6px;
-    min-height: 38px;
-  }
-  #panel.chat11 .speech11 {
-    margin: 7px 0;
   }
 }
 @media (max-height: 600px) {
@@ -2722,6 +2658,123 @@ body.rest20 :is(nav, #quickTools):is(:hover, :focus-within) {
   }
 }
 
+/* A single dialogue strip, with the island actions on a second page. */
+#panel:is(.chat11,.dialog):has(.face10) {
+  --inset: 108px;
+  --portrait: 78px;
+  width: min(628px, 93vw);
+  bottom: max(18px, 3.5dvh);
+  padding: 12px 16px 9px;
+  background: linear-gradient(110deg, #203e60fa, #152843fa 78%);
+  border-color: #51849d;
+}
+#panel:is(.chat11,.dialog):has(.face10) h2 {
+  padding: 0 0 0 var(--inset);
+  border: 0;
+  min-height: 26px;
+  font-size: 20px;
+  gap: 5px;
+  color: var(--gold);
+}
+#panel:is(.chat11,.dialog):has(.face10) h2:before {
+  content: '♦';
+  width: 14px;
+  font-size: 16px;
+}
+#panel:is(.chat11,.dialog).speaking20:has(.face10) h2:before { content: '♪'; }
+#panel:is(.chat11,.dialog):has(.face10) .speech11 {
+  display: block;
+  margin: 4px 0 0;
+  padding-left: var(--inset);
+  min-height: calc(var(--portrait) - 20px);
+}
+#panel:is(.chat11,.dialog) .speech11 .face10 {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: var(--portrait);
+  height: var(--portrait);
+  border: 2px solid var(--voice20, var(--gold));
+}
+#panel:is(.chat11,.dialog) .speech11 p {
+  font-size: 21px;
+  line-height: 1.35;
+  word-spacing: .08em;
+}
+#panel:is(.chat11,.dialog):has(.face10) .choice11 {
+  gap: 0;
+  margin-top: 6px;
+}
+#panel.chat11 .choice11 {
+  border-top: 2px solid #48708a;
+  padding-top: 4px;
+}
+#panel:is(.chat11,.dialog):has(.face10) .choice11 button {
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  color: var(--milk);
+  outline: none;
+  min-height: 33px;
+  padding: 5px 8px 5px 25px;
+  font-size: 18px;
+  position: relative;
+  text-align: left;
+}
+#panel.chat11 .choice11 button:not(.foot22) { grid-column: 1 / -1; }
+#panel.chat11 .choice11 button.known11 { color: #b1cdd9; }
+#panel.chat11 .choice11 button.known11:before { content: "✓"; position: absolute; color: var(--foam); left: 6px; }
+#panel.chat11 .choice11 button.extra18 { color: var(--gold); }
+#panel.chat11 .choice11 button.foot22 {
+  margin-top: 4px;
+  border-top: 1px solid #476580;
+  color: var(--foam);
+  font-size: 16px;
+  padding: 7px 8px;
+}
+#panel.chat11 .choice11 button.foot22:last-child { text-align: right; }
+#panel.dialog:has(.face10) .choice11 button:only-child {
+  text-align: right;
+  padding: 4px 6px;
+  color: var(--gold);
+  font-size: 17px;
+}
+#panel:is(.chat11,.dialog):has(.face10) .choice11 button:is(:focus-visible,:hover) {
+  color: var(--gold);
+  background: #335574;
+  filter: none;
+}
+#panel.chat11 .choice11 button:not(.foot22):is(:focus-visible,:hover):before {
+  position: absolute;
+  content: '▸';
+  left: 7px;
+  color: var(--gold);
+}
+@media (max-width: 570px) {
+  #panel:is(.chat11,.dialog):has(.face10) {
+    --portrait: 54px;
+    --inset: 67px;
+    padding: 10px 12px 6px;
+  }
+  #panel:is(.chat11,.dialog):has(.face10) h2 { font-size: 17px; min-height: 22px; }
+  #panel:is(.chat11,.dialog) .speech11 .face10 { left: 10px; top: 10px; }
+  #panel:is(.chat11,.dialog):has(.face10) .speech11 { padding-left: 0; min-height: 37px; }
+  #panel:is(.chat11,.dialog) .speech11 p { font-size: 18px; }
+  #panel:is(.chat11,.dialog) .speech11 p:before {
+    content: '';
+    float: left;
+    width: var(--inset);
+    height: 39px;
+  }
+  #panel:is(.chat11,.dialog):has(.face10) .choice11 button { font-size: 16px; min-height: 38px; }
+}
+#panel.dialog:has(.face10) .choice11 button:not(:only-child) {
+  grid-column: 1 / -1;
+  color: var(--gold);
+  min-height: 36px;
+}
+#panel.dialog .choice11 button:not(:only-child):after { content: none; }
+#panel.dialog .choice11 button:not(:only-child):before { content: '▸'; position: absolute; left: 7px; }
 </style>
 </head>
 <body>
@@ -5131,24 +5184,72 @@ function show(title, body, options = []) {
   }
   if (options.length === 1) next = options[0][1];
 }
-function say(name, lines, end = closePanel) {
-  let j = 0;
-  function page() {
-    show(name, '<p>' + lines[j] + '</p>', [
-      [j === lines.length - 1 ? 'Done' : 'Next', () => (++j === lines.length ? end() : page())],
+// Keys follow the same villager and topic indexes as the saved stories.
+const storyReplies = {
+  '00': ['How many cooks do they have?', 'Did he count those hours?'],
+  '01': ['What did they talk about?'],
+  '02': ['Was he right?'],
+  10: ['How did that work on Alexa?', 'How big was his team?'],
+  11: [
+    [
+      ['Close the window?'],
+      [
+        'Ask if you’re all right.',
+        'I’m fine, thanks! What if you’d just asked me, “Is the air conditioner working again?” And then I said, “It’s cold in here.”',
+      ],
+    ],
+    'Oh, so you’re saying yes?',
+  ],
+  12: ['And on recording day?', 'How big did it get?'],
+  13: ['How did Fabián handle reviews?'],
+  20: ['Did he need the English?'],
+  21: ['Which did you like best?'],
+  22: ['Which part?'],
+  30: ['Could you reach him?'],
+  31: ['Give me an example.'],
+  32: ['Why would that help?'],
+  40: ['How many of you were there?'],
+  41: [
+    [
+      ['I’d count it.'],
+      [
+        'It didn’t dock. I’d leave it out.',
+        'Right, if we’re keeping track of berths. But the harbor pilot still had to guide that boat through the reef. Ask Tony what goes in his book.',
+      ],
+    ],
+    'Did he teach that way too?',
+  ],
+  42: ['What was he like with everyone?'],
+  50: ['And if you wanted the details?'],
+  51: ['Would you have to redo them?'],
+  52: ['How did he set the rates?'],
+  53: ['Did you have time?', 'What did she say?'],
+};
+function say(name, lines, end = closePanel, replies = []) {
+  function page(j, line = lines[j]) {
+    const last = j === lines.length - 1;
+    const prompt = replies[j];
+    const answers = Array.isArray(prompt) ? prompt : [[last ? 'Done' : prompt || 'Next']];
+    const options = answers.map(([label, response]) => [
+      label,
+      () => {
+        if (last) end();
+        else page(j + 1, response);
+      },
     ]);
+    show(name, '<p>' + line + '</p>', options);
     panel.className = 'dialog';
     trinket(name);
-    let who = folk.find((v) => name.startsWith(v.name));
-    if (who) narrate(lines[j], who.i);
+    const who = folk.find((v) => name.startsWith(v.name));
+    if (who) narrate(line, who.i);
     if (who || name.startsWith('Fabián') || name.includes('postcard from'))
-      attachFace(who?.i ?? 6, lines[j], true);
+      attachFace(who?.i ?? 6, line, answers.length === 1);
     layoutSpeaker();
     arrangeChoices();
     if (lines.length > 1) showPageCount(j + 1 + ' / ' + lines.length);
-    if (j === lines.length - 1) panel.querySelector('button').setAttribute('data-end', '');
+    if (last) panel.querySelector('button').setAttribute('data-end', '');
   }
-  page();
+  page(0);
 }
 const filippoIntro = 'Have a lime. You’re asking about Fabián? I worked with him at Pareto AI.';
 
@@ -5472,15 +5573,45 @@ function arrivalChatter(t) {
   narrate(line, cue === 1 ? 1 : 0);
 }
 function about19() {
-  say(
-    'Fabián',
+  const intro =
+    'I’m Fabián Barzuna, from Costa Rica. Melany can tell you about Alexa, and Yingtao knows me from Pareto. What are you curious about?';
+  const notes = [
     [
-      'I’m Fabián Barzuna, from Costa Rica. My teams at Amazon produced over 25,000 hours of audio a year for Alexa. I built checks in Python that helped cut rework by 40 percent.',
-      'At Pareto AI I set up a way to match experts with assignments automatically. It took us half as long to put a team together.',
-      'Melany can tell you about the language work. If you find Yingtao at the lighthouse, ask what it was like to be in a group of fifty experts.',
+      'How did you pick a team at Pareto?',
+      'Say we need economists who can write Python. I’d want to know who’s actually done that kind of work before. A degree only tells me part of the story.',
+      'I used past assignments, test results and notes from reviewers to find a good fit. We had over ten thousand active experts, so I automated the matching.',
+      'It took us half as long to put a team together. I used Python and SQL to spot gaps early, while there was still time to recruit.',
     ],
-    () => journal(4),
-  );
+    [
+      'When did you have to change your mind?',
+      'On one project I ended up making the team smaller. Some people were barely available. With others, a lot of their work kept coming back for another pass.',
+      'My worry was how much we could finish with fewer people. We kept up the same pace, and a bigger share of the work passed review.',
+    ],
+    [
+      'What happened after an Alexa recording?',
+      'A reviewer might hear the exact same request twice and find we’d given it two different labels. Sometimes the context explains it. Sometimes we’ve made a mistake.',
+      'We produced over 25,000 hours of audio a year. I wrote checks in Python to flag inconsistencies early, while the language team could still fix them.',
+      'We cut the amount of work we had to redo by 40 percent. Ask Melany about the cold room if you want to try one yourself.',
+    ],
+    [
+      'Did you work on anything here in Costa Rica?',
+      'Yes, at GPG. Think of a chat window where you can actually put in a request for a public service. I helped build that service and connect it to government systems.',
+      'I also helped build Costa Rica’s national investment platform. We had more than twenty public institutions involved in that one.',
+    ],
+    [
+      'What would you automate in a little shop?',
+      'Can I see the invoices? At PairSoft I’d sit down with the client and an engineer and work out which details people were copying into their accounting system.',
+      'We could get the systems to pass that information along. In the best case we got rid of three quarters of the manual work.',
+      'I used to build comparisons for clients at McKinsey. That came in handy when someone asked whether the next bit of automation would be worth paying for.',
+    ],
+  ];
+  show('Fabián', '<p>' + intro + '</p>', [
+    ...notes.map(([question, ...pages]) => [question, () => say('Fabián', pages, about19)]),
+    ['Back to journal', () => journal(4)],
+  ]);
+  panel.className = 'chat11';
+  attachFace(6, intro);
+  arrangeChoices();
 }
 function peoplePage() {
   show(
@@ -5519,9 +5650,9 @@ function profile19(i) {
   const n = folk[i],
     dist = (s) => Math.hypot(n.X - s[0], n.Z - s[1]);
   const place = sites.slice().sort((a, b) => dist(a) - dist(b))[0][2];
-  const list = memories[i]
-    .filter((_, k) => has('story' + i + k))
-    .map(([q, ...p]) => [q, () => say(n.name, p, () => profile19(i))]);
+  const list = memories[i].flatMap(([q, ...p], k) =>
+    has('story' + i + k) ? [[q, () => say(n.name, p, () => profile19(i), storyReplies[i + '' + k])]] : [],
+  );
   extraStories.forEach(([j, flag, q, ...p], k) => {
     if (i === j && has('echo' + k)) list.push([q, () => say(n.name, p, () => profile19(i))]);
   });
@@ -6611,9 +6742,9 @@ const memories = [
   [
     [
       'What did he order here?',
-      'Coffee. Then he’d let it go cold. I remember one morning he asked me which café was faster, mine or the one at the harbor.',
-      'He said I served twice as many breakfasts. Well, of course I do. They’ve only got one cook, and they open at ten!',
-      'He was an analyst at McKinsey then. He built models to compare big companies, and he wanted to know what I’d count. We settled on breakfasts per cook, per hour.',
+      'Coffee. Then he’d let it go cold. One morning we got talking about the café at the harbor. I serve twice as many breakfasts. Does that make me twice as fast?',
+      'They’ve got one cook and they open at ten! We settled on breakfasts per cook, per hour. Then I asked if I got to count the two hours before I open.',
+      'He turned the napkin over and started again. He was at McKinsey then, working out how to compare the way big companies performed. I made him another coffee.',
     ],
     [
       'Did you know him in college?',
@@ -6629,26 +6760,28 @@ const memories = [
   ],
   [
     [
-      'What was Fabián’s job?',
-      'He was a project manager at Amazon Linguistic Services. I especially liked watching him teach a roomful of people who’d just joined us.',
-      'You can speak a language all your life and still have trouble explaining why one little word changes the meaning of a sentence. That was his specialty.',
+      'What did Fabián do at Amazon?',
+      'He was a project manager at Amazon Linguistic Services. I knew him as the person who could explain why two perfectly good translations sounded so different.',
+      'For Alexa he had to figure out who could adapt a script for, say, Mexico, who could record it, and how many more people he’d need to recruit.',
+      'His own team grew from four linguists to twelve. He still took the time to teach new people himself. I admired that.',
     ],
     [
-      'What’s a tricky one?',
-      'Try this. I’m in the kitchen and I tell you, “It’s cold in here.” What am I asking you to do?',
-      'Maybe close the window. Or maybe I’m just telling you it’s cold. You’d want to hear what we were talking about a second ago.',
-      'That’s the sort of detail Fabián was good at picking out. I could follow his reasoning even when my first instinct was different.',
+      'Can you give me a language example?',
+      'All right. Imagine you’re here in the studio with me. I say, “It’s cold in here.” What do you do?',
+      'A lot of people reach for the window. Now let me give you the line just before mine. You asked me, “Is the air conditioner working again?”',
+      'Same recording. Now I’m answering a question. Fabián was good at explaining distinctions like that when he trained people to label speech.',
     ],
     [
-      'How big was the team?',
-      'On Alexa? Hundreds of language specialists. I think it’s easier to picture if you start with just one line.',
-      'Who’s going to adapt it for the people hearing it? Who’s free to read it? Fabián had to plan for both, across at least ten languages.',
+      'How do you record in so many places?',
+      'You need people who know how a line would sound where it’s going to be heard. Fabián helped find local teams for each region.',
+      'And there’s the day of the session. Have the right devices arrived? Can the recording be made in private? He coordinated those details for Alexa and Audible.',
+      'The wider operation grew from thirty people to a hundred. Ten teams in nine countries. Some days I can barely get six people into this studio.',
     ],
     [
-      'What made him a good teacher?',
-      'You know that feeling when you’re new and the person explaining the job skips the one bit you needed help with?',
-      'Fabián knew the work well enough to slow down right there. I appreciated that about him. He was generous with what he knew.',
-      'If you’re ever over at the Lyceum, ask Iria how much difference a single page can make to a reading.',
+      'Who decided a take was good enough?',
+      'Say a name sounds different at the end of a story than it did at the beginning. I’d want to hear both scenes before I asked anyone to read it again.',
+      'Fabián helped set the standards for each language. He used the reviews to see who needed more practice and which assignments people were ready for.',
+      'Sometimes the only way to settle a question is to hear a little more of the story. Ask Iria what happened when she turned one page.',
     ],
   ],
   [
@@ -6659,8 +6792,9 @@ const memories = [
     ],
     [
       'Which languages could he read?',
-      'Well, Spanish and English, of course. Then one day I found him at my desk with three translations of the same poem.',
-      'French, Italian and Portuguese. We were trying to decide which translator had taken the greatest liberties. Luckily he could read the Latin, too.',
+      'Spanish and English, of course. Once I found him reading the same poem in French, Italian and Portuguese, marking the places he had to stop for breath.',
+      'I much preferred the Italian. He made a good case for the French. Eventually we fetched the Latin to see where the poet had paused.',
+      'He could read that too. I’d rather been counting on him taking my word for it.',
     ],
     [
       'Did he ever read to anyone?',
@@ -6672,53 +6806,60 @@ const memories = [
   [
     [
       'Did you work with him for long?',
-      'Only a short while. We were on a project for a company working on some of the newest AI models. Things moved pretty fast.',
-      'I had a lot of questions for Fabián. And I mean a lot. He kept making time for them, even with the whole team looking to him.',
+      'Only a short while. Fabián led a project I was on for a company developing some of the most advanced AI models. Things moved fast.',
+      'I had a question for him, then another, then another. I remember thinking how much of his attention I was getting for somebody who had a whole team to look after.',
+      'And he kept the rest of us interested right through to the end. I’d have been glad of a little more time with that team.',
     ],
     [
-      'What sort of help did you need?',
-      'Here’s the island version. I’ve got a letter for “the blue house.” There are two. I could spend all morning knocking on doors or ask the person who knows the route.',
-      'On that project Fabián was the one I’d ask. Even if I’d just been to him ten minutes earlier with something else.',
+      'What did you go to him for?',
+      'Guidance, mostly. You know when the instructions make perfect sense until you get to the thing sitting right in front of you?',
+      'Like a letter addressed to “the blue house.” There are two. Ask the sender which side of the bridge and you can be on your way in a minute.',
+      'On our project I could go back to Fabián as often as I needed to. On a short job, losing even half a day to a question like that matters.',
     ],
     [
-      'How did he keep everyone involved?',
-      'Well, I can tell you what it felt like on my end. I’d get stuck, get some help from Fabián, and I’d want to get straight back to it.',
-      'Somehow he kept that energy going across the team. I’d have happily worked with him longer.',
+      'What if a project fell behind?',
+      'Two other projects at Pareto were running late. Fabián got them back on track by changing the way people turned in their work.',
+      'Say I turn something in at five and it needs another pass. I’m still here at five past. If nobody spots it until six, you’ve lost me till tomorrow.',
+      'There was another job he got out overnight. I’m glad I wasn’t on that shift.',
     ],
   ],
   [
     [
       'What did you work on together?',
-      'We did several data annotation projects at Pareto AI. You’d have fifty or more experts in a group, all bringing a slightly different way of looking at the same problem.',
-      'Fabián could explain a complicated task to that whole group and make it feel quite manageable. I still think about how hard that is to do.',
+      'We worked on several data annotation projects at Pareto AI. You’re looking at a piece of data and making a judgment about it that another person can use.',
+      'There were at least fifty experts in one group. Imagine explaining a complicated task to that many people, each with a good reason to see it a little differently.',
+      'Fabián could do that. I came away knowing what to do when I sat down with the work on my own.',
     ],
     [
-      'What does annotation mean?',
-      'Here’s one you can try. Look down the channel and tell me how many boats came in this morning. You could mark each arrival in the ledger.',
-      'Now suppose a boat turns around at the mouth of the harbor. Does that count? You’d want everyone on watch to know where to draw the line.',
-      'Fabián was very good at explaining those little distinctions. Tony will tell you he has his own way of counting boats.',
+      'How do you get fifty people to agree?',
+      'Try counting the boats with me. I’ve marked three arrivals since breakfast. Would you count the one that came through the channel and turned straight back out?',
+      'If we’re measuring traffic through the reef, I would. If we’re counting boats that need a berth, I wouldn’t. Tony has a third answer.',
+      'Fabián could make that distinction clear to a whole group. He also set up checks so experts could review doubtful cases before the work went to the lab.',
     ],
     [
-      'What do you remember about the group?',
-      'The people. I went in expecting to do a job, and I got to know some wonderful people through it.',
-      'A group that size can feel anonymous. Fabián brought such good cheer to the work that I felt like I belonged there. I looked forward to it.',
+      'What do you miss about the team?',
+      'Getting to know the others. You go into a project thinking about the work you’ve signed up for. You don’t expect to meet so many people you’d like to know better.',
+      'Fabián had a lot to do with that. He sounded genuinely happy to be working with us. After a while I found myself looking forward to getting everyone together again.',
     ],
   ],
   [
     [
-      'How did you know Fabián?',
-      'I worked with him as an expert consultant at Pareto AI. When we got a new task, I wanted to understand how it worked right down to the technical details.',
-      'You could get into all of that with Fabián. He knew the material, and he was good at explaining it. I really enjoyed working with him.',
+      'What was it like consulting for him?',
+      'I worked with Fabián as an expert consultant at Pareto AI. When a new task came in, he could explain it simply enough that I could get started.',
+      'What I liked was that I could keep asking questions. Once we got into the technical details, he was just as comfortable there.',
+      'That matters when you’re the one who has to decide whether a particular piece of work is good enough to send.',
     ],
     [
       'What if the instructions changed?',
-      'My first question is always about the work already on the table. Can I finish it the way I started? Do I need to go back?',
-      'When the requirements changed, Fabián was there to help us work through questions like that. It was a relief to be able to go straight to him.',
+      'My first question is about the work already on the table. Say you change the way we score an answer. What happens to the twenty I scored yesterday?',
+      'Do they still count? If we go back over them, who’s paying for the extra review? Those are the things I’d want settled before I started on number twenty-one.',
+      'Whenever the requirements changed, I could go straight to Fabián for help. He was willing to push back on what could reasonably fit into a job.',
     ],
     [
-      'Who looked after the practical stuff?',
-      'Fabián kept track of the schedule and the payments, too. Those are two things I pay close attention to when I take on consulting work.',
-      'If I’ve promised someone my Thursday, I’m turning down other work that day. I appreciated how much care he took with that side of the job.',
+      'Who handled the money?',
+      'Fabián kept track of our schedules and payments. If I’ve promised someone my Thursday, I’m turning down other work that day. He took that seriously.',
+      'He’d check what other places paid for the same skills. Then he had to work out what to pay contributors and what to charge the customer.',
+      'It’s easy to remember the person who wrote the answer. The one who spent an hour checking it needs to get paid too.',
     ],
     [
       'What happens when a deadline won’t work?',
@@ -6727,9 +6868,10 @@ const memories = [
       'Ask Melany what she ended up sending me.',
     ],
     [
-      'What happened to your suggestions?',
-      'You know how you can spend half an hour writing up a problem and then wonder if anyone ever read it?',
-      'With Fabián I could see him act on what we told him. It made it worth sitting down to write the next one.',
+      'Did anything change when people spoke up?',
+      'Here’s how I tell. Say I point out on Monday that the form gives me nowhere to explain why I chose an answer.',
+      'On Friday, am I still sending that explanation in a separate message? Or is there room for it on the form?',
+      'I could see Fabián making changes in response to our feedback. That made it worth taking the time to bring things up.',
     ],
   ],
 ];
@@ -6772,14 +6914,38 @@ function conversation(i) {
     topics = memories[i].length;
   controls.forEach((b, k) => {
     if (k < topics) {
-      b.classList.add('topic11', 'wide11');
       if (has('story' + i + k)) {
         b.classList.add('known11');
         b.textContent = memories[i][k][0];
       }
     }
   });
-  if ((controls.length - topics) % 2) controls[topics].classList.add('wide11');
+  const leave = controls.pop();
+  const more = document.createElement('button');
+  leave.before(more);
+  leave.classList.add('foot22');
+  more.className = 'foot22';
+  const label = onTape(i) ? 'Tape & more' : 'Record & more';
+  function switchList(activities) {
+    for (const [k, b] of controls.entries()) {
+      const question = k < topics || b.dataset.followup !== undefined;
+      b.hidden = activities === question;
+    }
+    more.textContent = activities ? '← Questions' : label + ' →';
+    more.setAttribute('aria-expanded', String(activities));
+    panel.scrollTop = 0;
+  }
+  for (const b of controls.slice(topics)) {
+    if (b.textContent.startsWith('◆')) {
+      b.dataset.followup = '';
+      b.classList.add('extra18');
+    }
+  }
+  more.onclick = () => {
+    switchList(!controls[0].hidden);
+    controls.find((b) => !b.hidden)?.focus();
+  };
+  switchList(false);
   arrangeChoices();
   showPageCount(memories[i].filter((_, k) => has('story' + i + k)).length + ' / ' + topics);
 }
@@ -6805,15 +6971,18 @@ function talk(n, greet = true) {
   let opts = memories[i].map(([ask, ...lines], j) => [
     (has('story' + i + j) ? '✓ ' : '') + ask,
     () => {
-      say(n.name, lines, () => {
-        gain('story' + i + j);
-        back();
-      });
+      say(
+        n.name,
+        lines,
+        () => {
+          gain('story' + i + j);
+          back();
+        },
+        storyReplies[i + '' + j],
+      );
     },
   ]);
-  const original = opts.length;
   extraTalk(i, opts, back);
-  const hasBonus = opts.length > original;
   if (i === 1) opts.push(['Listening Room', () => listeningRoom(0, 0, back)]);
   if (i === 2)
     opts.push([
@@ -6887,12 +7056,6 @@ function talk(n, greet = true) {
   show(name, '<p>' + greeting + '</p>', opts);
   attachFace(i, greeting);
   conversation(i);
-  if (hasBonus)
-    for (const b of Array.from(panel.querySelectorAll('button'))
-      .slice(original, original + (opts.length - original))
-      .filter((b) => /^(♪ Record|✓ Play recording|◆ )/.test(b.textContent)))
-      b.classList.add('wide11', 'extra18');
-
   if (greet) narrate(greeting, i);
 }
 const titles = ['Café Brisa', 'Ferry FM', 'Marble Movers', 'Tide Tails', 'Parcel Rush', 'Reef Runner'];
@@ -7766,7 +7929,7 @@ onkeydown = (e) => {
     return;
   }
   if (busy() && !e.repeat && !tuning) {
-    let opts = Array.from(panel.querySelectorAll('button')),
+    let opts = Array.from(panel.querySelectorAll('button:not([hidden])')),
       at = opts.indexOf(document.activeElement);
     if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.code) && opts.length) {
       e.preventDefault();
@@ -7795,7 +7958,8 @@ onkeydown = (e) => {
       if (next) {
         e.preventDefault();
         next();
-      } else if (document.activeElement?.tagName !== 'BUTTON') panel.querySelector('button')?.focus();
+      } else if (document.activeElement?.tagName !== 'BUTTON')
+        panel.querySelector('button:not([hidden])')?.focus();
     }
     return;
   }
