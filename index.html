@@ -2775,6 +2775,22 @@ body.rest20 :is(nav, #quickTools):is(:hover, :focus-within) {
 }
 #panel.dialog .choice11 button:not(:only-child):after { content: none; }
 #panel.dialog .choice11 button:not(:only-child):before { content: '▸'; position: absolute; left: 7px; }
+#firstSteps {
+ position:fixed; top:max(82px,15%); left:50%; transform:translateX(-50%);
+ width:max-content; max-width:76vw; padding:7px 14px; text-align:center;
+ color:#fff3ce; background:#142b43ed; box-shadow:var(--rim);
+ font-size:clamp(17px,2.4vw,22px); line-height:1.2; pointer-events:none;
+}
+#firstSteps small,#panel.paper10 .lead25 strong {display:block;color:#97f1dc;font-size:inherit;letter-spacing:0}
+body:has(#panel:not([hidden])) #firstSteps {display:none}
+#panel.paper10 section.lead25 {background:#173c50;color:#fff3ce;padding:8px 12px;text-align:center}
+#panel .friend19 small {display:block;color:inherit;letter-spacing:0;margin-top:4px;font-size:.82em;line-height:1.1}
+#panel.chat11:has(.face10) .choice11 button.record25 {color:#ffda87}
+#panel.paper10 .lead25 button {display:block;float:none;margin:6px auto 2px;padding:5px 14px;font-size:18px}
+@media (prefers-reduced-motion:no-preference){
+ #deck18.saved25 {animation:save25 .38s steps(6)}
+ @keyframes save25 {from {transform:translateY(-12px) rotate(-4deg);opacity:.3} to {transform:none;opacity:1}}
+}
 </style>
 </head>
 <body>
@@ -4577,7 +4593,9 @@ for (let i = 0; i < 6; i++) {
       box(-1.44, 1.92, 7.14, 0.78, 0.54, 0.07, blue);
       for (let j = 0; j < 4; j++) box(-1.73 + j * 0.16, 1.94, 7.09, 0.09, 0.1 + j * 0.088, 0.04, cream);
       bench(-3, 3.4);
-      plant(0, 9);
+      box(0, 0.76, 8.75, 1.64, 0.25, 1.08, 'c25648');
+      box(0, 0.94, 8.75, 1.38, 0.14, 0.88, cream);
+      exhibit(0, 8.75, 'dogs', 'Dog bed', []);
       exhibit(-2.5, 7, 'desk', 'Cay OS', []);
       exhibit(3, 5.6, 'bed', 'Bedside postcard', [
         'A postcard from Heredia, Costa Rica. On the back is a sketch of two dogs asleep under a kitchen table.',
@@ -5081,10 +5099,13 @@ function renderWorld() {
   }
   if (room >= 0) {
     draw(rooms[room].range);
-    if (room === 2 && has('marble')) statues.forEach(draw);
-    else if (room === 2 && cleared(2)) draw(statues[1]);
+    const settling = performance.now() - placementStart < 830 && !scenicView && !activity;
+    if (room === 2 && has('marble')) {
+      if (!settling) statues.forEach(draw);
+    } else if (room === 2 && cleared(2)) draw(statues[1]);
     if (!scenicView && !activity) {
       floatCount = 0;
+      if ((room === 2 && has('marble') && settling) || (room === 5 && has('light'))) drawCollection();
       const k = keepsakeSpots.findIndex(([r]) => r === room);
       if (k >= 0 && !has('find' + k)) {
         const [, X, Z, Y] = keepsakeSpots[k],
@@ -5129,11 +5150,28 @@ function renderWorld() {
 
 // ── Dialogue, character memories and journal ──
 let next = null;
+function homePostcard() {
+  gain('reunion');
+  say('A postcard from Fabián', [
+    has('aired18')
+      ? '“The ferry captain turned up the volume for your show. I heard Luz opening the café before I could see the windows.”'
+      : '“Luz told me you’ve been keeping everyone company. Melany sent me the recording. I played it all the way home.”',
+    '“I’m back on the island. Come find me between the pier and Café Brisa. Coffee’s on me.”',
+  ], homeOptions);
+}
+function homeOptions() {
+  const opts = [['Meet Fabián', findFabian], ['Keep exploring', () => {
+    closePanel();
+    if (room >= 0) travel(-1);
+  }]];
+  if (state.mix18) opts.push(['Replay', () => runBroadcast(state.mix18)],
+    ['Remix', () => spliceTape(state.mix18.slice(), 5, true)]);
+  showPage('paper10', 'Welcome home', '<section>Fabián is waiting by Café Brisa.</section>', opts);
+}
 function closePanel(skipEvents = false) {
   stopGame();
-  if (skipEvents !== true && festivalReady() && !has('invite12') && !has('lantern12')) {
+  if (skipEvents !== true && has('reunion') && festivalReady() && !has('invite12') && !has('lantern12')) {
     gain('invite12');
-    gain('reunion');
     return show(
       'A note from Luz',
       '<p>Everyone is down at the beach. We saved you a spot beside Fabián. Come when you’re ready.</p>',
@@ -5144,13 +5182,7 @@ function closePanel(skipEvents = false) {
     );
   }
   if (skipEvents !== true && homecoming() && !has('reunion')) {
-    gain('reunion');
-    return say('A postcard from Fabián', [
-      has('aired18')
-        ? '“The ferry captain turned up the volume for your show. I heard Luz opening the café before I could see the windows.”'
-        : '“Luz told me you’ve been keeping everyone company. Melany sent me the recording. I played it all the way home.”',
-      '“I’m back on the island. Come find me between the pier and Café Brisa. Coffee’s on me.”',
-    ]);
+    return homePostcard();
   }
   panel.hidden = true;
   next = null;
@@ -5225,7 +5257,7 @@ const storyReplies = {
   52: ['How did he set the rates?'],
   53: ['Did you have time?', 'What did she say?'],
 };
-function say(name, lines, end = closePanel, replies = []) {
+function say(name, lines, end = closePanel, replies = [], finalChoices = null) {
   function page(j, line = lines[j]) {
     const last = j === lines.length - 1;
     const prompt = replies[j];
@@ -5237,7 +5269,8 @@ function say(name, lines, end = closePanel, replies = []) {
         else page(j + 1, response);
       },
     ]);
-    show(name, '<p>' + line + '</p>', options);
+    const ending = last && finalChoices?.();
+    show(name, '<p>' + line + '</p>', ending || options);
     panel.className = 'dialog';
     trinket(name);
     const who = folk.find((v) => name.startsWith(v.name));
@@ -5246,11 +5279,11 @@ function say(name, lines, end = closePanel, replies = []) {
       narrate(line, speaker);
       if (!last) warmVoice(lines[j + 1], speaker);
     }
-    if (speaker !== null) attachFace(speaker, line, answers.length === 1);
+    if (speaker !== null) attachFace(speaker, line, !ending && answers.length === 1);
     layoutSpeaker();
     arrangeChoices();
     if (lines.length > 1) showPageCount(j + 1 + ' / ' + lines.length);
-    if (last) panel.querySelector('button').setAttribute('data-end', '');
+    if (last && !ending) panel.querySelector('button').setAttribute('data-end', '');
   }
   page(0);
 }
@@ -5563,6 +5596,12 @@ function arrivalChatter(t) {
   const cap = $('#welcome19') || document.createElement('div');
   cap.id = 'welcome19';
   cap.textContent = (cue === 1 ? 'Melany  ·  Ferry FM' : 'Luz  ·  Café Brisa') + '   “' + line + '”';
+  if (!homecoming() && !tapeOrder.some(onTape)) {
+    const premise = document.createElement('div');
+    premise.style.color = '#9de5d2';
+    premise.textContent = cue === 1 ? 'Help us make a radio show for Fabián’s return.' : 'Record six voices. Start with Luz at Café Brisa.';
+    cap.prepend(premise);
+  }
   if (!cap.isConnected) document.body.append(cap);
   if (cue === 1) soundscape(1, false);
   else {
@@ -5630,9 +5669,11 @@ function peoplePage() {
       role = document.createElement('span');
     role.className = 'occupation';
     role.textContent = folk[i].job;
-    label.append(folk[i].name, role);
+    const status = document.createElement('small');
+    status.textContent = peopleStatus(i);
+    label.append(folk[i].name, role, status);
     cv.setAttribute('aria-hidden', 'true');
-    b.setAttribute('aria-label', b.textContent);
+    b.setAttribute('aria-label', b.textContent + ' · ' + status.textContent);
     b.replaceChildren(cv, label);
     b.classList.add('friend19');
     drawPortrait(cv.getContext('2d'), i, 1, 1, false);
@@ -5649,6 +5690,39 @@ const connections = {
   4: 'Worked with Fabián on data annotation at Pareto AI',
   5: 'Expert consultant who worked with Fabián at Pareto AI',
 };
+function visitPerson(i) {
+  const n = folk[i];
+  const [a, b] = [0, 1, 2, 3, 4, 5, 6, 7]
+    .map((j) => [n.X + 1.55 * S((j * T) / 8), n.Z - 1.55 * C((j * T) / 8)])
+    .find(([a, b]) => Math.hypot(a, b - 39) < 26.7 && isClear(a, b, outblocks)) || [n.X, n.Z];
+  visitLocation(a, b);
+  yaw = Math.atan2(n.X - x, n.Z - z);
+  playerHeading = pi - yaw;
+  n.waves = performance.now() + 2800;
+}
+function visitStudio() {
+  visitLocation(0, 3);
+  travel(1);
+  z = 3.9;
+  tapeDesk();
+}
+function findFabian() {
+  visitLocation(-2, 15.45);
+  playerHeading = pi;
+  meetFabian();
+}
+function lead() {
+  if (homecoming() && !state.visits18) return ['Meet Fabián', findFabian];
+  const i = [0, 1, 4, 3, 5, 2].find(j => !onTape(j));
+  if (i !== undefined) return ['Visit ' + folk[i].name, () => visitPerson(i)];
+  if (has('aired18')) return ['Résumé & contact', showDesktop];
+  return room === 1 ? ['Prepare broadcast', () => tapeDesk()] : ['Visit Radio Marea', visitStudio];
+}
+function peopleStatus(i) {
+  const n = memories[i].filter((_, j) => has('story' + i + j)).length;
+  if (!n && !onTape(i) && !state.friends13?.[i]?.count) return 'Yet to meet';
+  return 'Met · ' + n + '/' + memories[i].length + ' stories' + (onTape(i) ? ' · Recorded' : '');
+}
 function profile19(i) {
   const n = folk[i],
     dist = (s) => Math.hypot(n.X - s[0], n.Z - s[1]);
@@ -5659,7 +5733,7 @@ function profile19(i) {
   extraStories.forEach(([j, flag, q, ...p], k) => {
     if (i === j && has('echo' + k)) list.push([q, () => say(n.name, p, () => profile19(i))]);
   });
-  if (onTape(i)) list.push(['♪ ' + tapeNames[i], () => audition(i, () => profile19(i))]);
+  if (onTape(i)) list.push(['♪ ' + clipTitle(i), () => audition(i, () => profile19(i))]);
   showPage(
     'paper10',
     n.name + '  ·  ' + n.job,
@@ -5669,20 +5743,12 @@ function profile19(i) {
       ' near ' +
       place +
       '</section><section>' +
-      (list.length ? 'Shared memories' : 'Stop by and say hello.') +
+      (list.length ? 'Stories & recordings' : 'Stop by and say hello.') +
       '</section>',
     [
       [
         'Visit ' + n.name,
-        () => {
-          const [a, b] = [0, 1, 2, 3, 4, 5, 6, 7]
-            .map((j) => [n.X + 1.55 * S((j * T) / 8), n.Z - 1.55 * C((j * T) / 8)])
-            .find(([a, b]) => Math.hypot(a, b - 39) < 26.7 && isClear(a, b, outblocks)) || [n.X, n.Z];
-          visitLocation(a, b);
-          yaw = Math.atan2(n.X - x, n.Z - z);
-          playerHeading = pi - yaw;
-          n.waves = performance.now() + 2800;
-        },
+        () => visitPerson(i),
       ],
       ...list,
       ['People', peoplePage],
@@ -5708,7 +5774,7 @@ function adventurePage() {
     ? 'Fabián is back. Meet him between the café and the pier.'
     : n === 6
       ? 'Bring your recordings to Radio Marea and go live.'
-      : 'Bring Fabián home by airing the islanders’ six memories or finishing all six arcade games.';
+      : 'Bring Fabián home by broadcasting six recordings or clearing the six building games.';
   show(
     'Adventures',
     '<section>' +
@@ -5723,7 +5789,7 @@ function adventurePage() {
       total(3) +
       '/3</section>',
     [
-      ['The Unfinished Broadcast', () => tapeDesk(adventurePage)],
+      [has('aired18') ? 'Your broadcast' : 'The Unfinished Broadcast', () => tapeDesk(adventurePage)],
       ['Keepsakes', archive18],
       ['Field journal', field19],
       ['Island life', activities],
@@ -6090,21 +6156,16 @@ function verseLog() {
 function extraTalk(i, opts, back) {
   const j = extraStories.findIndex(([who, flag], k) => i === who && remembers(flag) && !has('echo' + k));
   const clue = j >= 0 ? extraStories[j] : null;
-  const add = (label, lines, key) =>
-    opts.push([
-      label,
-      () =>
-        say(folk[i].name, lines, () => {
-          gain(key);
-          save();
-          if (key.startsWith('reel')) audition(i, back);
-          else back();
-        }),
-    ]);
-  if (clue) add('◆ ' + clue[2], clue.slice(3), 'echo' + j);
-  const [, ...pages] = reelStories[i];
-  if (!onTape(i)) add('♪ Record a memory · ' + tapeNames[i], pages, 'reel' + i);
-  else opts.push(['✓ Play recording', () => audition(i, back)]);
+  if (clue) opts.push(['◆ ' + clue[2], () => say(folk[i].name, clue.slice(3), () => {
+    gain('echo' + j);
+    back();
+  })]);
+  if (onTape(i)) opts.push(['✓ Play recording', () => audition(i, back)]);
+  else opts.push(['♪ Record for the broadcast', () => saveRecording(i, 0, back, true)]);
+  if (!has('aired18') && (!onTape(i) || state.excerpts?.[i] != null)) {
+    opts.push([(onTape(i) ? 'Replace with ' : 'Island sound · ') + tapeNames[i], () =>
+      say(folk[i].name, reelStories[i].slice(1), () => saveRecording(i, null, back, true))]);
+  }
 }
 function meetFabian() {
   let candidates = returnLines
@@ -6137,6 +6198,7 @@ function meetFabian() {
         ? 'I’ve got time before the next ferry.'
         : 'Anyway, enough about me. I’d love to hear a little about you.';
     show('Fabián', '<p>' + line + '</p>', [
+      ['Résumé & contact', showDesktop],
       ['Write a postcard', () => postOffice()],
       ['Stay for coffee', () => startActivity('coffee')],
       ['See you around', closePanel],
@@ -6292,50 +6354,59 @@ const tapeOrder = [1, 0, 5, 3, 4, 2];
 const onTape = (i) => has('reel' + i);
 let airing = null,
   cueBus = null;
-function tapeDesk(back = closePanel, fromRadio = false) {
-  state.collecting18 = true;
+// One stand-alone excerpt per topic. Older tapes retain their original sound cues.
+const excerptPages = [[3,1,1], [1,3,1,2], [1,1,1], [1,3,1], [1,3,1], [1,3,1,1,3]];
+function clipLine(i) {
+  const topic = state.excerpts?.[i];
+  return memories[i]?.[topic]?.[excerptPages[i]?.[topic]] || radioLines[i];
+}
+function clipTitle(i) {
+  return memories[i]?.[state.excerpts?.[i]]?.[0] || tapeNames[i];
+}
+function saveRecording(i, topic, back, play = false) {
+  if (has('aired18')) return audition(i, back);
+  (state.excerpts ??= {})[i] = topic;
   save();
-  const n = tapeOrder.filter(onTape).length;
-  const studio = room === 1 || fromRadio;
-  const opts = [];
-
-  if (n >= 2)
-    opts.push([
-      n === 6 ? 'Mix at 111.1 FM' : 'Soundcheck · ' + n + ' tapes',
-      () => openMix(studio, () => tapeDesk(back, fromRadio)),
-    ]);
-  if (has('aired18') && state.mix18) opts.push(['Replay your broadcast', () => runBroadcast(state.mix18)]);
-
-  for (const i of tapeOrder)
-    if (onTape(i))
-      opts.push([folk[i].name + ' · ' + tapeNames[i], () => audition(i, () => tapeDesk(back, fromRadio))]);
-  opts.push(['Back', back]);
-  const missing = tapeOrder
-    .filter((i) => !onTape(i))
-    .map((i) => folk[i].name)
-    .join(', ');
-  const line = has('aired18')
-    ? 'Six voices from Sunbell Cay, recorded for the Eleventh Frequency.'
-    : n < 6
-      ? 'Fabián started a programme about the sounds of home. Choose Record a memory with each islander. Two tapes unlock a soundcheck.'
-      : 'Melany · “That’s the opening! I thought we’d lost it when we moved the studio. Let’s hear what you brought.”';
-  showPage(
-    'paper10',
-    'The Unfinished Broadcast',
-    '<canvas class="print18" id="deck18" width="240" height="69"></canvas><section>' +
-      line +
-      '</section><section>' +
-      n +
-      ' / 6 tracks  ·  ' +
-      (missing
-        ? 'Still to record with ' + missing
-        : studio || has('aired18')
-          ? 'Ready to mix'
-          : 'Take the tapes to the desk at Radio Marea.') +
-      '</section>',
-    opts,
-  );
+  gain('reel' + i);
+  const count = tapeOrder.filter(onTape).length;
+  const action = lead();
+  const hint = count === 6 ? 'All six voices are ready for Radio Marea.'
+    : action[0] + ' next, or stay for another story.';
+  showPage('paper10', 'Recording saved · ' + folk[i].name,
+    '<canvas class="print18 saved25" id="deck18" width="240" height="69"></canvas>' +
+    '<section>“' + clipLine(i) + '”</section><section><strong>' + count +
+    '/6 recorded</strong> · ' + hint + '</section>',
+    [action, ['Ask another question', back], ['Play recording', () => audition(i, back)], ['See you around', closePanel]]);
   drawTape(tapeOrder.filter(onTape));
+  if (play) {
+    soundscape(i, false);
+    narrate(clipLine(i), i);
+  } else note(76);
+}
+function tapeDesk(back = closePanel) {
+  const available = tapeOrder.filter(onTape);
+  const n = available.length;
+  const opts = [];
+  const again = () => tapeDesk(back);
+  const draft = state.draft19 || [];
+  const prepared = draft.length === 6 && new Set(draft).size === 6 && draft.every(i => available.includes(i));
+  const order = prepared ? draft : available;
+  if (n < 6) opts.push(lead());
+  else if (has('aired18')) {
+    opts.push(['Meet Fabián', findFabian], ['Replay your broadcast', () => runBroadcast(state.mix18 || order)]);
+  } else if (room === 1) opts.push(['Go live', () => runBroadcast(order)]);
+  else opts.push(['Visit Radio Marea', visitStudio]);
+  if (n >= 2) opts.push(['Edit mix', () => openMix(room === 1, again)]);
+  for (const i of available) opts.push(['♪ ' + folk[i].name, () => audition(i, again)]);
+  opts.push(['Back', back]);
+  const line = has('aired18') ? 'Fabián heard your show on the ferry.'
+    : n < 6 ? 'Ask each islander about Fabián and record a story for his homecoming show.'
+    : room !== 1 ? 'Go to the studio to air your show.'
+    : (prepared ? 'Your running order' : 'Melany’s running order') + ' · ' + order.map(i => folk[i].name).join(' → ');
+  showPage('paper10', has('aired18') ? 'Your broadcast' : 'The Unfinished Broadcast',
+    '<canvas class="print18" id="deck18" width="240" height="69"></canvas><section>' +
+    n + '/6 recorded · ' + line + '</section>', opts);
+  drawTape(available);
 }
 function drawTape(order) {
   const { r, o, type } = pixelBrush($('#deck18').getContext('2d'));
@@ -6427,6 +6498,7 @@ function spliceTape(
     a.splice(dest, 0, ...a.splice(index, 1));
     refresh(a, dest);
   };
+  if (order.length === 6 && !canAir) opts.push(['Visit Radio Marea', visitStudio]);
   if (order.length === 6 && canAir) opts.push(['Go live  ·  111.1 FM', () => runBroadcast(order)]);
   if (order.length >= 2)
     opts.push([
@@ -6438,7 +6510,7 @@ function spliceTape(
     ]);
   if (rest.length) {
     for (const i of rest)
-      opts.push(['+ ' + folk[i].name + ' · ' + tapeNames[i], () => refresh([...order, i], order.length)]);
+      opts.push(['+ ' + folk[i].name + ' · ' + clipTitle(i), () => refresh([...order, i], order.length)]);
     opts.push(['Let Melany finish', () => refresh([...order, ...rest], Math.max(0, order.length - 1))]);
   }
   if (order.length > 1) opts.push(['← Earlier', () => shift(-1)], ['Later →', () => shift(1)]);
@@ -6484,7 +6556,7 @@ function spliceTape(
           : 'Choose two voices for a soundcheck. Four recordings unlock mix controls.';
   showPage(
     'paper10',
-    'Radio Marea  ·  ' + order.length + ' / 6',
+    'Mix · ' + order.length + ' arranged · ' + available.length + '/6 recorded',
     '<canvas id="mixDeck" width="252" height="56"></canvas><div id="track19"></div><div class="tip19">' +
       tip +
       '</div>',
@@ -6501,7 +6573,7 @@ function spliceTape(
   mixDeck(order, index);
 }
 function openMix(studio, back) {
-  const list = (state.draft19 || []).filter(onTape);
+  const list = [...new Set([...(state.draft19 || []), ...tapeOrder])].filter(i => tapeOrder.includes(i) && onTape(i));
   spliceTape(list, list.length - 1, studio || has('aired18'), back);
 }
 function runBroadcast(order, preview = null) {
@@ -6533,9 +6605,9 @@ function runBroadcast(order, preview = null) {
 function audition(i, back) {
   showPage(
     'paper10',
-    folk[i].name + '  ·  ' + tapeNames[i],
+    folk[i].name + '  ·  ' + clipTitle(i),
     '<canvas class="print18" id="deck18" width="240" height="69"></canvas><section>“' +
-      radioLines[i] +
+      clipLine(i) +
       '”</section>',
     [
       [
@@ -6551,7 +6623,7 @@ function audition(i, back) {
   activeView = 'audition18';
   drawTape([i]);
   soundscape(i, false);
-  narrate(radioLines[i], i);
+  narrate(clipLine(i), i);
 }
 function cutCue(fade = false) {
   if (!cueBus) return;
@@ -6675,48 +6747,47 @@ const shots18 = [
 ];
 function broadcastFrame(ms) {
   const a = airing;
-  if (!document.hidden) a.elapsed += Math.min(0.75, Math.max(0, (ms - a.last) / 1000));
+  const dt = Math.min(0.75, Math.max(0, (ms - a.last) / 1000));
+  if (!document.hidden) a.elapsed += dt;
   a.last = ms;
-  const index = Math.floor(a.elapsed / a.step);
+  let index = Math.max(0, a.index);
+  // Allow time to read captions and finish any longer recorded performance.
+  if (a.index >= 0 && a.elapsed >= a.duration && (!activeSpeech || a.elapsed >= 32)) {
+    index++;
+    a.elapsed = 0;
+  }
   if (index >= a.order.length) {
     if (a.preview) {
       a.preview();
       return;
     }
     state.mix18 = a.order.slice(0, 6);
+    const premiere = !has('aired18');
     gain('aired18');
     save();
-    station = 1111;
-    showPage(
-      'paper10',
-      '111.1 FM  ·  Home waters',
-      '<section>Melany  ·  “Luz just rang. She wants to know when we’re playing it again.”</section>',
-      [
-        ['Replay', () => runBroadcast(a.order.slice(0, 6))],
-        ['Remix', () => spliceTape(a.order.slice(0, 6), 5, true)],
-        ['The Eleventh Frequency', () => tuneRadio()],
-        ['Back to the island', closePanel],
-      ],
-    );
+    if (premiere) homePostcard();
+    else homeOptions();
     return;
   }
   const i = a.order[index],
-    t = a.elapsed % a.step;
+    t = a.elapsed;
   if (a.index !== index) {
     a.index = index;
+    a.duration = Math.max(a.step, clipLine(i).length / 17 + 1);
     a.spoken = false;
-    warmVoice(radioLines[i], i);
+    warmVoice(clipLine(i), i);
     stopNarration();
-    updateLabel($('#airLabel'), (i === 6 ? 'Fabián' : folk[i].name) + '  ·  ' + tapeNames[i]);
-    updateLabel($('#airWords'), '“' + radioLines[i] + '”');
+    updateLabel($('#airLabel'), (i === 6 ? 'Fabián' : folk[i].name) + '  ·  ' + clipTitle(i));
+    updateLabel($('#airWords'), '“' + clipLine(i) + '”');
     soundscape(i, true);
   }
   if (!a.spoken && t > 0.72) {
     a.spoken = true;
-    narrate(radioLines[i], i);
+    narrate(clipLine(i), i);
   }
-  $('#vu18').style.width = (a.elapsed / (a.step * a.order.length)) * 100 + '%';
-  mixDeck(a.order, index, a.elapsed / (a.step * a.order.length));
+  const progress = (index + Math.min(1, t / a.duration)) / a.order.length;
+  $('#vu18').style.width = progress * 100 + '%';
+  mixDeck(a.order, index, progress);
   const old = [room, diving, gallery, keyAway, hidden, state.time, evening, scenicView];
   try {
     const [r, X, Z, H, A, P, u] = shots18[i];
@@ -6733,7 +6804,7 @@ function broadcastFrame(ms) {
       rain: i === 4 ? 0.94 : 0,
     }))
       g.uniform1f(uniformLocation(name), v);
-    const drift = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : t / 5.6 - 0.5;
+    const drift = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : Math.min(1, t / a.duration) - 0.5;
     setCamera(X, H + drift * 0.19, Z, A + drift * 0.18, P);
     g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
     renderWorld();
@@ -6929,17 +7000,20 @@ function conversation(i) {
   leave.before(more);
   leave.classList.add('foot22');
   more.className = 'foot22';
-  const label = onTape(i) ? 'Tape & more' : 'Record & more';
   function switchList(activities) {
     for (const [k, b] of controls.entries()) {
       const question = k < topics || b.dataset.followup !== undefined;
       b.hidden = activities === question;
     }
-    more.textContent = activities ? '← Questions' : label + ' →';
+    more.textContent = activities ? '← Questions' : 'More →';
     more.setAttribute('aria-expanded', String(activities));
     panel.scrollTop = 0;
   }
   for (const b of controls.slice(topics)) {
+    if (/^(♪ Record for|✓ Play recording)/.test(b.textContent)) {
+      b.dataset.followup = '';
+      b.classList.add('record25');
+    }
     if (b.textContent.startsWith('◆')) {
       b.dataset.followup = '';
       b.classList.add('extra18');
@@ -6978,11 +7052,17 @@ function talk(n, greet = true) {
       say(
         n.name,
         lines,
+        back,
+        storyReplies[i + '' + j],
         () => {
           gain('story' + i + j);
-          back();
+          if (has('aired18') || state.excerpts?.[i] === j) return null;
+          return [
+            [onTape(i) ? 'Replace my tape with this story' : 'Record this for the broadcast', () => saveRecording(i, j, back)],
+            ['Ask another question', back],
+            ['See you around', closePanel],
+          ];
         },
-        storyReplies[i + '' + j],
       );
     },
   ]);
@@ -7007,7 +7087,7 @@ function talk(n, greet = true) {
         ]),
     ]);
   opts.push([
-    'Practice the ferry song',
+    'Song practice',
     () => {
       gain('voice' + i);
       let sample = [
@@ -7022,7 +7102,7 @@ function talk(n, greet = true) {
         n.name,
         '<p>' +
           sample[i] +
-          '</p><section>At Radio Marea you can record us one by one. Luz sings first.</section>',
+          '</p><section>Sing along in Ferry FM at Radio Marea. Luz sings first. Song practice is separate from the broadcast.</section>',
         [
           ['Play sample ♪', () => preview(i)],
           ['Back', back],
@@ -7056,11 +7136,15 @@ function talk(n, greet = true) {
     ],
     ['See you!', closePanel],
   );
+  steps.hidden = true;
   let greeting = visitGreeting(i, greet);
   show(name, '<p>' + greeting + '</p>', opts);
   attachFace(i, greeting);
   conversation(i);
-  if (greet) narrate(greeting, i);
+  if (greet) {
+    save();
+    narrate(greeting, i);
+  }
 }
 const titles = ['Café Brisa', 'Ferry FM', 'Marble Movers', 'Tide Tails', 'Parcel Rush', 'Reef Runner'];
 const instructions = [
@@ -7072,7 +7156,6 @@ const instructions = [
   'Race through the buoy gates. Collect shells for boost and steer clear of the rocks.',
 ];
 function readObject(o) {
-  if (o.id === 'deck18') return tapeDesk();
   if (o.id === 'air') return airTitle();
   if (o.id === 'desk') return showDesktop();
   if (o.id === 'bed') return say(o.name, o.lines);
@@ -7129,39 +7212,43 @@ function startArcadeGame(i) {
   return tide.carts.launch(i);
 }
 function roomExtra() {
-  if (room === 4) return ['Write postcard', postOffice];
   if (gallery) return;
-  if (room === 1) return ['Listening Room', () => listeningRoom(0, 0, closePanel)];
   if (room === 3) return ['Cay OS', showDesktop];
-  if (room === 2 && total(3) === 3 && !has('marble'))
-    return [
-      'Place the busts',
-      () => {
-        gain('marble');
-        say('The Lyceum', [
-          'You set the three busts on their plinths. Iria has written out their names in Greek.',
-        ]);
-      },
-    ];
-  if (room === 5 && total(0) === 3 && !has('light'))
-    return [
-      'Fit the shells',
-      () => {
-        gain('light');
-        say('The lighthouse', ['The shells ring out over the water.']);
-      },
-    ];
+}
+let placementStart = -Infinity;
+function placeSet(marble) {
+  gain(marble ? 'marble' : 'light');
+  placementStart = performance.now();
+  message(marble ? 'Exhibition complete · The Lyceum' : 'The shells ring out over the water.');
+}
+function drawCollection() {
+  const t = performance.now() - placementStart < 830 && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ? 1 : (performance.now() - placementStart) / 1000;
+  for (let j = 0; j < 3; j++) {
+    const k = smooth((t - j * 0.16) / 0.5);
+    const X = (j - 1) * 2;
+    if (room === 2) bust(X, 1.85 + (1 - k) * 1.04, 6, j);
+    else {
+      const a = (j - 1) * 0.82;
+      const X = S(a) * 1.04, Z = 6 - C(a) * 1.04;
+      const Y = 2.48 + (1 - k) * 1.12;
+      for (let v = -3; v <= 3; v++)
+        box(X + v * 0.068, Y - Math.abs(v) * 0.022, Z, 0.075, 0.37 - Math.abs(v) * 0.044, 0.14,
+          ['ff9781','d9adff','7ae6dc'][j], 0, 0, v * 0.14);
+      box(X, Y - 0.2, Z, 0.19, 0.09, 0.15, 'fff3c2');
+    }
+  }
 }
 function fieldGuide() {
   show(
     'Arcade guide',
-    titles
+    [...titles, 'Dead Air']
       .map(
         (t, i) =>
           '<section><strong>' +
           t +
           '</strong><br>' +
-          (instructions[i] || 'Switch between Olivia and Popeye to find all 24 gold paws.') +
+          (i === 6 ? 'Book producers and review recordings across seven shifts. Meet the deadline and profit target.' : instructions[i] || 'Switch between Olivia and Popeye to find all 24 gold paws.') +
           '<br>◆ ' +
           [
             'Seaside café terrace',
@@ -7170,6 +7257,7 @@ function fieldGuide() {
             'Golden collars for all 24 paws',
             'Island bicycle',
             'Ferry to Palm Key',
+            'Festival campaign',
           ][i] +
           '</section>',
       )
@@ -7460,6 +7548,7 @@ function stopGame() {
   hush();
 }
 function travel(i) {
+  placementStart = -Infinity;
   diving = false;
   if (gallery) {
     artRoom();
@@ -7499,6 +7588,7 @@ function closest() {
   }
   if (keyAway) return { label: 'Ferry to Sunbell', fn: visitKey };
   if (room >= 0) {
+    if (performance.now() - placementStart < 1300 && Math.hypot(x, z - 6) < 3.8) return null;
     const k = keepsakeSpots.findIndex(([r]) => r === room);
     if (k >= 0) {
       const [, X, Z] = keepsakeSpots[k];
@@ -7541,22 +7631,35 @@ function closest() {
               'Socrates. There’s a matching plinth at the Lyceum.',
               'Sappho. Her plinth is at the Lyceum.',
               'Athena. A little owl is carved into the base.',
-            ][i],
+            ][i] + (total(i < 3 ? 0 : 3) === 3
+              ? i < 3 ? ' All three! Fit them to the lamp inside the lighthouse.'
+                : ' All three! Place them on the plinths inside the Lyceum.'
+              : ''),
           ]);
         });
     });
   } else {
     add(0, 0, 1.35, 'Go outside', () => travel(-1));
-    for (let o of rooms[room].objects)
+    if (room === 2 && total(3) === 3 && !has('marble') && Math.abs(x) < 3.6 && Math.abs(z - 6) < 2.75)
+      return { label: 'Place the busts', fn: () => placeSet(true) };
+    if (room === 5 && total(0) === 3 && !has('light') && Math.hypot(x, z - 6) < 2.85)
+      return { label: 'Fit the shells', fn: () => placeSet(false) };
+    for (let o of rooms[room].objects) {
+      if (o.id === 'radio' || o.id === 'deck18') {
+        add(o.X, o.Z, 2.85, has('aired18') ? 'Your broadcast' :
+          tapeOrder.every(onTape) ? 'Prepare broadcast' : 'The Unfinished Broadcast', () => tapeDesk());
+        continue;
+      }
       add(
         o.X,
         o.Z,
         2.85,
-        ['bed', 'air', 'desk', 'deck18'].includes(o.id) ? o.name : 'Play ' + titles[room],
+        ['bed', 'air', 'desk'].includes(o.id) ? o.name : 'Play ' + titles[room],
         () => readObject(o),
       );
+    }
   }
-  return hit || (room >= 0 ? { label: 'Play ' + titles[room], fn: () => startArcadeGame(room) } : null);
+  return hit;
 }
 function pet(i) {
   say(i ? 'Popeye' : 'Olivia', [
@@ -7588,7 +7691,7 @@ function journal(tab = 0) {
     return;
   }
   if (tab === 4) {
-    show('Personal pages', '<section>Memories  ·  ' + stories + ' / ' + totalStories + '</section>', [
+    show('Personal pages', '<section>Stories  ·  ' + stories + ' / ' + totalStories + '</section>', [
       ['Résumé & contact', showDesktop],
       ['About Fabián', about19],
       ['Write postcard', postOffice],
@@ -7602,9 +7705,14 @@ function journal(tab = 0) {
     notebook(tab);
     return;
   }
+  const count = tapeOrder.filter(onTape).length;
+  const headline = homecoming() && !state.visits18 ? 'Fabián is home · by the pier'
+    : has('aired18') ? 'Home waters · Broadcast complete' : 'The Unfinished Broadcast';
+  const action = lead();
   show(
     'Sunbell Cay',
-    '<canvas width="620" height="490" id="map"></canvas><section>Memories ' +
+    '<section class="lead25"><strong>' + headline + '</strong>Recordings ' + count +
+      '/6</section><canvas width="620" height="490" id="map"></canvas><section>Stories ' +
       stories +
       '/' +
       totalStories +
@@ -7614,6 +7722,8 @@ function journal(tab = 0) {
       total(0) +
       '/3</section>',
     [
+      action,
+      [has('aired18') ? 'Your broadcast' : 'Recordings', () => tapeDesk(journal)],
       [festivalReady() ? 'Island life ★' : 'Island life', activities],
       ['Village stops', fastTravel],
       ['Coastal trails', showCoastalMap],
@@ -7622,12 +7732,17 @@ function journal(tab = 0) {
       ['Camcorder', openCamcorder],
       ...(lastRecording ? [['Save last tape', saveVideo]] : []),
       ['Sky & display', timePage],
-      ['Travel notes', notes],
+      ['Help', notes],
 
       close,
     ],
   );
   notebook(tab);
+  const shortcut = panel.querySelector('.choice11 button');
+  shortcut.classList.remove('wide11');
+  panel.querySelector('.lead25').append(shortcut);
+  panel.querySelector('.choice11 button:last-child').classList.toggle('wide11',
+    panel.querySelectorAll('.choice11 button').length % 2 === 1);
   let m = $('#map').getContext('2d');
   const { line, r, o, type } = pixelBrush(m),
     ink = '#805442',
@@ -7696,8 +7811,12 @@ function journal(tab = 0) {
 
 function notes() {
   show(
-    'Field notes',
-    '<p>Fabián Barzuna’s hometown</p><section>Walk close and press E or tap the prompt. Doors face the pier. Inside, press E to play or inspect a nearby object. WASD moves, Shift runs, and dragging turns the view. P takes a photo. I opens your pocket. K opens the camcorder. L opens the music player. G starts the room game. Q leaves the room. V opens the arcade. Esc pauses play. Arrow keys or drag to look. H hides the interface. R returns to the pier. M toggles sound.</section><section>T opens Tide Tails. Collect all 24 gold paws for golden collars. Gold diamonds mark busts. Blue dots are islanders. Time pauses while you read. Quest progress saves in this browser when local storage is available.</section>',
+    'Help · Controls',
+    '<section><strong>Explore</strong><br>WASD to walk · Shift to run · Drag or arrows to look. On touchscreens use the pad and drag the view.</section>' +
+    '<section><strong>Interact</strong><br>Approach someone or an object, then press E or tap the prompt. Doors face the pier. Q leaves a building. R returns to the pier.</section>' +
+    '<section><strong>Homecoming</strong><br>Ask an islander about Fabián, then save a recording. Take all six to Radio Marea. Blue dots mark islanders, gold diamonds mark busts.</section>' +
+    '<section><strong>Arcade</strong><br>G starts the building game. V opens all games. Arrows select, E or Space confirms, Esc pauses. T opens Tide Tails.</section>' +
+    '<section><strong>Tools</strong><br>J Journal · I Pocket · P Photo · K Camcorder · L CD player · M Sound · H Hide interface. Progress saves in this browser when storage is available.</section>',
     [
       ['Map', journal],
       ['Close', closePanel],
@@ -7771,6 +7890,8 @@ function toggle() {
   }
   audio.resume();
   muted = !muted;
+  state.soundPreference = !muted;
+  save();
   if (muted) stopNarration();
   master.gain.setTargetAtTime(muted ? 0 : 0.68, audio.currentTime, 0.1);
   $('#waves').setAttribute(
@@ -7896,15 +8017,15 @@ onkeydown = (e) => {
     if (e.code === 'KeyY' && room < 0 && !keyAway) return waveHello();
   }
   if (!tide.active && !busy() && e.code === 'KeyP' && !e.repeat) return takePhoto();
-  if (activeView === 'rack10' && ['ArrowLeft', 'ArrowRight'].includes(e.code)) {
+  if (activeView === 'rack10' && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) {
     e.preventDefault();
-    return carousel(shelf + (e.code === 'ArrowLeft' ? -1 : 1));
+    return carousel(shelf + (['ArrowLeft','ArrowUp'].includes(e.code) ? -1 : 1));
   }
-  if (activeView === 'rack10' && e.code === 'Enter' && document.activeElement?.tagName !== 'BUTTON') {
+  if (activeView === 'rack10' && ['KeyE','Enter','Space'].includes(e.code) && document.activeElement?.tagName !== 'BUTTON') {
     e.preventDefault();
     return shelf === 6 ? airTitle() : startArcadeGame(shelf);
   }
-  if (productionGame?.keys && /^(Escape|Arrow.*|Digit[1-4]|Space|KeyA|KeyB)$/.test(e.code)) {
+  if (productionGame?.keys && /^(Escape|Arrow.*|Digit[1-4]|Space|KeyE|Enter|KeyA|KeyB)$/.test(e.code)) {
     e.preventDefault();
     return productionGame.keys(e);
   }
@@ -7927,7 +8048,7 @@ onkeydown = (e) => {
     keys = {};
     return tide.open();
   }
-  if (tuning && e.code === 'Space') {
+  if (tuning && ['Space','KeyE','Enter'].includes(e.code)) {
     e.preventDefault();
     if (!e.repeat) calTap(stamp(e));
     return;
@@ -8008,6 +8129,10 @@ canvas.onpointerdown = (e) => {
 };
 canvas.onpointermove = (e) => {
   if (drag && drag[2] == e.pointerId) {
+    if (!steps.hidden && !state.looked && (e.clientX !== drag[0] || e.clientY !== drag[1])) {
+      state.looked = true;
+      firstSteps();
+    }
     yaw -= (e.clientX - drag[0]) * 0.005;
     pitch += (e.clientY - drag[1]) * 0.005;
     drag = [e.clientX, e.clientY, e.pointerId];
@@ -9158,8 +9283,8 @@ const tide = (() => {
       return;
     }
     if (q.mode === 'map') {
-      if (k === 'left' || k === 'right') {
-        q.sel = (q.sel + (k === 'left' ? saveData.open : 1)) % (saveData.open + 1);
+      if (['left','right','up','down'].includes(k)) {
+        q.sel = (q.sel + (['left','up'].includes(k) ? saveData.open : 1)) % (saveData.open + 1);
         sfx(75);
       }
       if (k === 'jump') intro(q.sel);
@@ -9307,6 +9432,9 @@ const tide = (() => {
       KeyA: 'left',
       ArrowRight: 'right',
       KeyD: 'right',
+      KeyE: 'jump',
+      ArrowUp: 'up',
+      ArrowDown: 'down',
       Space: 'jump',
       KeyZ: 'jump',
       Enter: 'jump',
@@ -9711,8 +9839,8 @@ const tide = (() => {
         return;
       }
       if (mode === 'map') {
-        if (k === 'left' || k === 'right') {
-          sel = (sel + (k === 'left' ? rec.open : 1)) % (rec.open + 1);
+        if (['left','right','up','down'].includes(k)) {
+          sel = (sel + (['left','up'].includes(k) ? rec.open : 1)) % (rec.open + 1);
           sfx(74);
         }
         if (k === 'act') {
@@ -9755,6 +9883,7 @@ const tide = (() => {
         KeyW: 'up',
         ArrowDown: 'down',
         KeyS: 'down',
+        KeyE: 'act',
         Space: 'act',
         Enter: 'act',
         KeyZ: 'act',
@@ -11107,6 +11236,7 @@ function narrate(line, i = 6, force = false, finished = null) {
     const source = take.source = audio.createBufferSource();
     const gain = take.gain = audio.createGain();
     source.buffer = buffer;
+    if (airing) airing.duration = Math.max(airing.duration, airing.elapsed + buffer.duration + 0.25);
     gain.gain.value = airing?.settings.voice ?? 1;
     source.connect(gain).connect(master);
     source.onended = () => {
@@ -11190,10 +11320,11 @@ function showTitle() {
     ['Résumé & contact', showDesktop],
 
     [
-      muted ? '♪ Sound off' : '♪ Sound on',
+      state.soundPreference === false ? '♪ Sound off' : '♪ Sound on',
       () => {
-        toggle();
-        state.soundPreference = !muted;
+        const enable = state.soundPreference === false;
+        if (muted === enable) toggle();
+        state.soundPreference = enable;
         save();
         showTitle();
       },
@@ -11248,6 +11379,23 @@ function enterIsland() {
   note(62);
   note(69, 0.35);
 }
+const steps = document.createElement('div');
+steps.id = 'firstSteps';
+steps.hidden = true;
+document.body.append(steps);
+function firstSteps() {
+  if (state.walked && state.looked) {
+    steps.hidden = true;
+    return;
+  }
+  const touch = window.matchMedia?.('(pointer: coarse)').matches;
+  const hint = document.createElement('small');
+  hint.textContent = [!state.walked && (touch ? 'Left pad to walk' : 'WASD to walk'),
+    !state.looked && (touch ? 'Drag to look' : 'Drag or arrows to look')].filter(Boolean).join('  ·  ');
+  steps.replaceChildren(!homecoming() && !tapeOrder.some(onTape)
+    ? 'Record six voices for Fabián’s show. Find Luz at the café.' : 'Sunbell Cay', hint);
+  steps.hidden = false;
+}
 function land() {
   if (!arrival) return;
   $('#welcome19')?.remove();
@@ -11264,6 +11412,7 @@ function land() {
   followDistance = 3.75;
   releaseWalk();
   gain('card6');
+  firstSteps();
   save();
 }
 function smooth(a) {
@@ -11492,7 +11641,7 @@ function tuneRadio(delta = 0) {
       (station - 1071) * 2.45 +
       '%"></div></div><section>' +
       (found
-        ? '◆ The Eleventh Frequency  ·  Synthetic reading<br>' + broadcastMessage
+        ? '◆ The Eleventh Frequency · A separate message · Synthetic reading<br>' + broadcastMessage
         : station === 1091
           ? 'Harbor bulletin. One last signal at the far right of the dial.'
           : 'A penciled note on the receiver reads “Four ones, for the people who listen closely.”') +
@@ -11512,7 +11661,7 @@ function tuneRadio(delta = 0) {
             ['Contact', showDesktop],
           ]
         : []),
-      ['The Unfinished Broadcast', () => tapeDesk(() => tuneRadio(), found)],
+      ['The Unfinished Broadcast', () => tapeDesk(() => tuneRadio())],
       ['Listening Room', () => listeningRoom(0, 0, () => tuneRadio())],
       ['Dead Air', airTitle],
       ['Radio timing', syncPanel],
@@ -11929,26 +12078,21 @@ function eveningShift() {
 
 function airTitle() {
   unlockAudio();
-  showPage(
-    'air9',
-    'DEAD AIR',
-    '<canvas id="studio9" width="240" height="76"></canvas><section>Radio Marea  ·  Choose a shift</section><section>Try a three-language deadline in The Evening Shift, compare takes in the Listening Room or start the seven-day festival campaign.</section>',
+  const day = Math.min(6, state.airDay || 0);
+  const select = () => showPage('air9', 'Shift select', '<section>Choose a shift to play.</section>', [
+    ...days.slice(0, day + 1).map((n, i) => [
+      i + 1 + ' · ' + n + (state.airBest?.[i] ? '  ' + state.airBest[i] : ''), () => airStart(i),
+    ]),
+    ['Back', airTitle],
+  ]);
+  showPage('air9', 'DEAD AIR',
+    '<canvas id="studio9" width="240" height="76"></canvas><section>Seven shifts to the festival. Get each tape on air before its deadline and finish in profit.</section>',
     [
-      ['The Evening Shift', eveningShift],
-      ['The Unfinished Broadcast', () => tapeDesk(airTitle)],
-      ['Listening Room', () => listeningRoom(0, 0, airTitle)],
-      ['Start day ' + ((state.airDay || 0) + 1), () => airStart(state.airDay || 0)],
+      [has('air') ? 'Replay final shift' : day ? 'Continue · Day ' + (day + 1) : 'Start day 1', () => airStart(day)],
+      ['Shift select', select],
       ['How to play', () => airHelp(airTitle)],
-      ['Title', showTitle],
       ['Exit', closePanel],
-      ...days
-        .slice(0, (state.airDay || 0) + 1)
-        .map((n, i) => [
-          i + 1 + ' ' + n + (state.airBest?.[i] ? '  ' + state.airBest[i] : ''),
-          () => airStart(i),
-        ]),
-    ],
-  );
+    ]);
   productionGame = { preview: true, day: 6, team: [], clock: 0 };
 }
 function airHelp(back) {
@@ -12203,14 +12347,14 @@ function airBoard(s = productionGame) {
       }
       return;
     }
-    if (e.code === 'Space') {
+    if (['Space', 'KeyE', 'Enter'].includes(e.code)) {
       airStep(s);
       paint();
     } else if (/^Digit[1-4]$/.test(e.code)) {
       airBook(s, s.team[+e.code.slice(-1) - 1], j);
       paint();
     } else if (q.length && e.code.startsWith('Arrow')) {
-      s.sel = q[(q.indexOf(j) + (e.code === 'ArrowLeft' ? -1 : 1) + q.length) % q.length].i;
+      s.sel = q[(q.indexOf(j) + (['ArrowLeft','ArrowUp'].includes(e.code) ? -1 : 1) + q.length) % q.length].i;
       paint();
     }
   };
@@ -13971,7 +14115,7 @@ function activities() {
     'Island life',
     '<section>Press F or tap the local prompt. Sit at the pier or a bench, have coffee outside Café Brisa, visit the dogs by the house, or play the studio keys.</section><section><strong>Fishing · ' +
       (state.fishCount || 0) +
-      ' released</strong><br>Stand by the water and press Space or tap the fish. When the float dips, press again to reel in. Walk away to pack up.</section><section>Press H to hide the interface. Wave with Y near a neighbor.</section><section><strong>Lantern night</strong><br>' +
+      ' released</strong><br>Stand by the water and press Space or tap the fish. When the float dips, press again to reel in. Walk away to pack up.</section><section>Press H to hide the interface. Wave with Y near a neighbor.</section><section><strong>Lantern Night · Optional finale</strong><br>Hear all 21 stories, clear the six building games and finish seven Dead Air shifts.<br>' +
       (remaining.length
         ? 'Stories left  ·  ' + remaining.map(([n, k]) => n.name + ' ' + k).join(', ') + '<br>'
         : '') +
@@ -14023,23 +14167,14 @@ function nearbyActivity() {
     return [
       'Studio desk',
       () =>
-        showPage('pc9', 'Radio Marea', '<section>Pick a station activity.</section>', [
+        showPage('pc9', 'Radio Marea', '<section>Studio activities</section>', [
+          [has('aired18') ? 'Your broadcast' : 'The Unfinished Broadcast', () => tapeDesk()],
           ['Listening Room', () => listeningRoom(0, 0, closePanel)],
-          ...(cleared(1)
-            ? [
-                [
-                  'Replay singer',
-                  () => {
-                    preview(state.take || 0);
-                  },
-                ],
-              ]
-            : []),
-          ...(state.airDay ? [['Studio outtakes', outtakes19]] : []),
-          ['The Unfinished Broadcast', () => tapeDesk()],
+          ['The Evening Shift', eveningShift],
           ['FM receiver', () => tuneRadio()],
           ['Play keys', () => startActivity('keys')],
-          ['Dead Air', airTitle],
+          ...(cleared(1) ? [['Replay singer', () => preview(state.take || 0)]] : []),
+          ...(state.airDay ? [['Studio outtakes', outtakes19]] : []),
           ['Exit', closePanel],
         ]),
     ];
@@ -15686,6 +15821,7 @@ function drawFishing() {
 
 function drawShortcuts() {
   const off = busy() || game || hidden || arrival || camcorder;
+  if (game || activity || fishing) steps.hidden = true;
   dock.hidden = !!off;
   if (off) return;
   waveTool.hidden = room >= 0 || keyAway || diving || !folk.some((n) => Math.hypot(n.X - x, n.Z - z) < 5);
@@ -15784,6 +15920,16 @@ function frame(ms) {
       c = C(yaw),
       a = x + dist * (u * c + v * s),
       b = z + dist * (v * c - u * s);
+    if (!steps.hidden) {
+      if (room >= 0 || hidden || camcorder || keyAway || diving || z > 12 || state.friends13?.[0]?.count) steps.hidden = true;
+      else if ((u || v) && !state.walked) {
+        state.walked = true;
+        firstSteps();
+      } else if (!state.looked && (K('ArrowLeft') || K('ArrowRight') || K('ArrowUp') || K('ArrowDown'))) {
+        state.looked = true;
+        firstSteps();
+      }
+    }
     if (canWalk(a, z)) x = a;
     if (canWalk(x, b)) z = b;
 
@@ -15809,6 +15955,7 @@ function frame(ms) {
   );
   let hit = closest();
   if (room >= 0 && hit?.label === 'Play ' + titles[room]) $('#play').hidden = true;
+  if (hit?.label === 'Cay OS') extra.hidden = true;
   $('#action').hidden = !hit || busy();
   if (hit) updateLabel($('#action'), 'E  ◆  ' + hit.label);
   $('#msg').hidden = busy() || !!hit;
