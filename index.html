@@ -46,10 +46,7 @@ canvas {
   position: fixed;
   width: 100%;
   height: 100%;
-  cursor: grab;
-}
-#c:active {
-  cursor: grabbing;
+  cursor: default;
 }
 header,
 #msg,
@@ -2791,6 +2788,25 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
  #deck18.saved25 {animation:save25 .38s steps(6)}
  @keyframes save25 {from {transform:translateY(-12px) rotate(-4deg);opacity:.3} to {transform:none;opacity:1}}
 }
+#lookPad {display:none}
+@media (pointer:coarse) {
+  #lookPad:not([hidden]) {
+    display:grid; position:fixed; left:calc(6% + 122px); bottom:8%;
+    grid-template-columns:repeat(3, 39px); gap:4px;
+  }
+  #lookPad button {height:39px; padding:0; font: bold 22px sans-serif; touch-action:none}
+  @media (max-width:570px) {
+    #lookPad:not([hidden]) {left:auto;right:4%;bottom:15%}
+    #pad {bottom:15%;left:4%}
+    #action {bottom:max(32%, calc(15% + 117px))}
+    #quickTools #local12 {top:auto;position:relative}
+    #quickTools {gap:6px}
+  }
+  #lookPad button:first-child {grid-column:2}
+  #lookPad button:nth-child(2) {grid-column:1}
+}
+@media(max-width:1100px){#firstSteps{top:max(21%,144px)}}
+@media(max-width:1100px){#firstSteps{top:max(21%,144px)}}
 </style>
 </head>
 <body>
@@ -2950,7 +2966,7 @@ const cayPixels = (() => {
   }
   function render(node) {
     if (node.nodeType === 1) {
-      if (node.matches('script,style,svg,pre,.pixelWord,.pixelSource,canvas,textarea,#pad')) return;
+      if (node.matches('script,style,svg,pre,.pixelWord,.pixelSource,canvas,textarea,#pad,#lookPad')) return;
       for (const child of Array.from(node.childNodes)) render(child);
     } else if (node.nodeType === 3 && node.data.trim()) {
       // Flex headings need one text item so spaces survive line wrapping.
@@ -3040,6 +3056,7 @@ function shader(type, s) {
 }
 let common = `precision highp float;
 uniform vec3 eye,forward,right,up;
+uniform vec4 orbit;
 uniform vec2 size;
 uniform float t,lens,dusk,night,rain,bow,inside,phase,crt,wet13;
 varying vec3 p,col;
@@ -3075,6 +3092,16 @@ void main(){
 vec2 uv=(2.*gl_FragCoord.xy-size)/size.y;
 vec3 ray=normalize(forward*lens+right*uv.x+up*uv.y);
 
+if(orbit.w>.5 && kind>=0.){
+  vec3 delta=p-orbit.xyz;
+  float behind=-dot(delta.xz,normalize(forward.xz));
+  float depth=dot(p-eye,forward);
+  if(inside>.5 && p.y>=4.97 && eye.y>4.95) discard;
+  if((delta.y>.115 || wet13>.5) && behind>.42 && depth<3.65){
+    float width=abs(dot(delta,right));
+    if(inside>.5 || width<1.25+behind*.45) discard;
+  }
+}
 if(wet13>.5){
 float D=length(eye-p);
 vec3 deep=vec3(.015,.16,.29),surface=vec3(.14,.8,.83);
@@ -4985,6 +5012,7 @@ vertexBuffer = new Float32Array(STRIDE * 32768);
 floatCount = 0;
 function drawMovingGeometry() {
   if (!floatCount) return;
+  g.uniform4f(uniformLocation('orbit'), 0, 0, 0, 0);
   bind(dynamic);
   g.bufferData(g.ARRAY_BUFFER, vertexBuffer.subarray(0, floatCount), g.DYNAMIC_DRAW);
   draw([0, floatCount / STRIDE]);
@@ -5693,11 +5721,10 @@ const connections = {
 function visitPerson(i) {
   const n = folk[i];
   const [a, b] = [0, 1, 2, 3, 4, 5, 6, 7]
-    .map((j) => [n.X + 1.55 * S((j * T) / 8), n.Z - 1.55 * C((j * T) / 8)])
+    .map((j) => [n.X + 1.55 * S((j * T) / 8 - yaw), n.Z - 1.55 * C((j * T) / 8 - yaw)])
     .find(([a, b]) => Math.hypot(a, b - 39) < 26.7 && isClear(a, b, outblocks)) || [n.X, n.Z];
   visitLocation(a, b);
-  yaw = Math.atan2(n.X - x, n.Z - z);
-  playerHeading = pi - yaw;
+  playerHeading = pi - Math.atan2(n.X - x, n.Z - z);
   n.waves = performance.now() + 2800;
 }
 function visitStudio() {
@@ -6094,8 +6121,6 @@ function rewards19() {
 function shellBeach() {
   visitLocation(-22, 3);
   keyAway = 'shell';
-  yaw = 0;
-  pitch = -0.18;
   $('h1').textContent = 'Shell Beach';
 }
 function shellSong(j) {
@@ -7175,8 +7200,6 @@ function visitKey() {
   keyAway = !keyAway;
   x = keyAway ? 22 : 0;
   z = keyAway ? 2.8 : -1.5;
-  yaw = 0;
-  pitch = -0.09;
   trails = [];
   $('h1').textContent = keyAway ? 'Palm Key' : 'Sunbell Cay';
   message(keyAway ? 'Welcome to Palm Key' : 'Back at the pier');
@@ -7185,7 +7208,6 @@ function artRoom() {
   gallery = !gallery;
   x = gallery ? 0 : -3;
   z = gallery ? 1.5 : 7.7;
-  yaw = gallery ? 0 : pi;
   $('h1').textContent = gallery ? 'West Gallery' : 'The Lyceum';
   note(72);
 }
@@ -7559,17 +7581,14 @@ function travel(i) {
     let [X, Z] = sites[room];
     x = X;
     z = Z - 3.85;
-    yaw = pi;
   } else {
     x = 0;
     z = 1.75;
-    yaw = 0;
   }
   canvas.animate?.([{ opacity: 0.15 }, { opacity: 1 }], { duration: 330 });
   room = i;
   playerHeading = pi - yaw;
   playerMoving = false;
-  pitch = -0.07;
   keys = {};
   $('#exit').hidden = i < 0;
   $('#play').textContent = i < 0 ? '' : '▶ ' + titles[i] + ' · G';
@@ -7812,7 +7831,7 @@ function journal(tab = 0) {
 function notes() {
   show(
     'Help · Controls',
-    '<section><strong>Explore</strong><br>WASD to walk · Shift to run · Drag or arrows to look. On touchscreens use the pad and drag the view.</section>' +
+    '<section><strong>Explore</strong><br>WASD to walk · Shift to run · Arrow keys to look. On touchscreens use the movement pad and camera arrows.</section>' +
     '<section><strong>Interact</strong><br>Approach someone or an object, then press E or tap the prompt. Doors face the pier. Q leaves a building. R returns to the pier.</section>' +
     '<section><strong>Homecoming</strong><br>Ask an islander about Fabián, then save a recording. Take all six to Radio Marea. Blue dots mark islanders, gold diamonds mark busts.</section>' +
     '<section><strong>Arcade</strong><br>G starts the building game. V opens all games. Arrows select, E or Space confirms, Esc pauses. T opens Tide Tails.</section>' +
@@ -7908,9 +7927,8 @@ let keys = {},
   x = 0,
   z = 0.45,
   yaw = 0,
-  pitch = -0.066,
+  pitch = -0.07,
   last = 0,
-  drag = null,
   joy = null,
   jx = 0,
   jy = 0;
@@ -8093,6 +8111,7 @@ onkeydown = (e) => {
     return startArcadeGame(room);
   }
   if (e.code === 'KeyE') return closest()?.fn();
+  if (e.code.startsWith('Arrow')) e.preventDefault();
   if (e.code === 'KeyQ' && room >= 0) return travel(-1);
   if (e.code === 'KeyR' && room >= 0) travel(-1);
   keys[e.code] = 1;
@@ -8108,9 +8127,8 @@ onkeydown = (e) => {
     if (room >= 0) travel(-1);
     keyAway = false;
     $('h1').textContent = 'Sunbell Cay';
-    x = yaw = 0;
+    x = 0;
     z = 0.45;
-    pitch = -0.066;
   }
 };
 onkeyup = (e) => {
@@ -8120,25 +8138,26 @@ onkeyup = (e) => {
 onblur = () => {
   keys = {};
   jx = jy = 0;
-  drag = null;
   if (tide.active) tide.pause();
 };
-canvas.onpointerdown = (e) => {
-  canvas.setPointerCapture(e.pointerId);
-  drag = [e.clientX, e.clientY, e.pointerId];
-};
-canvas.onpointermove = (e) => {
-  if (drag && drag[2] == e.pointerId) {
-    if (!steps.hidden && !state.looked && (e.clientX !== drag[0] || e.clientY !== drag[1])) {
-      state.looked = true;
-      firstSteps();
-    }
-    yaw -= (e.clientX - drag[0]) * 0.005;
-    pitch += (e.clientY - drag[1]) * 0.005;
-    drag = [e.clientX, e.clientY, e.pointerId];
-  }
-};
-canvas.onlostpointercapture = () => (drag = null);
+// Touch devices use the same four arrow inputs, not a drag gesture.
+const lookPad = document.createElement('div');
+lookPad.id = 'lookPad';
+lookPad.hidden = true;
+for (const [name, symbol] of [['Up','↑'], ['Left','←'], ['Down','↓'], ['Right','→']]) {
+  const button = document.createElement('button');
+  const code = 'Arrow' + name;
+  button.textContent = symbol;
+  button.setAttribute('aria-label', 'Look ' + name.toLowerCase());
+  button.onpointerdown = e => {
+    e.preventDefault();
+    button.setPointerCapture(e.pointerId);
+    keys[code] = 1;
+  };
+  button.onlostpointercapture = () => { keys[code] = 0; };
+  lookPad.append(button);
+}
+document.body.append(lookPad);
 let pad = $('#pad');
 pad.onpointerdown = (e) => {
   pad.setPointerCapture((joy = e.pointerId));
@@ -8160,7 +8179,7 @@ pad.onlostpointercapture = () => {
   pad.firstChild.style.transform = '';
 };
 let K = (s) => keys[s] || 0,
-  clamp = (a) => Math.max(-1.27, Math.min(1.27, a)),
+  clampPitch = a => Math.max(-0.92, Math.min(0.53, a)),
   timer;
 function message(s) {
   let el = $('#msg');
@@ -8173,7 +8192,6 @@ function message(s) {
 function releaseWalk() {
   keys = {};
   jx = jy = 0;
-  drag = null;
 }
 
 // ── Tide Tails platformer ──
@@ -11367,8 +11385,6 @@ function enterIsland() {
   keyAway = diving = false;
   x = 0;
   z = -2.2;
-  yaw = 0;
-  pitch = -0.07;
   playerHeading = pi;
   arrival = { start: performance.now(), elapsed: 0 };
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return land();
@@ -11391,7 +11407,7 @@ function firstSteps() {
   const touch = window.matchMedia?.('(pointer: coarse)').matches;
   const hint = document.createElement('small');
   hint.textContent = [!state.walked && (touch ? 'Left pad to walk' : 'WASD to walk'),
-    !state.looked && (touch ? 'Drag to look' : 'Drag or arrows to look')].filter(Boolean).join('  ·  ');
+    !state.looked && 'Arrows to look'].filter(Boolean).join('  ·  ');
   steps.replaceChildren(!homecoming() && !tapeOrder.some(onTape)
     ? 'Record six voices for Fabián’s show. Find Luz at the café.' : 'Sunbell Cay', hint);
   steps.hidden = false;
@@ -11404,12 +11420,10 @@ function land() {
   arrival = null;
   document.body.classList.remove('landing');
   skipLanding.hidden = true;
-  x = yaw = 0;
+  x = 0;
   z = 2.85;
-  pitch = -0.07;
   playerHeading = pi;
   playerMoving = false;
-  followDistance = 3.75;
   releaseWalk();
   gain('card6');
   firstSteps();
@@ -13824,8 +13838,7 @@ let activity = null,
   playerHeading = pi,
   waveUntil = 0,
   playerMoving = false,
-  playerRunning = false,
-  followDistance = 3.6;
+  playerRunning = false;
 const benchPositions = [
   [-7, 24],
   [8, 25],
@@ -13844,48 +13857,15 @@ function groundHeight(X, Z) {
   if (h) return h.y;
   return Math.abs(X) < 1.72 && Z < 15.2 ? 0.86 : 0.81 - Math.max(0, Math.hypot(X, Z - 39) - 25.78) * 0.64;
 }
-// Shorten the orbit at walls, then rise over the character instead of switching viewpoints.
-function followPlayer(dt) {
-  const wet = isUnderwater(),
-    inside = room >= 0 || gallery;
-  const floor = groundHeight(x, z),
-    h = wet ? swimHeight : floor + 1.12;
-  const offset = fishing
-    ? smooth(fishing.time / 0.65) * (fishing.result ? 1 - smooth((fishing.time - fishing.end) / 1.5) : 1)
-    : 0;
-  const angleYaw = yaw + 0.24 * offset;
-  const sx = S(angleYaw),
-    cz = C(angleYaw);
-  const length = wet ? 3.3 : inside ? 3 : 3.75;
-  let range = length;
-  for (let d = 0.12; d <= length; d += 0.1) {
-    const X = x - d * sx,
-      Z = z - d * cz;
-    const blocked = inside
-      ? Math.abs(X) > 4.74 ||
-        Z < 0.28 ||
-        Z > 9.72 ||
-        (!gallery && !isClear(X, Z, rooms[room].blocks, -Infinity, 0.05))
-      : wet
-        ? !isClear(X, Z, diveObstacles, h, 0.08)
-        : !isClear(X, Z, outblocks, -Infinity, 0.14) ||
-          !isClear(X, Z, islandObstacles, -Infinity, 0.14) ||
-          groundHeight(X, Z) > h + 0.6;
-    if (blocked) {
-      range = Math.max(0.09, d - 0.18);
-      break;
-    }
-  }
-  followDistance = Math.min(range, followDistance + dt * 5);
-  const d = followDistance;
-  const rise = wet
-    ? Math.max(-1.5, Math.min(2.5, 1.1 - pitch * 3))
-    : Math.max(0.45, Math.min(3.6, 1.65 - pitch * 3));
-  let eyeY = h + Math.max(rise, (1 - d / length) * 2.6);
-  if (inside) eyeY = Math.min(4.55, eyeY);
-  if (wet) eyeY = Math.min(10.6, Math.max(1.15, eyeY));
-  const angle = Math.atan2(h - eyeY, d) + (0.08 * d) / length;
-  setCamera(x - d * sx, eyeY, z - d * cz, angleYaw, angle);
+// Only the arrow controls change the orbit. Cut foreground scenery away
+// instead of raising, turning or zooming the view when a wall intervenes.
+function followPlayer() {
+  const wet = isUnderwater();
+  const base = wet ? swimHeight : groundHeight(x, z);
+  const tilt = pitch - 0.34;
+  const range = 4.08 * C(tilt);
+  setCamera(x - range * S(yaw), base + 1.12 - 4.08 * S(tilt), z - range * C(yaw), yaw, tilt + 0.08);
+  g.uniform4f(uniformLocation('orbit'), x, base, z, 1);
 }
 function drawTraveler(t) {
   const wet = isUnderwater(),
@@ -13944,6 +13924,7 @@ function drawTraveler(t) {
 }
 
 function setCamera(X, H, Z, A, P) {
+  g.uniform4f(uniformLocation('orbit'), 0, 0, 0, 0);
   g.uniform3f(uniformLocation('eye'), X, H, Z);
   g.uniform3f(uniformLocation('forward'), S(A) * C(P), S(P), C(A) * C(P));
   g.uniform3f(uniformLocation('right'), C(A), 0, -S(A));
@@ -14043,7 +14024,6 @@ function waveHello() {
     return;
   }
 
-  yaw = Math.atan2(friend.X - x, friend.Z - z);
   playerHeading = Math.atan2(friend.X - x, z - friend.Z);
   waveUntil = performance.now() + 1800;
   friend.waves = waveUntil + 350;
@@ -14151,8 +14131,6 @@ function visitLocation(X, Z) {
   keyAway = false;
   x = X;
   z = Z;
-  yaw = 0;
-  pitch = -0.07;
   state.bike = false;
   trails = [];
   $('h1').textContent = 'Sunbell Cay';
@@ -14581,8 +14559,6 @@ function morning() {
   gallery = keyAway = false;
   x = 0;
   z = 2;
-  yaw = 0;
-  pitch = -0.07;
   $('h1').textContent = 'Sunbell Cay';
   closePanel();
   save();
@@ -14601,8 +14577,6 @@ function endDive() {
   let h = coastalIslands[1];
   x = h.x;
   z = h.z + 6;
-  yaw = pi;
-  pitch = -0.06;
   trails = [];
   $('h1').textContent = h.name;
   canvas.animate?.([{ opacity: 0.12 }, { opacity: 1 }], { duration: 480 });
@@ -14616,8 +14590,6 @@ function startDive() {
   x = 0;
   z = -6;
   swimHeight = 3.6;
-  pitch = -0.21;
-  yaw = 0;
   state.bike = false;
   releaseWalk();
   trails = [];
@@ -14656,9 +14628,11 @@ function diveMap() {
       ...diveSites.map(([X, Z, name]) => [
         name,
         () => {
-          yaw = Math.atan2(X - x, Z - z);
-          pitch = -0.15;
+          const bearing = Math.atan2(X - x, Z - z) - yaw;
+          const turn = Math.round(Math.atan2(S(bearing), C(bearing)) * 180 / pi);
           closePanel();
+          message(name + ' · ' + (Math.abs(turn) < 10 ? 'Straight ahead' :
+            'Turn ' + (turn < 0 ? 'left ' : 'right ') + Math.abs(turn) + '°'));
         },
       ]),
       [
@@ -14682,8 +14656,7 @@ function showCoastalMap() {
         h.i + 1 + '. ' + h.name,
         () => {
           visitLocation(h.x - h.u * 8, h.z - h.v * 8);
-          yaw = Math.atan2(h.u, h.v);
-          pitch = 0.02;
+          playerHeading = pi - Math.atan2(h.u, h.v);
         },
       ]),
       ['Dive at Selene', startDive],
@@ -15735,11 +15708,6 @@ function tickFishing(dt) {
       note(84);
       note(89, 0.08);
     }
-    // Ease toward the float for the cast, then release the camera to the player.
-    if (f.time < 0.72) {
-      yaw += Math.atan2(S(f.a - yaw), C(f.a - yaw)) * Math.min(1, dt * 8);
-      pitch += (-0.04 - pitch) * Math.min(1, dt * 8);
-    }
   }
   const strike = !!fishing?.strike;
   fishingTool.classList.toggle('strike', strike);
@@ -15822,6 +15790,7 @@ function drawFishing() {
 function drawShortcuts() {
   const off = busy() || game || hidden || arrival || camcorder;
   if (game || activity || fishing) steps.hidden = true;
+  lookPad.hidden = !!(busy() || game || hidden || arrival || activity || !tray20.hidden);
   dock.hidden = !!off;
   if (off) return;
   waveTool.hidden = room >= 0 || keyAway || diving || !folk.some((n) => Math.hypot(n.X - x, n.Z - z) < 5);
@@ -15903,7 +15872,7 @@ function frame(ms) {
     state.time = (state.time + dt) % 300;
     folk.forEach((n) => advance(n, dt));
     yaw += (K('ArrowRight') - K('ArrowLeft')) * dt * 1.8;
-    pitch = clamp(pitch + (K('ArrowUp') - K('ArrowDown')) * dt * 1.35);
+    pitch = clampPitch(pitch + (K('ArrowUp') - K('ArrowDown')) * dt * 0.93);
     let u = K('KeyD') - K('KeyA') + jx,
       v = K('KeyW') - K('KeyS') + jy,
       dist =
@@ -15972,7 +15941,7 @@ function frame(ms) {
       : Math.min(1.69, (1.12 * canvas.width) / canvas.height + 0.22),
   );
   g.uniform1f(uniformLocation('t'), ms * 0.001);
-  followPlayer(dt);
+  followPlayer();
 
   g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
   renderWorld();
