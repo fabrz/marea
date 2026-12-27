@@ -39,13 +39,16 @@ body {
   font-synthesis: none;
 }
 canvas {
+  image-rendering: pixelated;
+  height: auto;
+}
+#c {
   position: fixed;
   width: 100%;
   height: 100%;
-  image-rendering: pixelated;
   cursor: grab;
 }
-canvas:active {
+#c:active {
   cursor: grabbing;
 }
 header,
@@ -761,9 +764,6 @@ body {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='23'%3E%3Cpath fill='%23ffda81' stroke='%23152442' stroke-width='2' d='M2 1v18l5-5 4 7 4-2-4-7h7Z'/%3E%3C/svg%3E")
       2 1,
     auto;
-}
-#c {
-  cursor: inherit;
 }
 button:hover,
 button:focus-visible {
@@ -1836,17 +1836,33 @@ nav .shortcut:hover {
   padding: 9px 1px;
   min-width: 0;
 }
-#panel .friend19 {
-  display: flex;
+#panel .choice11 button.friend19 {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
+  gap: 13px;
   text-align: left;
-  gap: 9px;
+  padding: 10px 12px 12px;
 }
 .friend19 canvas {
-  width: clamp(34px, 8vw, 58px);
-  height: auto;
-  image-rendering: pixelated;
-  background: #285869;
+  display: block;
+  width: clamp(44px, 8vw, 64px);
+  aspect-ratio: 1;
+  outline: 2px solid #152943;
+}
+.friend19 .occupation {
+  display: block;
+  margin-top: 4px;
+  font-size: .88em;
+}
+.friend19:not(:first-child) .occupation {
+  color: #b8f6e6;
+}
+#panel .inspiration {
+  color: #695034;
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.35;
 }
 #shoal19 {
   display: grid;
@@ -1860,7 +1876,8 @@ nav .shortcut:hover {
   font-size: 18px;
 }
 #shoal19 canvas {
-  width: 40%;
+  width: min(36%, 96px);
+  flex: none;
   image-rendering: pixelated;
 }
 #mixDeck {
@@ -1923,9 +1940,16 @@ nav .shortcut:hover {
   #panel.paper10 .index11 button:nth-child(n + 4) {
     grid-column: span 3;
   }
-  #panel .friend19 {
-    flex-direction: column;
+  #panel .choice11 button.friend19 {
+    grid-template-columns: minmax(0,1fr);
+    justify-items: center;
+    align-content: start;
     text-align: center;
+    gap: 8px;
+    padding-inline: 5px;
+  }
+  .friend19 canvas {
+    width: 48px;
   }
   #panel.console19 .choice11 button {
     font-size: 16px;
@@ -4575,11 +4599,11 @@ let folk = [
     ],
   ],
   [
-    'Teo',
+    'Melany',
     'Sound engineer',
-    '347c9b',
-    '2f2839',
-    'eca16c',
+    '2f879e',
+    '492c2b',
+    'eeab7b',
     [
       [6, 18, 'testing the mic'],
       [9, 24, 'listening to birds'],
@@ -4605,11 +4629,11 @@ let folk = [
     ],
   ],
   [
-    'Nico',
+    'Tony',
     'Postman',
-    'ed963d',
-    '462e2a',
-    'e8a076',
+    '354a77',
+    '302336',
+    'd88e61',
     [
       [17, 34, 'sorting mail'],
       [9, 45, 'delivering a parcel'],
@@ -4620,11 +4644,11 @@ let folk = [
     ],
   ],
   [
-    'Sol',
+    'Yingtao',
     'Keeper',
-    '278c81',
-    '503432',
-    'ad633e',
+    '167777',
+    '201c30',
+    'f5bf96',
     [
       [0, 30, 'polishing glass'],
       [0, 15, 'checking the tide'],
@@ -4635,11 +4659,11 @@ let folk = [
     ],
   ],
   [
-    'Beto',
+    'Filippo',
     'Fruit seller',
-    '73a448',
-    '393140',
-    'd58b54',
+    '78bdb0',
+    '3c2735',
+    'f3b69b',
     [
       [-16, 32, 'stacking fruit'],
       [-18, 46, 'picking limes'],
@@ -4784,20 +4808,58 @@ function person(n) {
     box(s * 0.15, b + 1.44, -0.31, 0.125, 0.026, 0.02, hair);
     box(s * 0.31, b + 1.2, -0.11, 0.085, 0.13, 0.11, skin);
   }
-  for (let j = -2; j <= 2; j++)
-    box(j * 0.123, b + 1.49 + 0.048 * S(i + 4 * j), -0.304, 0.121, 0.128, 0.043, hair);
-  if (i === 2 || i === 6) box(0, b + 1.33, -0.315, 0.43, 0.023, 0.028, dark);
-  if (i === 1) box(0, b + 1.72, 0, 0.64, 0.06, 0.13, '273953');
-  if (i == 0 || i == 5) {
-    cone(0, b + 1.69, 0, 0.57, 0.54, 0.07, 'ffcf72');
-    cone(0, b + 1.76, 0, 0.36, 0.29, 0.23, 'ffdc89');
-    cone(0, b + 1.77, 0, 0.37, 0.36, 0.074, shirt);
-  }
-  if (i == 1) for (let s of [-1, 1]) box(s * 0.36, b + 1.19, 0.02, 0.16, 0.32, 0.29, '203851');
-  if (i === 2) cone(0, b + 1.62, 0.18, 0.21, 0.11, 0.28, hair);
-  if (i == 3 || i == 4) {
-    cone(0, b + 1.61, 0, 0.43, 0.32, 0.18, shirt);
-    box(0, b + 1.61, -0.31, 0.58, 0.06, 0.37, shirt);
+  if (i === 1 || i === 4) {
+    box(0, b + 0.91, 0.258, 0.75, 0.72, 0.2, hair);
+    for (const s of [-1, 1]) {
+      for (let j = 0; j < 4; j++) {
+        const X = s * (0.31 + (i === 1 ? 0.045 * S(j * 2) : 0.015));
+        box(X, b + 0.97 + j * 0.15, -0.145, 0.117, 0.17, 0.36, hair);
+        box(X + s * 0.025, b + 1.02 + j * 0.15, -0.33, 0.03, 0.12, 0.013, i === 1 ? '87533a' : '44394f');
+      }
+      box(0.16 * s, b + 1.65, 0, 0.33, 0.12, 0.58, hair);
+      box(0.245 * s, b + 1.48, -0.279, 0.136, 0.14, 0.064, hair);
+      if (i === 1) {
+        box(0.22 * s, b + 0.91, -0.235, 0.145, 0.145, 0.13, '173344');
+        box(0.22 * s, b + 0.94, -0.31, 0.104, 0.09, 0.027, '5addd2');
+      } else box(0.28 * s, b + 1.185, -0.3, 0.04, 0.062, 0.04, 'ffbf52');
+    }
+  } else if (i === 3) {
+    for (const s of [-1, 1]) {
+      box(s * 0.319, b + 1.37, -0.027, 0.09, 0.155, 0.51, 'a29384');
+      box(s * 0.247, b + 1.07, -0.278, 0.069, 0.101, 0.026, '956c5b');
+      box(s * 0.17, b + 1.03, -0.274, 0.09, 0.078, 0.035, 'c1a08b');
+      box(s * 0.06, b + 1.199, -0.296, 0.119, 0.036, 0.02, '65413a');
+    }
+    box(0, b + 1.03, -0.271, 0.25, 0.048, 0.041, 'b89a89');
+    for (let j = -2; j <= 2; j++)
+      box(j * 0.12, b + 1.55, -0.15, 0.14, 0.26 - 0.023 * Math.abs(j), 0.36, hair);
+    box(0, b + 0.7, -0.225, 0.15, 0.27, 0.055, cream);
+    box(0.152, b + 0.825, -0.213, 0.075, 0.034, 0.024, 'ffad56');
+  } else if (i === 5) {
+    for (let j = -2; j <= 2; j++)
+      for (let k = -1; k <= 1; k++)
+        box(j * 0.144, b + 1.55 + 0.042 * C(5 * j + k * 2), k * 0.232, 0.18, 0.22, 0.216, hair);
+    for (let j = -1; j <= 1; j++)
+      box(j * 0.151, b + 1.508 + 0.02 * C(j * 4), -0.322, 0.108, 0.109, 0.074, hair);
+    for (let s of [-1, 1]) {
+      for (let d of [-1, 1]) {
+        box(0.15 * s, b + 1.321 + d * 0.093, -0.32, 0.215, 0.026, 0.038, dark);
+        box(0.15 * s + d * 0.106, b + 1.24, -0.32, 0.025, 0.193, 0.038, dark);
+      }
+      box(0.16 * s, b + 0.59, -0.217, 0.05, 0.39, 0.04, '256960');
+    }
+    box(0, b + 1.35, -0.318, 0.079, 0.026, 0.035, dark);
+    box(0, b + 0.49, -0.24, 0.42, 0.2, 0.04, '256960');
+  } else {
+    for (let j = -2; j <= 2; j++)
+      box(j * 0.123, b + 1.49 + 0.048 * S(i + 4 * j), -0.304, 0.121, 0.128, 0.043, hair);
+    if (i === 2 || i === 6) box(0, b + 1.33, -0.315, 0.43, 0.023, 0.028, dark);
+    if (i === 2) cone(0, b + 1.62, 0.18, 0.21, 0.11, 0.28, hair);
+    if (i === 0) {
+      cone(0, b + 1.69, 0, 0.57, 0.54, 0.07, 'ffcf72');
+      cone(0, b + 1.76, 0, 0.36, 0.29, 0.23, 'ffdc89');
+      cone(0, b + 1.77, 0, 0.37, 0.36, 0.074, shirt);
+    }
   }
   if (i == 3) box(-0.3, b + 0.32, 0.08, 0.23, 0.38, 0.39, wood);
   if (!n.route.length && Math.hypot(n.X - x, n.Z - z) > 2.5) {
@@ -5033,7 +5095,7 @@ function closePanel(skipEvents = false) {
     return say('A postcard from Fabián', [
       has('aired18')
         ? '“The ferry captain turned up the volume for your show. I heard Luz opening the café before I could see the windows.”'
-        : '“Luz told me you’ve been keeping everyone company. Teo sent me the recording. I played it all the way home.”',
+        : '“Luz told me you’ve been keeping everyone company. Melany sent me the recording. I played it all the way home.”',
       '“I’m back on the island. Come find me between the pier and Café Brisa. Coffee’s on me.”',
     ]);
   }
@@ -5088,8 +5150,7 @@ function say(name, lines, end = closePanel) {
   }
   page();
 }
-const betoIntro =
-  'Help yourself to a lime. You’re asking about Fabián? My niece worked with him at Pareto AI.';
+const filippoIntro = 'Have a lime. You’re asking about Fabián? I worked with him at Pareto AI.';
 
 const familiarLines = [
   [
@@ -5097,12 +5158,12 @@ const familiarLines = [
     'Oh, hello. I’ve got flour on my cheek again, haven’t I?',
     'If you smell cinnamon all the way down at the pier, that’s my fault.',
     'I saved you an end piece. All the butter runs down into the corners.',
-    'Come here a second. Do you think Beto would trade me a mango for two rolls?',
+    'Come here a second. Do you think Filippo would trade me a mango for two rolls?',
     'There’s my excuse for a coffee break. How’ve you been?',
   ],
   [
     'Hang on, I’ve still got one earplug in. There. How’s it going?',
-    'Do you hear a little squeak when the ferry ties up? I’m trying to work out where it comes from.',
+    'Listen when the ferry ties up. There’s a squeak at the end that sounds just like a gull.',
     'I’m collecting sounds for the station. So far I’ve got nine different ways to shut a door.',
     'Oh, good. Talk to me for a bit. I’ve been listening to my own voice all day.',
     'I can tell it’s you coming now. You’ve got a little skip in your step.',
@@ -5117,7 +5178,7 @@ const familiarLines = [
     'You can tell me. How often do you sneak a look at the last page?',
   ],
   [
-    'I’m Nico, in case you forgot. Half the island just calls me “Post.”',
+    'I’m on my way to the pier. Walk with me?',
     'You’d be surprised how much mail gets here addressed to “the blue house.”',
     'Mind the corner of my bag. There’s a very square parcel in there.',
     'You’re getting to know the place. Think you could find the house with the noisy gate?',
@@ -5127,7 +5188,7 @@ const familiarLines = [
   [
     'Come stand over here. You can hear the reef between waves.',
     'See how low those birds fly? There’s a school of fish just under them.',
-    'Sorry, I was counting. That’s the third boat this watch.',
+    'I’m counting boats. That one’s turned around twice already.',
     'You’re getting good at finding me between rounds.',
     'I was hoping you’d come by. It gets quiet once the boats are in.',
     'Tell me something from town. All I’ve heard lately is the weather.',
@@ -5136,7 +5197,7 @@ const familiarLines = [
     'Green mango with salt. Have you tried it that way?',
     'Careful with the fruit. Those little yellow ones bruise if you so much as look at them.',
     'Go on, smell the stem. That’s how I tell which ones are ready.',
-    'I owe you a slice of pineapple. Just let me find my knife.',
+    'Try a slice before you decide. Here, this end’s ripe.',
     'Here, you can have the crooked one. Sweetest mango in the crate.',
     'Quick, before Luz gets here. How many rolls do you think I can get for a mango?',
   ],
@@ -5144,11 +5205,7 @@ const familiarLines = [
 
 const reactionLines = [
   [5, 'fish', 'You let that fish go? Good. Next time I’m down there, maybe I’ll get a turn.'],
-  [
-    3,
-    'trust12',
-    'Popeye came right up to your hand, did he? I spent three weeks leaving treats by the gate before he’d do that.',
-  ],
+  [3, 'trust12', 'Popeye came right up to you? He still waits for me to put the letters down and back away.'],
   [0, 'dogsFollow', 'Two dogs for company! I’ll put a bowl of water out by the café.'],
   [3, 'post', 'You picked a stamp for your postcard? That’s always the part that takes me the longest.'],
   [
@@ -5177,7 +5234,7 @@ const reactionLines = [
   [
     1,
     'trained',
-    'You took time to show those two newcomers the ropes. I still remember who sat with me on my first shift.',
+    'I saw you helping the new people on their first shift. Fabián was good at that back at Amazon.',
   ],
   [1, 'quality', 'I checked the repair list after your shift. Empty. I turned the page to make sure.'],
   [1, 'closeCall', 'Right down to the last hour! I had my hand on the switch when your final tape came in.'],
@@ -5192,23 +5249,22 @@ const extraStories = [
   [
     1,
     'story53',
-    'Did Beto take the job after all?',
-    'Oh, he told you about the mangoes. I’d asked him to type up three hours of interviews overnight. Fabián asked which bit I was actually putting on the air.',
-    'Twelve minutes. I marked the start and end on the tape, and Beto had those pages ready before his truck came.',
-    'He got me the rest on Friday. I still owe him a lift to the market.',
+    'Did Filippo get the whole tape?',
+    'Just twelve minutes of it that night. Fabián asked me which part I was actually putting on the air in the morning.',
+    'I marked the start and end of the interview I needed. Filippo got that bit to me before the mango truck came, and the rest on Friday.',
   ],
   [
     3,
-    'story40',
-    'Do you remember Sol’s dad on Sundays?',
-    'He’d be up at the Light in his good shirt. On my way down to the beach I’d bring him the Sunday paper.',
-    'Fabián asked me about the little circles in his weather diary. Those were the days I’d forgotten the sports section.',
+    'story41',
+    'Do you count the boats the way Yingtao does?',
+    'Well, I count the ones that bring me mail. A boat can spend all morning circling the harbor as far as I’m concerned.',
+    'Here’s the funny thing. Look in my route book and you’d think no boats came on Sundays. I just pick up the Sunday mail on Monday.',
   ],
   [
     2,
     'story13',
-    'Did Teo ever ask you to judge a reading?',
-    'He brought two readings of the Odyssey to the Lyceum. In one, Penelope sounded delighted to see her husband. In the other she was rather cool.',
+    'What was Melany saying about one page?',
+    'We had two readings of the Odyssey at the Lyceum. In one, Penelope sounded delighted to see her husband. In the other she was rather cool.',
     'Fabián asked me to read the next page aloud. That’s where she tests the stranger to see if he really is Odysseus.',
     'We went with the second reading. I liked the first one better until I turned the page.',
   ],
@@ -5229,9 +5285,9 @@ const extraStories = [
   [
     1,
     'find1',
-    'Who made the studio schedule?',
-    'That one’s mine. I booked Sol for the harbor bulletin just as she was due to light the lamp. I’d completely forgotten the sun sets earlier in December.',
-    'Fabián suggested we record the ferry times over lunch. That left me just the weather to read live.',
+    'Why did the bulletin move to noon?',
+    'Only the ferry times moved. Yingtao was due on the air at sunset. Rather hard to do when you’ve got a lighthouse to tend.',
+    'Fabián suggested we record the timetable over lunch. That left me just the weather to read live.',
   ],
   [
     2,
@@ -5243,16 +5299,16 @@ const extraStories = [
   [
     3,
     'find3',
-    'Did you help keep the weather ledger?',
-    'Only on the days the rain came in sideways. I’d come up the steps dripping wet and Sol would ask if I could see the end of the pier.',
-    'One day Fabián came with me. He could see the last post and I couldn’t. That’s how I found out I needed glasses.',
+    'What’s missing from the weather ledger?',
+    'The Sunday pages. We keep those in a little book on the mail boat. I bring them up to the lighthouse with the Monday post.',
+    'Fabián spotted the gap when he was looking at the wind readings. He asked if the wind took Sundays off. I’d say he’s earned a turn carrying the mail.',
   ],
   [
     4,
     'find4',
-    'Why is the Light in Nico’s route book?',
-    'When the mail boat came in early, I used to hang a white towel over the railing. Nico could see it from town.',
-    'Fabián found out about that the day he hung his shirt up there to dry. Poor Nico pedaled all the way down with an empty sack.',
+    'Why is the Light in Tony’s route book?',
+    'When the mail boat comes in early, I hang a white towel over the railing. Tony can see it from town.',
+    'Fabián found out about that the day he hung his shirt up there to dry. Poor Tony pedaled all the way down with an empty sack.',
   ],
   [
     5,
@@ -5275,14 +5331,14 @@ const returnLines = [
   ['trust12', 'Popeye went straight past me to look for you. How long did you two sit out by that gate?'],
   [
     'air',
-    'Teo played me your broadcast. I was still listening when the crew came round to collect the life jackets.',
+    'Melany played me your broadcast. I was still listening when the crew came round to collect the life jackets.',
   ],
   [
     'aired18',
     'I heard the island on the radio before I could see it. Was that you who got everyone together?',
   ],
   ['fish', 'I hear you’ve been fishing. If you’ve got time after coffee, will you show me where you cast?'],
-  ['post', 'Nico tells me you wrote me a postcard. I’ve been looking for one to send you back.'],
+  ['post', 'Tony tells me you wrote me a postcard. I’ve been looking for one to send you back.'],
   [
     'ruin130',
     'You found the dolphin! I remember floating over those blue tiles until my fingers went all wrinkly.',
@@ -5293,7 +5349,7 @@ const returnLines = [
   ],
   [
     'story53',
-    'Did Beto tell you about that week the mangoes came in? I can still hear those four people talking over each other.',
+    'Filippo played me a little of that interview. I still don’t know how he could tell all four voices apart.',
   ],
 ];
 const reelStories = [
@@ -5303,8 +5359,8 @@ const reelStories = [
     'Here, let me do my half. You can knock.',
   ],
   [
-    'How did Radio Marea first go on air?',
-    'We had one listener for certain. Luz had the kitchen radio on and I could see her window from the booth.',
+    'How do you know you’re on the air?',
+    'See the café window from here? Luz leaves the radio on in the kitchen. When we first tried this microphone I could see her kneading dough.',
     'The whole kitchen came to the window when I said this.',
   ],
   [
@@ -5313,19 +5369,19 @@ const reelStories = [
     'He’s so close he could call out to the people tending them. Just for a moment, let’s leave him there.',
   ],
   [
-    'Did anyone write to you from abroad?',
-    'My sister wrote every week after she moved away. I knew she was coming home when I got an envelope with just one line inside.',
-    'She gave me permission to read it on the air. I’d better do it before I change my mind.',
+    'What’s in the Sunday letter?',
+    'It’s a little radio play about someone who’s lived abroad for years. Every Sunday a long letter comes home, pages and pages of it.',
+    'Then one week the envelope’s so thin you’d swear it was empty. Just this one line.',
   ],
   [
     'What did you hear through the storm?',
-    'A voice on the radio, very faint. The skipper could see my lamp but he couldn’t make out the channel markers in the rain.',
-    'When the clouds lifted I could see his bow lined up with the gap in the reef. I’ll give you the words I sent back.',
+    'A voice on the radio, very faint. The skipper could see my lamp but the rain had swallowed up the channel markers.',
+    'Then I saw the bow of the boat, lined up with the gap in the reef. Here’s what I said back.',
   ],
   [
     'Can we record your market call?',
-    'My mother used to let me call out the prices while she weighed the fruit. On my first day I gave away half a crate.',
-    'Mum said the extra mango was just for the kids. I’d been giving one to everybody.',
+    'See that little one watching me weigh the mangoes? There’s a reason the kids like to come along on market day.',
+    'All right, start the tape. I’ll give you the full sales pitch.',
   ],
 ];
 const radioLines = [
@@ -5402,7 +5458,7 @@ function arrivalChatter(t) {
   const line = cue === 1 ? 'Luz, wave if you can hear me!' : 'I can hear you all the way down here!';
   const cap = $('#welcome19') || document.createElement('div');
   cap.id = 'welcome19';
-  cap.textContent = (cue === 1 ? 'Teo  ·  Ferry FM' : 'Luz  ·  Café Brisa') + '   “' + line + '”';
+  cap.textContent = (cue === 1 ? 'Melany  ·  Ferry FM' : 'Luz  ·  Café Brisa') + '   “' + line + '”';
   if (!cap.isConnected) document.body.append(cap);
   if (cue === 1) soundscape(1, false);
   else {
@@ -5419,8 +5475,9 @@ function about19() {
   say(
     'Fabián',
     [
-      'I’m Fabián Barzuna, from Costa Rica. I’ve managed multilingual audio production at Amazon and built systems for matching specialists with work at Pareto AI.',
-      'If you find Teo, ask him about the two street names. Beto knows what happens when you offer someone a recording job in the middle of mango season.',
+      'I’m Fabián Barzuna, from Costa Rica. My teams at Amazon produced over 25,000 hours of audio a year for Alexa. I built checks in Python that helped cut rework by 40 percent.',
+      'At Pareto AI I set up a way to match experts with assignments automatically. It took us half as long to put a team together.',
+      'Melany can tell you about the language work. If you find Yingtao at the lighthouse, ask what it was like to be in a group of fifty experts.',
     ],
     () => journal(4),
   );
@@ -5435,11 +5492,29 @@ function peoplePage() {
   [...panel.querySelectorAll('.choice11 button')].slice(0, 6).forEach((b, i) => {
     const cv = document.createElement('canvas');
     cv.width = cv.height = 64;
-    b.prepend(cv);
+    const label = document.createElement('span'),
+      role = document.createElement('span');
+    role.className = 'occupation';
+    role.textContent = folk[i].job;
+    label.append(folk[i].name, role);
+    cv.setAttribute('aria-hidden', 'true');
+    b.setAttribute('aria-label', b.textContent);
+    b.replaceChildren(cv, label);
     b.classList.add('friend19');
-    drawPortrait(cv.getContext('2d'), i, 0, 2, false);
+    drawPortrait(cv.getContext('2d'), i, 1, 1, false);
   });
+  const note = document.createElement('p');
+  note.className = 'inspiration';
+  note.textContent =
+    'Melany, Tony, Yingtao and Filippo shared recommendations for Fabián. Their island roles and dialogue are fictionalized.';
+  panel.append(note);
 }
+const connections = {
+  1: 'Worked with Fabián at Amazon Linguistic Services',
+  3: 'Worked with Fabián on a frontier AI project',
+  4: 'Worked with Fabián on data annotation at Pareto AI',
+  5: 'Expert consultant who worked with Fabián at Pareto AI',
+};
 function profile19(i) {
   const n = folk[i],
     dist = (s) => Math.hypot(n.X - s[0], n.Z - s[1]);
@@ -5454,7 +5529,8 @@ function profile19(i) {
   showPage(
     'paper10',
     n.name + '  ·  ' + n.job,
-    '<section>' +
+    (connections[i] ? '<section class="inspiration">' + connections[i] + '</section>' : '') +
+      '<section>' +
       (n.route.length ? 'Walking' : n.doing || n.path[Math.max(0, n.phase)][2]) +
       ' near ' +
       place +
@@ -5772,7 +5848,7 @@ function outtakes19() {
   showPage(
     'paper10',
     'Radio Marea  ·  Tape library',
-    '<section id="takes19">Teo kept both versions of the departure bulletin.</section>',
+    '<section id="takes19">Melany kept both versions of the departure bulletin.</section>',
     [
       ['Uncorrected', () => speak('The ferry may leave early.')],
       ['Final', () => speak('The ferry will leave early.')],
@@ -5951,8 +6027,8 @@ const scraps = [
     'A different hand on the last page. “Coconut rolls. Grate the coconut fresh. Add just enough water.”',
   ],
   [
-    'Sol’s harbor bulletin and the lighting of the lamp are both pencilled in for sunset.',
-    'A note in Teo’s hand. “Ferry times at noon. Weather live.”',
+    'Yingtao’s harbor bulletin and the lighting of the lamp are both penciled in for sunset.',
+    'Melany has circled the lunch break. “Record ferry times here. Weather live.”',
   ],
   [
     'A postcard marks a page in the Iliad. The edge that covered the English translation is worn smooth.',
@@ -5960,14 +6036,14 @@ const scraps = [
   ],
   [
     'Each page has a column for the wind and another for the ferry. Every Sunday is blank.',
-    'A loose page from a pocket diary fits the gaps. Beside the rain totals someone wrote “Can you see the pier?”',
+    'A loose page fits the gaps. At the top in blue ink, “Sunday watch. Return with the mail.”',
   ],
   [
-    'The harbor route ends at the lighthouse. The Sunday column is crossed out in red.',
-    '“Monday. If there’s a white towel at the Light, head straight for the pier.”',
+    'The harbor route ends at the lighthouse. Sunday’s mail is listed under Monday.',
+    '“If there’s a white towel at the Light, head straight for the pier.”',
   ],
   [
-    'A pink slip from Beto’s fruit stall, tucked under a saucer. One crate for Fabián to take on the ferry.',
+    'A pink slip from Filippo’s fruit stall, tucked under a saucer. One crate for Fabián to take on the ferry.',
     'In the margin, a little sketch of a mango and the words “Keep the soft ones.”',
   ],
 ];
@@ -5985,7 +6061,7 @@ function paperArt(i, side) {
   r(10, 5, 216, 85, paper);
   for (let j = 0; j < 8; j++) r(10, 9 + j * 11, 4, 4, ink);
   r(22, 6, 1, 83, '#d88b71');
-  type(['BRISA', 'MAREA FM', 'ITHACA', 'WIND LOG', 'NORTH RUN', 'BETO'][i], 30, 14, ink);
+  type(['BRISA', 'MAREA FM', 'ITHACA', 'WIND LOG', 'NORTH RUN', 'FILIPPO'][i], 30, 14, ink);
   type(side ? '02' : '01', 198, 14, red);
   r(29, 25, 181, 1, tan);
   if (i === 2) {
@@ -6001,7 +6077,7 @@ function paperArt(i, side) {
   } else {
     const rows = [
       ['DAY   FERRY   ROLLS', 'TUE     12      16', 'FRI     18      38', 'SAT     21      27'],
-      ['HARBOR BULLETIN', '12    FERRY TIMES', '17    SOL', '17    LAMP'],
+      ['HARBOR BULLETIN', '12    FERRY TIMES', '17    YINGTAO', '17    LAMP'],
       [],
       ['DAY    WIND   DELAY', 'SAT    NE     10', 'SUN', 'MON    SW     15'],
       ['FRI    QUAY', 'SAT    MARKET', 'SUN', 'MON    LIGHTHOUSE'],
@@ -6108,7 +6184,7 @@ function tapeDesk(back = closePanel, fromRadio = false) {
     ? 'Six voices from Sunbell Cay, recorded for the Eleventh Frequency.'
     : n < 6
       ? 'Fabián started a programme about the sounds of home. Choose Record a memory with each islander. Two tapes unlock a soundcheck.'
-      : 'Teo · “That’s the opening! I thought we’d lost it when we moved the studio. Let’s hear what you brought.”';
+      : 'Melany · “That’s the opening! I thought we’d lost it when we moved the studio. Let’s hear what you brought.”';
   showPage(
     'paper10',
     'The Unfinished Broadcast',
@@ -6229,7 +6305,7 @@ function spliceTape(
   if (rest.length) {
     for (const i of rest)
       opts.push(['+ ' + folk[i].name + ' · ' + tapeNames[i], () => refresh([...order, i], order.length)]);
-    opts.push(['Let Teo finish', () => refresh([...order, ...rest], Math.max(0, order.length - 1))]);
+    opts.push(['Let Melany finish', () => refresh([...order, ...rest], Math.max(0, order.length - 1))]);
   }
   if (order.length > 1) opts.push(['← Earlier', () => shift(-1)], ['Later →', () => shift(1)]);
   if (order.length)
@@ -6480,7 +6556,7 @@ function broadcastFrame(ms) {
     showPage(
       'paper10',
       '111.1 FM  ·  Home waters',
-      '<section>Teo  ·  “Luz just rang. She wants to know when we’re playing it again.”</section>',
+      '<section>Melany  ·  “Luz just rang. She wants to know when we’re playing it again.”</section>',
       [
         ['Replay', () => runBroadcast(a.order.slice(0, 6))],
         ['Remix', () => spliceTape(a.order.slice(0, 6), 5, true)],
@@ -6553,27 +6629,26 @@ const memories = [
   ],
   [
     [
-      'Did you work together on Alexa?',
-      'I recorded some of the Spanish lines. Fabián was my project manager at Amazon. The first schedule he sent me, I had to scroll sideways for ages to find my name.',
-      'He’d get an estimate of how much audio we’d need for, say, Mexico. Then he’d figure out who could take which sessions and how many more people he had to recruit there.',
-      'There were hundreds of freelancers on those projects, working in more than ten languages. Between us we turned out over 25,000 hours of audio a year.',
+      'What was Fabián’s job?',
+      'He was a project manager at Amazon Linguistic Services. I especially liked watching him teach a roomful of people who’d just joined us.',
+      'You can speak a language all your life and still have trouble explaining why one little word changes the meaning of a sentence. That was his specialty.',
     ],
     [
-      'Did you ever have to record a line twice?',
-      'Twice? I once gave directions down Pier Road and told you to turn right at the end of Dock Street. Same street. We’d translated the name two different ways.',
-      'Fabián built checks in Python that ran on Amazon’s servers. When something looked off, we’d get a chance to listen before the recordings went on to the next team.',
-      'That cut the rework by 40 percent. I used to get calls to come back in for one word. Sometimes I’d spend longer parking than I did in the booth.',
+      'What’s a tricky one?',
+      'Try this. I’m in the kitchen and I tell you, “It’s cold in here.” What am I asking you to do?',
+      'Maybe close the window. Or maybe I’m just telling you it’s cold. You’d want to hear what we were talking about a second ago.',
+      'That’s the sort of detail Fabián was good at picking out. I could follow his reasoning even when my first instinct was different.',
     ],
     [
-      'How did he pick people for a job?',
-      'My reviews for transcription were good. Adapting dialogue took me a while. I’d stick so close to the English that I’d run out of breath halfway through a sentence.',
-      'Fabián went over the notes with me. He used those reviews to decide which jobs we could take on. I kept coming back because I knew he’d give me another shot at dialogue.',
+      'How big was the team?',
+      'On Alexa? Hundreds of language specialists. I think it’s easier to picture if you start with just one line.',
+      'Who’s going to adapt it for the people hearing it? Who’s free to read it? Fabián had to plan for both, across at least ten languages.',
     ],
     [
-      'What if the reviewers disagreed?',
-      'One told me to slow down. Another wanted a shorter pause. We went back and forth until Fabián asked us to play a take we’d all approve.',
-      'Turns out they wanted me to slow down on the street name. The pause they wanted out was two words later.',
-      'We kept that take. Fabián helped set the standards for each language, and it made my life a lot easier when I could actually hear what a good read sounded like.',
+      'What made him a good teacher?',
+      'You know that feeling when you’re new and the person explaining the job skips the one bit you needed help with?',
+      'Fabián knew the work well enough to slow down right there. I appreciated that about him. He was generous with what he knew.',
+      'If you’re ever over at the Lyceum, ask Iria how much difference a single page can make to a reading.',
     ],
   ],
   [
@@ -6596,83 +6671,75 @@ const memories = [
   ],
   [
     [
-      'Did you two ever talk shop?',
-      'I showed him my ledger once. Every parcel I delivered for twelve years. On the last Friday of every month I had to copy the totals into two other books.',
-      'Fabián knew all about that. At PairSoft he’d get a customer to walk him through an invoice, then work with the engineers to connect the software to their accounting system.',
-      'For one customer that took care of three quarters of the work they’d been doing by hand. I’d have been happy just to get my Fridays back.',
+      'Did you work with him for long?',
+      'Only a short while. We were on a project for a company working on some of the newest AI models. Things moved pretty fast.',
+      'I had a lot of questions for Fabián. And I mean a lot. He kept making time for them, even with the whole team looking to him.',
     ],
     [
-      'What did he build in Costa Rica?',
-      'I used to spend my lunch break in line at a government office. Then I found out what Fabián was building at GPG in Costa Rica.',
-      'You could explain what you needed in a chat window. He’d connected it to the government systems so it could put in the request for you, right there.',
-      'He also helped build the national website for people investing in Costa Rica. More than twenty public offices had a hand in that one.',
+      'What sort of help did you need?',
+      'Here’s the island version. I’ve got a letter for “the blue house.” There are two. I could spend all morning knocking on doors or ask the person who knows the route.',
+      'On that project Fabián was the one I’d ask. Even if I’d just been to him ten minutes earlier with something else.',
     ],
     [
-      'Did he ever ask for your help?',
-      'He wanted to see a tricky delivery. I showed him a parcel with two labels, an old address crossed out and a note saying the owner had moved again.',
-      'He asked what I’d do. Take it straight to the house, of course. Then he asked what the person covering my route would do.',
-      'Oh. She’d send it back. The owner’s my cousin, see. I’ve known his new address since the day I helped him move.',
+      'How did he keep everyone involved?',
+      'Well, I can tell you what it felt like on my end. I’d get stuck, get some help from Fabián, and I’d want to get straight back to it.',
+      'Somehow he kept that energy going across the team. I’d have happily worked with him longer.',
     ],
   ],
   [
     [
-      'Did he ever help at the lighthouse?',
-      'He’s studying statistics for his master’s in data science at the University of Leeds. I asked if he could tell from my wind readings when the ferry would be late.',
-      'We set aside the last few months of the log to test our guesses. A whole summer of Sundays was missing.',
-      'We found them in Dad’s pocket diary, behind a box of spare fuses. I’d forgotten he used to cover Sundays for me.',
+      'What did you work on together?',
+      'We did several data annotation projects at Pareto AI. You’d have fifty or more experts in a group, all bringing a slightly different way of looking at the same problem.',
+      'Fabián could explain a complicated task to that whole group and make it feel quite manageable. I still think about how hard that is to do.',
     ],
     [
-      'How did he know when to hire?',
-      'Fabián once asked me how many people we had for Monday. I said six. Then he asked how many could bring a boat through the reef in the dark. Just two.',
-      'At Pareto he had to look ahead like that. A lab could have plenty of people writing answers and still be short of experts to review them.',
-      'He used SQL and Python to forecast where they’d run short. His team could see it coming in time to recruit for that particular job.',
+      'What does annotation mean?',
+      'Here’s one you can try. Look down the channel and tell me how many boats came in this morning. You could mark each arrival in the ledger.',
+      'Now suppose a boat turns around at the mouth of the harbor. Does that count? You’d want everyone on watch to know where to draw the line.',
+      'Fabián was very good at explaining those little distinctions. Tony will tell you he has his own way of counting boats.',
     ],
     [
-      'What can a bad forecast cost you?',
-      'If I call in too many hands, somebody’s turned down a morning of paid work to stand around waiting for a boat.',
-      'Fabián and I used to talk about how much a mistake like that costs. At Pareto he built dashboards to track what the team was spending on each order and how the work was going.',
-      'Too few hands and I’m on the phone looking for somebody who can come down at a moment’s notice. He’s had a few of those calls from me.',
+      'What do you remember about the group?',
+      'The people. I went in expecting to do a job, and I got to know some wonderful people through it.',
+      'A group that size can feel anonymous. Fabián brought such good cheer to the work that I felt like I belonged there. I looked forward to it.',
     ],
   ],
   [
     [
-      'How did he find people for AI work?',
-      'My niece does some of that work. She asked him once how he’d ever find her in the pile. Pareto had over ten thousand freelancers taking jobs.',
-      'Well, say a lab needs someone to check a translation. Fabián could look at who’d done that kind of work before and how the reviewers had rated it.',
-      'He set it up so the right people got the offer automatically. Took his team about half as long to get a crew together that way.',
+      'How did you know Fabián?',
+      'I worked with him as an expert consultant at Pareto AI. When we got a new task, I wanted to understand how it worked right down to the technical details.',
+      'You could get into all of that with Fabián. He knew the material, and he was good at explaining it. I really enjoyed working with him.',
     ],
     [
-      'How did he train new people?',
-      'My niece had passed the screening at Pareto, but she sat there with her finger over the button. “How do I know this is good enough to send?”',
-      'Fabián planned how to get people from that first test to a paying job. His team gave them examples to work through and a chance to try again.',
-      'With the new training, people took 60 percent less time to get up to speed. My niece kept her checklist pinned over her desk for months.',
+      'What if the instructions changed?',
+      'My first question is always about the work already on the table. Can I finish it the way I started? Do I need to go back?',
+      'When the requirements changed, Fabián was there to help us work through questions like that. It was a relief to be able to go straight to him.',
     ],
     [
-      'Who decided what a job paid?',
-      'Fabián worked out both ends of the deal at Pareto. What to pay the person doing the work, and what to charge the lab.',
-      'He’d check what other places were paying for the same skills. Then there’s the time it takes to check the work. Leave that out of your quote and there goes your margin.',
+      'Who looked after the practical stuff?',
+      'Fabián kept track of the schedule and the payments, too. Those are two things I pay close attention to when I take on consulting work.',
+      'If I’ve promised someone my Thursday, I’m turning down other work that day. I appreciated how much care he took with that side of the job.',
     ],
     [
-      'Did people ever turn down good money?',
-      'I did. Teo wanted me to type up three hours of tape the week the mangoes came in. He offered to pay me extra.',
-      'I played Fabián the first minute. Four people talking over each other. I’d have been up all night, and I had a truck coming at five.',
-      'He ran tests at Pareto to see what made people take a job or pass on it. I told him, “Try giving me till Friday.”',
+      'What happens when a deadline won’t work?',
+      'Well, here on the island, Melany once needed three hours of interviews typed up overnight. Right in the middle of mango season.',
+      'I played Fabián the first minute. Four people talking over each other, and I had a truck coming at five. I told him I could do Friday.',
+      'Ask Melany what she ended up sending me.',
     ],
     [
-      'What kept people coming back?',
-      'My niece once got an assignment back with a note about one word she’d missed. Whoever checked it marked the exact second on the tape. She played it for me.',
-      'We listened three times before I could hear it. She wanted to know if she could get the same reviewer again.',
-      'Fabián used to ask people what would bring them back for another job. That was her answer.',
+      'What happened to your suggestions?',
+      'You know how you can spend half an hour writing up a problem and then wonder if anyone ever read it?',
+      'With Fabián I could see him act on what we told him. It made it worth sitting down to write the next one.',
     ],
   ],
 ];
 const introductions = [
   'You’re looking for Fabián? Here, take the chair in the shade.',
-  'Oh, Fabián and I go back to our Alexa days. Has he told you about the studio?',
+  'Fabián? We worked together at Amazon. Hang on, let me turn this down a bit.',
   'You should see the stack of books Fabián left on my desk.',
-  'I’ve been delivering mail to his house since before they put numbers on the doors.',
-  'Come around this side. I can barely hear you over the wind.',
-  betoIntro,
+  'Fabián led a project I was on. I think I asked him more questions than anyone else on the team.',
+  'Come around this side, out of the wind. You wanted to hear about our work at Pareto?',
+  filippoIntro,
 ];
 function arrangeChoices(cols = 2) {
   let buttons = Array.from(panel.querySelectorAll(':scope > button'));
@@ -9109,7 +9176,7 @@ const tide = (() => {
     const colors = [O, M, Y, W, '#ff889b', '#65ddff'];
     const rounds = [
       ['Opening bell', 'Ferry rush', 'Ice cart', 'Market lunch', 'Sunset supper', 'Lantern feast'],
-      ['Luz', 'Teo', 'Iria', 'Nico', 'Sol', 'Beto + choir'],
+      ['Luz', 'Melany', 'Iria', 'Tony', 'Yingtao', 'Filippo + choir'],
       ['The atrium', 'Laurel court', 'Glass garden', 'Frozen spring', 'Tidal gates', 'Sanctuary'],
       [],
       ['Harbour row', 'Palm parade', 'School lane', 'The old mill', 'Night shift', 'Festival mail'],
@@ -9144,7 +9211,7 @@ const tide = (() => {
       'The ferry song is on the air. Use the journal to switch island music.',
       'The Lyceum has opened its west gallery. Look by the Greek shelf.',
       '',
-      'Nico left you a bicycle. Toggle it in the journal or press B.',
+      'Tony left you a bicycle. Toggle it in the journal or press B.',
       'A boat to Palm Key waits at the end of the pier.',
     ];
     let melodies = [
@@ -9219,24 +9286,38 @@ const tide = (() => {
         p(-1, -12, 2, 1, D);
         p(-1, -9, 2, 3, W);
       }
-      if (i === 0 || i === 5) {
+      if (i === 0) {
         p(-7, -19, 14, 2, Y);
         p(-4, -22, 8, 3, Y);
         p(-4, -20, 8, 1, F);
-      }
-      if (i === 1) {
-        p(-6, -19, 12, 1, D);
-        for (let j of [-7, 5]) p(j, -16, 2, 5, Y);
-      }
-      if (i === 2) {
+      } else if (i === 2) {
         p(-3, -23, 6, 4, hair);
         p(-3, -20, 6, 1, F);
+      } else if (i === 1 || i === 4) {
+        for (let j of [-6, 4]) {
+          p(j, -17, 2, 10, hair);
+          p(j, -16, 1, 6, i === 1 ? '#94613d' : '#473e58');
+        }
+        if (i === 1) {
+          p(-4, -10, 2, 2, M);
+          p(2, -10, 2, 2, M);
+        }
+      } else if (i === 3) {
+        p(-4, -21, 8, 3, hair);
+        p(-5, -17, 1, 3, '#af9682');
+        p(4, -17, 1, 3, '#af9682');
+        if (front) {
+          p(-2, -13, 4, 1, '#754234');
+          p(-2, -10, 4, 1, '#aa8470');
+        }
+      } else if (i === 5) {
+        for (let j = -5; j < 5; j += 3) p(j, -21, 2, 3, hair);
+        if (front) {
+          p(-4, -16, 8, 1, D);
+          p(-4, -13, 3, 1, D);
+          p(1, -13, 3, 1, D);
+        }
       }
-      if (i === 3 || i === 4) {
-        p(-5, -21, 10, 3, shirt);
-        p(-6, -18, 12, 1, W);
-      }
-      if (i === 5 && front) p(-3, -12, 6, 1, hair);
     }
     function bg(z = 0) {
       backdrop(phase * 9, z);
@@ -10817,7 +10898,7 @@ function narrate(line, i = 6, force = false, finished = null) {
   if (airing) v.volume = airing.settings.voice;
   let preferred = [
     'Samantha|Aria|Susan',
-    'Daniel|David|Aaron',
+    'Ava|Victoria|Allison|Jenny|Fiona|Serena|Samantha',
     'Karen|Hazel|Moira',
     'Alex|Evan|Mark',
     'Tessa|Zira|Kate',
@@ -10826,7 +10907,7 @@ function narrate(line, i = 6, force = false, finished = null) {
   ][i];
   v.voice = voices.find((a) => new RegExp(preferred, 'i').test(a.name)) || voices[i % voices.length];
   v.lang = v.voice.lang;
-  v.pitch = [1.08, 0.95, 0.94, 1.09, 1, 0.84, 0.98][i];
+  v.pitch = [1.08, 1.02, 0.94, 0.91, 1, 1.01, 0.98][i];
   v.rate = [1, 0.97, 0.91, 1.08, 0.95, 0.92, 1][i];
   activeSpeech = v;
   v.onend = v.onerror = (event) => {
@@ -11215,7 +11296,7 @@ const days = [
     'Night dispatch',
     'Festival live',
   ],
-  crew = ['Emi', 'Ken', 'Rio', 'Sol'];
+  crew = ['Emi', 'Ken', 'Rio', 'Yingtao'];
 
 // ── Dead Air production game ──
 // Radio Marea. All comparisons can also be played with captions alone.
@@ -11242,7 +11323,7 @@ const takes = [
   ],
   [
     'Pronunciation',
-    'The ferry is tied up at the quay. Teo needs the English pronunciation for the bulletin.',
+    'The ferry is tied up at the quay. Melany needs the English pronunciation for the bulletin.',
     'Meet at the quay.',
     'Meet at the kway.',
     'Meet at the key.',
@@ -11262,7 +11343,7 @@ const takes = [
   ],
   [
     'Continuity',
-    'Sol calls the lighthouse “the Light” throughout the series. Keep her nickname for it.',
+    'Yingtao calls the lighthouse “the Light” throughout the series. Keep her nickname for it.',
     'See you at the lighthouse.',
     'Meet me at the Light.',
     'Meet me at Beacon Tower.',
@@ -11327,12 +11408,12 @@ function listeningRoom(i = 0, score = 0, back = airTitle) {
     save();
     return showPage(
       'pc9',
-      'Teo’s listening log',
+      'Melany’s listening log',
       '<section>' +
         score +
         ' / 6 approved on the first pass. Best ' +
         state.listenBest +
-        ' / 6.</section><section>Teo  ·  I’m sending the scene and pronunciation notes with the tapes this time. Want to try a whole shift?</section>',
+        ' / 6.</section><section>Melany  ·  I’m sending the scene and pronunciation notes with the tapes this time. Want to try a whole shift?</section>',
       [
         ['Evening Shift', eveningShift],
         ['Play again', () => listeningRoom(0, 0, back)],
@@ -11346,7 +11427,7 @@ function listeningRoom(i = 0, score = 0, back = airTitle) {
     const hit = pick === key;
     showPage(
       'pc9',
-      hit ? 'Teo  ·  Approved' : 'Teo  ·  One pickup',
+      hit ? 'Melany  ·  Approved' : 'Melany  ·  One pickup',
       '<section>Final cut  ·  ' +
         [a, b][key] +
         '</section><section>' +
@@ -11633,7 +11714,7 @@ function airHelp(back) {
   showPage(
     'air9',
     'Studio manual',
-    '<section>1. Pick a tape and book a free producer. ◆ Tales, ★ News, ♪ Songs. A specialist takes 2 hours. Anyone else takes 3. Rush tapes marked + take an extra hour.</section><section>2. Fill several booths, then advance one hour. Full fee $100, late $45. Booking costs $20 to $39. Empty slots cost nothing.</section><section>3. From day three, check the master against two takes. Play the pattern or read its notes. A bad cut needs another hour and costs $25.</section><section>4. Add Sol for $65. From day six, Auto books the earliest deadlines with free specialists. Watch the clock and your profit target.</section><section>Keys  ·  Arrows select, 1–4 book, Space advances, A / B approve, Esc pauses.</section>',
+    '<section>1. Pick a tape and book a free producer. ◆ Tales, ★ News, ♪ Songs. A specialist takes 2 hours. Anyone else takes 3. Rush tapes marked + take an extra hour.</section><section>2. Fill several booths, then advance one hour. Full fee $100, late $45. Booking costs $20 to $39. Empty slots cost nothing.</section><section>3. From day three, check the master against two takes. Play the pattern or read its notes. A bad cut needs another hour and costs $25.</section><section>4. Add Yingtao for $65. From day six, Auto books the earliest deadlines with free specialists. Watch the clock and your profit target.</section><section>Keys  ·  Arrows select, 1–4 book, Space advances, A / B approve, Esc pauses.</section>',
     [['Back', back]],
   );
 }
@@ -11839,11 +11920,11 @@ function airBoard(s = productionGame) {
         ]);
     if (s.day >= 3 && s.team.length < 4)
       opts.push([
-        'Hire Sol  $65',
+        'Hire Yingtao  $65',
         () => {
           s.team.push({ i: 3, job: null });
           s.cash -= 65;
-          s.log = 'Sol can record any tape in 2h.';
+          s.log = 'Yingtao can record any tape in 2h.';
           paint();
         },
       ]);
@@ -11952,7 +12033,7 @@ function airEnd(s) {
               'Hear festival sign-off',
               () =>
                 narrate(
-                  'This is Teo on Radio Marea. Thanks for keeping the lights on all the way down the pier. Good night, Sunbell!',
+                  'This is Melany on Radio Marea. Thanks for keeping the lights on all the way down the pier. Good night, Sunbell!',
                   1,
                 ),
             ],
@@ -12061,7 +12142,11 @@ function booth(s, t) {
     };
     r(x + 3, 58, 51, 9, ink);
     mark(crew[i].toUpperCase(), x + 5, 59, col);
-    mark(p.job ? '#' + (p.job.i + 1) + (p.t ? '' : '!') : 'OK', x + 31, 59, cream);
+    const status = p.job ? '#' + (p.job.i + 1) + (p.t ? '' : '!') : 'OK';
+    if (crew[i].length > 4) {
+      r(x + 30, 36, 19, 13, '#114056');
+      mark(status, x + 40 - 3 * status.length, 39, cream);
+    } else mark(status, x + 31, 59, cream);
   }
   r(98, 1, 44, 12, ink);
   r(100, 3, 40, 8, pink);
@@ -12423,6 +12508,140 @@ function dogArt(c, x, y, i, t, back = false) {
     if (!i) r(X - 1, Y + 6, 3, 3, '#ff8597');
   }
 }
+// Four island portraits, using the same 64-pixel grid as the original cast.
+function guestPortrait(c, i, t, mood, talking) {
+  const { o, r, line } = pixelBrush(c),
+    n = folk[i],
+    hair = '#' + n.hair,
+    skin = '#' + n.skin,
+    shirt = '#' + n.shirt,
+    ink = '#211c34',
+    paper = '#fff2d0',
+    sides = [-1, 1],
+    long = i === 1 || i === 4,
+    glint = { 1: '#936044', 3: '#63505a', 4: '#42405a', 5: '#60404a' }[i],
+    shade = { 1: '#be7053', 3: '#a3533b', 4: '#ce856c', 5: '#ca7967' }[i];
+  if (long) {
+    o(32, 35, 24, 29, ink);
+    r(8, 31, 48, 27, ink);
+    r(10, 31, 44, 25, hair);
+  }
+  o(32, 67, 29, 17, ink);
+  o(32, 67, 27, 15, shirt);
+  r(26, 45, 13, 11, shade);
+  r(28, 51, 10, 5, skin);
+  for (const s of sides) {
+    line(32 + s * 10, 51, 32 + s * 3, 61, i === 3 ? paper : i === 5 ? '#bdf1ed' : '#152137', 4);
+    line(32 + s * 15, 53, 32 + s * 10, 62, i === 3 ? '#4c5982' : ink, 2);
+    o(32 + s * 17, 34, 4, 5, ink);
+    o(32 + s * 17, 34, 3, 4, skin);
+  }
+  if (i === 3) for (let j = 0; j < 9; j++) r(24 + j, 55 + j, 17 - 2 * j, 1, paper);
+  if (i === 4) {
+    line(22, 52, 32, 61, '#ffce66', 2);
+    line(42, 52, 32, 61, '#ffce66', 2);
+  }
+  if (i === 5) {
+    r(18, 54, 4, 10, '#2a6566');
+    r(42, 54, 4, 10, '#2a6566');
+    r(18, 60, 28, 4, '#2a6566');
+  }
+  o(32, 30, 20, 22, ink);
+  o(32, 31, 18, 20, shade);
+  o(32, 30, 17, 20, skin);
+  if (long) {
+    for (const s of sides) {
+      const wave = i === 1 ? 3 : 1;
+      o(32 + s * 10, 19, 12, 13, ink);
+      o(32 + s * 10, 19, 11, 11, hair);
+      for (let j = 0; j < 45; j++) {
+        let off = Math.min(16, Math.floor(Math.sqrt(j) * 4.5)) + Math.round(wave * S(j * 0.23 + s));
+        let x = 32 + s * off,
+          y = 10 + j;
+        if (j < 16) r(s === 1 ? x - 1 : x - 5, y, 7, 1, hair);
+        if (j > 7) r(s === 1 ? x : x - 6, y, 7, 1, hair);
+        if (j > 2 && j % 18 < 13) r(x + 3 * s, y, 2, 1, glint);
+      }
+      line(32 + s * 18, 29, 32 + s * 20, 52, hair, 3);
+      if (i === 1) {
+        line(32 + s * 19, 47, 32 + s * 15, 59, hair, 4);
+        line(32 + s * 19, 49, 32 + s * 16, 57, glint);
+      } else {
+        line(32 + s * 22, 32, 32 + s * 21, 51, glint, 2);
+        o(32 + s * 17, 40, 1, 2, '#ffce69');
+      }
+    }
+    if (i === 1)
+      for (const s of sides) {
+        o(32 + s * 13, 56, 6, 5, ink);
+        r(29 + s * 13, 54, 7, 5, '#45bcbe');
+        r(30 + s * 13, 54, 4, 1, '#bbffea');
+      }
+  } else if (i === 3) {
+    for (const s of sides) {
+      r(30 + s * 17, 19, 5, 11, '#7f6965');
+      r(31 + s * 17, 22, 2, 6, '#cfb89c');
+      line(32 + s * 15, 37, 32 + s * 11, 45, '#896059', 2);
+      line(32 + s * 11, 45, 32 + s * 5, 49, '#ab8170', 2);
+    }
+    for (let j = 0; j < 7; j++) {
+      let x = 17 + j * 5,
+        y = 15 - Math.round(4 * S(0.44 * j));
+      o(x, y, 5, 7, ink);
+      o(x, y, 4, 6, hair);
+      line(x - 2, y - 3, x, y - 5, glint, 2);
+    }
+    r(26, 48, 13, 3, '#977167');
+    r(29, 49, 7, 2, '#dac2a0');
+    for (let s of sides) line(32, 39, 32 + s * 7, 41, '#66423b', 2);
+    r(44, 58, 6, 2, '#f2a850');
+  } else {
+    for (let j = 0; j < 15; j++) {
+      let x = 13 + j * 2.7,
+        y = 18 - 8 * S(j * 0.22) + 2 * C(j * 7);
+      o(x, y, 5, 6, ink);
+      o(x, y, 4, 5, hair);
+      r(x - 2, y - 3, 3, 2, glint);
+    }
+    for (let j = 0; j < 4; j++) o(23 + j * 6, 17 + 2 * C(j * 4), 4, 4, hair);
+  }
+  for (const s of sides) {
+    const x = 32 + s * 8,
+      y = 32;
+    line(x - 3, 26 + (mood === 3 ? s : 0), x + 3, 25, ink, 2);
+    if (t % 3.61 < 0.14 || mood === 2) line(x - 3, y + 1, x + 3, y, ink, 2);
+    else {
+      r(x - 3, y - 2, 7, 6, paper);
+      r(x - 3, y - 3, 7, 2, ink);
+      r(x - 1, y - 2, 4, 6, ink);
+      r(x, y - 2, 2, 2, '#ffffff');
+      r(x, y + 2, 2, 1, '#97725c');
+    }
+    r(x - 3, 37, 6, 1, shade);
+    if (i === 5) {
+      r(x - 5, 26, 11, 2, ink);
+      r(x - 5, 38, 11, 2, ink);
+      for (let d of sides) {
+        r(x + d * 6 - 1, 28, 2, 10, ink);
+        r(x + d * 5 - 1, 27, 2, 2, ink);
+        r(x + d * 5 - 1, 37, 2, 2, ink);
+      }
+      r(x - 4, 28, 3, 1, '#afd4df');
+      r(30, 30, 5, 2, ink);
+    }
+  }
+  r(32, 36, 2, 2, shade);
+  const smile = mood !== 5 && mood !== 3,
+    open = talking && S(t * 25) > 0;
+  r(28, 43, 10, open ? 4 : 2, ink);
+  if (smile) {
+    r(26, 42, 2, 2, ink);
+    r(38, 42, 2, 2, ink);
+    if (i !== 5 && !open) r(29, 43, 8, 1, paper);
+  }
+  if (open) r(30, 45, 6, 2, '#ff967e');
+}
+
 function drawPortrait(c, i, t, mood = 0, talking = false) {
   let { r, o, line } = pixelBrush(c),
     ink = '#231e39',
@@ -12448,6 +12667,7 @@ function drawPortrait(c, i, t, mood = 0, talking = false) {
     c.restore();
     return;
   }
+  if (connections[i]) return guestPortrait(c, i, t, mood, talking);
   if (i === 2) {
     o(21, 13, 11, 10, ink);
     o(21, 13, 10, 9, hair);
@@ -12490,11 +12710,6 @@ function drawPortrait(c, i, t, mood = 0, talking = false) {
       r(x - 5, 36, 11, 1, ink);
       r(31, 31, 4, 1, ink);
     }
-    if (i === 1) {
-      o(32 + a * 19, 33, 5, 9, ink);
-      r(30 + a * 19, 27, 5, 12, '#577698');
-      r(31 + a * 19, 29, 3, 7, '#7deddb');
-    }
     if (i === 0 || i === 4) o(32 + a * 18, 39, 2, 3, '#ffdc70');
   }
   r(33, 38, 2, 1, '#9b5045');
@@ -12505,23 +12720,14 @@ function drawPortrait(c, i, t, mood = 0, talking = false) {
     r(29, 41, 2, 1, ink);
     r(37, 41, 2, 1, ink);
   }
-  if (i === 5) {
-    r(26, 40, 15, 3, hair);
-    r(29, 47, 9, 4, hair);
-  }
-  if ([0, 3, 4, 5].includes(i)) {
-    let k = i === 0 || i === 5 ? '#ffcf69' : shirt;
+  if (i === 0) {
+    let k = '#ffcf69';
     o(31, 15, 19, 12, ink);
     o(31, 15, 18, 11, k);
     r(13, 14, 37, 4, i === 5 ? '#bd6136' : '#fff0b7');
     o(32, 19, i === 0 || i === 5 ? 29 : 22, 4, ink);
     o(32, 18, i === 0 || i === 5 ? 28 : 21, 3, k);
     r(22, 9, 7, 2, '#fffabd');
-  }
-  if (i === 1) {
-    line(12, 26, 17, 10, ink, 3);
-    line(17, 10, 44, 7, ink, 3);
-    line(44, 7, 50, 26, ink, 3);
   }
 }
 function drawTitleScreen(t) {
@@ -13010,7 +13216,7 @@ const postcardViews = [
     0.12,
     0.15,
     262,
-    'Teo left the microphone on. For a minute the entire island heard the crickets.',
+    'Melany left the microphone on. For a minute the entire island heard the crickets.',
   ],
   [
     'Where the lighthouse sleeps',
@@ -13468,7 +13674,7 @@ function islanderGreeting(i) {
         has('air'),
         'We had the festival on in the kitchen. Someone turned off the tap halfway through the last song so we could hear it better.',
       ],
-      [earned(5), 'Beto said he saw you round the reef. You must be starving. Sit down.'],
+      [earned(5), 'Filippo said he saw you round the reef. You must be starving. Sit down.'],
     ],
     [
       [
@@ -13481,10 +13687,10 @@ function islanderGreeting(i) {
       ],
     ],
     [
-      [earned(4), 'Nico got my books here before the rain. He said I ought to thank you for that.'],
+      [earned(4), 'Tony got my books here before the rain. He said I ought to thank you for that.'],
       [
         earned(1),
-        'Sol was humming that little ferry tune between the statues. The acoustics in there are lovely.',
+        'Yingtao was humming that little ferry tune between the statues. The acoustics in there are lovely.',
       ],
     ],
     [
@@ -13497,7 +13703,7 @@ function islanderGreeting(i) {
     [
       [
         earned(1),
-        'Teo played your recording just before dawn. I left the window open so the crew below could hear it.',
+        'Melany played your recording just before dawn. I left the window open so the crew below could hear it.',
       ],
       [earned(0), 'Luz sent up a thermos after your shift. I was on the last watch. That was good coffee.'],
     ],
@@ -13954,11 +14160,11 @@ function festivalText(s, t) {
   s.last = step;
   let lines = [
     'The tide is coming in. Everyone made it.',
-    'Luz brought the last tray of rolls. Teo left the studio door open so you could hear the music.',
+    'Luz brought the last tray of rolls. Melany left the studio door open so you could hear the music.',
     'Fabián  ·  “I thought I’d have to introduce you to everyone. They’ve been telling me stories about you all evening.”',
     'Fabián  ·  “Stay for the next song. I want you to hear how it sounds from here.”',
     'MAREA  ·  A hometown by Fabián Barzuna',
-    'With Luz, Teo, Iria, Nico, Sol and Beto',
+    'With Luz, Melany, Iria, Tony, Yingtao and Filippo',
     'And Olivia & Popeye  ·  Always first to the beach',
     'Until the next ferry  ·  Thank you for playing',
   ];
@@ -15396,7 +15602,6 @@ if (window.location?.hash === '#1111') {
 } else if (window.location?.hash === '#studio') airTitle();
 else showTitle();
 requestAnimationFrame(frame);
-
 </script>
 </body>
 </html>
