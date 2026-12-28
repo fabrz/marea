@@ -2807,6 +2807,8 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
   #lookPad button:nth-child(2) {grid-column:1}
 }
 @media(max-width:530px){#exit{max-width:43vw;font-size:14px}}
+.workBrand{background:#fffdf1;display:grid;place-items:center;padding:12px;margin:12px 0;border-radius:3px}
+.workBrand canvas{max-width:100%;max-height:64px;image-rendering:pixelated}
 #panel.fieldDesk{width:min(625px,93vw);bottom:5%;font-size:19px}
 #panel.fieldDesk .slug{font-size:16px;color:var(--gold);margin:10px 0}
 #panel.fieldDesk button{font-size:17px;margin:6px 8px 4px 0}
@@ -3299,7 +3301,7 @@ color=mix(color,mist,smoothstep(21.-9.*rain,111.-51.*rain,dist)*.93);
 if(inside<.5){
 if(night>.01){
  vec3 axis=normalize(vec3(cos(.66*t),-.18,sin(.66*t)));
- vec3 delta=eye-vec3(-.3,9.93,33.4);
+ vec3 delta=eye-vec3(-.3,11.2,33.4);
  float alignment=dot(axis,ray);
  float along=clamp((dot(delta,axis)-alignment*dot(delta,ray))/max(.001,1.-alignment*alignment),.9,36.);
  float depth=clamp(along*alignment-dot(delta,ray),0.,kind<0.?95.:dist);
@@ -3549,112 +3551,16 @@ for (let [x, z, h, l] of [
   garden(x, z, 1.35);
 }
 for (let i = 0; i < 8; i++) palm(22 + R() * 5 - 2, 4 + R() * 5, 4 + R() * 4, R() * 4 - 2, 1);
-function house(x, z, roof, id) {
-  let blue = ['cb5934', '14778a', '643c69', '3c8759', '455883'][id],
-    cream = ['ffdf9e', 'c2eee3', 'ffe7ca', 'fff6cd', 'c6defa'][id];
-  if (id === 0 || id === 4)
-    for (let j = -5; j <= 5; j++) {
-      let X = x + j * 0.44;
-      quad(
-        [X - 0.22, 3.46, z - 2.07],
-        [X + 0.22, 3.46, z - 2.07],
-        [X + 0.22, 3, z - 3.5],
-        [X - 0.22, 3, z - 3.5],
-        j % 2 ? roof : 'ffefca',
-      );
-      box(X, 2.79, z - 3.5, 0.44, 0.22, 0.06, j % 2 ? roof : 'ffefca');
-    }
-  if (id == 1) {
-    cone(x, 5, z, 0.06, 0.045, 2.6, dark);
-    for (let j = 0; j < 4; j++) box(x, 5.85 + 0.4 * j, z, 2 - j * 0.35, 0.065, 0.06, cream);
-    cone(x, 7.6, z, 0.12, 0.04, 0.18, red);
-  }
-  if (id == 2) {
-    for (let s of [-1, 1]) {
-      cone(x + s * 1.98, 0.8, z - 3, 0.19, 0.15, 2.8, cream);
-      box(x + s * 1.98, 3.45, z - 3, 0.45, 0.24, 0.42, cream);
-    }
-    box(x, 3.64, z - 3, 4.67, 0.22, 0.6, cream);
-    tri([x - 2.31, 3.86, z - 3.24], [x + 2.31, 3.86, z - 3.24], [x, 4.84, z - 3.24], blue);
-  }
-  if (id == 3) {
-    box(x + 1, 4, z + 0.4, 0.62, 2, 0.64, wood);
-    box(x + 1, 6, z + 0.4, 0.8, 0.19, 0.8, dark);
-    for (let i = -4; i <= 4; i++) if (Math.abs(i) > 1) box(x + i * 0.55, 0.8, z - 4, 0.3, 0.85, 0.12, cream);
-  }
-
-  stop(x, z, 4.65, 4.46);
-  shadow(x + 0.45, z, 3.55);
-  box(x, 0.81, z, 4.6, 3, 4, cream, 7);
-  box(x, 0.82, z, 4.7, 0.44, 4.1, wood);
-  for (let i of [-1, 1]) {
-    for (let j of [-1, 1]) box(x + i * 2.24, 0.83, z + j * 1.99, 0.16, 3, 0.16, wood);
-    let X = x + 1.46 * i;
-    box(X, 2, z - 2.04, 1.09, 1.09, 0.1, dark);
-    box(X, 2.11, z - 2.11, 0.9, 0.89, 0.06, id === 0 ? 'ffc675' : '285067', 9);
-    box(X, 2, z - 2.15, 0.06, 1, 0.05, cream);
-    box(X, 2.5, z - 2.15, 1, 0.06, 0.05, cream);
-    for (let j of [-1, 1]) box(X + j * 0.61, 2, z - 2.11, 0.27, 1.11, 0.11, blue);
-    box(X, 1.88, z - 2.18, 1.29, 0.14, 0.36, wood);
-    for (let j = 0; j < 7; j++)
-      cone(X - 0.48 + 0.16 * j, 2, z - 2.22, 0.12, 0.09, 0.13 + R() * 0.16, j % 2 ? 'fa6153' : '69a72e', 6);
-    garden(x + i * 1.85, z - 2.6, 0.87);
-  }
-  box(x, 0.83, z - 2.08, 1.35, 2.54, 0.16, dark);
-  box(x, 0.84, z - 2.18, 1.08, 2.34, 0.1, blue, 2);
-  box(x + 0.36, 1.88, z - 2.27, 0.1, 0.1, 0.1, 'ffbf39');
-  box(x, 3.52, z, 5.27, 0.21, 4.72, wood);
-  for (let j = 0; j < 2; j++) {
-    let y = 3.71 + j * 1.45,
-      w = 2.77 - j * 2.23,
-      d = 2.54 - j * 2.14;
-    if (j) break;
-    for (let s of [-1, 1]) {
-      quad(
-        [x - w, y, z + s * d],
-        [x + w, y, z + s * d],
-        [x + 0.69, y + 1.72, z],
-        [x - 0.69, y + 1.72, z],
-        roof,
-        id === 1 || id === 3 ? 8 : 2,
-      );
-      tri(
-        [x + s * w, y, z - d],
-        [x + s * w, y, z + d],
-        [x + s * 0.69, y + 1.72, z],
-        roof,
-        2,
-        s > 0 ? 0.76 : 1.1,
-      );
-    }
-  }
-  box(x, 5.38, z, 1.62, 0.17, 0.22, wood);
-}
-function tower(x, z) {
-  stop(x, z, 3.7);
-  shadow(x, z, 2.35);
-  for (let i = 0; i < 5; i++)
-    cone(x, 0.81 + 1.62 * i, z, 1.66 - i * 0.13, 1.53 - i * 0.13, 1.62, i == 3 ? red : 'fff4d6', 12);
-  cone(x, 8.9, z, 1.24, 1.48, 0.36, dark, 12);
-  cone(x, 9.26, z, 0.88, 0.88, 1.38, 'ffcf5a', 8, 11);
-  for (let i = 0; i < 8; i++)
-    box(x + C((i * pi) / 4) * 0.9, 9.25, z + S((i * pi) / 4) * 0.9, 0.13, 1.4, 0.13, dark);
-  cone(x, 10.63, z, 1.44, 0.11, 1.37, red);
-  cone(x, 12, z, 0.08, 0.06, 1.4, wood);
-  tri([x, 13.4, z], [x, 12.63, z], [x + 1.73, 13, z], red, 5);
-  box(x, 0.84, z - 1.6, 1.16, 2.4, 0.16, blue);
-  for (let i of [4, 7.7]) box(x, i, z - 1.41, 0.45, 0.73, 0.32, '29455d');
-}
 // Each radio stop pairs an island location with a chapter of Fabián’s career.
 // Guests tell their own stories. The producer supplies the career context.
 const workplaces = [
   {
     name: 'McKinsey', office: 'McKinsey & Company', role: 'Data analysis', guest: 0,
-    question: 'Luz sells twice as many breakfasts as the café by the ferry. She wants to put “twice as fast” on her sign. What would you check?',
+    question: 'A retailer sells twice as much on the coast as it does inland. Should it open another coastal store?',
     cuts: [
-      ['Count kitchen hours', 'The breakfast rush', 'Luz has two cooks. The other café has one. Count meals per hour of kitchen work and the two cafés could be tied.',
+      ['Compare market share', 'Room to grow', 'The coastal market is four times bigger. Even with double the sales, the retailer has won a smaller share of local customers.',
        'At McKinsey, Fabián built comparisons for large companies. He used market share and customer behavior to help consultants explain why one business was growing faster than another.'],
-      ['Follow the delivery boat', 'The cost of a crossing', 'The other café waits for the first ferry to bring its bread. Luz bakes hers before sunrise. Opening time tells a different story.',
+      ['Map delivery costs', 'The cost of a crossing', 'Every coastal shipment takes two ferries. A store near the inland depot could earn more on each sale.',
        'Fabián compared supply costs and distribution across markets at McKinsey. He turned the results into charts executives could use when deciding where to expand.']
     ]
   },
@@ -3670,11 +3576,11 @@ const workplaces = [
   },
   {
     name: 'GPG', office: 'GPG · Central America', role: 'Technical staffing', guest: 2,
-    question: 'The Lyceum needs a technician before its exhibition opens. One candidate can arrive tomorrow. Another has installed this exact system. What do you ask first?',
+    question: 'A client is opening three offices in Central America next week. One technician knows the system inside out. How do you cover all three sites?',
     cuts: [
-      ['Who can cover the opening?', 'Seven countries on call', 'The local crew can set up the room today. A specialist can check the equipment before the doors open.',
+      ['Find local crews', 'Seven countries on call', 'Local partners have people in all three cities. The specialist can walk them through the installation by video.',
        'Through local partners, Fabián sourced over 50 engineers and technicians across all seven Central American countries for GPG. Roles typically took about two weeks to fill.'],
-      ['What does the job involve?', 'A very particular request', 'Iria has a working projector. What she needs is someone who can connect the catalogue to the public terminal.',
+      ['Check the project brief', 'A very particular request', 'Two offices only need cabling. That leaves the specialist free to set up the server at the third.',
        'At GPG, Fabián worked with clients and engineers to define the job before recruiting for it. He negotiated rates with suppliers and matched specialists to the work.']
     ]
   },
@@ -3689,8 +3595,8 @@ const workplaces = [
     ]
   },
   {
-    name: 'PairSoft', office: 'GPG · PairSoft', role: 'Software delivery', guest: 3,
-    question: 'A duplicate invoice turns up at the post office. The new software goes live on Monday. What should the team do this afternoon?',
+    name: 'PairSoft', office: 'PairSoft', role: 'Software delivery', guest: 3,
+    question: 'A client spots a duplicate invoice during testing. The new software goes live on Monday. What should the team do this afternoon?',
     cuts: [
       ['Trace the invoice', 'Paid twice?', 'One copy came by post. A clerk had already typed in the emailed copy. Both records point to the same purchase order.',
        'On PairSoft projects, Fabián sat down with clients and engineers to follow invoices from intake to approval. They worked out which details could flow directly into the client’s accounting system.'],
@@ -3699,12 +3605,12 @@ const workplaces = [
     ]
   },
   {
-    name: 'ConvergeOne', office: 'GPG · ConvergeOne', role: 'Telecom deployments', guest: 4,
-    question: 'The lighthouse crew has one quiet hour to replace a radio. A box arrived on the morning ferry. What do you check before taking the old set offline?',
+    name: 'ConvergeOne', office: 'ConvergeOne', role: 'Telecom deployments', guest: 4,
+    question: 'A hospital has given the team an hour to switch phone systems. What do you check before taking the old lines offline?',
     cuts: [
-      ['Open the shipment', 'The missing cable', 'The new radio is here. Its cable is still on the mainland. The old set stays on until the next boat.',
+      ['Open the shipment', 'The missing cable', 'The phones arrived on time. The adapters went to another site. There’s still time to send a driver.',
        'On ConvergeOne projects, Fabián coordinated hardware shipments with installation crews across the US. He had to line up equipment, people and site access for each deployment.'],
-      ['Call the night watch', 'Keeping the line open', 'A fishing boat is still using the channel. The crew arranges a backup frequency before switching over.',
+      ['Call reception', 'Keeping the line open', 'The night shift takes urgent calls on the main number. The team tests a temporary forwarding line before the switch.',
        'Fabián coordinated telecom installations across multiple sites. Working with vendors and local technicians meant scheduling each visit around when the customer could safely switch systems.']
     ]
   }
@@ -3720,58 +3626,133 @@ const onAirNotes = [
   ['ConvergeOne · Getting hardware to US job sites', 'ConvergeOne · Scheduling telecom installations']
 ];
 const chosenCut = id => workplaces[id].cuts[state.angles?.[id] ?? 0];
-function workplaceSign(i, x, y, z, maxWidth) {
-  const letters = workplaces[i].name.toUpperCase();
-  const unit = Math.min(.065, maxWidth / (letters.length * 6 + 3));
-  const w = (letters.length * 6 + 3) * unit;
-  box(x, y, z, w + .1, unit * 10 + .1, .1, 'ffc777');
-  box(x, y + .04, z - .055, w, unit * 10, .035, '133450');
-  [...letters].forEach((ch,k) => {
-    gameLetters[ch]?.forEach((bits,row) => {
-      for (let col = 0; col < 5; col++) {
-        if (!(bits & (16 >> col))) continue;
-        const u = x - w/2 + (2 + k*6 + col)*unit, v = y + .04 + (8.5-row)*unit;
-        quad([u,v,z-.08],[u+unit,v,z-.08],[u+unit,v-unit,z-.08],[u,v-unit,z-.08],'fff3b9',11);
-      }
-    });
-  });
-}
-
-const sites = [
-  [-5.7, 21, 'Café Brisa', red],
-  [6.1, 22, 'Radio Marea', '2496ae'],
-  [-13, 40, 'The Lyceum', '986499'],
-  [9, 50, 'Fabián’s home', '67aa58'],
-  [17, 38, 'Post office', '547bd3'],
-  [-0.3, 33.4, 'Lighthouse', 'f26239'],
+const brandArt = [
+  [
+    180,
+    56,
+    "AQAGARMABgEmAAgBMQAHAQIBBgETAQUBJwEGATIBBQE8AQMBAwIFARMCBAEoAgQBMwICATsCBAEDAwUBEgMFASgDBAEyAwIBPAMDAQMEBgESBAUBKAQEATEEAgEDBQIBBgUDAREFAgEUBQMBKAUEATAFAgEDBgIBBgYEAREGAgEUBgMBKAYEAS8GAwEDBwIBBgcEARAHAgEUBwMBHQcGASgHBAEvBwIBOgcFAUEHBAFJBwQBVAcFAVoHAQFgBwYBaAcHAXEHBgEDCAIBBwgDARAIAgEUCAMBHAgDASEIBAEoCAQBLggCAToIBQFBCAUBRwgHAVMIAgFXCAQBXwgDAWQIAwFoCAcBcggFAQMJAgEHCQQBEAkBARQJAwEbCQIBIgkDASgJBAEtCQMBPAkDAUMJBQFMCQMBUgkCAVkJAgFeCQIBZQkDAWoJBAFzCQIBAwoCAQgKAwEPCgIBFAoDARoKAgEiCgIBKAoJATwKAwFDCgQBTAoDAVIKAgFaCgEBXgoCAWYKAgFqCgQBcwoCAQMLAgEICwMBDwsBARQLAwEaCwIBIgsBASgLBQEuCwQBPAsDAUMLAwFMCwMBUgsDAVoLAQFdCwIBZQsDAWsLAwFzCwEBAwwCAQgMBAEODAIBFAwDARoMAgEoDAQBLwwEATwMAwFDDAMBTAwDAVIMBQFdDAsBawwEAXIMAgEDDQIBCQ0DAQ4NAgEUDQMBGQ0DASgNBAEvDQQBPA0DAUMNAwFMDQMBUw0HAV0NBgFsDQMBcg0BAQMOAgEJDgQBDg4BARQOAwEZDgMBKA4EATAOBAE8DgMBQw4DAUwOAwFUDgcBXQ4CAWwOAwFxDgIBAw8CAQoPBQEUDwMBGQ8DASgPBAExDwQBPA8DAUMPAwFMDwMBVw8FAV0PAwFtDwMBcQ8BAQMQAgEKEAQBExAEARoQAwElEAEBKBAEATIQBAE8EAMBQxADAUwQAwFSEAEBWRADAV0QAwFoEAEBbRAFAQMRAgEKEQQBFBEDARoRAwEkEQIBKBEEATIRBQE8EQMBQxEDAUwRAwFSEQIBWhECAV0RBAFnEQIBbhEEAQMSAgELEgMBExIEARoSBQEjEgIBKBIEATMSBAE8EgMBQxIDAUwSAwFSEgIBWhICAV4SBQFmEgIBbhIDAQITBAELEwIBEhMGARsTCQEnEwYBNBMFATsTBQFCEwUBSxMFAVITBAFaEwIBXxMJAW8TAgEBFAYBDBQBAREUCAEcFAcBJhQIATQUFAFKFAcBUhQJAWAUBwFuFAIBVxUCAW4VAgFuFgEBbRcCAW0YAQFsGQIBbBoCAWwbAQEpHAoBRhwLASgdAwEuHQUBRB0EAUwdBQEoHgIBMB4DAUMeAwFNHgQBJx8CATEfAgFCHwMBTh8DAScgAgExIAIBQiADAU8gAgEoIQIBQSEDAVAhAQEoIgMBQSIDAVAiAQEoIwQBMyMHAUEjAwFYIwYBYiMEAWkjBAFyIwQBeSMFAYAjBgGMIwYBlyMEAZ4jBQGlIwcBryMFASkkBAEzJAcBQCQEAVckAwFbJAQBYiQEAWgkBwFwJAcBeiQEAX8kCAGKJAMBkCQDAZckBAGdJAcBpSQHAa8kBQEoJQYBNSUDAUAlBAFWJQIBXiUCAWQlBQFsJQUBdCUEAXslBQGEJQQBiiUCAZElAwGYJQYBoSUDAaclBAGwJQIBJyYCASsmBAE1JgMBQCYEAVUmAgFeJgMBZCYDAWwmBAF1JgMBfCYDAYUmAwGKJgIBkSYDAZkmAwGiJgIBqCYDAbAmAgEnJwIBKycFATYnAQFAJwQBVCcDAV8nAgFkJwMBbCcDAXUnAwF7JwQBhScDAYsnAQGRJwMBmScDAaInAwGoJwMBsCcBASYoAgEsKAUBNigBAUAoBAFUKAMBXygDAWQoAwFsKAMBdSgDAXsoAwGGKAIBkSgDAZkoAgGiKAIBqCgEAa8oAgEmKQIBLSkFATUpAgFBKQMBVCkDAV8pAwFkKQMBbCkDAXUpAwF7KQMBhikDAY0pBwGZKQIBoikCAakpAwGvKQEBJioCAS4qBQE1KgIBQSoDAVQqAwFfKgMBZCoDAWwqAwF1KgMBeyoDAYYqAwGLKgUBkSoDAZkqAgGiKgMBqSoDAa4qAgEmKwMBLysHAUErBAFSKwEBVCsDAV8rAwFkKwMBbCsDAXUrAwF7KwMBhisCAYorAwGRKwMBmSsCAaIrAgGqKwMBrisCASYsAwExLAUBQiwDAVEsAgFULAMBXywDAWQsAwFsLAMBdSwDAXssAwGGLAIBiiwCAZEsAwGZLAIBoiwCAaosBQEmLQQBMi0FAUItBAFQLQIBVS0CAV8tAgFkLQMBbC0DAXUtAwF7LQQBhS0DAYotAgGRLQMBmS0CAaItAgGrLQQBJy4EATIuBgFDLgQBTy4CAVUuAwFeLgMBZC4DAWwuAwF1LgMBey4EAYUuAgGKLgMBkC4EAZkuAwGiLgMBqy4DASgvBgEvLwQBNC8FAUQvBgFLLwUBVi8DAV0vAwFjLwUBay8FAXQvBQF7LwYBgy8EAYovBwGSLwMBmC8FAaEvBAGsLwIBKTAJATUwBgFGMAkBVzAIAWIwBwFqMAcBczAHAXswAwF/MAcBizAFAZIwDAGfMAgBrDABASwxAgFKMQEBWjECAXsxAwGCMQEBqzECAXsyAwGrMgEBezMDAaozAgF7NAMBqjQBAXs1BAGpNQIBejYGAak2AgF5NwcBqTcBAQ=="
+  ],
+  [
+    141,
+    48,
+    "BwAHASAABQEtAAUBQAAGAWkABgGDAAUBBQELARcBBQEfAQgBKwEIAT4BCwFPAREBZwEKAXkBBgGCAQgBAwIOARcCBgEeAgoBKgIKATwCDgFPAhEBZgIMAXkCBgGBAgoBAgMQARcDEQEpAwwBOwMQAU8DEQFlAw4BeQMSAQIEEAEXBB4BOwQQAU8EEQFkBBABeQQTAQEFBwELBQgBFwUfAToFBwFEBQgBUAUQAWMFEgF5BRMBAQYGAQwGBwEXBggBIgYKAS4GCAE6BgYBRQYHAVkGBwFjBgcBbgYHAXkGCQGFBggBAQcGAQ0HBgEXBwcBIwcIAS8HBwE6BwYBRgcGAVgHBwFjBwYBbwcHAXkHCAGGBwcBBQgBAQ0IBgEXCAYBIwgHATAIBgE9CAIBRggGAVcIBwFiCAcBbwgHAXkIBwGGCAcBCQkLARcJBgEjCQcBMAkGAUIJCgFXCQcBYgkHAXAJBgF5CQcBhgkHAQUKDwEXCgYBIwoHATAKBgE+Cg4BVgoHAWIKBgFwCgcBeQoHAYYKBwEECxABFwsGASMLBwEwCwYBPAsQAVULBwFiCwYBcAsHAXkLBwGGCwcBAgwSARcMBgEjDAcBMAwGATsMEQFUDAcBYgwGAXAMBwF5DAcBhgwHAQENCQENDQcBFw0GASMNBwEwDQYBOg0IAUYNBgFUDQcBYg0GAXANBwF5DQcBhg0HAQEOBwENDgcBFw4GASMOBwEwDgYBOg4HAUYOBgFTDgcBYg4GAXAOBwF5DgcBhg4HAQEPBgENDwcBFw8GASMPBwEwDwYBOQ8HAUYPBgFSDwcBYg8GAXAPBwF5DwcBhg8HAQAQBwENEAcBFxAGASMQBwEwEAYBORAHAUYQBgFSEAcBYhAHAXAQBgF5EAcBhhAHAQARBwENEQcBFxEGASMRBwEwEQYBOREHAUYRBgFREQcBYhEHAW8RBwF5EQcBhhEHAQASBwEMEggBFxIGASMSBwEwEgYBORIHAUUSBwFQEgwBYxIGAW8SBwF5EgcBhhIHAQATBwEMEwgBFxMGASMTBwEwEwYBORMHAUUTBwFPExABYxMHAW4TBwF5EwcBhhMHAQAUCQEKFAoBFxQGASMUBwEwFAYBORQJAUMUCQFPFBIBZBQRAXkUBwGGFAcBARUTARcVBgEjFQcBMBUGAToVEgFPFRIBZBUQAXkVBwGGFQcBARYTARcWBgEjFgcBMBYGAToWEgFPFhIBZRYOAXkWBwGGFgcBAhcKAQ4XBgEXFwYBIxcHATAXBgE7FwoBRhcGAU8XEgFmFwwBeRcHAYYXBwEDGAgBDhgFARcYBgEjGAcBMBgGATwYCAFHGAUBTxgDAV4YAwFoGAkBehgGAYcYBgEGGQMBPxkCAWsZAwFUGwkCEBwCAlIcDQIQHQMCUB0PAhAeBQJQHg8CER8FAlsfBAISIAYCWyAEAhMhBgJbIQQCFCIHAlQiAwJbIgQCFSMIAlIjBQJaIwQCFiQKAk8kBwJaJAQCFyUMAk0lCAJZJQQCGCYOAkkmCwJZJgQCGicRAkQnDwJYJwQCGygYAjwoFQJYKAMCHSkyAlcpAwIfKi8CISsqAiQsJQInLR8CKy4XAjIvCAI="
+  ],
+  [
+    132,
+    49,
+    "FAAJAhABDgI1AQEBdAEBAQ4CEAIvAg0BRQITAW4CDgEMAxICLAMTAUUDFwFsAxIBCgQKAh0EAQIrBBUBRQQYAWoEFgEJBQgCKQUZAUUFGgFpBRgBCAYGAigGGwFFBhsBaAYaAQcHBgIaBwECJwcdAUUHHAFnBxwBBggFAhQICgInCBwBRQgcAWYIHAEFCQUCEQkNAiYJHAFFCR0BZQkcAQQKBQIPCg8CJQoQATcKCgFFCh0BZQoPAXYKCgEECwUCDQsLAh0LAQIlCw0BOgsGAUULCwFWCwwBZAsNAXkLBgEDDAUCDAwIAiQMDQE7DAQBRQwLAVcMDAFkDAwBewwDAQMNBAILDQcCJA0MATwNAQFFDQsBVw0MAWQNCwF8DQEBAg4EAgoOBgIbDgMCJA4LAUUOCwFYDhcBAg8EAgkPBQIWDwgCJA8LAUUPCwFXDxcBARAFAggQBQITEAsCJBALAUUQCwFXEAsBYxALAQERBAIHEQUCERENAiQRCwE5EQoBRREdAWMRCwF5EQkBARIEAgYSBQIPEgsCJBILATkSCgFFEh0BYxILAXkSCQEBEwMCBhMEAg4TCAIkEwsBORMKAUUTHAFjEwsBeRMJAQAUBAIFFAUCDRQHAiQUCwE5FAoBRRQcAWMUCwF5FAkBABUEAgUVBAIMFQYCJBULATkVCgFFFRsBYxUMAXkVCQEAFgkCCxYFAiQWDAE5FgoBRRYaAWMWDAF5FgkBABcIAgoXBQIlFwwBORcKAUUXGQFkFwwBeRcJAQAYCAIJGAUCJRgNATkYCgFFGBcBZBgOAXgYCgEAGQcCCRkEAg8ZAgIlGR4BRRkUAWUZHQEAGgcCCBoEAg4aBAImGh0BRRoLAWUaHQEAGwwCDRsGAicbHAFFGwsBZhscAQAcCwIOHAYCJxwcAUUcCwFnHBsBAR0KAg8dBwIoHRsBRR0LAWgdGgEBHgkCCx4BAhEeCAIqHhgBRR4LAWkeGQEBHwkCCx8CAhIfCwIrHxYBRR8LAWofFgEBIAkCCyADAhQgCgItIBIBRSALAWwgEgECIQgCCyEEAhYhCAIvIQ0BRSELAW8hDAECIggCCyIFAhkiBQIDIwcCDCMGAgMkBwINJAcCBCUGAg4lCQIFJgYCECYOAgUnBgIRJw0CBigGAhQoCgInKAQBLCgBATMoAQE8KAEBQCgEAUwoAwFaKAEBaigBAW4oBAEHKQYCFykHAiYpAgEqKQEBLCkBAS8pAgEzKQMBOCkCATwpAQFAKQEBQykCAUYpAQFJKQEBTCkCAVApAQFUKQIBVykCAVopAQFdKQIBYikCAWYpAgFqKQEBbikBAXEpAQF0KQIBdykCAXspAQF+KQEBgCkDAQgqBwImKgEBLCoBAS4qBAEzKgQBOCoBAToqAQE8KgEBQCoBAUMqBgFKKgYBUSoDAVUqAwFaKgEBXCoGAWMqAgFmKgEBaCoBAWoqAQFtKgEBcyoCAXYqBAF7KgEBfioBAYAqBAEJKwgCJisBASorBQExKwMBNisFATwrAQFAKwQBRSsBAUcrAQFLKwIBTisHAVYrAwFaKwMBXysDAWQrAQFmKwMBaisBAW0rAQFxKwMBdisBAXkrAwF+KwEBgCsBAYMrAQELLAkCHSwBAiYsAgEqLAUBMSwDATYsAwE6LAEBPCwBAUAsAQFFLAEBRywCAUosBgFRLAEBVSwBAVgsBQFfLAMBZCwDAWgsAQFqLAEBbSwCAXEsAwF2LAEBeSwDAX4sAQGALAEBgywBAQwtEgInLQQBLC0BAS4tBAEzLQQBOC0DATwtAQFALQEBRS0BAUgtAwFMLQIBTy0MAVwtAwFgLQIBZC0BAWYtAwFqLQEBbi0EAXMtAQF2LQQBey0EAYAtBAEOLhACgC4BAREvDQIUMAkC"
+  ],
+  [
+    156,
+    29,
+    "LwAMAS8BDwEvAhABgAIBAS8DBQE1AwIBOQMHAX8DAwEvBAMBPAQFAX8EAwEvBQMBPQUEAX8FAwEGBggBFgYHAS8GAwE9BgQBfgYEAQQHDAEUBwsBLwcDAT4HAwF+BwQBAwgFAQwIBQESCAUBHAgEAS8IAwE+CAMBSAgHAVsIAgFgCAQBbAgHAXsICwGPCAcBAgkEAQ4JBwEeCQMBLwkDAT4JAwFHCQoBWgkDAV8JBgFqCQsBewkLAY0JCwECCgMBCAoEAQ8KBQEXCgQBHwoDAS8KAwE+CgMBRQoNAVoKCwFpCg0BewoLAYsKDgEBCwMBBgsMARYLBwEgCwIBLwsDAT0LBAFFCwUBTgsFAVoLCgFoCwYBcgsFAX4LBAGKCwYBlAsGAQEMAgEFDAwBFAwKASAMAwEvDAMBPAwFAUQMBAFQDAQBWgwGAWcMBQFzDAUBfgwEAYoMBAGWDAUBAA0DAQUNAwEMDQQBEw0EARwNAwEgDQMBLw0DATsNBQFEDQMBUA0EAVoNBQFnDQQBdA0EAX4NBAGJDQQBlw0EAQAOAwEFDgIBDA4DAREOBgEcDgMBIQ4CAS8OEAFFDgEBUQ4DAVoOBAFmDgQBdQ4DAX4OBAGJDgQBmA4EAQAPAwEEDwMBDA8DARAPBAEVDwIBHQ8CASEPAgEvDw8BUQ8DAVoPBAFmDwQBdQ8EAX4PBAGIDwQBmA8EAQAQAwEEEAMBDBAHARUQAgEcEAMBIRACAS8QDQFJEAsBWhAEAWYQEwF+EAQBiBAEAZgQBAEAEQMBBRECAQwRBQEUEQMBHBEDASERAgEvEQMBRxENAVoRBAFmERMBfhEEAYgRBAGZEQMBARICAQUSBAELEgUBExIFARsSAwEgEgMBLxIDAUUSDwFaEgQBZhITAX4SBAGIEgQBmRIDAQETAwEGEwgBEhMMASATAgEvEwMBRBMGAVETAwFaEwQBZhMEAX4TBAGIEwQBmRMDAQIUAgEHFAYBEBQFARcUBQEfFAMBLxQDAUQUBAFRFAMBWhQEAWYUBAF+FAQBiBQEAZgUBAECFQMBDxUGAR4VAwEvFQMBQxUEAVAVBAFaFQQBZhUEAX4VBAGIFQQBmBUEAQMWBAENFgkBHRYEAS8WAwFDFgQBUBYEAVoWBAFnFgMBdRYDAX4WBAGJFgQBmBYDAQQXDAETFw0BLxcDAUMXBAFPFwUBWhcEAWcXBAF0FwQBfhcEAYkXBAGXFwQBBhgJARUYCQEvGAMBQxgEAU4YBgFaGAQBaBgEAXMYBQF/GAMBihgFAZYYBAEIGQMBGBkDAS8ZAwFEGQUBSxkKAVoZBAFoGQ8BfxkEAYUZAQGLGQYBkhkIAS8aAwFEGgwBUhoFAVoaBAFpGg0BfxoHAYwaDQEvGwMBRRsJAVIbBQFaGwQBaxsKAYAbBwGNGwoBRxwFAVQcAwFtHAUBghwEAZAcBQE="
+  ],
+  [
+    148,
+    38,
+    "DwADAg4BBQINAgcCDAMJAgsECwIKBQ0CCQYOAgkHDwIICAcCEQgIAk8IAgIHCQcCEwkHAk4JAwFRCQEChgkCAgYKBwITCggCLQoIAk0KAQJOCgMBUQoBAmUKBQKECgUBiQoBAgULCAIUCwgCLAsBAi0LCgE3CwECTgsDAVELAQJjCwgBawsBAoMLBgGJCwECBAwIAhUMBwIsDAECLQwLATgMAQJPDAECYgwLAYIMAQKDDAQBhwwBAogMAQGNDAECjgwCAZAMAQIEDQcCFQ0IAiwNAQItDQwBOQ0BAmENBAFlDQQCaQ0EAW0NAQKCDQECgw0DAY0NAQKODQIBkA0BAgMOBwIWDggCLA4BAi0OAwE2DgQBYQ4DAWQOAQJqDgECaw4CAYIOAQKDDgIBhQ4BAo0OAQKODgIBkA4BAgIPCAIXDwgCLA8BAi0PAwE2DwECNw8DAT8PAQJADwQBRA8BAkcPAwFODwECTw8CAVUPAQJWDwIBWg8BAlsPAwFgDwECYQ8DAWsPAQJ0DwECdQ8FAXoPAQKADwICgg8EAYYPAwKKDwECiw8IAZMPAQIBEAgCGBAHAiwQAQItEAMBNxADAToQAQI+EAECPxAHAUYQAQJHEAMBThADAVEQAQJVEAMBWBACAloQBAFgEAECYRADAWQQAQJzEAkBgBAJAYoQAQKLEAkBABEIAhgRCAIsEQECLREDATYRAQI3EQMBPREBAj4RDAFOEQMBUREBAlURCAFdEQECYREEAWURAQJyEQsBgBEJAYoRAQKLEQkBABIIAhkSBwIsEgECLRIDATYSBAE8EgECPRIEAUUSAQJGEgQBThIDAVESAQJVEgUBWhIDAmESAQJiEgYBaBICAnESBAF1EgECeRIBAnoSBAGAEgICghIEAYYSAwKLEgICjRIEAZESAwIAEwgCGRMHAiwTAQItEwQBMRMDAjQTBQE5EwECPBMBAj0TAwFGEwQBThMDAVETAQJVEwQBWRMBAmITCQFrEwECcBMBAnETAwF0EwECehMBAnsTAwF+EwECghMBAoMTAgGFEwECjRMBAo4TAgGQEwECABQIAhgUCAIsFAECLRQMATwUAwE/FAECRhQBAkcUAwFOFAMBURQBAlUUAwFYFAECYxQBAmQUCAFsFAECcBQBAnEUAwF7FAECfBQCAX4UAQKCFAECgxQCAYUUAQKNFAECjhQCAZAUAQIBFQgCGBUHAiwVAQItFQoBNxUBAjwVAwFHFQMBThUDAVEVAQJVFQMBWBUBAmYVAgJoFQUBbRUBAnAVAwFzFQECexUBAnwVAwGCFQECgxUCAYUVAQKNFQECjhUCAZAVAQICFggCFxYIAiwWAQItFgMBMBYGAjwWAwFHFgMBThYDAVEWAQJVFgMBWBYBAmkWAQJqFgQBcBYDAXMWAQJ7FgECfBYDAYIWAQKDFgIBhRYBAo0WAQKOFgIBkBYBAgMXBwIWFwgCLBcBAi0XAwE8FwMBPxcBAkcXAwFOFwMBURcBAlUXAwFYFwECYRcBAmoXAQJrFwMBcBcDAXMXAQJ7FwECfBcDAYIXAQKDFwIBhRcBAo0XAQKOFwIBkBcBAgMYCAIVGAgCLBgBAi0YAwEwGAECPBgDAT8YAQJGGAECRxgDAU4YAwFRGAECVRgDAVgYAQJhGAIBahgBAmsYAwFwGAECcRgDAXsYAwF+GAECghgBAoMYAgGFGAECjRgBAo4YAgGQGAECBBkIAhUZBwIsGQECLRkDATwZAQI9GQMBQBkBAkUZAQJGGQQBThkDAVEZAQJVGQMBWBkBAmAZBAFqGQQBcRkEAXoZAQJ7GQMBghkBAoMZAgGFGQECjRkBAo4ZAgGQGQECBRoIAhQaBwIsGgECLRoDAT0aBAFBGgQCRRoFAU4aAwFRGgECVRoDAVgaAQJgGgYBZhoDAmkaBAFtGgECcRoBAnIaBAF2GgMCeRoEAX0aAQKCGgECgxoCAYUaAQKNGgECjhoCAZAaAQIGGwcCExsIAiwbAQItGwMBPhsMAU4bAwFRGwECVRsDAVgbAQJhGwsBbBsBAnIbAQJzGwkBfBsBAoIbAQKDGwIBhRsBAo0bAQKOGwIBkBsBAgccBwITHAcCLBwBAi0cAwEwHAECPxwGAUUcAQJHHAMBThwDAVEcAQJVHAMBWBwBAmIcAQJjHAgBaxwBAnMcAQJ0HAcBexwBAoIcAQKDHAIBhRwBAo0cAQKOHAIBkBwBAggdBwIRHQgCQR0DAmUdBAJ2HQMCCB4QAgkfDgIKIAwCCyELAgwiCQINIwcCDiQFAg8lAwI="
+  ],
+  [
+    52,
+    50,
+    "AAAdASAAFAEAAR4BIAEUAQACHgEgAhQBAAMeASADFAEABB4BIAQUAQAFHgEgBRQBAAYeASAGFAEABx4BIAcUAQAIHgEgCBQBAAkeASAJFAEACh4BIAoUAQALHgEgCxQBAAweASAMFAEADR4BIA0UAQAOHgEgDhQBAA8eASAPFAEAEBIBIxARAQAREQEjEREBABIRASMSEQEAExEBIxMRAQAUEQEjFBEBABURASMVEQEAFhEBIxYRAQAXEQEjFxEBABgRASMYEQEAGREBIxkRAQAaEQEjGhEBABsRASMbEQEAHBEBIxwRAQAdEQEjHREBAB4RASMeEQEAHxEBIx8RAQAgEQEjIBEBACESASMhEQEAIiABIyIRAQAjIgEjIxEBACQiASMkEQEAJSIBIyURAQAmIgEjJhEBACciASMnEQEAKCIBIygRAQApIgEjKREBACoiASMqEQEAKyIBIysRAQAsIgEjLBEBAC0iASMtEQEALiIBIy4RAQAvIgEjLxEBADAiASMwEQEAMSIBJDEQAQ=="
+  ]
 ];
-sites.forEach(([X, Z, name, h], i) => (i === 5 ? tower(X, Z) : house(X, Z, h, i)));
-// Signs face the path. Each grid is a painted tile on the hanging board.
-function shopSign20(x, z, i) {
-  const icons = [
-    ['0000000', '1010100', '0000000', '1111111', '1111101', '1111111', '0111000', '1111110'],
-    ['0001000', '0101010', '1001001', '1011101', '0101010', '0011100', '0100010', '1111111'],
-    ['0001000', '0011100', '0111110', '1111111', '0101010', '0101010', '0101010', '1111111'],
-    ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000'],
-    ['1111111', '1100011', '1010101', '1001001', '1000001', '1111111'],
-    ['0001000', '0011100', '0001000', '1111111', '0001000', '1001001', '0111110', '0001000'],
-  ];
-  const X = x + (i === 5 ? 0 : 1.85),
-    Z = z - (i === 5 ? 1.86 : [3.65, 2.54, 3.34, 2.54, 3.65][i]),
-    Y = i === 5 ? 3.44 : 2.32;
-  workplaceSign(i, x, i === 5 ? 2.88 : i === 1 ? 4.03 : 3.03, Z - .08, i === 5 ? 3.1 : 3.55);
-  const paint = ['b95131', '662b76', 'ac583a', '286f64', 'ca493b', '1b5570'][i];
-  box(X, Y + 0.83, Z + 0.37, 0.98, 0.08, 0.94, wood);
-  for (let s of [-1, 1]) box(X + s * 0.28, Y + 0.68, Z, 0.042, 0.18, 0.045, dark);
-  box(X, Y - 0.02, Z, 0.89, 0.72, 0.09, wood);
-  box(X, Y + 0.02, Z - 0.06, 0.81, 0.64, 0.04, paint);
-  icons[i].forEach((row, j) =>
-    [...row].forEach((b, k) => {
-      if (b === '1') box(X + (k - 3) * 0.071, Y + 0.56 - j * 0.067, Z - 0.087, 0.072, 0.068, 0.018, 'fff3b6');
-    }),
-  );
+// Offline logo tiles. Each run stores x, y, length and ink index.
+const officeInk = [
+  ['122940','112343'], ['202932','ff8d00'], ['163029','88bf09'],
+  ['582830','582830'], ['173522','53af5b'], ['077eba','077eba']
+];
+const officeTrim = ['234567','e88b2d','238573','923e51','49a065','137fbe'];
+const officeMarks = brandArt.map(([w,h,s],i) => {
+  const bytes=atob(s), rows=[];
+  for(let j=0;j<bytes.length;j+=4)
+    rows.push([bytes.charCodeAt(j),bytes.charCodeAt(j+1),bytes.charCodeAt(j+2),officeInk[i][bytes.charCodeAt(j+3)-1]]);
+  if(i!==5) return {w,h,rows};
+  // Keep the C1 monogram together with the name used during the project.
+  let pos=w+9;
+  for(const ch of 'ConvergeOne'){
+    const bits=gameLetters[ch], width=32-Math.clz32(Math.max(...bits));
+    bits.forEach((row,y)=>{
+      for(let col=0;col<width;col++) if(row & (1<<(width-col-1)))
+        for(let k=0;k<2;k++)rows.push([pos+col*2,17+y*2+k,2,'154264']);
+    });
+    pos+=2*(width+1);
+  }
+  return {w:pos,h,rows};
+});
+function workplaceSign(i,x,y,z,width) {
+  const {w,h,rows}=officeMarks[i], u=Math.min((width-.34)/w,.86/h);
+  const H=h*u+.23;
+  box(x,y-H/2-.065,z,width+.13,H+.13,.16,officeTrim[i]);
+  box(x,y-H/2,z-.09,width,H,.05,'fffdf1',11);
+  const Z=z-.121;
+  for(const [a,b,n,color] of rows){
+    const X=x+(a-w/2)*u, Y=y+(h/2-b)*u;
+    quad([X,Y,Z],[X+n*u,Y,Z],[X+n*u,Y-u,Z],[X,Y-u,Z],color,11);
+  }
 }
-sites.forEach(([X, Z], i) => shopSign20(X, Z, i));
+function officeFacade(x,z,i){
+  const paint=officeTrim[i], glass=['406691','325266','297675','534762','23635e','295a83'][i];
+  const height=[6.55,5.6,5.1,5.85,5.35,6.8][i];
+  stop(x,z,i===5?3.7:4.65,i===5?3.7:4.46);
+  shadow(x+.23,z,3.24);
+  const d=i===5?1.68:2, w=i===5?3.74:4.68, front=z-d;
+  box(x,.81,z,w,height-.81,d*2,'f1ebd7');
+  box(x,.82,z,w+.12,.39,d*2+.09,paint);
+  for(let side of [-1,1]){
+    const a=x+side*(w/4+.29);
+    box(a,1.36,front-.04,w/2-.88,1.85,.12,glass,9);
+    box(a,1.36,front-.13,.062,1.9,.06,'f7efda');
+    box(a,1.27,front-.18,w/2-.74,.18,.45,wood);
+    for(let j=-2;j<=2;j++)cone(a+j*.2,1.43,front-.2,.12,.16,.19+.07*C(j*2),'57a45d',6);
+    box(x+side*(w/2-.07),1.2,front-.08,.17,height-1.2,.24,paint);
+    box(x+side*w/2,3.9,z,.08,height-4.12,d*1.8,glass,9);
+    for(let k=-1;k<=1;k++)box(x+side*(w/2+.055),3.9,z+k*.89,.12,height-4,.11,cream);
+  }
+  box(x,.81,front-.09,1.42,2.53,.16,'123048');
+  for(let s of [-1,1]){
+    box(x+s*.334,.88,front-.19,.618,2.36,.055,glass,9);
+    box(x+s*.106,1.58,front-.26,.044,.62,.058,'ffcb7a');
+  }
+  box(x,3.28,front-.34,w+.32,.16,1.07,paint);
+  box(x,3.41,front-.33,w+.3,.065,1.06,'fff3d2');
+  box(x,3.65,front-.07,w-.24,height-3.84,.12,glass,9);
+  for(let j=-3;j<=3;j++)box(x+j*(w-.24)/7,3.65,front-.17,.07,height-3.84,.09,'e1e3d9');
+  if(i===0||i===5)box(x,5.22,z,w+.32,.18,d*2+.42,paint);
+  box(x,height-.23,z,w+.58,.25,d*2+.62,paint);
+  box(x,height,z,w+.53,.1,d*2+.6,'f8eed5');
+  if(i===2||i===4)for(let j=-3;j<=3;j++)box(x+j*.68,height+.1,z,.14,.16,d*2+.4,wood);
+  if(i===3)for(let j=-2;j<=2;j++)cone(x+j*.79,height+.1,z,.45,.37,.53,'479269',7);
+  if(i===1||i===5){
+    const top=i===5?11.2:8;
+    cone(x,height,z,.16,.07,top-height,dark);
+    for(let j=0;j<3;j++)box(x,top-1.53+j*.52,z,1.68-.32*j,.1,.12,cream);
+    cone(x,top,z,.14,.12,.22,red,8,11);
+    if(i===5)box(x,top-.26,z,.46,.24,.45,'ffd867',11);
+  }
+  workplaceSign(i,x,3.82,front-.63,i===5?3.27:3.76);
+}
+const sites = [[-5.7,21],[6.1,22],[-13,40],[9,50],[17,38],[-.3,33.4]]
+  .map(([x,z],id)=>[x,z,workplaces[id].name,officeTrim[id]]);
+sites.forEach(([x,z],i)=>officeFacade(x,z,i));
+// Luz still serves coffee on the walk up from the pier.
+{
+  const X=-8.65,Z=17.35;
+  stop(X,Z,1.66,.72);
+  box(X,.66,Z,1.66,.84,.72,'de6352');
+  box(X,1.09,Z,1.8,.1,.86,'fff1cf');
+  for(const dx of [-.67,.67]){
+    box(X+dx,.22,Z-.36,.38,.44,.16,'303347');
+    box(X+dx,1.66,Z,.06,1.35,.06,'744138');
+  }
+  for(let n=-3;n<=3;n++){
+    const shade=n%2?'fff1cf':'f15d47';
+    box(X+n*.28,2.34,Z,.28,.12,1.13,shade);
+    box(X+n*.28,2.2,Z-.53,.28,.24,.09,shade);
+  }
+  for(let n=0;n<3;n++)cone(X+n*.23,1.14,Z,.075,.098,.2,'ffffff',8);
+}
 box(-6.89, 4.1, 21, 0.57, 1.89, 0.55, 'a5593a');
 box(-6.89, 5.96, 21, 0.74, 0.18, 0.73, '724336');
 for (let i = 0; i < 38; i++) {
@@ -4104,8 +4085,6 @@ function village() {
   cone(-7.1, 0.82, 17.09, 0.37, 0.26, 0.19, 'e88132', 9);
   box(-7.29, 0.94, 16.89, 0.27, 0.21, 0.24, 'ffac52');
   for (let a of [-7.39, -7.22]) cone(a, 1.14, 16.89, 0.068, 0, 0.12, 'ec9141', 4);
-  box(6.1, 3.37, 19.89, 1.64, 0.35, 0.11, 'db3550', 11);
-  for (let [j, row] of ['ON AIR'].entries()) alphabetSign(row, 5.46 + j * 0.22, 3.44, 19.827);
   box(8.51, 3, 22, 0.42, 0.61, 0.91, 'ededcc');
   for (let i = 0; i < 5; i++) box(8.74, 3.07 + i * 0.093, 22, 0.04, 0.045, 0.8, '546973');
   for (let j = 0; j < 3; j++) {
@@ -4195,19 +4174,6 @@ function village() {
     cone(x, 1.01, z, 0.023, 0.023, 0.25, 'f5bd70', 4);
   }
   seed = seed0;
-}
-function alphabetSign(c, x, y, z) {
-  let r = {
-    O: [14, 17, 17, 17, 14],
-    N: [17, 25, 21, 19, 17],
-    A: [14, 17, 31, 17, 17],
-    I: [31, 4, 4, 4, 31],
-    R: [30, 17, 30, 20, 18],
-  }[c];
-  r?.forEach((l, k) => {
-    for (let j = 0; j < 5; j++)
-      if (l & (16 >> j)) box(x + j * 0.035, y + (4 - k) * 0.04, z, 0.036, 0.041, 0.012, 'fff4b6', 11);
-  });
 }
 village();
 
@@ -4636,79 +4602,122 @@ function drawMarineLife(t) {
     }
   }
 }
-// Objects sit on existing furniture, keeping the walkable paths unchanged.
-function workplaceProps(id) {
-  const mint = '65e5c6', amber = 'ffbe55', ink = '18334b';
-  // A portable field recorder by the entrance of every workplace.
-  const x = -1.22, z = 2.72;
-  desk(x,z,1.18);
-  box(x,1.82,z,.98,.53,.52,ink);
-  box(x,1.88,z-.28,.87,.4,.04,'267477');
-  for (const side of [-1,1]) {
-    box(x+side*.19,1.96,z-.31,.24,.24,.03,cream);
-    box(x+side*.19,2.03,z-.34,.1,.1,.03,ink);
+const artifactNames = [
+  ['Market share dashboard','Distribution map'],
+  ['Training headset','Recording microphone'],
+  ['Regional staffing map','Project brief'],
+  ['Expert matching console','Quality report'],
+  ['Invoice scanner','Launch calendar'],
+  ['Equipment shipment','Network rack']
+];
+const artifactKey = (id,k) => 'workpiece'+id+'-'+k;
+const foundAt = id => artifactNames[id].filter((_,k)=>has(artifactKey(id,k))).length;
+function officeFurniture(i) {
+  const ink='192e48', cyan='6bebeb', gold='ffcb55', trim=officeTrim[i];
+  function panel(x,y,z,w,h){
+    box(x,y,z,w,h,.12,ink);
+    box(x,y+.06,z-.073,w-.12,h-.12,.04,'285274');
   }
-  box(x+.37,2.36,z,.13,.055,.14,red,11);
-  cone(x-.4,2.35,z,.018,.018,.58,cream);
-  cone(x-.4,2.91,z,.085,.085,.19,ink);
-
-  function monitor(x, z, tint) {
-    box(x, 1.82, z, .31, .33, .21, dark);
-    box(x, 2.04, z, 1.24, .86, .23, ink);
-    box(x, 2.12, z-.125, 1.09, .69, .025, '285271');
-    for (let k=0;k<4;k++) {
-      box(x-.39, 2.2+k*.15,z-.15,.09,.08,.015,k===1 ? amber : tint,11);
-      box(x-.2+k*.042,2.22+k*.15,z-.15,.25+k*.084,.045,.015,cream,11);
+  function monitor(x,z,kind){
+    box(x,1.83,z,.64,.055,.38,ink);
+    box(x,1.86,z,.14,.41,.11,ink);
+    panel(x,2.05,z,1.84,1.07);
+    box(x,1.83,z-.31,1.08,.045,.24,'c2d8df');
+    for(let k=0;k<7;k++) {
+      if(kind==='chart') {
+        box(x-.65+k*.21,2.21,z-.11,.13,.25+.44*Math.abs(S(k*1.71)),.015,k%2?gold:cyan,11);
+      } else if(kind==='map'){
+        const a=x-.6+k*.2,b=2.7-k*.065+.13*C(k);
+        box(a,b,z-.11,.26,.16,.02,'46ad8e');
+        box(a,b+.072,z-.13,.07,.085,.025,gold,11);
+      } else if(kind==='list'){
+        box(x-.64,2.2+k*.115,z-.11,.09,.074,.02,k===3?gold:cyan,11);
+        box(x-.21,2.21+k*.115,z-.11,.36+.18*S(k),.038,.02,cream,11);
+        box(x+.48,2.21+k*.115,z-.11,.25,.055,.02,cyan,11);
+      } else for(let j=0;j<4;j++)box(x-.65+k*.21,2.2+j*.212,z-.11,.18,.165,.02,
+        (k+j)%5===0?gold:j===2?cyan:'5382af',11);
     }
-    box(x,1.83,z-.3,.85,.05,.27,'d6decd');
   }
-  if (id === 0) {
-    // Two series of chalk bars on Luz’s breakfast board.
-    for (let j=0;j<4;j++) {
-      box(.77+j*.29,2.46,9.64,.11,.38+j*.17,.03,mint);
-      box(.89+j*.29,2.46,9.64,.09,.71-j*.1,.03,amber);
-    }
-  } else if (id === 1) {
-    // A pair of listening headsets, ready for the next session.
-    for (const x of [-1.05,1.05]) {
-      for(let s of [-1,1]){
-        box(x+s*.22,2.04,6.2,.13,.26,.21,ink);
-        box(x+s*.22,2.3,6.2,.05,.2,.09,amber);
+  // The interview recorder is always on the left of the entrance.
+  desk(-1.22,2.72,1.18);
+  box(-1.22,1.82,2.72,.98,.53,.52,ink);
+  box(-1.22,1.88,2.44,.87,.4,.04,'267477');
+  for(const s of [-1,1]){
+    box(-1.22+s*.19,1.96,2.41,.24,.24,.03,cream);
+    box(-1.22+s*.19,2.03,2.38,.1,.1,.03,ink);
+  }
+  box(-.85,2.36,2.72,.13,.055,.14,red,11);
+  cone(-1.62,2.35,2.72,.018,.018,.58,cream);
+  cone(-1.62,2.91,2.72,.085,.085,.19,ink);
+  for(const k of [0,1]){
+    const x=(k?1:-1)*2.55,z=5.84;
+    desk(x,z,2.42);
+    box(x,1.38,z,2.2,.27,.93,trim);
+    exhibit(x,z,'work',artifactNames[i][k],k);
+    if(i===0||i===3||(i===2&&!k)||(i===4&&k)){
+      monitor(x,z,[['chart','map'],[],['map'],['list','chart'],['','calendar']][i][k]);
+    } else if(i===1){
+      cone(x,1.83,z,.37,.37,.06,ink);
+      cone(x,1.89,z,.046,.046,.85,ink);
+      if(k){
+        cone(x,2.48,z,.19,.19,.43,'a8c6d8',12);
+        for(let j=0;j<4;j++)cone(x,2.52+j*.08,z,.2,.2,.035,ink);
+        box(x+.38,1.83,z,.36,.08,.46,ink);
+        box(x+.38,1.91,z,.27,.01,.34,cyan,11);
+      }else{
+        for(let s of [-1,1]){
+          box(x+s*.39,2.15,z,.214,.47,.36,ink);
+          box(x+s*.39,2.28,z-.2,.155,.22,.035,gold);
+          box(x+s*.43,2.61,z,.085,.37,.16,ink);
+        }
+        box(x,2.93,z,.87,.09,.16,ink);
       }
-      box(x,2.49,6.2,.48,.06,.09,amber);
-    }
-  } else if (id === 2) {
-    box(0,1.95,9.76,2.35,1.65,.09,wood);
-    box(0,2.04,9.7,2.2,1.46,.05,ink);
-    for(let j=0;j<7;j++){
-      const x = -.87 + j*.29, y = 3.16 - j*.16;
-      box(x,y,9.61,.36,.27,.05,'48877e');
-      box(x,y+.07,9.56,.11,.12,.06,amber,11);
-    }
-  } else if (id === 3) {
-    monitor(-2.6,7.25,mint);
-    box(-2.4,2.26,9.75,3.3,1.32,.09,'a4613d');
-    for(let j=0;j<12;j++){
-      const x=-3.65+j%6*.5, y=2.4+Math.floor(j/6)*.54;
-      box(x,y,9.68,.4,.45,.06,cream);
-      box(x,y+.35,9.62,.35,.06,.05,j%3 ? mint : amber);
-      for(let k=0;k<2;k++)box(x,y+.12+.1*k,9.62,.26,.03,.04,ink);
-    }
-  } else if (id === 4) {
-    monitor(-1.94,6.31,amber);
-    box(1.65,1.82,6.08,1.12,.51,.65,ink);
-    box(1.65,2.33,6.08,1.08,.12,.65,cream);
-    box(1.65,2,5.63,.8,.04,.44,'ffffe8');
-    box(2.03,2.16,5.74,.12,.08,.03,mint,11);
-  } else {
-    for(const x of [-3,3]) for(let j=0;j<5;j++){
-      box(x,1.82+.27*j,8.72,1.43,.255,.67,ink);
-      box(x-.27,1.9+.27*j,8.36,.69,.08,.04,'829bb0');
-      for(let k=0;k<3;k++)box(x+.26+k*.12,1.92+.27*j,8.36,.06,.055,.04,k===j?amber:mint,11);
+    } else if(i===2){
+      box(x,1.83,z,1.1,1.22,.16,'a87546');
+      box(x,1.89,z-.09,.99,1.09,.06,cream);
+      box(x,2.86,z-.14,.46,.18,.07,ink);
+      for(let j=0;j<5;j++)box(x,2.02+j*.15,z-.13,.69,.04,.01,j===4?trim:ink);
+    } else if(i===4){
+      box(x,1.83,z,1.3,.45,.74,ink);
+      box(x,2.28,z,1.34,.16,.78,'bdced1');
+      box(x,2.43,z+.28,.86,.57,.06,cream);
+      box(x,2.06,z-.49,.87,.03,.44,cream);
+      box(x+.5,2.19,z-.38,.13,.05,.04,cyan,11);
+      for(let j=0;j<3;j++)box(x,2.55+j*.12,z+.24,.66,.03,.01,'627e81');
+    } else if(!k){
+      box(x,1.82,z,1.42,.93,.86,'ca8744');
+      box(x,1.82,z,.22,.94,.88,'ffd681');
+      box(x-.38,2,z-.45,.41,.29,.03,cream);
+      for(let j=0;j<5;j++)box(x-.52+j*.062,2.05,z-.473,.029,.15,.01,ink);
+    } else {
+      for(let j=0;j<5;j++){
+        box(x,1.82+.27*j,z,1.43,.255,.67,ink);
+        box(x-.27,1.9+.27*j,z-.36,.69,.08,.04,'829bb0');
+        for(let q=0;q<3;q++)box(x+.26+q*.12,1.92+.27*j,z-.36,.06,.055,.03,q===j?gold:cyan,11);
+      }
     }
   }
+  // A separate coin-op cabinet, with a tiny pixel scene for its cartridge.
+  const x=3.15,z=3.07;
+  stop(x,z,1.43,1.1);
+  box(x,.82,z,1.37,2.55,.94,ink);
+  for(const s of [-1,1])box(x+s*.69,.82,z,.09,2.64,1.11,trim);
+  panel(x,2.04,z-.5,1.29,1.04);
+  box(x,3.08,z-.47,1.32,.34,.25,'f95064',11);
+  for(const [j,ch] of [...'ARCADE'].entries())gameLetters[ch].forEach((bits,y)=>{
+    for(let col=0;col<5;col++)if(bits&(16>>col))box(x-.56+j*.195+col*.033,3.33-y*.033,z-.61,.034,.034,.012,'fff8a2',11);
+  });
+  const sprite=['044eeaaaaee440','10183838387060','387c7c38387cfe','0063f77e3c1800','fe82c6aa9282fe','083e7ffe7c2800'][i];
+  for(let row=0;row<7;row++)for(let col=0;col<8;col++)if(parseInt(sprite.slice(row*2,row*2+2),16)&(128>>col))
+    box(x-.39+col*.11,2.86-row*.11,z-.61,.11,.11,.012,row>3?gold:cyan,11);
+  box(x,1.91,z-.56,1.42,.13,.61,trim);
+  box(x,1.16,z-.49,.3,.49,.04,'465472');
+  box(x,1.47,z-.52,.16,.05,.04,gold,11);
+  cone(x-.4,2.04,z-.77,.03,.03,.18,ink);
+  cone(x-.4,2.22,z-.77,.085,.085,.1,red);
+  for(let j=0;j<3;j++)cone(x+.11+j*.16,2.04,z-.77,.065,.065,.056,[gold,red,cyan][j]);
+  exhibit(x,z,'cabinet','Play',i);
 }
-
 function desk(X, Z, w) {
   stop(X, Z, w, 1);
   box(X, 1.67, Z, w, 0.15, 1, wood);
@@ -4718,23 +4727,16 @@ function exhibit(X, Z, id, name, lines) {
   objects.push({ X, Z, id, name, lines });
 }
 // Room, horizontal position, depth and desk height of each keepsake.
-const keepsakeSpots = [
-  [3, -3, 3.4, 1.32],
-  [1, -3.3, 3.65, 1.82],
-  [2, -3, 8.93, 2.4],
-  [5, 2.63, 8.57, 1.82],
-  [4, -3.4, 8.88, 2.18],
-  [0, 3.1, 3.63, 1.82],
-];
+const keepsakeSpots = [3,1,2,5,4,0].map(id=>[id,-3.65,3.28,1.82]);
 let objects = [],
   statues = [];
 for (let i = 0; i < 6; i++) {
   blocks = [];
   objects = [];
   let range = chunk(() => {
-    decor(i);
+    decor();
     const [, px, pz, py] = keepsakeSpots.find(([which]) => i === which);
-    if (i === 1) desk(px, pz, 1.65);
+    desk(px,pz,1.12);
     const upright = i === 2 || i === 4;
     box(px, py, pz, 0.71, upright ? 0.49 : 0.055, upright ? 0.07 : 0.51, 'b26441');
     box(px, py + 0.05, pz - 0.04, 0.64, upright ? 0.41 : 0.032, upright ? 0.035 : 0.44, 'ffe4ab');
@@ -4748,11 +4750,10 @@ for (let i = 0; i < 6; i++) {
       'd44836',
     );
 
-    workplaceProps(i);
-    workplaceSign(i, 0, 4.02, i === 4 ? 9.01 : 9.78, 4.1);
-    let accent = sites[i][3],
-      wall = ['ffe3a2', '87c7c9', 'f5d4ab', 'fbefc9', 'b9d9dc', 'c3e1e9'][i];
-    for (let j = 0; j < 25; j++) box(0, 0.64, 0.2 + j * 0.4, 10, 0.17, 0.398, j % 2 ? 'd39158' : 'e6aa71', 1);
+    const trim=officeTrim[i],accent=trim,wall=['dce3ec','d5ece9','deecd1','f6dfd2','d3eadd','c3e1e9'][i];
+    officeFurniture(i);
+    workplaceSign(i,0,4.03,9.27,3.56);
+    for (let j = 0; j < 25; j++) box(0, 0.64, 0.2 + j * 0.4, 10, 0.17, 0.398, j % 2 ? 'c3b39f' : 'dbccba', 1);
     box(0, 4.98, 5, 10, 0.22, 10, cream);
     for (let s of [-1, 1]) {
       box(5.1 * s, 0.8, 5, 0.2, 4.2, 10, wall);
@@ -4776,115 +4777,75 @@ for (let i = 0; i < 6; i++) {
     box(0, 0.837, 5, 4.36, 0.01, 5.16, cream);
     box(0, 0.85, 5, 4.15, 0.01, 4.94, accent);
     for (let j of [3, 6.7]) {
-      cone(0, 4.25, j, 0.38, 0.12, 0.42, 'ffd96c');
-      cone(0, 4.66, j, 0.045, 0.045, 0.33, dark);
+      cone(j === 3 ? -1.8 : 1.8, 4.25, j, 0.38, 0.12, 0.42, 'ffd96c');
+      cone(j === 3 ? -1.8 : 1.8, 4.66, j, 0.045, 0.045, 0.33, dark);
     }
-    if (i === 0) {
-      desk(0, 7, 6);
-      for (let j = -2; j <= 2; j++) {
-        cone(j, 1.82, 7, 0.14, 0.19, 0.26, cream);
-        cone(j, 2.08, 7, 0.155, 0.15, 0.01, dark);
-        cone(j + 0.4, 1.82, 7, 0.21, 0.16, 0.15, 'ed9b38');
+    // Each office has a work area along its back wall.
+    if(i===0){
+      desk(0,8,4.65);
+      for(let q=-1;q<=1;q++){
+        box(q*1.37,1.82,8,.85,.04,.5,cream);
+        for(let j=0;j<4;j++)box(q*1.37-.23+j*.15,1.865,8,.1,.009,.1+.05*j,j%2?blue:red);
+        cone(q*1.37+.52,1.82,8,.1,.11,.24,trim);
       }
-      for (let s of [-1, 1]) {
-        desk(s * 3.1, 3.7, 1.75);
-        bench(s * 3.1, 4.8);
-        plant(s * 4, 8);
+      box(0,2.03,9.81,4.8,1.41,.09,'133556');
+      for(let k=0;k<16;k++){
+        const h=.29+.029*k+.17*S(k);
+        box(-2+k*.26,2.16,9.72,.105,h,.045,'52cfc0');
+        box(-1.89+k*.26,2.16,9.72,.09,h*1.3,.045,'ffc550');
       }
-      box(0, 2.22, 9.8, 4, 2, 0.14, '215857');
-      for (let j = 0; j < 5; j++) box(-.76, 2.5 + j * 0.31, 9.69, 1 + R(), 0.044, 0.06, cream);
-      exhibit(0, 7, 'coffee', 'Taste the coffee', []);
-    }
-    if (i == 1) {
-      desk(0, 6, 5);
-      for (let j = -8; j <= 8; j++) {
-        box(j * 0.24, 1.82, 6, 0.19, 0.09, 0.8, dark);
-        box(j * 0.24, 1.91, 5.7 + R() * 0.56, 0.12, 0.08, 0.1, j % 2 ? red : cream);
+    } else if(i===1){
+      desk(0,8,4.1);
+      for(let j=-7;j<=7;j++){
+        box(j*.24,1.82,8,.19,.09,.79,dark);
+        box(j*.24,1.91,8+.22*C(j*6.7),.12,.08,.1,j%2?red:cream);
+        box(j*.24,2.39,9.74,.13,.22+.65*Math.abs(C(j*4)),.07,'4fc6d0',11);
       }
-      for (let s of [-1, 1]) {
-        box(s * 3, 1, 9, 1.52, 3.3, 0.9, dark);
-        for (let j of [1.9, 3.4]) box(s * 3, j - 0.5, 8.5, 1, 1, 0.16, '24384b');
-        cone(s * 1.7, 1.92, 6, 0.043, 0.04, 0.68, wood);
-        cone(s * 1.7, 2.6, 6, 0.14, 0.14, 0.33, '354656');
+      for(const s of [-1,1]){
+        box(s*3,1,9,1.46,3,.9,'16283f');
+        for(const y of [1.54,2.86])box(s*3,y,8.5,.94,.94,.16,'394e5c');
       }
-      box(0, 2.26, 9.54, 3, 1.67, 0.12, blue);
-      for (let j = -9; j <= 9; j++) box(j * 0.14, 2.65, 9.4, 0.07, 0.22 + R() * 0.89, 0.1, cream);
-      // Tape machine behind the mixing desk.
-      box(0, 1.41, 9.32, 2.06, 1.04, 0.52, '153754');
-      box(0, 1.56, 9.04, 1.92, 0.81, 0.066, '3a858a');
-      for (const offset of [-0.53, 0.53]) {
-        box(offset, 1.68, 8.99, 0.57, 0.57, 0.07, cream);
-        box(offset, 1.79, 8.94, 0.34, 0.34, 0.05, '1c374f');
-        box(offset, 1.9, 8.9, 0.11, 0.11, 0.05, 'ffb34f');
+      exhibit(0,8,'radio','Broadcast console');
+      exhibit(3,8.5,'air','Dead Air');
+    } else if(i===2){
+      for(let side of [-1,1])for(let j=0;j<4;j++){
+        box(side*3.5,1+j*.67,9.42,2.2,.12,.74,wood);
+        books(side*3.5-.94,1.12+j*.67,9.35,11);
       }
-      box(0, 1.73, 8.97, 0.16, 0.12, 0.09, red);
-      exhibit(0, 9, 'deck18', 'The Unfinished Broadcast', []);
-      exhibit(0, 6, 'radio', 'Mixing desk', []);
-      desk(3.55, 3.8, 1.5);
-      box(3.55, 1.82, 3.8, 1.17, 0.77, 0.37, dark);
-      box(3.55, 1.92, 3.59, 0.95, 0.53, 0.08, 'ea5066');
-      exhibit(3.55, 3.8, 'air', 'Dead Air', []);
-    }
-    if (i == 2) {
-      for (let s of [-1, 1])
-        for (let j = 0; j < 5; j++) {
-          box(s * 3, 1 + j * 0.64, 9.42, 3.5, 0.12, 0.74, wood);
-          books(s * 3 - 1.52, 1.12 + j * 0.64, 9.38, 18);
-        }
-      for (let j = -1; j <= 1; j++) {
-        cone(j * 2, 0.85, 6, 0.59, 0.48, 1, cream);
-        stop(j * 2, 6, 1);
+      desk(0,8.2,4.9);
+      for(let j=-1;j<=1;j++)box(j*1.65,1.83,8.2,1.03,.12,.96,trim);
+    } else if(i===3){
+      desk(0,8.32,5.3);
+      for(let j=-1;j<=1;j++){
+        box(j*1.52,1.82,8.34,.18,.47,.2,'293143');
+        box(j*1.52,2.16,8.34,1.39,.84,.15,'293143');
+        box(j*1.52,2.23,8.25,1.25,.68,.04,'33648b');
+        for(let k=0;k<5;k++)box(j*1.52-.1,2.32+k*.1,8.21,.64+.28*S(j+k),.04,.025,k===1?'65ffdf':cream);
       }
-      exhibit(0, 6, 'hall', 'Gallery floor', []);
-    }
-    if (i === 3) {
-      box(3, 0.81, 7.7, 2.74, 0.62, 4, wood);
-      box(3, 1.43, 7.7, 2.68, 0.28, 4, cream);
-      box(3, 1.71, 7.2, 2.69, 0.13, 2.96, blue);
-      box(3, 1.71, 9.2, 2, 0.24, 0.8, cream);
-      stop(3, 7.7, 2.74, 4);
-      desk(-2.5, 7, 3.5);
-      books(-3.95, 1.82, 7, 6);
-      box(-2, 1.84, 7, 0.92, 0.04, 0.68, cream);
-      box(-1.44, 1.83, 7.21, 0.9, 0.69, 0.1, dark);
-      box(-1.44, 1.92, 7.14, 0.78, 0.54, 0.07, blue);
-      for (let j = 0; j < 4; j++) box(-1.73 + j * 0.16, 1.94, 7.09, 0.09, 0.1 + j * 0.088, 0.04, cream);
-      bench(-3, 3.4);
-      box(0, 0.76, 8.75, 1.64, 0.25, 1.08, 'c25648');
-      box(0, 0.94, 8.75, 1.38, 0.14, 0.88, cream);
-      exhibit(0, 8.75, 'dogs', 'Dog bed', []);
-      exhibit(-2.5, 7, 'desk', 'Cay OS', []);
-      exhibit(3, 5.6, 'bed', 'Bedside postcard', [
-        'A postcard from Heredia, Costa Rica. On the back is a sketch of two dogs asleep under a kitchen table.',
-      ]);
-    }
-    if (i == 4) {
-      desk(0, 5.9, 5.5);
-      for (let j = -3; j <= 3; j++) {
-        box(j * 0.69, 1.82, 6, 0.58, 0.08, 0.4, cream);
-        box(j * 0.69 + 0.18, 1.91, 6.12, 0.13, 0.02, 0.1, red);
+      exhibit(0,8.32,'desk','Cay OS');
+    } else if(i===4){
+      desk(0,8.35,4.45);
+      for(let j=-2;j<=2;j++){
+        box(j*.75,1.82,8.35,.59,.24-.05*j,.67,cream);
+        box(j*.75,2.07-.05*j,8.35,.58,.02,.66,j%2?trim:blue);
       }
-      for (let j = -4; j <= 4; j++)
-        for (let k = 0; k < 4; k++) {
-          box(j * 0.88, 1 + k * 0.77, 9.52, 0.82, 0.71, 0.82, wood);
-          box(j * 0.88, 1.19 + k * 0.77, 9.08, 0.52, 0.17, 0.04, cream);
-        }
-      exhibit(0, 5.9, 'post', 'Sorting counter', []);
-    }
-    if (i == 5) {
-      cone(0, 0.81, 6, 1, 0.87, 1.1, dark);
-      stop(0, 6, 2);
-      for (let j = 0; j < 7; j++) cone(0, 1.92 + j * 0.23, 6, 0.99, 0.78, 0.22, 'ffcd53', 12);
-      cone(0, 3.54, 6, 1.25, 0.18, 0.65, red);
-      for (let j = 0; j < 3; j++) {
-        desk(-3 + j * 3, 8.9, 1.65);
-        cone(-3 + j * 3, 1.82, 8.9, 0.34, 0.16, 0.58, blue);
+      for(let j=-4;j<=4;j++)for(let k=0;k<3;k++){
+        box(j*.86,1+k*.77,9.55,.81,.72,.75,'416868');
+        box(j*.86,1.28+k*.77,9.14,.42,.14,.05,cream);
       }
-      exhibit(0, 6, 'lamp', 'Tuning lantern', []);
+    } else {
+      for(const side of [-1,1])for(let k=0;k<9;k++){
+        box(side*2.55,.94+k*.29,8.9,1.42,.265,.82,'203348');
+        for(let q=-2;q<=2;q++)box(side*2.55+q*.2,1.02+k*.29,8.46,.12,.09,.05,q===k%3?red:'7ae7a8',11);
+      }
+      desk(0,8.2,2.6);
+      cone(0,1.82,8.2,.87,.76,.41,'213857');
+      for(let j=0;j<4;j++)cone(0,2.23+j*.21,8.2,.71,.62,.2,'ffcb53',12);
+      cone(0,3.07,8.2,.79,.21,.18,trim);
     }
   });
   rooms.push({ blocks, objects, range });
-  if (i === 2) statues = [0, 1, 2].map((j) => chunk(() => bust((j - 1) * 2, 1.85, 6, j)));
+  if (i === 2) statues = [0, 1, 2].map((j) => chunk(() => bust((j - 1) * 1.65, 1.95, 8.2, j)));
 }
 blocks = outblocks;
 let hidden = false;
@@ -5365,12 +5326,18 @@ function renderWorld() {
       floatCount = 0;
       if ((room === 2 && has('marble') && settling) || (room === 5 && has('light'))) drawCollection();
       const k = keepsakeSpots.findIndex(([r]) => r === room);
+      for(const item of rooms[room].objects){
+        if(item.id!=='work'||has(artifactKey(room,item.lines)))continue;
+        const y=3.58+.08*S(performance.now()*.003+item.X);
+        cone(item.X,y,item.Z,0,.17,.23,'ffb53d',6,11);
+        cone(item.X,y+.23,item.Z,.17,0,.21,'fff396',6,11);
+      }
       if (k >= 0 && !has('find' + k)) {
         const [, X, Z, Y] = keepsakeSpots[k],
           t = performance.now() * 0.003,
           h = Y + 0.62 + 0.067 * S(t);
-        box(X, h, Z, 0.25, 0.072, 0.075, 'ffbf38');
-        box(X, h - 0.09, Z, 0.074, 0.25, 0.071, 'fff69b');
+        box(X, h, Z, 0.25, 0.072, 0.075, '75faff');
+        box(X, h - 0.09, Z, 0.074, 0.25, 0.071, '75faff');
       }
       drawTraveler(performance.now() / 1000);
       drawMovingGeometry();
@@ -5424,7 +5391,7 @@ function homeOptions() {
   }]];
   if (state.mix18) opts.push(['Replay', () => runBroadcast(state.mix18)],
     ['Remix', () => spliceTape(state.mix18.slice(), 5, true)]);
-  showPage('paper10', 'Welcome home', '<section>Fabián is waiting by Café Brisa.</section>', opts);
+  showPage('paper10', 'Welcome home', '<section>Fabián is waiting between McKinsey and the pier.</section>', opts);
 }
 function closePanel(skipEvents = false) {
   stopGame();
@@ -5840,7 +5807,7 @@ function progressLabel(i) {
 const prizes19 = [
   ['COFFEE ON LUZ', 'CAFE TERRACE', 'SUNSET GATHERINGS'],
   ['REPLAY A SINGER', 'STUDIO INSTRUMENTS', 'ISLAND ENSEMBLE'],
-  ['MARBLE ON DISPLAY', 'LYCEUM ARCHIVE', 'WEST GALLERY'],
+  ['MARBLE ON DISPLAY', 'GPG ARCHIVE', 'WEST GALLERY'],
   ['WALK WITH POPEYE', 'WALK WITH OLIVIA', 'WALK BOTH DOGS'],
   ['BIKE LOAN', 'BIKE COLORS', 'ISLAND BICYCLE'],
   ['HARBOR CRUISE', 'HIDDEN BEACH', 'PALM KEY FERRY'],
@@ -5853,11 +5820,11 @@ function arrivalChatter(t) {
   const line = cue === 1 ? 'Luz, wave if you can hear me!' : 'I can hear you all the way down here!';
   const cap = $('#welcome19') || document.createElement('div');
   cap.id = 'welcome19';
-  cap.textContent = (cue === 1 ? 'Melany  ·  Ferry FM' : 'Luz  ·  Café Brisa') + '   “' + line + '”';
+  cap.textContent = (cue === 1 ? 'Melany  ·  Ferry FM' : 'Luz  ·  Baker') + '   “' + line + '”';
   if (!homecoming() && !tapeOrder.some(onTape)) {
     const premise = document.createElement('div');
     premise.style.color = '#9de5d2';
-    premise.textContent = cue === 1 ? 'Six stops through Fabián’s career. One welcome-home show.' : 'First stop · McKinsey at Café Brisa.';
+    premise.textContent = cue === 1 ? 'Six stops through Fabián’s career. One welcome-home show.' : 'First stop · McKinsey with Luz.';
     cap.prepend(premise);
   }
   if (!cap.isConnected) document.body.append(cap);
@@ -5989,6 +5956,35 @@ const guestLinks = [
   'Tony knew Fabián on an AI project. Ask about a deadline he had to rescue.',
   'Yingtao worked with Fabián at Pareto. Ask how she counts boats in this channel.'
 ];
+function drawMark(canvas,id){
+  const {w,h,rows}=officeMarks[id];
+  canvas.width=w;
+  canvas.height=h;
+  const c=canvas.getContext('2d');
+  for(const [x,y,n,color] of rows){
+    c.fillStyle='#'+color;
+    c.fillRect(x,y,n,1);
+  }
+}
+function inspectWork(id,k){
+  const job=workplaces[id], guest=folk[job.guest], part=job.cuts[k];
+  gain(artifactKey(id,k));
+  const choose=()=>{
+    (state.angles??={})[id]=k;
+    save();
+    talk(guest);
+  };
+  const action=has('aired18') ? ['Talk to '+guest.name,()=>talk(guest)] :
+    ['Use in show · Talk to '+guest.name,choose];
+  show(artifactNames[id][k],
+    '<div class="workBrand"><canvas aria-label="'+job.name+'"></canvas></div>'+
+    '<div class="slug">'+job.role+' · '+foundAt(id)+'/2 found</div>'+
+    '<p>'+part[3]+'</p><div class="slug">'+guestLinks[id]+'</div>',
+    [action,['Keep exploring',closePanel]]);
+  panel.className='welcomeShow fieldDesk';
+  drawMark(panel.querySelector('canvas'),id);
+  panel.querySelector('button').focus({preventScroll:true});
+}
 function fieldDesk(id, cutIndex) {
   const job = workplaces[id], guest = folk[job.guest], cut = job.cuts[cutIndex];
   const options = [];
@@ -5997,17 +5993,21 @@ function fieldDesk(id, cutIndex) {
   if (!cut) {
     job.cuts.forEach(([label], k) => options.push([label, () => fieldDesk(id, k)]));
   } else {
-    (state.angles ??= {})[id] = cutIndex;
-    save();
-    options.push(['Talk to ' + guest.name, () => talk(guest)]);
+    options.push(['Talk to ' + guest.name, () => {
+      if(!has('aired18')){
+        (state.angles ??= {})[id] = cutIndex;
+        save();
+      }
+      talk(guest);
+    }]);
     options.push(['Try the other angle', () => fieldDesk(id, 1-cutIndex)]);
   }
   options.push(['Explore the room', closePanel]);
   show(job.office, intro +
     '<div class="firstFriend"><canvas width="64" height="64" aria-hidden="true"></canvas><div><strong>' +
-    (cut ? cut[1] : sites[id][2] + ' · ' + guest.name) + '</strong>' + (cut ? cut[2] : job.question) + '</div></div>' +
+    (cut ? cut[1] : 'Interview · ' + guest.name) + '</strong>' + (cut ? cut[2] : job.question) + '</div></div>' +
     (cut ? '<p><strong>From Fabián’s work</strong><br>' + cut[3] + '</p><div class="slug">' + guestLinks[id] + '</div>' :
-      '<p>Choose the angle for your radio segment.</p>'), options);
+      '<p>Pick an angle, or explore first. Gold diamonds mark objects you can inspect.</p>'), options);
   panel.className = 'welcomeShow fieldDesk';
   paintGuide(panel.querySelector('canvas'), job.guest);
   panel.querySelector('button').focus({preventScroll:true});
@@ -6015,15 +6015,16 @@ function fieldDesk(id, cutIndex) {
 
 function careerBook() {
   showPage('paper10', 'Six stops · One career',
-    '<section>Each stop pairs a fictional island problem with a real part of Fabián’s career. At GPG he worked on both ConvergeOne and PairSoft projects.</section>',
+    '<section>Inspect the two gold diamonds at each office to collect Fabián’s work stories. At GPG he worked on both ConvergeOne and PairSoft projects.</section>',
     careerRoute.map(id => {
       const job = workplaces[id];
-      return [(onTape(job.guest) ? '✓ ' : '') + job.name + ' · ' + sites[id][2], () => {
+      return [(onTape(job.guest) ? '✓ ' : '') + job.name + ' · ' + foundAt(id) + '/2', () => {
         const angle = state.angles?.[id];
         showPage('paper10', job.office,
-          '<section><strong>' + job.role + '</strong> · ' + sites[id][2] + '</section>' +
-          job.cuts.map((cut,k) => '<section><strong>' + (angle === k ? '♪ ' : '') + cut[1] + '</strong><br>' + cut[3] + '</section>').join(''),
-          [['Visit workplace', () => enterWorkplace(id)], ['All workplaces', careerBook], ['Résumé & contact', showDesktop], ['Back to island', closePanel]]);
+          '<div class="workBrand"><canvas aria-label="'+job.name+'"></canvas></div><section><strong>' + job.role + '</strong> · ' + foundAt(id) + '/2 objects found</section>' +
+          job.cuts.map((cut,k) => '<section><strong>' + (has(artifactKey(id,k)) ? '✓ ' : '') + (angle === k ? '♪ ' : '') + artifactNames[id][k] + '</strong><br>' + cut[3] + '</section>').join(''),
+          [['Visit workplace', () => {visitLocation(0,3);travel(id)}], ['All workplaces', careerBook], ['Résumé & contact', showDesktop], ['Back to island', closePanel]]);
+        drawMark(panel.querySelector('canvas'),id);
       }];
     }).concat([['Résumé & contact', showDesktop], ['Journal', () => journal()]]));
 }
@@ -6085,7 +6086,7 @@ function trackMission() {
   bearing.classList.toggle('near', nearby);
   const turn = nearby ? '' : 'rotate(' + angle + 'deg)';
   if (bearing.style.transform !== turn) bearing.style.transform = turn;
-  mission.hidden = false;
+  mission.hidden = nearby && room < 0 && !homecoming();
 }
 
 function lead() {
@@ -6141,7 +6142,7 @@ function fastTravel() {
     'Village stops',
     '<section>Meet by the door.</section>',
     sites
-      .map(([X, Z, name], id) => [workplaces[id].name + ' · ' + name, () => visitLocation(X, Z - 3.85)])
+      .map(([X, Z, name], id) => [name, () => visitLocation(X, Z - 3.85)])
       .concat([
         ['Pier', () => visitLocation(0, 3)],
         ['Back', journal],
@@ -6151,9 +6152,9 @@ function fastTravel() {
 function adventurePage() {
   const n = tapeOrder.filter(onTape).length;
   const status = homecoming()
-    ? 'Fabián is back. Meet him between the café and the pier.'
+    ? 'Fabián is back. Meet him by the pier.'
     : n === 6
-      ? 'Bring your recordings to Radio Marea and go live.'
+      ? 'Bring your recordings to Amazon and go live.'
       : 'Bring Fabián home by broadcasting six recordings or clearing the six building games.';
   show(
     'Adventures',
@@ -6188,7 +6189,7 @@ function outdoorTools() {
         : earned(4)
           ? 'Ride bike'
           : state.returned19
-            ? 'Collect bike at post office'
+            ? 'Collect bike at PairSoft'
             : 'Borrow bike',
       () => {
         if (!earned(4) && state.returned19 && !state.bike) visitLocation(17, 34.15);
@@ -6410,7 +6411,7 @@ function marbleArchive() {
   ).join('');
   showPage(
     'paper10',
-    'Lyceum  ·  Chamber archive',
+    'GPG  ·  Chamber archive',
     '<section>Each room earns H for no hints, P for the push target and ★ for the fewest possible pushes.</section>' +
       pages,
     [
@@ -6427,7 +6428,7 @@ function outtakes19() {
   };
   showPage(
     'paper10',
-    'Radio Marea  ·  Tape library',
+    'Amazon  ·  Tape library',
     '<section id="takes19">Melany kept both versions of the departure bulletin.</section>',
     [
       ['Uncorrected', () => speak('The ferry may leave early.')],
@@ -6714,7 +6715,7 @@ function archive18() {
   showPage(
     'paper10',
     'Keepsakes',
-    '<section>Look for gold tabs in the six buildings. The islanders may remember the things you find.</section>',
+    '<section>Look for blue sparks in the six offices. The islanders may remember the things you find.</section>',
     [...opts, ['The Unfinished Broadcast', () => tapeDesk(archive18)], ['Back', () => journal()]],
   );
 }
@@ -6750,7 +6751,7 @@ function saveRecording(i, topic, back, play = false) {
   const count = tapeOrder.filter(onTape).length;
   const action = lead();
   const id = workplaceOf(i);
-  const hint = count === 6 ? 'Take the show to Amazon · Radio Marea.'
+  const hint = count === 6 ? 'Take the show to the Amazon studio.'
     : 'Next stop · ' + workplaces[workplaceOf(nextVoice())].name;
   showPage('paper10', 'Recording saved · ' + folk[i].name,
     '<canvas class="print18 saved25" id="deck18" width="240" height="69"></canvas>' +
@@ -6929,7 +6930,7 @@ function spliceTape(
   save();
   const tip =
     order.length === 6 && !canAir
-      ? 'Go to Radio Marea to broadcast.'
+      ? 'Go to Amazon to broadcast.'
       : order.length > 1
         ? 'Select a clip to move it or hear the transition.'
         : full
@@ -7453,7 +7454,7 @@ function talk(n, greet = true) {
   if (i === 1) opts.push(['Listening Room', () => listeningRoom(0, 0, back)]);
   if (i === 2)
     opts.push([
-      'The exhibition',
+      'The exhibition · GPG',
       () =>
         say(name, [
           'We’re moving the collection at the Lyceum. Could you help me get the marble back onto its plinths?',
@@ -7462,7 +7463,7 @@ function talk(n, greet = true) {
     ]);
   if (i === 4)
     opts.push([
-      'The beacon',
+      'The beacon · ConvergeOne',
       () =>
         say(name, [
           'The channel through the reef has shifted. Come to the lighthouse and I’ll show you how to bring a boat in.',
@@ -7485,7 +7486,7 @@ function talk(n, greet = true) {
         n.name,
         '<p>' +
           sample[i] +
-          '</p><section>Sing along in Ferry FM at Radio Marea. Luz sings first. Song practice is separate from the broadcast.</section>',
+          '</p><section>Play Ferry FM at the Amazon arcade cabinet. Luz sings first. Song practice is separate from the broadcast.</section>',
         [
           ['Play sample ♪', () => preview(i)],
           ['Back', back],
@@ -7538,13 +7539,6 @@ const instructions = [
   'Steer along the road and throw letters to the correct side when a mailbox turns gold.',
   'Race through the buoy gates. Collect shells for boost and steer clear of the rocks.',
 ];
-function readObject(o) {
-  if (o.id === 'air') return airTitle();
-  if (o.id === 'desk') return showDesktop();
-  if (o.id === 'bed') return say(o.name, o.lines);
-  startArcadeGame(room);
-}
-
 let keyAway = false,
   gallery = false;
 function earned(i) {
@@ -7566,14 +7560,14 @@ function artRoom() {
   gallery = !gallery;
   x = gallery ? 0 : -3;
   z = gallery ? 1.5 : 7.7;
-  $('h1').textContent = gallery ? 'West Gallery' : 'The Lyceum';
+  $('h1').textContent = gallery ? 'West Gallery' : 'GPG';
   note(72);
 }
 function ride() {
   if (diving || keyAway || room >= 0) return;
   if (!earned(4) && !(state.loan19 || cleared(4))) return;
   if (!earned(4) && state.returned19 && !state.bike && Math.hypot(x - 17, z - 34.15) > 4) {
-    message('Borrow the bike outside the post office');
+    message('Borrow the bike outside PairSoft');
     return;
   }
   state.bike = !state.bike;
@@ -7599,18 +7593,18 @@ let placementStart = -Infinity;
 function placeSet(marble) {
   gain(marble ? 'marble' : 'light');
   placementStart = performance.now();
-  message(marble ? 'Exhibition complete · The Lyceum' : 'The shells ring out over the water.');
+  message(marble ? 'Exhibition complete · GPG' : 'The shells ring out over the water.');
 }
 function drawCollection() {
   const t = performance.now() - placementStart < 830 && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     ? 1 : (performance.now() - placementStart) / 1000;
   for (let j = 0; j < 3; j++) {
     const k = smooth((t - j * 0.16) / 0.5);
-    const X = (j - 1) * 2;
-    if (room === 2) bust(X, 1.85 + (1 - k) * 1.04, 6, j);
+    const X = (j - 1) * 1.65;
+    if (room === 2) bust(X, 1.95 + (1 - k) * 1.04, 8.2, j);
     else {
       const a = (j - 1) * 0.82;
-      const X = S(a) * 1.04, Z = 6 - C(a) * 1.04;
+      const X = S(a) * .88, Z = 8.2 - C(a) * .88;
       const Y = 2.48 + (1 - k) * 1.12;
       for (let v = -3; v <= 3; v++)
         box(X + v * 0.068, Y - Math.abs(v) * 0.022, Z, 0.075, 0.37 - Math.abs(v) * 0.044, 0.14,
@@ -7631,7 +7625,7 @@ function fieldGuide() {
           (i === 6 ? 'Book producers and review recordings across seven shifts. Meet the deadline and profit target.' : instructions[i] || 'Switch between Olivia and Popeye to find all 24 gold paws.') +
           '<br>◆ ' +
           [
-            'Seaside café terrace',
+            'McKinsey plaza',
             'Ferry song',
             'West Gallery',
             'Golden collars for all 24 paws',
@@ -7949,7 +7943,7 @@ function travel(i) {
   playerMoving = false;
   keys = {};
   $('#exit').hidden = i < 0;
-  $('#play').textContent = i < 0 ? '' : '▶ ' + titles[i] + ' · G';
+  $('#play').textContent = i < 0 ? '' : 'Arcade · G';
   $('h1').textContent = i < 0 ? 'Sunbell Cay' : workplaces[i].name;
   note(67);
 }
@@ -7965,7 +7959,7 @@ function closest() {
   if (isUnderwater()) return encounter();
   if (room < 0 && !keyAway && Math.hypot(x - coastalIslands[1].x, z - coastalIslands[1].z - 6) < 4.35)
     return { label: 'Dive to Selene', fn: startDive };
-  if (gallery) return { label: 'Return to Lyceum', fn: artRoom };
+  if (gallery) return { label: 'Return to GPG', fn: artRoom };
   if (keyAway === 'shell') {
     const j = Math.round(x + 25.5);
     if (j >= 0 && j < 8 && Math.abs(z - 6) < 1.25)
@@ -7973,14 +7967,14 @@ function closest() {
   }
   if (keyAway) return { label: 'Ferry to Sunbell', fn: visitKey };
   if (room >= 0) {
-    if (performance.now() - placementStart < 1300 && Math.hypot(x, z - 6) < 3.8) return null;
+    if (performance.now() - placementStart < 1300 && Math.hypot(x, z - 8.2) < 2.3) return null;
     const k = keepsakeSpots.findIndex(([r]) => r === room);
     if (k >= 0) {
       const [, X, Z] = keepsakeSpots[k];
       if (Math.hypot(x - X, z - Z) < 1.84) return { label: paperNames[k], fn: () => inspectPaper(k) };
     }
   }
-  if (room === 2 && earned(2) && Math.hypot(x + 3, z - 9) < 2.8)
+  if (room === 2 && earned(2) && Math.hypot(x + 3.5, z - 9) < 1.47)
     return { label: 'Enter West Gallery', fn: artRoom };
   if (room < 0 && earned(5) && z < -0.4) return { label: 'Visit Palm Key', fn: visitKey };
   if (room < 0 && homecoming() && Math.hypot(x + 2, z - 16.8) < 1.85)
@@ -7997,7 +7991,7 @@ function closest() {
       return { label: 'Enter ' + workplaces[i].name, fn: () => travel(i) };
   }
   if (room < 0 && cleared(0) && Math.hypot(x + 8.35, z - 16.65) < 1.7)
-    return { label: 'Coffee on the terrace', fn: () => startActivity('coffee') };
+    return { label: 'Coffee with Luz', fn: () => startActivity('coffee') };
 
   let best = 9,
     hit = null;
@@ -8018,15 +8012,15 @@ function closest() {
           if (i < 3) note([69, 74, 81][i], 0.18, 1.48, 0.13);
           say(['West shell', 'East shell', 'North shell', 'Socrates', 'Sappho', 'Athena'][i], [
             [
-              'A low note. The lighthouse is missing a voice.',
+              'A low note. The beacon at ConvergeOne is missing a voice.',
               'A high, clear whistle. A nearby gull looks impressed.',
               'A warm middle note. Someone has pencilled a little lighthouse inside.',
-              'Socrates. There’s a matching plinth at the Lyceum.',
-              'Sappho. Her plinth is at the Lyceum.',
+              'Socrates. There’s a matching plinth at GPG.',
+              'Sappho. Her plinth is at GPG.',
               'Athena. A little owl is carved into the base.',
             ][i] + (total(i < 3 ? 0 : 3) === 3
-              ? i < 3 ? ' All three! Fit them to the lamp inside the lighthouse.'
-                : ' All three! Place them on the plinths inside the Lyceum.'
+              ? i < 3 ? ' All three! Fit them to the lamp inside ConvergeOne.'
+                : ' All three! Place them on the plinths inside GPG.'
               : ''),
           ]);
         });
@@ -8037,23 +8031,19 @@ function closest() {
     if (room === 1 && tapeOrder.every(onTape))
       add(-.75, 2.18, 1.5, has('aired18') ? 'Your broadcast' : 'Prepare broadcast', () => tapeDesk());
     else add(-.75, 2.18, 1.5, 'Radio desk · ' + folk[guest].name, () => fieldDesk(room));
-    if (room === 2 && total(3) === 3 && !has('marble') && Math.abs(x) < 3.6 && Math.abs(z - 6) < 2.75)
+    if (room === 2 && total(3) === 3 && !has('marble') && Math.abs(x) < 2.23 && Math.abs(z - 8.2) < 2.14)
       return { label: 'Place the busts', fn: () => placeSet(true) };
-    if (room === 5 && total(0) === 3 && !has('light') && Math.hypot(x, z - 6) < 2.85)
+    if (room === 5 && total(0) === 3 && !has('light') && Math.hypot(x, z - 8.2) < 2.14)
       return { label: 'Fit the shells', fn: () => placeSet(false) };
     for (let o of rooms[room].objects) {
-      if (o.id === 'radio' || o.id === 'deck18') {
-        add(o.X, o.Z, 2.85, has('aired18') ? 'Your broadcast' :
-          tapeOrder.every(onTape) ? 'Prepare broadcast' : 'The Unfinished Broadcast', () => tapeDesk());
-        continue;
-      }
-      add(
-        o.X,
-        o.Z,
-        2.85,
-        ['bed', 'air', 'desk'].includes(o.id) ? o.name : 'Play ' + titles[room],
-        () => readObject(o),
-      );
+      if(o.id==='work'){
+        const name=(has(artifactKey(room,o.lines))?'✓ ':'Inspect ')+o.name;
+        add(o.X,o.Z,2.26,name,()=>inspectWork(room,o.lines));
+      } else if(o.id==='cabinet'){
+        add(o.X,o.Z,1.75,'Play '+titles[room],()=>startArcadeGame(room));
+      } else if(o.id==='radio'){
+        add(o.X,o.Z,2,has('aired18')?'Your broadcast':tapeOrder.every(onTape)?'Prepare broadcast':'The Unfinished Broadcast',()=>tapeDesk());
+      } else add(o.X,o.Z,1.7,o.name,o.id==='air'?airTitle:showDesktop);
     }
   }
   return hit;
@@ -8110,7 +8100,7 @@ function journal(tab = 0) {
   show(
     'Sunbell Cay',
     '<section class="lead25"><strong>' + headline + '</strong>Recordings ' + count +
-      '/6' + (count < 6 && !homecoming() ? '<div class="radioGuide">Enter a workplace. Use the radio desk by the door to pick an angle, interview a guest and record a story.</div>' : '') +
+      '/6' + (count < 6 && !homecoming() ? '<div class="radioGuide">Gold diamonds mark work stories. Interview a guest at each office and take all six recordings to Amazon.</div>' : '') +
       '</section><canvas width="620" height="490" id="map"></canvas><section>Stories ' +
       stories +
       '/' +
@@ -8214,8 +8204,8 @@ function notes() {
     'Help · Controls',
     '<section><strong>Explore</strong><br>WASD to walk · Shift to run · Arrow keys to look. Follow the gold arrow to your next story, or select the mission to open the journal. On touchscreens use the movement pad and camera arrows.</section>' +
     '<section><strong>Interact</strong><br>Approach someone or an object, then press E or tap the prompt. Doors face the pier. Q leaves a building. R returns to the pier.</section>' +
-    '<section><strong>Homecoming</strong><br>Use each workplace’s radio desk by the entrance. Pick an angle, ask a question and record a story. Take all six to Amazon at Radio Marea. Blue dots mark islanders, gold diamonds mark busts.</section>' +
-    '<section><strong>Arcade</strong><br>G starts the building game. V opens all games. Arrows select, E or Space confirms, Esc pauses. T opens Tide Tails.</section>' +
+    '<section><strong>Homecoming</strong><br>Use each workplace’s radio desk by the entrance. Pick an angle, ask a question and record a story. Take all six to Amazon. Gold diamonds mark workplace objects. Blue sparks mark keepsakes. Blue dots mark islanders, gold diamonds mark busts.</section>' +
+    '<section><strong>Arcade</strong><br>Use E at the cabinet by the door or G to play. V opens all games. Arrows select, E or Space confirms, Esc pauses. T opens Tide Tails.</section>' +
     '<section><strong>Tools</strong><br>J Journal · I Pocket · P Photo · K Camcorder · L CD player · M Sound · H Hide interface. Progress saves in this browser when storage is available.</section>',
     [
       ['Map', journal],
@@ -9909,9 +9899,9 @@ const tide = (() => {
       'Steer with arrows. Hold X to brake or Space to boost.',
     ];
     const prizes = [
-      'Everyone meets at Café Brisa around sunset now. Luz saved you a seat.',
+      'Everyone meets at the coffee cart around sunset now. Luz saved you a seat.',
       'The ferry song is on the air. Use the journal to switch island music.',
-      'The Lyceum has opened its west gallery. Look by the Greek shelf.',
+      'The west gallery at GPG is open. Look in the back left corner.',
       '',
       'Tony left you a bicycle. Toggle it in the journal or press B.',
       'A boat to Palm Key waits at the end of the pier.',
@@ -11805,9 +11795,9 @@ function welcomeShow() {
   show('A surprise for Fabián',
     '<p>Fabián’s coming home! Make a radio show for his ferry ride. Each building brings one chapter of his working life to the island.</p>' +
     '<div class="firstFriend"><canvas width="64" height="64" aria-hidden="true"></canvas>' +
-    '<div><strong>McKinsey · Café Brisa</strong>Follow the arrow to the striped café. ' +
+    '<div><strong>McKinsey & Company</strong>Follow the arrow to the blue office. ' +
     (touch ? 'Tap Enter, then Radio desk' : 'Press E to enter, then E at the radio desk') + ' to start with Luz, the baker.</div></div>' +
-    '<p>Pick an angle, ask Luz a question and choose <strong>Record this for the broadcast</strong>. Bring all six voices to Radio Marea.</p>',
+    '<p>Inspect gold diamonds to discover Fabián’s work. Ask Luz a question and choose <strong>Record this for the broadcast</strong>. Bring all six voices to Amazon.</p>',
     [[touch ? 'Let’s go' : 'Let’s go  ·  E', () => closePanel(true)]]);
   panel.className = 'welcomeShow';
   paintGuide(panel.querySelector('canvas'), 0);
@@ -13155,51 +13145,7 @@ function climate(ms) {
   if (typeof surfGain !== 'undefined' && surfGain && audio && !muted && !game && rain > 0.1)
     surfGain.gain.setTargetAtTime(rain * (outside ? 0.9 : 0.46), audio.currentTime, 0.25);
 }
-function decor(i) {
-  for (let j = 0; j < 5; j++) {
-    box(-3 + j * 1.5, 1.61, 9.82, 1.32, 0.065, 0.26, wood);
-    if (i === 0)
-      for (let k = 0; k < 4; k++) {
-        cone(-3.41 + j * 1.5 + 0.27 * k, 1.69, 9.67, 0.11, 0.097, 0.37, k % 2 ? red : blue);
-        cone(-3.41 + j * 1.5 + 0.27 * k, 2.06, 9.67, 0.107, 0.12, 0.05, cream);
-      }
-    if (i === 1) {
-      for (let k = 0; k < 9; k++)
-        box(
-          -3.4 + j * 1.5 + k * 0.12,
-          3.32,
-          9.74,
-          0.061,
-          0.09 + 0.68 * Math.abs(S(j + k * 12.22)),
-          0.04,
-          j % 2 ? '50eccb' : 'f76572',
-          11,
-        );
-    }
-    if (i === 2)
-      for (let k = 0; k < 3; k++)
-        box(-3.6 + 1.5 * j + k * 0.4, 4.28, 9.8, 0.34, 0.21, 0.1, k % 2 ? 'bf9052' : '396878');
-    if (i === 3) {
-      box(-3 + 1.5 * j, 3.21, 9.76, 1.26, 0.96, 0.09, wood);
-      box(-3 + 1.5 * j, 3.3, 9.69, 1.09, 0.78, 0.05, ['519899', 'fdc872', 'e98c69', '87b99c', '7197bc'][j]);
-      box(-3.23 + 1.5 * j, 3.44, 9.64, 0.45, 0.41, 0.04, cream);
-    }
-    if (i === 4)
-      for (let k = 0; k < 4; k++)
-        box(
-          -3.42 + 1.5 * j + k * 0.26,
-          1.68,
-          9.68,
-          0.22,
-          0.31 + 0.28 * (k % 2),
-          0.31,
-          k % 2 ? 'c97644' : 'ffd28e',
-          7,
-        );
-    if (i === 5)
-      for (let k = 0; k < 6; k++)
-        box(-3.4 + 1.5 * j + k * 0.18, 4.31, 9.72, 0.17, 0.22, 0.12, k % 2 ? cream : blue);
-  }
+function decor() {
   for (let j = 0; j < 12; j++)
     for (let x of [-1, 1]) {
       let X = 1.87 * x,
@@ -14178,11 +14124,11 @@ function postcardAlbum() {
             : '<section>◇ ' +
               [
                 'Middle of the pier',
-                'Café path',
+                'McKinsey path',
                 'Pier tip',
-                'Beach west of the café',
+                'Beach west of McKinsey',
                 'Outside the station',
-                'South of the lighthouse',
+                'South of ConvergeOne',
                 'Arrive at Sunbell Cay',
               ][i] +
               '</section>',
@@ -14494,7 +14440,7 @@ function activities() {
   showPage(
     'paper10',
     'Island life',
-    '<section>Press F or tap the local prompt. Sit at the pier or a bench, have coffee outside Café Brisa, visit the dogs by the house, or play the studio keys.</section><section><strong>Fishing · ' +
+    '<section>Press F or tap the local prompt. Sit at the pier or a bench, get coffee by the pier, visit the dogs outside Pareto AI, or play the studio keys.</section><section><strong>Fishing · ' +
       (state.fishCount || 0) +
       ' released</strong><br>Stand by the water and press Space or tap the fish. When the float dips, press again to reel in. Walk away to pack up.</section><section>Press H to hide the interface. Wave with Y near a neighbor.</section><section><strong>Lantern Night · Optional finale</strong><br>Hear all 21 stories, clear the six building games and finish seven Dead Air shifts.<br>' +
       (remaining.length
@@ -14509,7 +14455,7 @@ function activities() {
         : []),
 
       ['Pier', () => visitLocation(0, 0.55)],
-      ['Café', () => visitLocation(-6.6, 16.8)],
+      ['Coffee cart', () => visitLocation(-8.1, 16.6)],
       ['Dogs', () => visitLocation(9, 45)],
       [
         'Studio',
@@ -14546,7 +14492,7 @@ function nearbyActivity() {
     return [
       'Studio desk',
       () =>
-        showPage('pc9', 'Radio Marea', '<section>Studio activities</section>', [
+        showPage('pc9', 'Amazon studio', '<section>Studio activities</section>', [
           [has('aired18') ? 'Your broadcast' : 'The Unfinished Broadcast', () => tapeDesk()],
           ['Listening Room', () => listeningRoom(0, 0, closePanel)],
           ['The Evening Shift', eveningShift],
@@ -14616,7 +14562,7 @@ function startActivity(kind, seat) {
     ];
   }
   if (kind === 'coffee') {
-    title = 'Café Brisa';
+    title = 'Luz’s coffee cart';
     line = state.cup13 ? 'Luz  ·  ' + state.cup13 + ' again?' : 'Luz  ·  What can I get you?';
     opts = [
       ['Café negro', () => orderDrink('Black coffee')],
