@@ -3841,7 +3841,20 @@ function officeFacade(x,z,i){
   landmark(x,z,i);
   workplaceSign(i,x,3.81,f-(i===3?1.03:.67),3.76);
 }
-const sites = [[-7,23],[12,28],[-16,47],[10,62]]
+const coastalIslands = [
+  'The Old Aqueduct',
+  'Glasswater Bay',
+  'Hibiscus Hill',
+  'Mango Grove',
+  'Cape Lucero',
+].map((name, i) => {
+  let a = ((i - 2) * pi) / 4;
+  return { i, name, office: i===1 ? 2 : i===3 ? 3 : null, u: S(a), v: C(a), x: 49 * S(a), z: 46 + 49 * C(a), high: [2, 0.38, 5, 1.45, 4][i] };
+});
+const sites = [[-7,23],[12,28],...[2,3].map(id=>{
+  const h=coastalIslands.find(h=>h.office===id);
+  return [h.x,h.z];
+})]
   .map(([x,z],id)=>[x,z,id===2?'GPG':workplaces[id].name,officeTrim[id]]);
 sites.forEach(([x,z],i)=>officeFacade(x,z,i));
 // Luz still serves coffee on the walk up from the pier.
@@ -4026,6 +4039,12 @@ const paths=[
   [0,46,-16,43],[0,46,16,47],[0,58,0,76],[-16,43,-30,46],[16,47,30,46]
 ];
 for(const p of paths)lane(...p);
+const promenadeSeed=seed;
+for(const side of [-1,1]){
+  const spur=[side*10,58,side*22,68];
+  paths.push(spur);lane(...spur);
+}
+seed=promenadeSeed;
 for(const [X,Z] of [[-12,41],[14,23],[6,57],[-10,20],[-4,51],[13,52],[19,40]]){
   for(let j=0;j<9;j++){
     const a=X+.41*(j-4),b=Z+.3*C(j),h=.28+.26*Math.abs(S(2*j));
@@ -4289,16 +4308,6 @@ function village() {
 village();
 
 // ── Coastal islands, underwater ruins and marine life ──
-const coastalIslands = [
-  'The Old Aqueduct',
-  'Glasswater Bay',
-  'Hibiscus Hill',
-  'Mango Grove',
-  'Cape Lucero',
-].map((name, i) => {
-  let a = ((i - 2) * pi) / 4;
-  return { i, name, u: S(a), v: C(a), x: 49 * S(a), z: 46 + 49 * C(a), high: [2, 0.38, 5, 1.45, 4][i] };
-});
 const islandObstacles = [];
 function coastalApproach(X,Z){
   if(Z<43)return false;
@@ -4317,6 +4326,8 @@ function coastalTerrain(X, Z) {
   }
 }
 function islandElevation(h, r) {
+  // Level courts at the bridge landings, with a gentle rise to the waterline.
+  if(h.office!==null)return .81+.07*Math.min(1,Math.max(0,(r-7)/2));
   return 0.88 + h.high * (0.5 + 0.5 * C(pi * Math.min(1, r / 10)));
 }
 function arch(X, Y, Z, w, h, d, col) {
@@ -4392,12 +4403,26 @@ function buildIsland(h) {
       }
   }
   let ground = (a, b) => islandElevation(h, Math.hypot(a, b));
+  if(h.office!==null){
+    // Curve the approach south of the facade, leaving the bay gate accessible.
+    const side=Math.sign(u);
+    for(let j=0;j<=26;j++){
+      const t=Math.min(1,j/22), a=side*6.55*(j/22-1), b=-6.55+2.65*t*(2-t);
+      box(X+a,ground(a,b)-.075,Z+b,.34,.106,1.86,j%3?'dfaa71':'f5cf90',1);
+      if(j===4||j===16)for(const edge of [-1,1]){
+        const y=ground(a,b+edge);
+        cone(X+a,y-.08,Z+b+edge,.087,.073,.64,wood,7);
+        cone(X+a,y+.56,Z+b+edge,.13,.08,.18,'ffd478',7,9);
+      }
+    }
+  }
   for (let j = 0; j < 28; j++) {
     let a = j * 2.4,
       r = 5 + R() * 5,
       b = r * C(a),
       d = r * S(a),
       Y = ground(b, d);
+    if (h.office!==null && (r<6.6 || (d<0 && Math.abs(b)<4.5))) continue;
     if (Math.abs(b * v - d * u) < 2 || (i === 1 && d > 0)) continue;
     if (i === 3 || (i === 2 && j % 4 === 0)) {
       let H = 1.9 + R() * 1.7;
@@ -6489,6 +6514,22 @@ const objective = $('#objective');
 const chapter = $('#chapter');
 mission.onclick = () => journal();
 
+// Guide across the bridge centerline, including the trip back to Sunbell.
+function bridgeTarget(X,Z){
+  const here=coastalTerrain(x,z)?.h, goal=coastalTerrain(X,Z)?.h;
+  const h=here||goal;
+  if(!h)return [X,Z];
+  const along=x*h.u+(z-46)*h.v, across=x*h.v-(z-46)*h.u;
+  let distance;
+  if(here && here!==goal) {
+    if(along<32 && Math.abs(across)<1.36)return [X,Z];
+    distance=along>41.5?40:29;
+  }else{
+    if(along>=40.5)return [X,Z];
+    distance=along<30 || Math.abs(across)>1.12 ? 31 : 42;
+  }
+  return [distance*h.u,46+distance*h.v];
+}
 function trackMission() {
   const unavailable = !entered || arrival || busy() || hidden || game || activity || airing ||
     camcorder || fishing || scenicView || gallery || keyAway || diving || !tray20.hidden;
@@ -6539,7 +6580,8 @@ function trackMission() {
   updateLabel(chapter, title);
   updateLabel(objective, task);
   const nearby = atDesk || Math.hypot(X - x, Z - z) <= radius;
-  const angle = Math.round((Math.atan2(X - x, Z - z) - yaw) * 180 / pi);
+  const [guideX,guideZ]=bridgeTarget(X,Z);
+  const angle = Math.round((Math.atan2(guideX - x, guideZ - z) - yaw) * 180 / pi);
   bearing.classList.toggle('near', nearby);
   const turn = nearby ? '' : 'rotate(' + angle + 'deg)';
   if (bearing.style.transform !== turn) bearing.style.transform = turn;
@@ -8623,23 +8665,27 @@ function journal(tab = 0) {
     r(560 - j * 0.4, 50 + j, j * 0.4 + 1, 1, ink);
     r(561, 50 + j, j * 0.4 + 1, 1, patina);
   }
-  m.translate(310, 240);
-  m.fillStyle = '#edce92';
-  m.beginPath();
-  m.arc(0, 0, 213, 0, T);
-  m.fill();
-  m.fillStyle = '#a4c984';
-  m.beginPath();
-  m.arc(0, 0, 184, 0, T);
-  m.fill();
+  const scale=4.25;
+  m.translate(310,276);
+  function drawLand(X,Z,r){
+    for(const [radius,ink] of [[r,'#edce92'],[r-2.2,'#a4c984']]){
+      m.fillStyle=ink;m.beginPath();m.arc(X*scale,(46-Z)*scale,radius*scale,0,T);m.fill();
+    }
+  }
+  for(const h of coastalIslands){
+    m.strokeStyle='#be8150';m.lineWidth=9;m.beginPath();m.moveTo(0,0);
+    m.lineTo(h.x*scale,(46-h.z)*scale);m.stroke();
+    drawLand(h.x,h.z,11);
+  }
+  drawLand(0,46,34);
   m.strokeStyle='#f9dead';
   m.lineWidth=5;
   for(const [a,b,c,d] of paths){
-    m.beginPath();m.moveTo(a*6.17,(46-b)*6.17);m.lineTo(c*6.17,(46-d)*6.17);m.stroke();
+    m.beginPath();m.moveTo(a*scale,(46-b)*scale);m.lineTo(c*scale,(46-d)*scale);m.stroke();
   }
   function dot(X, Z, h, r, l) {
-    let a = X * 6.17,
-      b = (46 - Z) * 6.17;
+    let a = X * scale,
+      b = (46 - Z) * scale;
     m.fillStyle = h;
     m.strokeStyle = '#19384e';
     m.lineWidth = 3;
@@ -8648,7 +8694,7 @@ function journal(tab = 0) {
     m.fill();
     m.stroke();
     if (l) {
-      cayPixels(m, l, a + (l === workplaces[0].name ? -41 : l === workplaces[1].name ? 43 : 0), b - 14);
+      cayPixels(m, l, a + (l === workplaces[0].name ? -41 : l === workplaces[1].name ? 43 : 0), b + (l==="You"?19:-15));
     }
   }
   sites.forEach(([a,b,name,h])=>dot(a,b,'#'+h,9,name));
@@ -13509,9 +13555,9 @@ function updateAmbience(ms) {
     source(-8, 17, 1590, 2380, 0.21, 0.068);
     source(-8, 17, 2000, 1640, 0.17, 0.05, 'sine', 0.22);
   }
-  if (i % 12 === 3) for (let a of [0, 0.25]) source(10, 62, 265, 112, 0.24, 0.1, 'triangle', a, 3);
+  if (i % 12 === 3) for (let a of [0, 0.25]) source(sites[3][0], sites[3][1], 265, 112, 0.24, 0.1, 'triangle', a, 3);
   if (i % 9 === 1) source(0, 33, 660, 659, 2.2, 0.08, 'sine', 0, 5);
-  if (i % 5 === 2) source(-16, 47, 620, 150, 0.086, 0.042, 'triangle', 0, 4);
+  if (i % 5 === 2) source(sites[2][0], sites[2][1], 620, 150, 0.086, 0.042, 'triangle', 0, 4);
   if (i % 8 === 5) source(0, 4, 147, 146, 2.4, 0.061, 'triangle');
 }
 
@@ -15463,7 +15509,7 @@ function showCoastalMap() {
     '<canvas id="map13" width="564" height="316" style="position:static;display:block;margin:auto;width:100%;height:auto;max-height:29vh;object-fit:contain"></canvas><section>Five wooden bridges lead out of Sunbell. Follow the shore or jump to a destination. Find the marble gate at Glasswater Bay to dive.</section>',
     [
       ...coastalIslands.map((h) => [
-        h.i + 1 + '. ' + h.name,
+        h.i + 1 + '. ' + h.name + (h.office===null?'':' · '+sites[h.office][2]),
         () => {
           visitLocation(h.x - h.u * 8, h.z - h.v * 8);
           playerHeading = pi - Math.atan2(h.u, h.v);
@@ -16744,7 +16790,7 @@ function frame(ms) {
               ? 8
               : K('ShiftLeft') || K('ShiftRight')
                 ? 5.7
-                : 3.15)) /
+                : 3.85)) /
         Math.max(1, Math.hypot(u, v)),
       s = S(yaw),
       c = C(yaw),
@@ -16771,7 +16817,7 @@ function frame(ms) {
     playerRunning = !!(K('ShiftLeft') || K('ShiftRight'));
     if (playerMoving) {
       playerHeading = pi - yaw - Math.atan2(u, v);
-      stridePhase += dt * (playerRunning ? 14 : 8.8);
+      stridePhase += dt * (playerRunning ? 14 : 10.6);
       waveUntil = 0;
     }
   }
