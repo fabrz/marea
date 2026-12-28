@@ -2806,6 +2806,17 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
   #lookPad button:first-child {grid-column:2}
   #lookPad button:nth-child(2) {grid-column:1}
 }
+@media(max-width:530px){#exit{max-width:43vw;font-size:14px}}
+#panel.fieldDesk{width:min(625px,93vw);bottom:5%;font-size:19px}
+#panel.fieldDesk .slug{font-size:16px;color:var(--gold);margin:10px 0}
+#panel.fieldDesk button{font-size:17px;margin:6px 8px 4px 0}
+#panel.fieldDesk .firstFriend{margin-bottom:10px}
+#panel.fieldDesk button:last-child{font-size:16px}
+@media(max-width:650px),(max-height:530px){
+ #panel.fieldDesk{font-size:16px}
+ #panel.fieldDesk button{font-size:16px}
+ #panel.fieldDesk .slug{font-size:14px}
+}
 #missionFace,.firstFriend canvas{image-rendering:pixelated;border:2px solid var(--gold);border-radius:4px;flex:none}
 #missionFace{width:46px;height:46px;order:1}
 #panel.welcomeShow{width:min(554px,92vw);font-size:20px;line-height:1.4;bottom:8%;padding:18px 22px}
@@ -2872,8 +2883,7 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
 <button hidden id="extra"></button><button hidden id="play"></button><button hidden id="exit">Leave · Q</button><button hidden id="action"></button><article hidden id="panel"></article>
 <script>
 // Handheld lettering. Keep the accessible text in the DOM and draw the visible ink on a pixel grid.
-const cayPixels = (() => {
-  const alphabet = {
+const gameLetters = {
     '¿': [4, 0, 4, 8, 16, 17, 14],
     '×': [0, 17, 10, 4, 10, 17],
     '@': [14, 17, 23, 21, 23, 16, 14],
@@ -2995,6 +3005,8 @@ const cayPixels = (() => {
     ñ: [10, 20, 30, 17, 17, 17, 17],
     ó: [2, 4, 14, 17, 17, 17, 14],
   };
+const cayPixels = (() => {
+  const alphabet = gameLetters;
   const cache = new Map();
   function ink(word) {
     if (cache.has(word)) return cache.get(word);
@@ -3633,6 +3645,98 @@ function tower(x, z) {
   box(x, 0.84, z - 1.6, 1.16, 2.4, 0.16, blue);
   for (let i of [4, 7.7]) box(x, i, z - 1.41, 0.45, 0.73, 0.32, '29455d');
 }
+// Each radio stop pairs an island location with a chapter of Fabián’s career.
+// Guests tell their own stories. The producer supplies the career context.
+const workplaces = [
+  {
+    name: 'McKinsey', office: 'McKinsey & Company', role: 'Data analysis', guest: 0,
+    question: 'Luz sells twice as many breakfasts as the café by the ferry. She wants to put “twice as fast” on her sign. What would you check?',
+    cuts: [
+      ['Count kitchen hours', 'The breakfast rush', 'Luz has two cooks. The other café has one. Count meals per hour of kitchen work and the two cafés could be tied.',
+       'At McKinsey, Fabián built comparisons for large companies. He used market share and customer behavior to help consultants explain why one business was growing faster than another.'],
+      ['Follow the delivery boat', 'The cost of a crossing', 'The other café waits for the first ferry to bring its bread. Luz bakes hers before sunrise. Opening time tells a different story.',
+       'Fabián compared supply costs and distribution across markets at McKinsey. He turned the results into charts executives could use when deciding where to expand.']
+    ]
+  },
+  {
+    name: 'Amazon', office: 'Amazon · Alexa & Audible', role: 'Language production', guest: 1,
+    question: 'The studio has one hour left. An Alexa line sounds odd in Mexico and the next narrator has no microphone. Where do you start?',
+    cuts: [
+      ['Bring in a local listener', 'How would you say it?', 'The listener understands every word. She still asks to do a second take, the way she’d say it at home.',
+       'At Amazon, Fabián found local teams to adapt and review speech. His own group grew from four linguists to twelve. He helped train new hires to hear how context changes meaning.'],
+      ['Check the recording kit', 'Before the red light', 'The microphone is on the other side of the bay. A sound check before the ferry leaves saves a wasted session.',
+       'Fabián coordinated devices and recording hardware for Alexa and Audible sessions. Across nine countries, the wider operation grew from 30 people to 100 on ten teams.']
+    ]
+  },
+  {
+    name: 'GPG', office: 'GPG · Central America', role: 'Technical staffing', guest: 2,
+    question: 'The Lyceum needs a technician before its exhibition opens. One candidate can arrive tomorrow. Another has installed this exact system. What do you ask first?',
+    cuts: [
+      ['Who can cover the opening?', 'Seven countries on call', 'The local crew can set up the room today. A specialist can check the equipment before the doors open.',
+       'Through local partners, Fabián sourced over 50 engineers and technicians across all seven Central American countries for GPG. Roles typically took about two weeks to fill.'],
+      ['What does the job involve?', 'A very particular request', 'Iria has a working projector. What she needs is someone who can connect the catalogue to the public terminal.',
+       'At GPG, Fabián worked with clients and engineers to define the job before recruiting for it. He negotiated rates with suppliers and matched specialists to the work.']
+    ]
+  },
+  {
+    name: 'Pareto AI', office: 'Pareto AI · Research operations', role: 'AI data delivery', guest: 5,
+    question: 'A research team needs expert judgments by Friday. The inbox is full of applications, but very few answers have passed review. Where do you look?',
+    cuts: [
+      ['Call past contributors', 'A familiar voice', 'An expert who did well last month is free tonight. She can skip the general test and go straight to training for this task.',
+       'At Pareto AI, Fabián used past reviews and skills to match returning experts to new projects. Time to a first approved, paid task fell from about a month to three days.'],
+      ['Count accepted answers', 'What passed review?', 'Two teams sent the same number of answers. One needed twice as many corrections. Each extra review takes time and costs money.',
+       'Fabián tracked the cost of each accepted answer, including review and rework. On one project he reduced the contributor group by about 30%. Output held steady and a larger share passed review.']
+    ]
+  },
+  {
+    name: 'PairSoft', office: 'GPG · PairSoft', role: 'Software delivery', guest: 3,
+    question: 'A duplicate invoice turns up at the post office. The new software goes live on Monday. What should the team do this afternoon?',
+    cuts: [
+      ['Trace the invoice', 'Paid twice?', 'One copy came by post. A clerk had already typed in the emailed copy. Both records point to the same purchase order.',
+       'On PairSoft projects, Fabián sat down with clients and engineers to follow invoices from intake to approval. They worked out which details could flow directly into the client’s accounting system.'],
+      ['Rehearse the launch', 'Two clocks running', 'While the engineer checks the import, the clerks practice approvals with sample invoices. Both groups are ready for a joint test tomorrow.',
+       'Fabián managed more than 40 software implementations at once. Letting independent phases run together brought delivery times down from six or seven months to three or four.']
+    ]
+  },
+  {
+    name: 'ConvergeOne', office: 'GPG · ConvergeOne', role: 'Telecom deployments', guest: 4,
+    question: 'The lighthouse crew has one quiet hour to replace a radio. A box arrived on the morning ferry. What do you check before taking the old set offline?',
+    cuts: [
+      ['Open the shipment', 'The missing cable', 'The new radio is here. Its cable is still on the mainland. The old set stays on until the next boat.',
+       'On ConvergeOne projects, Fabián coordinated hardware shipments with installation crews across the US. He had to line up equipment, people and site access for each deployment.'],
+      ['Call the night watch', 'Keeping the line open', 'A fishing boat is still using the channel. The crew arranges a backup frequency before switching over.',
+       'Fabián coordinated telecom installations across multiple sites. Working with vendors and local technicians meant scheduling each visit around when the customer could safely switch systems.']
+    ]
+  }
+];
+const careerRoute = [0, 1, 2, 5, 4, 3];
+const workplaceOf = guest => workplaces.findIndex(job => job.guest === guest);
+const onAirNotes = [
+  ['McKinsey · Comparing performance across markets', 'McKinsey · Tracking distribution costs'],
+  ['Amazon · Growing a team of four linguists to twelve', 'Amazon · Recording across nine countries'],
+  ['GPG · Finding 50+ specialists across Central America', 'GPG · Matching engineers to client needs'],
+  ['Pareto AI · From a month to three days for a first approved task', 'Pareto AI · A smaller team with higher acceptance'],
+  ['PairSoft · Connecting invoices to accounting systems', 'PairSoft · Running 40+ implementations at once'],
+  ['ConvergeOne · Getting hardware to US job sites', 'ConvergeOne · Scheduling telecom installations']
+];
+const chosenCut = id => workplaces[id].cuts[state.angles?.[id] ?? 0];
+function workplaceSign(i, x, y, z, maxWidth) {
+  const letters = workplaces[i].name.toUpperCase();
+  const unit = Math.min(.065, maxWidth / (letters.length * 6 + 3));
+  const w = (letters.length * 6 + 3) * unit;
+  box(x, y, z, w + .1, unit * 10 + .1, .1, 'ffc777');
+  box(x, y + .04, z - .055, w, unit * 10, .035, '133450');
+  [...letters].forEach((ch,k) => {
+    gameLetters[ch]?.forEach((bits,row) => {
+      for (let col = 0; col < 5; col++) {
+        if (!(bits & (16 >> col))) continue;
+        const u = x - w/2 + (2 + k*6 + col)*unit, v = y + .04 + (8.5-row)*unit;
+        quad([u,v,z-.08],[u+unit,v,z-.08],[u+unit,v-unit,z-.08],[u,v-unit,z-.08],'fff3b9',11);
+      }
+    });
+  });
+}
+
 const sites = [
   [-5.7, 21, 'Café Brisa', red],
   [6.1, 22, 'Radio Marea', '2496ae'],
@@ -3655,6 +3759,7 @@ function shopSign20(x, z, i) {
   const X = x + (i === 5 ? 0 : 1.85),
     Z = z - (i === 5 ? 1.86 : [3.65, 2.54, 3.34, 2.54, 3.65][i]),
     Y = i === 5 ? 3.44 : 2.32;
+  workplaceSign(i, x, i === 5 ? 2.88 : i === 1 ? 4.03 : 3.03, Z - .08, i === 5 ? 3.1 : 3.55);
   const paint = ['b95131', '662b76', 'ac583a', '286f64', 'ca493b', '1b5570'][i];
   box(X, Y + 0.83, Z + 0.37, 0.98, 0.08, 0.94, wood);
   for (let s of [-1, 1]) box(X + s * 0.28, Y + 0.68, Z, 0.042, 0.18, 0.045, dark);
@@ -4531,6 +4636,79 @@ function drawMarineLife(t) {
     }
   }
 }
+// Objects sit on existing furniture, keeping the walkable paths unchanged.
+function workplaceProps(id) {
+  const mint = '65e5c6', amber = 'ffbe55', ink = '18334b';
+  // A portable field recorder by the entrance of every workplace.
+  const x = -1.22, z = 2.72;
+  desk(x,z,1.18);
+  box(x,1.82,z,.98,.53,.52,ink);
+  box(x,1.88,z-.28,.87,.4,.04,'267477');
+  for (const side of [-1,1]) {
+    box(x+side*.19,1.96,z-.31,.24,.24,.03,cream);
+    box(x+side*.19,2.03,z-.34,.1,.1,.03,ink);
+  }
+  box(x+.37,2.36,z,.13,.055,.14,red,11);
+  cone(x-.4,2.35,z,.018,.018,.58,cream);
+  cone(x-.4,2.91,z,.085,.085,.19,ink);
+
+  function monitor(x, z, tint) {
+    box(x, 1.82, z, .31, .33, .21, dark);
+    box(x, 2.04, z, 1.24, .86, .23, ink);
+    box(x, 2.12, z-.125, 1.09, .69, .025, '285271');
+    for (let k=0;k<4;k++) {
+      box(x-.39, 2.2+k*.15,z-.15,.09,.08,.015,k===1 ? amber : tint,11);
+      box(x-.2+k*.042,2.22+k*.15,z-.15,.25+k*.084,.045,.015,cream,11);
+    }
+    box(x,1.83,z-.3,.85,.05,.27,'d6decd');
+  }
+  if (id === 0) {
+    // Two series of chalk bars on Luz’s breakfast board.
+    for (let j=0;j<4;j++) {
+      box(.77+j*.29,2.46,9.64,.11,.38+j*.17,.03,mint);
+      box(.89+j*.29,2.46,9.64,.09,.71-j*.1,.03,amber);
+    }
+  } else if (id === 1) {
+    // A pair of listening headsets, ready for the next session.
+    for (const x of [-1.05,1.05]) {
+      for(let s of [-1,1]){
+        box(x+s*.22,2.04,6.2,.13,.26,.21,ink);
+        box(x+s*.22,2.3,6.2,.05,.2,.09,amber);
+      }
+      box(x,2.49,6.2,.48,.06,.09,amber);
+    }
+  } else if (id === 2) {
+    box(0,1.95,9.76,2.35,1.65,.09,wood);
+    box(0,2.04,9.7,2.2,1.46,.05,ink);
+    for(let j=0;j<7;j++){
+      const x = -.87 + j*.29, y = 3.16 - j*.16;
+      box(x,y,9.61,.36,.27,.05,'48877e');
+      box(x,y+.07,9.56,.11,.12,.06,amber,11);
+    }
+  } else if (id === 3) {
+    monitor(-2.6,7.25,mint);
+    box(-2.4,2.26,9.75,3.3,1.32,.09,'a4613d');
+    for(let j=0;j<12;j++){
+      const x=-3.65+j%6*.5, y=2.4+Math.floor(j/6)*.54;
+      box(x,y,9.68,.4,.45,.06,cream);
+      box(x,y+.35,9.62,.35,.06,.05,j%3 ? mint : amber);
+      for(let k=0;k<2;k++)box(x,y+.12+.1*k,9.62,.26,.03,.04,ink);
+    }
+  } else if (id === 4) {
+    monitor(-1.94,6.31,amber);
+    box(1.65,1.82,6.08,1.12,.51,.65,ink);
+    box(1.65,2.33,6.08,1.08,.12,.65,cream);
+    box(1.65,2,5.63,.8,.04,.44,'ffffe8');
+    box(2.03,2.16,5.74,.12,.08,.03,mint,11);
+  } else {
+    for(const x of [-3,3]) for(let j=0;j<5;j++){
+      box(x,1.82+.27*j,8.72,1.43,.255,.67,ink);
+      box(x-.27,1.9+.27*j,8.36,.69,.08,.04,'829bb0');
+      for(let k=0;k<3;k++)box(x+.26+k*.12,1.92+.27*j,8.36,.06,.055,.04,k===j?amber:mint,11);
+    }
+  }
+}
+
 function desk(X, Z, w) {
   stop(X, Z, w, 1);
   box(X, 1.67, Z, w, 0.15, 1, wood);
@@ -4570,6 +4748,8 @@ for (let i = 0; i < 6; i++) {
       'd44836',
     );
 
+    workplaceProps(i);
+    workplaceSign(i, 0, 4.02, i === 4 ? 9.01 : 9.78, 4.1);
     let accent = sites[i][3],
       wall = ['ffe3a2', '87c7c9', 'f5d4ab', 'fbefc9', 'b9d9dc', 'c3e1e9'][i];
     for (let j = 0; j < 25; j++) box(0, 0.64, 0.2 + j * 0.4, 10, 0.17, 0.398, j % 2 ? 'd39158' : 'e6aa71', 1);
@@ -4612,7 +4792,7 @@ for (let i = 0; i < 6; i++) {
         plant(s * 4, 8);
       }
       box(0, 2.22, 9.8, 4, 2, 0.14, '215857');
-      for (let j = 0; j < 5; j++) box(-0.37, 2.5 + j * 0.31, 9.69, 1.2 + R(), 0.044, 0.06, cream);
+      for (let j = 0; j < 5; j++) box(-.76, 2.5 + j * 0.31, 9.69, 1 + R(), 0.044, 0.06, cream);
       exhibit(0, 7, 'coffee', 'Taste the coffee', []);
     }
     if (i == 1) {
@@ -5677,7 +5857,7 @@ function arrivalChatter(t) {
   if (!homecoming() && !tapeOrder.some(onTape)) {
     const premise = document.createElement('div');
     premise.style.color = '#9de5d2';
-    premise.textContent = cue === 1 ? 'Help us make a radio show for Fabián’s return.' : 'Look for Luz, the baker from Café Brisa.';
+    premise.textContent = cue === 1 ? 'Six stops through Fabián’s career. One welcome-home show.' : 'First stop · McKinsey at Café Brisa.';
     cap.prepend(premise);
   }
   if (!cap.isConnected) document.body.append(cap);
@@ -5791,7 +5971,64 @@ function findFabian() {
   meetFabian();
 }
 // The HUD and the journal use the same next unrecorded islander.
-const storyOrder = [0, 1, 4, 3, 5, 2];
+function enterWorkplace(id) {
+  if (room !== id) {
+    visitLocation(0, 3);
+    travel(id);
+  }
+  releaseWalk();
+  fieldDesk(id);
+}
+
+// Short links between the producer’s field report and the guest’s personal memory.
+const guestLinks = [
+  'Ask Luz about the napkin where the two of them did the math.',
+  'Melany worked with Fabián at Amazon. Ask her about a recording.',
+  'For a different kind of specialist, ask Iria which languages Fabián reads.',
+  'Filippo was one of the experts. Ask him how the work looked from his side.',
+  'Tony knew Fabián on an AI project. Ask about a deadline he had to rescue.',
+  'Yingtao worked with Fabián at Pareto. Ask how she counts boats in this channel.'
+];
+function fieldDesk(id, cutIndex) {
+  const job = workplaces[id], guest = folk[job.guest], cut = job.cuts[cutIndex];
+  const options = [];
+  const index = careerRoute.indexOf(id) + 1;
+  const intro = '<div class="slug">FIELD TAPE 0' + index + '  /  06   ·   ' + job.role + '</div>';
+  if (!cut) {
+    job.cuts.forEach(([label], k) => options.push([label, () => fieldDesk(id, k)]));
+  } else {
+    (state.angles ??= {})[id] = cutIndex;
+    save();
+    options.push(['Talk to ' + guest.name, () => talk(guest)]);
+    options.push(['Try the other angle', () => fieldDesk(id, 1-cutIndex)]);
+  }
+  options.push(['Explore the room', closePanel]);
+  show(job.office, intro +
+    '<div class="firstFriend"><canvas width="64" height="64" aria-hidden="true"></canvas><div><strong>' +
+    (cut ? cut[1] : sites[id][2] + ' · ' + guest.name) + '</strong>' + (cut ? cut[2] : job.question) + '</div></div>' +
+    (cut ? '<p><strong>From Fabián’s work</strong><br>' + cut[3] + '</p><div class="slug">' + guestLinks[id] + '</div>' :
+      '<p>Choose the angle for your radio segment.</p>'), options);
+  panel.className = 'welcomeShow fieldDesk';
+  paintGuide(panel.querySelector('canvas'), job.guest);
+  panel.querySelector('button').focus({preventScroll:true});
+}
+
+function careerBook() {
+  showPage('paper10', 'Six stops · One career',
+    '<section>Each stop pairs a fictional island problem with a real part of Fabián’s career. At GPG he worked on both ConvergeOne and PairSoft projects.</section>',
+    careerRoute.map(id => {
+      const job = workplaces[id];
+      return [(onTape(job.guest) ? '✓ ' : '') + job.name + ' · ' + sites[id][2], () => {
+        const angle = state.angles?.[id];
+        showPage('paper10', job.office,
+          '<section><strong>' + job.role + '</strong> · ' + sites[id][2] + '</section>' +
+          job.cuts.map((cut,k) => '<section><strong>' + (angle === k ? '♪ ' : '') + cut[1] + '</strong><br>' + cut[3] + '</section>').join(''),
+          [['Visit workplace', () => enterWorkplace(id)], ['All workplaces', careerBook], ['Résumé & contact', showDesktop], ['Back to island', closePanel]]);
+      }];
+    }).concat([['Résumé & contact', showDesktop], ['Journal', () => journal()]]));
+}
+
+const storyOrder = careerRoute.map(id => workplaces[id].guest);
 const nextVoice = () => storyOrder.find(i => !onTape(i));
 function paintGuide(canvas, i) {
   if (canvas.dataset.guide === String(i)) return;
@@ -5815,8 +6052,13 @@ function trackMission() {
   }
   const next = nextVoice();
   const atDesk = room === 1 && next === undefined && !homecoming();
-  // Interior coordinates are local to each building.
-  if (room >= 0 && !atDesk) {
+  // Use the exit itself for directions inside small rooms.
+  if (room >= 0) {
+    const destination = next === undefined ? 1 : workplaceOf(next);
+    const leave = homecoming() || destination === room || !onTape(workplaces[room].guest);
+    updateLabel($('#exit'), leave ? 'Leave · Q' : 'Leave for ' + workplaces[destination].name + ' · Q');
+  }
+  if (room >= 0 && (!atDesk || innerWidth <= 850)) {
     mission.hidden = true;
     return;
   }
@@ -5826,15 +6068,13 @@ function trackMission() {
     task = 'Meet Fabián by the pier';
     X = -2; Z = 16.8; radius = 1.85;
   } else if (next !== undefined) {
-    const person = folk[next];
-    title = 'Radio show  ·  ' + tapeOrder.filter(onTape).length + '/6 voices';
-    task = 'Talk to ' + person.name;
-    if (next === 0 && Math.hypot(person.X - sites[0][0], person.Z - sites[0][1]) < 6.5)
-      task += ' by the café';
-    X = person.X; Z = person.Z; radius = 2.65;
+    const id = workplaceOf(next);
+    title = 'Radio show  ·  ' + tapeOrder.filter(onTape).length + '/6';
+    task = 'Enter ' + workplaces[id].name;
+    X = sites[id][0]; Z = sites[id][1] - 2.35; radius = 2.23;
   } else {
     title = 'Radio show  ·  6/6 voices';
-    task = atDesk ? 'Open journal to go live' : 'Enter Radio Marea';
+    task = atDesk ? 'Prepare broadcast' : 'Enter Amazon studio';
     X = sites[1][0]; Z = sites[1][1] - 2.35; radius = 2.23;
   }
   paintGuide(missionFace, homecoming() ? 6 : next);
@@ -5851,9 +6091,12 @@ function trackMission() {
 function lead() {
   if (homecoming() && !state.visits18) return ['Meet Fabián', findFabian];
   const i = nextVoice();
-  if (i !== undefined) return ['Go straight to ' + folk[i].name, () => visitPerson(i)];
+  if (i !== undefined) {
+    const id = workplaceOf(i);
+    return ['Go to ' + workplaces[id].name, () => enterWorkplace(id)];
+  }
   if (has('aired18')) return ['Résumé & contact', showDesktop];
-  return room === 1 ? ['Prepare broadcast', () => tapeDesk()] : ['Visit Radio Marea', visitStudio];
+  return room === 1 ? ['Prepare broadcast', () => tapeDesk()] : ['Go to Amazon studio', visitStudio];
 }
 function peopleStatus(i) {
   const n = memories[i].filter((_, j) => has('story' + i + j)).length;
@@ -5898,7 +6141,7 @@ function fastTravel() {
     'Village stops',
     '<section>Meet by the door.</section>',
     sites
-      .map(([X, Z, name]) => [name, () => visitLocation(X, Z - 3.85)])
+      .map(([X, Z, name], id) => [workplaces[id].name + ' · ' + name, () => visitLocation(X, Z - 3.85)])
       .concat([
         ['Pier', () => visitLocation(0, 3)],
         ['Back', journal],
@@ -6335,6 +6578,7 @@ function meetFabian() {
     show('Fabián', '<p>' + line + '</p>', [
       ['Résumé & contact', showDesktop],
       ['Write a postcard', () => postOffice()],
+      ['Workplaces', careerBook],
       ['Stay for coffee', () => startActivity('coffee')],
       ['See you around', closePanel],
     ]);
@@ -6485,7 +6729,7 @@ const tapeNames = [
   'Market call',
   'Home waters',
 ];
-const tapeOrder = [1, 0, 5, 3, 4, 2];
+const tapeOrder = storyOrder;
 const onTape = (i) => has('reel' + i);
 let airing = null,
   cueBus = null;
@@ -6505,11 +6749,13 @@ function saveRecording(i, topic, back, play = false) {
   gain('reel' + i);
   const count = tapeOrder.filter(onTape).length;
   const action = lead();
-  const hint = count === 6 ? 'All six voices are ready for Radio Marea.'
-    : 'Stay for another story or head straight to ' + folk[nextVoice()].name + '.';
+  const id = workplaceOf(i);
+  const hint = count === 6 ? 'Take the show to Amazon · Radio Marea.'
+    : 'Next stop · ' + workplaces[workplaceOf(nextVoice())].name;
   showPage('paper10', 'Recording saved · ' + folk[i].name,
     '<canvas class="print18 saved25" id="deck18" width="240" height="69"></canvas>' +
-    '<section>“' + clipLine(i) + '”</section><section><strong>' + count +
+    '<section><strong>' + workplaces[id].office + ' · ' + chosenCut(id)[1] + '</strong><br>' +
+    (state.angles?.[id] == null ? chosenCut(id)[3] : workplaces[id].role) + '</section><section>“' + clipLine(i) + '”</section><section><strong>' + count +
     '/6 recorded</strong> · ' + hint + '</section>',
     [action, ['Ask another question', back], ['Play recording', () => audition(i, back)], ['See you around', closePanel]]);
   drawTape(tapeOrder.filter(onTape));
@@ -6530,12 +6776,12 @@ function tapeDesk(back = closePanel) {
   else if (has('aired18')) {
     opts.push(['Meet Fabián', findFabian], ['Replay your broadcast', () => runBroadcast(state.mix18 || order)]);
   } else if (room === 1) opts.push(['Go live', () => runBroadcast(order)]);
-  else opts.push(['Visit Radio Marea', visitStudio]);
+  else opts.push(['Go to Amazon studio', visitStudio]);
   if (n >= 2) opts.push(['Edit mix', () => openMix(room === 1, again)]);
   for (const i of available) opts.push(['♪ ' + folk[i].name, () => audition(i, again)]);
   opts.push(['Back', back]);
   const line = has('aired18') ? 'Fabián heard your show on the ferry.'
-    : n < 6 ? 'Ask each islander about Fabián and record a story for his homecoming show.'
+    : n < 6 ? 'Visit each workplace and record a guest for the show.'
     : room !== 1 ? 'Go to the studio to air your show.'
     : (prepared ? 'Your running order' : 'Melany’s running order') + ' · ' + order.map(i => folk[i].name).join(' → ');
   showPage('paper10', has('aired18') ? 'Your broadcast' : 'The Unfinished Broadcast',
@@ -6633,7 +6879,7 @@ function spliceTape(
     a.splice(dest, 0, ...a.splice(index, 1));
     refresh(a, dest);
   };
-  if (order.length === 6 && !canAir) opts.push(['Visit Radio Marea', visitStudio]);
+  if (order.length === 6 && !canAir) opts.push(['Go to Amazon studio', visitStudio]);
   if (order.length === 6 && canAir) opts.push(['Go live  ·  111.1 FM', () => runBroadcast(order)]);
   if (order.length >= 2)
     opts.push([
@@ -6876,8 +7122,8 @@ const shots18 = [
   [1, 0, 1.5, 2.35, 0, -0.04, 104],
   [2, -0.7, 1.4, 2.83, 0.08, -0.08, 162],
   [4, 0.8, 1.25, 2.77, -0.1, -0.12, 185],
-  [-1, 1, 19, 2.7, -0.1, 0.23, 137],
-  [-1, 0, 3, 3.6, 0, -0.08, 82],
+  [5, 0, 1.5, 2.35, 0, -0.04, 137],
+  [3, 0, 1.5, 2.35, 0, -0.04, 82],
   [-1, -10, 6, 12, 0.3, -0.27, 217],
 ];
 function broadcastFrame(ms) {
@@ -6912,7 +7158,9 @@ function broadcastFrame(ms) {
     a.spoken = false;
     warmVoice(clipLine(i), i);
     stopNarration();
-    updateLabel($('#airLabel'), (i === 6 ? 'Fabián' : folk[i].name) + '  ·  ' + clipTitle(i));
+    const id = workplaceOf(i);
+    updateLabel($('#airLabel'), i === 6 ? 'Fabián · Homecoming' :
+      onAirNotes[id][state.angles?.[id] ?? 0] + '  /  ' + chosenCut(id)[1] + ' with ' + folk[i].name);
     updateLabel($('#airWords'), '“' + clipLine(i) + '”');
     soundscape(i, true);
   }
@@ -7252,7 +7500,7 @@ function talk(n, greet = true) {
   sites.forEach(([a, b, l], j) => {
     if (Math.hypot(x - a, z - b + 2.35) < 3.6)
       opts.push([
-        'Enter ' + l,
+        'Enter ' + workplaces[j].name,
         () => {
           closePanel();
           travel(j);
@@ -7702,7 +7950,7 @@ function travel(i) {
   keys = {};
   $('#exit').hidden = i < 0;
   $('#play').textContent = i < 0 ? '' : '▶ ' + titles[i] + ' · G';
-  $('h1').textContent = i < 0 ? 'Sunbell Cay' : sites[i][2];
+  $('h1').textContent = i < 0 ? 'Sunbell Cay' : workplaces[i].name;
   note(67);
 }
 function closest() {
@@ -7740,6 +7988,14 @@ function closest() {
       label: 'Talk to Fabián',
       fn: meetFabian,
     };
+  // A guest can stand in front of the door. Keep the marked entrance
+  // accessible while still honoring explicit People journal visits above.
+  if (room < 0 && !homecoming()) {
+    const i = nextVoice() === undefined ? 1 : workplaceOf(nextVoice());
+    const [X, Z] = sites[i];
+    if (Math.hypot(x-X, z-Z+2.35) <= 2.23)
+      return { label: 'Enter ' + workplaces[i].name, fn: () => travel(i) };
+  }
   if (room < 0 && cleared(0) && Math.hypot(x + 8.35, z - 16.65) < 1.7)
     return { label: 'Coffee on the terrace', fn: () => startActivity('coffee') };
 
@@ -7753,7 +8009,7 @@ function closest() {
     }
   }
   if (room < 0) {
-    sites.forEach(([X, Z, name], i) => add(X, Z - 2.35, 2.23, 'Enter ' + name, () => travel(i)));
+    sites.forEach(([X, Z, name], i) => add(X, Z - 2.35, 2.23, 'Enter ' + workplaces[i].name, () => travel(i)));
     folk.forEach((n) => add(n.X, n.Z, 2.65, 'Talk to ' + n.name, () => talk(n)));
     loot.forEach(([X, Z], i) => {
       if (!has(i))
@@ -7777,6 +8033,10 @@ function closest() {
     });
   } else {
     add(0, 0, 1.35, 'Go outside', () => travel(-1));
+    const guest = workplaces[room].guest;
+    if (room === 1 && tapeOrder.every(onTape))
+      add(-.75, 2.18, 1.5, has('aired18') ? 'Your broadcast' : 'Prepare broadcast', () => tapeDesk());
+    else add(-.75, 2.18, 1.5, 'Radio desk · ' + folk[guest].name, () => fieldDesk(room));
     if (room === 2 && total(3) === 3 && !has('marble') && Math.abs(x) < 3.6 && Math.abs(z - 6) < 2.75)
       return { label: 'Place the busts', fn: () => placeSet(true) };
     if (room === 5 && total(0) === 3 && !has('light') && Math.hypot(x, z - 6) < 2.85)
@@ -7830,6 +8090,7 @@ function journal(tab = 0) {
   if (tab === 4) {
     show('Personal pages', '<section>Stories  ·  ' + stories + ' / ' + totalStories + '</section>', [
       ['Résumé & contact', showDesktop],
+      ['Workplaces', careerBook],
       ['About Fabián', about19],
       ['Write postcard', postOffice],
       ['Postcards', postcardAlbum],
@@ -7849,7 +8110,7 @@ function journal(tab = 0) {
   show(
     'Sunbell Cay',
     '<section class="lead25"><strong>' + headline + '</strong>Recordings ' + count +
-      '/6' + (count < 6 && !homecoming() ? '<div class="radioGuide">Ask each friend about Fabián. Choose Record after a story to add it to his welcome-home radio show.</div>' : '') +
+      '/6' + (count < 6 && !homecoming() ? '<div class="radioGuide">Enter a workplace. Use the radio desk by the door to pick an angle, interview a guest and record a story.</div>' : '') +
       '</section><canvas width="620" height="490" id="map"></canvas><section>Stories ' +
       stories +
       '/' +
@@ -7863,6 +8124,7 @@ function journal(tab = 0) {
       action,
       [has('aired18') ? 'Your broadcast' : 'Recordings', () => tapeDesk(journal)],
       [festivalReady() ? 'Island life ★' : 'Island life', activities],
+      ['Workplaces', careerBook],
       ['Village stops', fastTravel],
       ['Coastal trails', showCoastalMap],
       ...outdoorTools(),
@@ -7934,10 +8196,10 @@ function journal(tab = 0) {
     m.fill();
     m.stroke();
     if (l) {
-      cayPixels(m, l, a + (l === sites[0][2] ? -41 : l === sites[1][2] ? 43 : 0), b - 14);
+      cayPixels(m, l, a + (l === workplaces[0].name ? -41 : l === workplaces[1].name ? 43 : 0), b - 14);
     }
   }
-  sites.forEach(([a, b, l, h]) => dot(a, b, '#' + h, 9, l));
+  sites.forEach(([a, b, , h], id) => dot(a, b, '#' + h, 9, workplaces[id].name));
   loot.forEach(([a, b], i) => {
     if (!has(i)) dot(a, b, i < 3 ? 'ivory' : '#ffb300', 8, i < 3 ? '' : '◆');
   });
@@ -7952,7 +8214,7 @@ function notes() {
     'Help · Controls',
     '<section><strong>Explore</strong><br>WASD to walk · Shift to run · Arrow keys to look. Follow the gold arrow to your next story, or select the mission to open the journal. On touchscreens use the movement pad and camera arrows.</section>' +
     '<section><strong>Interact</strong><br>Approach someone or an object, then press E or tap the prompt. Doors face the pier. Q leaves a building. R returns to the pier.</section>' +
-    '<section><strong>Homecoming</strong><br>Ask an islander about Fabián, then save a recording. Take all six to Radio Marea. Blue dots mark islanders, gold diamonds mark busts.</section>' +
+    '<section><strong>Homecoming</strong><br>Use each workplace’s radio desk by the entrance. Pick an angle, ask a question and record a story. Take all six to Amazon at Radio Marea. Blue dots mark islanders, gold diamonds mark busts.</section>' +
     '<section><strong>Arcade</strong><br>G starts the building game. V opens all games. Arrows select, E or Space confirms, Esc pauses. T opens Tide Tails.</section>' +
     '<section><strong>Tools</strong><br>J Journal · I Pocket · P Photo · K Camcorder · L CD player · M Sound · H Hide interface. Progress saves in this browser when storage is available.</section>',
     [
@@ -11538,14 +11800,14 @@ function firstSteps() {
   steps.hidden = false;
 }
 function welcomeShow() {
-  state.showIntroSeen = true;
+  state.workIntroSeen = true;
   const touch = window.matchMedia?.('(pointer: coarse)').matches;
   show('A surprise for Fabián',
-    '<p>Fabián’s coming home! We’re putting together a radio show for his ferry ride. Can you record one story from each of six islanders?</p>' +
+    '<p>Fabián’s coming home! Make a radio show for his ferry ride. Each building brings one chapter of his working life to the island.</p>' +
     '<div class="firstFriend"><canvas width="64" height="64" aria-hidden="true"></canvas>' +
-    '<div><strong>Luz · Baker at Café Brisa</strong>Follow the gold arrow to Luz. ' +
-    (touch ? 'Tap Talk' : 'Press E') + ' to chat and ask her about Fabián.</div></div>' +
-    '<p>After her story, choose <strong>Record this for the broadcast</strong> to save it for the show.</p>',
+    '<div><strong>McKinsey · Café Brisa</strong>Follow the arrow to the striped café. ' +
+    (touch ? 'Tap Enter, then Radio desk' : 'Press E to enter, then E at the radio desk') + ' to start with Luz, the baker.</div></div>' +
+    '<p>Pick an angle, ask Luz a question and choose <strong>Record this for the broadcast</strong>. Bring all six voices to Radio Marea.</p>',
     [[touch ? 'Let’s go' : 'Let’s go  ·  E', () => closePanel(true)]]);
   panel.className = 'welcomeShow';
   paintGuide(panel.querySelector('canvas'), 0);
@@ -11563,7 +11825,7 @@ function land() {
   playerHeading = pi;
   playerMoving = false;
   releaseWalk();
-  if (!state.showIntroSeen && !homecoming() && !tapeOrder.some(onTape) && !state.friends13?.[0]?.count)
+  if (!state.workIntroSeen && !homecoming() && !tapeOrder.some(onTape) && !state.friends13?.[0]?.count)
     welcomeShow();
   gain('card6');
   trackMission();
