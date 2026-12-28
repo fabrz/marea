@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Marea · Postcard Edition</title>
+<title>Costa Vida · Postcard Edition</title>
 <style>
 @font-face {
   font-family: Cay;
@@ -2806,15 +2806,47 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
   #lookPad button:first-child {grid-column:2}
   #lookPad button:nth-child(2) {grid-column:1}
 }
-@media(max-width:1100px){#firstSteps{top:max(21%,144px)}}
+#mission {
+ position:fixed;width:max-content;max-width:94vw;left:50%;top:4%;transform:translateX(-50%);margin:0;
+ display:flex;align-items:center;gap:11px;padding:7px 13px 8px 10px;
+ color:var(--milk);background:#162f50f5;border:2px solid #5785a2;
+ box-shadow:var(--rim);text-align:left;font-size:19px;line-height:1.24;
+}
+#mission[hidden],body:has(#panel:not([hidden])) #mission,body.landing #mission{display:none}
+#mission:is(:hover,:focus-visible){border-color:var(--gold)}
+#chapter,#objective{display:block}
+#chapter{font-size:15px;color:var(--gold);line-height:1.35}
+#bearing{display:grid;place-items:center;width:29px;height:29px;background:#0d203a;border:2px solid #517496;border-radius:50%}
+#bearing:before{content:'';width:15px;height:17px;background:var(--gold);clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%)}
+#bearing.near:before{background:var(--foam);clip-path:polygon(50% 5%,100% 50%,50% 95%,0 50%)}
+#firstSteps{top:calc(4% + 82px);padding:5px 11px;font-size:16px}
+@media(max-width:850px){
+ #mission{top:calc(4% + 116px);font-size:17px;gap:7px;padding:5px 10px}
+ #firstSteps{top:calc(4% + 182px)}
+}
+@media(max-width:720px){
+ #mission{top:calc(4% + 104px)}
+ #firstSteps{top:calc(4% + 174px);font-size:15px}
+}
+@media(max-height:510px){
+ #mission{top:calc(4% + 76px);font-size:15px;gap:6px;padding:4px 8px}
+ #chapter{display:none}
+ #bearing{width:22px;height:22px}
+ #firstSteps{top:calc(4% + 123px)}
+}
+
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <canvas id="vhs13" width="640" height="480"></canvas>
 <div id="rec13"><button id="tape13">Record</button><button id="zoom13">Zoom · Z</button><button id="quit13">Exit</button></div><div hidden id="dive13"><span id="depth13"></span><button id="rise13">Up</button><button id="sink13">Down</button><button id="land13">Shore</button></div><canvas id="front10" width="320" height="160"></canvas>
-<button hidden id="local12"></button><button hidden id="snap10"></button><header><small>◆ MAREA</small><h1>Sunbell Cay</h1><div></div><canvas id="sun10" width="34" height="15"></canvas>
+<button hidden id="local12"></button><button hidden id="snap10"></button><header><small>◆ COSTA VIDA</small><h1>Sunbell Cay</h1><div></div><canvas id="sun10" width="34" height="15"></canvas>
 <aside id="clock"></aside></header>
+<button id="mission" hidden title="Open story journal (J)">
+  <span id="bearing" aria-hidden="true"></span>
+  <span><span id="chapter"></span><span id="objective"></span></span>
+</button>
 <nav><button id="book">Journal · J</button><button id="sound" title="Toggle surf and music (M)" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M2 9h4V7h2V5h2V3h3v18h-3v-2H8v-2H6v-2H2z"/><path id="waves" d="M15 8h2v2h3V8h2v3h-2v2h2v3h-2v-2h-3v2h-2v-3h2v-2h-2z"/></svg></button><button id="full" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M2 2h8v3H5v5H2zM14 2h8v8h-3V5h-5zM2 14h3v5h5v3H2zM19 14h3v8h-8v-3h5z"/></svg></button></nav>
 
 
@@ -4868,13 +4900,13 @@ function advance(n, dt) {
     n.step += dt * 9;
     if (f === 1 || !l) n.route.shift();
   } else {
-    n.angle = 0.55 * S(state.time * 0.47 + n.i);
+    n.angle = 0.55 * S(islandMotion * 0.47 + n.i);
     n.step = 0;
   }
 }
 function person(n) {
   let { X, Z, i, shirt, hair, skin, angle: a } = n,
-    b = 0.82 + 0.026 * S(state.time * 3 + i) + 0.032 * Math.abs(S(n.step)),
+    b = 0.82 + 0.026 * S(islandMotion * 3 + i) + 0.032 * Math.abs(S(n.step)),
     start = floatCount;
   shadow(0, 0, 0.48, 0.846, 'c09769');
   for (let s of [-1, 1]) {
@@ -4961,7 +4993,7 @@ function person(n) {
   }
   if (i == 3) box(-0.3, b + 0.32, 0.08, 0.23, 0.38, 0.39, wood);
   if (!n.route.length && Math.hypot(n.X - x, n.Z - z) > 2.5) {
-    let h = b + 0.71 + 0.046 * S(state.time * 3 + i);
+    let h = b + 0.71 + 0.046 * S(islandMotion * 3 + i);
     if (i === 0 || i === 5) {
       box(0, h, -0.48, 0.87, 0.08, 0.44, wood);
       for (let j = -1; j <= 1; j++)
@@ -5718,12 +5750,14 @@ const connections = {
   4: 'Worked with Fabián on data annotation at Pareto AI',
   5: 'Expert consultant who worked with Fabián at Pareto AI',
 };
+let selectedVisit = null;
 function visitPerson(i) {
   const n = folk[i];
   const [a, b] = [0, 1, 2, 3, 4, 5, 6, 7]
     .map((j) => [n.X + 1.55 * S((j * T) / 8 - yaw), n.Z - 1.55 * C((j * T) / 8 - yaw)])
     .find(([a, b]) => Math.hypot(a, b - 39) < 26.7 && isClear(a, b, outblocks)) || [n.X, n.Z];
   visitLocation(a, b);
+  selectedVisit = { n, x, z };
   playerHeading = pi - Math.atan2(n.X - x, n.Z - z);
   n.waves = performance.now() + 2800;
 }
@@ -5738,9 +5772,57 @@ function findFabian() {
   playerHeading = pi;
   meetFabian();
 }
+// The HUD and the journal use the same next unrecorded islander.
+const storyOrder = [0, 1, 4, 3, 5, 2];
+const nextVoice = () => storyOrder.find(i => !onTape(i));
+const mission = $('#mission');
+const bearing = $('#bearing');
+const objective = $('#objective');
+const chapter = $('#chapter');
+mission.onclick = () => journal();
+
+function trackMission() {
+  const unavailable = !entered || arrival || busy() || hidden || game || activity || airing ||
+    camcorder || fishing || scenicView || gallery || keyAway || diving || !tray20.hidden;
+  if (unavailable || (homecoming() && state.visits18)) {
+    mission.hidden = true;
+    return;
+  }
+  const next = nextVoice();
+  const atDesk = room === 1 && next === undefined && !homecoming();
+  // Interior coordinates are local to each building.
+  if (room >= 0 && !atDesk) {
+    mission.hidden = true;
+    return;
+  }
+  let title, task, X, Z, radius;
+  if (homecoming()) {
+    title = 'Homecoming';
+    task = 'Meet Fabián by the pier';
+    X = -2; Z = 16.8; radius = 1.85;
+  } else if (next !== undefined) {
+    const person = folk[next];
+    title = 'Broadcast  ·  ' + tapeOrder.filter(onTape).length + '/6 voices';
+    task = state.friends13?.[next]?.count ? 'Record ' + person.name + '’s story' : 'Talk to ' + person.name;
+    X = person.X; Z = person.Z; radius = 2.65;
+  } else {
+    title = 'Broadcast  ·  6/6 voices';
+    task = atDesk ? 'Open journal to go live' : 'Enter Radio Marea';
+    X = sites[1][0]; Z = sites[1][1] - 2.35; radius = 2.23;
+  }
+  updateLabel(chapter, title);
+  updateLabel(objective, task);
+  const nearby = atDesk || Math.hypot(X - x, Z - z) <= radius;
+  const angle = Math.round((Math.atan2(X - x, Z - z) - yaw) * 180 / pi);
+  bearing.classList.toggle('near', nearby);
+  const turn = nearby ? '' : 'rotate(' + angle + 'deg)';
+  if (bearing.style.transform !== turn) bearing.style.transform = turn;
+  mission.hidden = false;
+}
+
 function lead() {
   if (homecoming() && !state.visits18) return ['Meet Fabián', findFabian];
-  const i = [0, 1, 4, 3, 5, 2].find(j => !onTape(j));
+  const i = nextVoice();
   if (i !== undefined) return ['Visit ' + folk[i].name, () => visitPerson(i)];
   if (has('aired18')) return ['Résumé & contact', showDesktop];
   return room === 1 ? ['Prepare broadcast', () => tapeDesk()] : ['Visit Radio Marea', visitStudio];
@@ -7596,6 +7678,14 @@ function travel(i) {
   note(67);
 }
 function closest() {
+  // Keep the journal destination selected until the player walks away.
+  if (selectedVisit) {
+    const { n } = selectedVisit;
+    if (room < 0 && !keyAway && !diving && x === selectedVisit.x && z === selectedVisit.z &&
+        Math.hypot(n.X - x, n.Z - z) <= 2.65)
+      return { label: 'Talk to ' + n.name, fn: () => talk(n) };
+    selectedVisit = null;
+  }
   if (isUnderwater()) return encounter();
   if (room < 0 && !keyAway && Math.hypot(x - coastalIslands[1].x, z - coastalIslands[1].z - 6) < 4.35)
     return { label: 'Dive to Selene', fn: startDive };
@@ -7831,7 +7921,7 @@ function journal(tab = 0) {
 function notes() {
   show(
     'Help · Controls',
-    '<section><strong>Explore</strong><br>WASD to walk · Shift to run · Arrow keys to look. On touchscreens use the movement pad and camera arrows.</section>' +
+    '<section><strong>Explore</strong><br>WASD to walk · Shift to run · Arrow keys to look. Follow the gold arrow to your next story, or select the mission to open the journal. On touchscreens use the movement pad and camera arrows.</section>' +
     '<section><strong>Interact</strong><br>Approach someone or an object, then press E or tap the prompt. Doors face the pier. Q leaves a building. R returns to the pier.</section>' +
     '<section><strong>Homecoming</strong><br>Ask an islander about Fabián, then save a recording. Take all six to Radio Marea. Blue dots mark islanders, gold diamonds mark busts.</section>' +
     '<section><strong>Arcade</strong><br>G starts the building game. V opens all games. Arrows select, E or Space confirms, Esc pauses. T opens Tide Tails.</section>' +
@@ -11340,7 +11430,7 @@ function showPage(kind, title, body, opts) {
 }
 function showTitle() {
   releaseWalk();
-  showPage('start9', 'MAREA', '<section>Fabián Barzuna  ·  Costa Rica</section>', [
+  showPage('start9', 'COSTA VIDA', '<section>Fabián Barzuna  ·  Costa Rica</section>', [
     [entered ? 'Return to Sunbell Cay' : 'Explore the island', enterIsland],
     ['Résumé & contact', showDesktop],
 
@@ -11415,8 +11505,7 @@ function firstSteps() {
   const hint = document.createElement('small');
   hint.textContent = [!state.walked && (touch ? 'Left pad to walk' : 'WASD to walk'),
     !state.looked && 'Arrows to look'].filter(Boolean).join('  ·  ');
-  steps.replaceChildren(!homecoming() && !tapeOrder.some(onTape)
-    ? 'Record six voices for Fabián’s show. Find Luz at the café.' : 'Sunbell Cay', hint);
+  steps.replaceChildren(hint);
   steps.hidden = false;
 }
 function land() {
@@ -11433,6 +11522,7 @@ function land() {
   playerMoving = false;
   releaseWalk();
   gain('card6');
+  trackMission();
   firstSteps();
   save();
 }
@@ -12729,6 +12819,9 @@ function scenery(t) {
     }
   }
 }
+// The 300-unit island clock drives weather and schedules. Keep motions in real seconds.
+const cycleSeconds = 15 * 60;
+let islandMotion = 0;
 let evening = 0;
 function climate(ms) {
   let u = state.time,
@@ -13199,27 +13292,25 @@ function badges() {
 function crest() {
   badges();
   let cv = document.createElement('canvas');
-  cv.width = 166;
-  cv.height = 47;
+  cv.width = 254;
+  cv.height = 55;
   cv.className = 'crest10';
   let c = cv.getContext('2d'),
     { r, o, type, line } = pixelBrush(c);
-  o(124, 18, 16, 16, '#ffb450');
-  for (let j = 0; j < 5; j++) r(108, 18 + j * 3, 34, 1, '#183550');
-  for (let [x, y, k] of [
-    [12, 9, '#0c1631'],
-    [10, 7, '#0c1631'],
-    [11, 8, '#fdcf69'],
-    [11, 6, '#fff5cb'],
-  ])
-    type('MAREA', x, y, k, 5);
-  for (let j = 0; j < 154; j++) r(j + 6, 39 + 2 * S(j * 0.1), 2, 2, '#79e4cd');
-  for (let i = 0; i < 2; i++) {
-    line(143 + i * 9, 7 + i * 5, 147 + i * 9, 10 + i * 5, '#fffadb', 2);
-    line(147 + i * 9, 10 + i * 5, 152 + i * 9, 5 + i * 5, '#fffadb', 2);
+  o(217, 20, 19, 19, '#ffad50');
+  for (let j = 0; j < 6; j++) r(197, 19 + j * 3, 41, 1, '#183550');
+  for (const [x,y,k] of [[11,14,'#0c1631'],[7,10,'#0c1631'],[10,12,'#ffbb52'],[9,9,'#fff5cb']]) {
+    type('COSTA',x,y,k,4);
+    type('VIDA',x+132,y,k,4);
+  }
+  for(let j=0;j<241;j++) r(j+6,46+2*S(j*.093),2,2,'#79e4cd');
+  for(let j=0;j<2;j++){
+    const x=233+j*9,y=7+j*7;
+    line(x,y,x+4,y+3,'#fffadb',2);
+    line(x+4,y+3,x+9,y-2,'#fffadb',2);
   }
   panel.querySelector('h2').replaceChildren(cv);
-  panel.querySelector('h2').setAttribute('aria-label', 'Marea');
+  panel.querySelector('h2').setAttribute('aria-label', 'Costa Vida');
 }
 
 let shelf = 0;
@@ -13716,7 +13807,7 @@ function souvenir(i) {
     c.fillText(postcardViews[i][0], 28, 576);
     c.fillStyle = '#a54841';
     c.font = '28px Cay,monospace';
-    c.fillText('MAREA  /  0' + (i + 1), 696, 571);
+    c.fillText('COSTA VIDA  /  0' + (i + 1), 608, 571, 257);
     c.strokeStyle = '#ac4a3b';
     c.lineWidth = 4;
     c.fillStyle = '#ffe5a3';
@@ -14521,7 +14612,7 @@ function festivalText(s, t) {
     'Luz brought the last tray of rolls. Melany left the studio door open so you could hear the music.',
     'Fabián  ·  “I thought I’d have to introduce you to everyone. They’ve been telling me stories about you all evening.”',
     'Fabián  ·  “Stay for the next song. I want you to hear how it sounds from here.”',
-    'MAREA  ·  A hometown by Fabián Barzuna',
+    'COSTA VIDA  ·  A hometown by Fabián Barzuna',
     'With Luz, Melany, Iria, Tony, Yingtao and Filippo',
     'And Olivia & Popeye  ·  Always first to the beach',
     'Until the next ferry  ·  Thank you for playing',
@@ -15182,7 +15273,7 @@ function drawRecordSleeve(cv, i) {
     for (let j = 0; j < 15; j++) r((j * 31) % 111, 40 + ((j * 7) % 50), 3, 2, '#ffa4a3');
   }
   r(0, 0, 120, 10, ink);
-  type('MAREA   VOL ' + String(i + 1).padStart(2, '0'), 5, 2, cream);
+  type('COSTA VIDA  VOL ' + String(i + 1).padStart(2, '0'), 5, 2, cream);
 }
 let discPosition = 0;
 function musicPlayer(i = currentTrack(), play = false) {
@@ -15205,7 +15296,7 @@ function musicPlayer(i = currentTrack(), play = false) {
  <canvas id="meter20" width="156" height="10"></canvas></div>
  <div class="keys20"><button id="prev20" aria-label="Previous song">◀◀</button><button id="play20"></button><button id="next20" aria-label="Next song">▶▶</button></div>
  <button role="switch" id="mix20">Follow island</button></div></div>
- <div class="liner20"><b>TRACK LIST</b><span>MAREA &nbsp; / &nbsp; SB–012</span></div><div id="list20"></div>`,
+ <div class="liner20"><b>TRACK LIST</b><span>COSTA VIDA &nbsp; / &nbsp; SB–012</span></div><div id="list20"></div>`,
     [['Close', closePanel]],
   );
   const close = panel.lastElementChild;
@@ -15826,7 +15917,7 @@ let pendingPhoto = false;
 function saveSnapshot() {
   pendingPhoto = false;
   const a = document.createElement('a');
-  a.download = 'Marea-' + Date.now() + '.png';
+  a.download = 'Costa-Vida-' + Date.now() + '.png';
   a.href = canvas.toDataURL('image/png');
   a.click();
   canvas.animate?.([{ opacity: 0.3 }, { opacity: 1 }], { duration: 220 });
@@ -15835,6 +15926,7 @@ function saveSnapshot() {
 function frame(ms) {
   if (fishing && !canFish()) stowRod();
   drawShortcuts();
+  trackMission();
   restHud(ms);
   updateOverlay(ms);
   if (activeView === 'album13') updateDisc();
@@ -15873,7 +15965,8 @@ function frame(ms) {
   $('#play').hidden = room < 0 || busy() || gallery;
   $('#exit').hidden = room < 0 || busy();
   if (!busy()) {
-    state.time = (state.time + dt) % 300;
+    islandMotion += dt;
+    state.time = (state.time + dt * 300 / cycleSeconds) % 300;
     folk.forEach((n) => advance(n, dt));
     yaw += (K('ArrowRight') - K('ArrowLeft')) * dt * 1.8;
     pitch = clampPitch(pitch + (K('ArrowUp') - K('ArrowDown')) * dt * 0.93);
