@@ -2865,6 +2865,14 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
  #firstSteps{top:calc(4% + 123px)}
 }
 
+#compass37{position:fixed;left:3%;bottom:4%;width:clamp(102px,11vw,142px);aspect-ratio:1;padding:0;border:3px solid #ffebba;background:#21668a;border-radius:50%;box-shadow:0 0 0 3px #172b44,0 4px 0 3px #10213966;overflow:hidden;cursor:pointer;min-height:0}
+#compass37 canvas{position:static;display:block;width:100%;height:100%;image-rendering:pixelated}
+#compass37[hidden],body:has(#panel:not([hidden])) #compass37{display:none}
+#compass37:is(:hover,:focus-visible){border-color:#ffc952}
+@media(max-width:720px),(max-height:520px){#compass37{width:80px}}
+@media(pointer:coarse){#compass37{bottom:calc(8% + 132px);width:86px}}
+@media(pointer:coarse) and (max-width:570px){#compass37{bottom:4%;left:4%;width:min(76px,9vh)}}
+@media(pointer:coarse) and (max-height:510px){#compass37{left:auto;right:3%;bottom:calc(5% + 62px);width:66px}}
 </style>
 </head>
 <body>
@@ -2873,6 +2881,7 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
 <div id="rec13"><button id="tape13">Record</button><button id="zoom13">Zoom · Z</button><button id="quit13">Exit</button></div><div hidden id="dive13"><span id="depth13"></span><button id="rise13">Up</button><button id="sink13">Down</button><button id="land13">Shore</button></div><canvas id="front10" width="320" height="160"></canvas>
 <button hidden id="local12"></button><button hidden id="snap10"></button><header><small>◆ COSTA VIDA</small><h1>Sunbell Cay</h1><div></div><canvas id="sun10" width="34" height="15"></canvas>
 <aside id="clock"></aside></header>
+<button id="compass37" hidden title="Open map" aria-label="Open map"><canvas width="128" height="128"></canvas></button>
 <button id="mission" hidden title="Open story journal (J)">
   <canvas id="missionFace" width="64" height="64" aria-hidden="true" hidden></canvas>
   <span id="bearing" aria-hidden="true"></span>
@@ -3120,7 +3129,7 @@ function shader(type, s) {
 }
 let common = `precision highp float;
 uniform vec3 eye,forward,right,up;
-uniform vec4 orbit;
+
 uniform vec2 size;
 uniform float t,lens,dusk,night,rain,bow,inside,phase,crt,wet13;
 varying vec3 p,col;
@@ -3155,16 +3164,6 @@ void main(){
 vec2 uv=(2.*gl_FragCoord.xy-size)/size.y;
 vec3 ray=normalize(forward*lens+right*uv.x+up*uv.y);
 
-if(orbit.w>.5 && kind>=0.){
-  vec3 delta=p-orbit.xyz;
-  float behind=-dot(delta.xz,normalize(forward.xz));
-  float depth=dot(p-eye,forward);
-  if(inside>.5 && p.y>=6.49 && eye.y>6.47) discard;
-  if((delta.y>.115 || wet13>.5) && behind>.42 && depth<3.65){
-    float width=abs(dot(delta,right));
-    if(inside>.5 || width<1.25+behind*.45) discard;
-  }
-}
 if(wet13>.5){
 float D=length(eye-p);
 vec3 deep=vec3(.015,.16,.29),surface=vec3(.14,.8,.83);
@@ -4027,20 +4026,6 @@ const paths=[
   [0,46,-16,43],[0,46,16,47],[0,58,0,76],[-16,43,-30,46],[16,47,30,46]
 ];
 for(const p of paths)lane(...p);
-function fingerpost(x,z,choices){
-  stop(x,z,.3,.3);
-  cone(x,.81,z,.12,.085,2.87,wood);
-  cone(x,3.63,z,.18,.11,.24,'ffba4c',7,11);
-  for(const [j,[id,s]] of choices.entries()){
-    const y=3.21-j*.54,c=officeTrim[id],a=x+s*.28;
-    box(a,y-.24,z,2.22,.48,.19,c);
-    tri([a+s*1.1,y-.24,z-.09],[a+s*1.1,y+.24,z-.09],[a+s*1.47,y,z-.09],c);
-    letters3D(sites[id][2],a,y,z-.11,.041,'fff5cc');
-  }
-}
-fingerpost(2.06,17.84,[[0,-1],[1,1]]);
-fingerpost(-2.34,31.87,[[2,-1],[3,1]]);
-fingerpost(2.24,45.1,[[2,-1],[3,1]]);
 for(const [X,Z] of [[-12,41],[14,23],[6,57],[-10,20],[-4,51],[13,52],[19,40]]){
   for(let j=0;j<9;j++){
     const a=X+.41*(j-4),b=Z+.3*C(j),h=.28+.26*Math.abs(S(2*j));
@@ -4753,9 +4738,12 @@ const workSpots=[
   [[4.79,6.78],[-4.77,12.14]]
 ];
 const sections={2:'Staffing',5:'Telecom',4:'Software'};
-const wingOrder=[5,2,4];
-function wingDoors(id){
-  return wingOrder.filter(n=>n!==id).map((to,k)=>({to,X:k?5.89:-5.89,Z:4.58}));
+const gpgFloor=[5,2,4];
+function floorSections(id){return building(id)===2?gpgFloor:[id]}
+function sectionX(id){return id===5?-15:id===4?15:0}
+function sectionAt(X){return X< -7.5?5:X>7.5?4:2}
+function translateGeometry(start,dx){
+  if(dx)for(let j=start;j<floatCount;j+=STRIDE)vertexBuffer[j]+=dx;
 }
 function letters3D(word,x,y,z,u,color){
   for(const [j,c] of [...word.toUpperCase()].entries()){
@@ -4767,34 +4755,6 @@ function letters3D(word,x,y,z,u,color){
         quad([X,Y,z],[X+u,Y,z],[X+u,Y-u,z],[X,Y-u,z],color,11);
       }
     });
-  }
-}
-function galleryDoors(i){
-  if(building(i)!==2)return;
-  letters3D(sections[i],0,3.61,14.28,.064,'ffdb7b');
-  for(const {X,Z,to} of wingDoors(i)){
-    const trim=officeTrim[to];
-    const start=floatCount,side=Math.sign(X);
-    stop(X,Z,1.82,1.17);
-    box(X,.81,Z,2.18,3.15,.31,trim);
-    box(X,.81,Z-.17,1.84,2.63,.1,'183249');
-    for(let s of [-1,1]){
-      box(X+s*.45,.86,Z-.241,.82,2.55,.04,trim);
-      box(X+s*.45,2.18,Z-.28,.63,.99,.06,'ffcf77',9);
-      box(X+s*.11,1.74,Z-.33,.06,.29,.06,'ffcd53');
-      box(X+s*.95,.84,Z-.22,.11,2.63,.18,'ffedbc');
-    }
-    box(X,3.37,Z-.29,2.51,.64,.24,'142444');
-    letters3D(sections[to],X,3.7,Z-.43,.041,'ffeb96');
-    box(X,.854,Z-.89,1.95,.02,1.29,trim);
-    for(let j=0;j<3;j++)box(X,.875,Z-.64-j*.31,1.45,.01,.046,'ffc865');
-    box(X,4.01,Z,2.53,.12,.6,trim);
-    for(const s of [-1,1])box(X+s*1.08,4.13,Z,.13,2.39,.13,trim);
-    for(let j=start;j<floatCount;j+=STRIDE){
-      const a=vertexBuffer[j]-X,b=vertexBuffer[j+2]-Z;
-      vertexBuffer[j]=X+a*.8+b*.6*side;
-      vertexBuffer[j+2]=Z-a*.6*side+b*.8;
-    }
   }
 }
 function displayLights(i){
@@ -4815,7 +4775,7 @@ function displayLights(i){
   }
 }
 function hall(i){
-  galleryDoors(i);
+  const open=building(i)===2;
   const trim=officeTrim[i],gold='ffca6c',white='fff4d3',ink='1c3047';
   const [wall,floor,plank,beam,accent]=[
     ['eddbb7','b77649','be8555','683e31','296278'],
@@ -4826,14 +4786,20 @@ function hall(i){
     ['45749b','698392','728e99','1b364d','e85939']
   ][i];
   const glass=i===2||i===3;
-  box(0,.61,7.5,15,.18,15,beam);
+  box(0,.61,5.5,15,.18,19,beam);
+  box(0,.79,-2,15,.02,4,floor);
+  box(0,6.51,-2,15,.12,4,wall);
+  box(0,.812,-.1,15,.02,.2,accent);
   for(let j=0;j<30;j++)box(0,.786,.25+.5*j,15,.024,.494,j%2?floor:plank,i===2?1:0);
   box(0,6.51,7.5,15,.12,15,glass?'8cd8ed':wall,glass?9:0);
   for(let s of [-1,1]){
-    box(s*7.6,.81,7.5,.2,5.74,15,wall);
-    box(0,.81,7.5+7.6*s,15,5.74,.2,wall);
-    box(s*7.43,.81,7.5,.15,.86,15,beam);
-    box(0,.81,7.5+7.43*s,15,.86,.15,beam);
+    const front=s<0?-4:0;
+    box(0,.81,7.5+7.6*s+front,15,5.74,.2,wall);
+    box(0,.81,7.5+7.43*s+front,15,.86,.15,beam);
+    const exterior=!open || (i===5 && s<0) || (i===4 && s>0);
+    if(exterior){
+    box(s*7.6,.81,5.5,.2,5.74,19,wall);
+    box(s*7.43,.81,5.5,.15,.86,19,beam);
     box(s*7.36,1.61,7.5,.15,.09,15,gold);
     for(let z of [2.5,7.5,12.5]){
       const a=s*7.34;
@@ -4856,8 +4822,9 @@ function hall(i){
       box(s*6.86,.81,z,.36,5.68,.39,beam);
       box(s*6.86,5.58,z,.65,.34,.67,accent);
     }
-    for(let X of [2.86,6.82])box(s*X,6.08,7.5,.26,.44,15,beam);
     plant(s*6.24,1.15);
+    }
+    for(let X of [2.86,6.82])box(s*X,6.08,7.5,.26,.44,15,beam);
     for(let z of [4,10.4]){
       const a=s*3.44;
       cone(a,5.2,z,.036,.036,1.27,ink);
@@ -4866,11 +4833,36 @@ function hall(i){
     }
   }
   for(let j=0;j<=6;j++)box(0,5.92,.13+j*2.45,15,.24,.2,beam);
-  box(0,.82,.12,2.1,3.17,.16,beam);
-  box(0,.84,.24,1.79,2.95,.12,trim);
-  box(.56,2.11,.35,.14,.15,.12,gold);
+  if(!sectionX(i)){
+    box(0,.82,-3.88,2.1,3.17,.16,beam);
+    box(0,.84,-3.76,1.79,2.95,.12,trim);
+    box(.56,2.11,-3.65,.14,.15,.12,gold);
+    box(0,.84,-1.54,2,.02,4.76,trim);
+    letters3D('EXIT',0,4.33,-3.65,.063,'ffefad');
+  }
   box(0,1.03,14.84,6.32,4.88,.23,beam);
-  workplaceSign(i,0,4.53,14.52,5.61);
+  if(!open || i===2)workplaceSign(i,0,4.53,14.52,5.61);
+  if(open){
+    // One continuous cross aisle with brass rails and inlaid section colors.
+    box(0,.861,4.45,15,.012,1.63,'836045');
+    for(const s of [-1,1]){
+      box(0,.878,4.45+s*.68,15,.012,.062,gold);
+      box(0,.878,4.45+s*.56,15,.012,.11,accent);
+    }
+    for(let n=-6;n<=6;n+=2)box(n,.878,4.45,.15,.013,.15,gold);
+    const y=i===2?3.59:4.58;
+    box(0,y-.43,14.43,5.2,.86,.12,ink);
+    letters3D(sections[i],0,y,14.32,.082,'ffdd83');
+    if(i===2)for(const side of [-1,1]){
+      const a=side*6.3;
+      for(const offset of [-1.84,1.84])cone(a+offset,4.81,6.54,.035,.035,1.62,beam);
+      box(a,4.16,6.54,4.26,.86,.16,ink);
+      box(a,4.16,6.54,4.31,.068,.19,gold);
+      letters3D(side<0?'TELECOM':'SOFTWARE',a,4.62,6.43,.063,'fff2ac');
+      const b=a+1.77*side;
+      tri([b,4.43,6.42],[b,4.81,6.42],[b+side*.26,4.62,6.42],gold,11);
+    }
+  }
   function rug(x,z,w,d,c){
     for(let j=0;j<3;j++)box(x,.818+.01*j,z,w-j*.29,.009,d-j*.29,j===1?gold:c);
   }
@@ -4934,14 +4926,14 @@ function hall(i){
   }else if(i===2){
     rug(0,8.2,6.1,3.96,accent);
     for(let s of [-1,1]){
-      for(let z of [4.43,9.05,13.47]){
+      for(let z of [9.05,13.47]){
         let a=s*5.93;
         stop(a,z,.82,.82);
         cone(a,.81,z,.58,.5,.37,white);
         cone(a,1.18,z,.39,.31,4.33,white,10);
         cone(a,5.51,z,.44,.66,.47,gold);
       }
-      pots(s*3.6,4.74);
+      pots(s*5.93,12);
     }
     // A mosaic path leads past the busts to the archive.
     for(let j=0;j<17;j++)for(let s of [-1,1])box(s*1.4,.829,1+j*.3,.24,.01,.24,j%2?trim:gold);
@@ -5219,9 +5211,14 @@ for (let i = 0; i < 6; i++) {
       cone(0,3.07,8.2,.79,.21,.18,trim);
     }
   });
+  const origin=sectionX(i);
+  translateGeometry(range[0]*STRIDE,origin);
+  for(const bounds of blocks)bounds[0]+=origin;
+  for(const item of objects)item.X+=origin;
   rooms.push({ blocks, objects, range });
   if (i === 2) statues = [0, 1, 2].map((j) => chunk(() => bust((j - 1) * 1.65, 1.95, 8.2, j)));
 }
+const gpgBlocks=gpgFloor.flatMap(i=>rooms[i].blocks);
 blocks = outblocks;
 let hidden = false;
 
@@ -5376,7 +5373,8 @@ function canWalk(a, b) {
   if (gallery) return Math.abs(a) < 3 && b > 0.6 && b < 9.3 && Math.hypot(a, b - 7) > 1;
   return room < 0
     ? ((Math.abs(a) < 1.28 && b > -2.9 && b < 15) || Math.hypot(a, b - 46) < 33.8) && isClear(a, b, outblocks)
-    : Math.abs(a) < 6.54 && b > 0.68 && b < 13.81 && isClear(a, b, rooms[room].blocks);
+    : Math.abs(a) < (building(room)===2?21.54:6.54) && b > -3.12 && b < 13.81 &&
+      isClear(a,b,building(room)===2?gpgBlocks:rooms[room].blocks);
 }
 function path(n, X, Z) {
   let start = [Math.round(n.X), Math.round(n.Z)],
@@ -5572,13 +5570,67 @@ function bind(buffer) {
   for (const { location, size, offset } of attributes)
     g.vertexAttribPointer(location, size, g.FLOAT, false, STRIDE * 4, offset);
 }
+// Index fixed, opaque scenery once. Only the camera arm shortens on contact.
+// Store triangle edges rather than retaining a second copy of the GPU buffer.
+function cameraMesh(ranges){
+  const cells=new Map(), data=[];
+  for(const [first,count] of ranges){
+    for(let p=first*STRIDE;p<(first+count)*STRIDE;p+=3*STRIDE){
+      const v=vertexBuffer, mat=v[p+6];
+      if(mat<0 || mat===4 || mat===5 || mat===6 || mat===10)continue;
+      const a=p+STRIDE,b=a+STRIDE;
+      const x=v[p],y=v[p+1],z=v[p+2];
+      const loX=Math.min(x,v[a],v[b]),hiX=Math.max(x,v[a],v[b]);
+      const loZ=Math.min(z,v[a+2],v[b+2]),hiZ=Math.max(z,v[a+2],v[b+2]);
+      if(Math.max(y,v[a+1],v[b+1])<1.28 || Math.min(y,v[a+1],v[b+1])>10 ||
+        loX>63 || hiX< -63 || loZ>110 || hiZ< -12)continue;
+      const ux=v[a]-x,uy=v[a+1]-y,uz=v[a+2]-z,vx=v[b]-x,vy=v[b+1]-y,vz=v[b+2]-z;
+      if(Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)<.045)continue;
+      const idx=data.length;
+      data.push(x,y,z,ux,uy,uz,vx,vy,vz);
+      for(let i=Math.floor(loX/3);i<=Math.floor(hiX/3);i++)
+        for(let j=Math.floor(loZ/3);j<=Math.floor(hiZ/3);j++){
+          const key=i+j*256;
+          if(!cells.has(key))cells.set(key,[]);
+          cells.get(key).push(idx);
+        }
+    }
+  }
+  return {cells,edges:new Float32Array(data)};
+}
+const cameraScenes=[cameraMesh([outdoors]),...sites.map((_,i)=>cameraMesh(floorSections(i).map(j=>rooms[j].range)))];
+function armLimit(mesh,X,Y,Z,dx,dy,dz){
+  let limit=4.08;
+  const {cells,edges:v}=mesh;
+  const ex=X+dx*limit,ez=Z+dz*limit;
+  for(let u=Math.floor(Math.min(X,ex)/3);u<=Math.floor(Math.max(X,ex)/3);u++)
+    for(let w=Math.floor(Math.min(Z,ez)/3);w<=Math.floor(Math.max(Z,ez)/3);w++){
+      const indices=cells.get(u+256*w);
+      if(!indices)continue;
+      for(const i of indices){
+        const ax=v[i+3],ay=v[i+4],az=v[i+5],bx=v[i+6],by=v[i+7],bz=v[i+8];
+        const px=dy*bz-dz*by,py=dz*bx-dx*bz,pz=dx*by-dy*bx;
+        const det=ax*px+ay*py+az*pz;
+        if(Math.abs(det)<1e-7)continue;
+        const tx=X-v[i],ty=Y-v[i+1],tz=Z-v[i+2];
+        const s=(tx*px+ty*py+tz*pz)/det;
+        if(s<0||s>1)continue;
+        const qx=ty*az-tz*ay,qy=tz*ax-tx*az,qz=tx*ay-ty*ax;
+        const t=(dx*qx+dy*qy+dz*qz)/det;
+        if(t<0||s+t>1)continue;
+        const hit=(bx*qx+by*qy+bz*qz)/det;
+        if(hit>.01)limit=Math.min(limit,hit-.17);
+      }
+    }
+  return Math.max(.18,limit);
+}
+let armLength=4.08,armScene=null,armTime=0;
 bind(world);
 g.bufferData(g.ARRAY_BUFFER, vertexBuffer.subarray(0, floatCount), g.STATIC_DRAW);
 vertexBuffer = new Float32Array(STRIDE * 32768);
 floatCount = 0;
 function drawMovingGeometry() {
   if (!floatCount) return;
-  g.uniform4f(uniformLocation('orbit'), 0, 0, 0, 0);
   bind(dynamic);
   g.bufferData(g.ARRAY_BUFFER, vertexBuffer.subarray(0, floatCount), g.DYNAMIC_DRAW);
   draw([0, floatCount / STRIDE]);
@@ -5692,28 +5744,36 @@ function renderWorld() {
     return;
   }
   if (room >= 0) {
-    draw(rooms[room].range);
+    const parts=floorSections(room);
+    for(const id of parts)draw(rooms[id].range);
     const settling = performance.now() - placementStart < 830 && !scenicView && !activity;
-    if (room === 2 && has('marble')) {
-      if (!settling) statues.forEach(draw);
-    } else if (room === 2 && cleared(2)) draw(statues[1]);
+    if (building(room)===2 && has('marble')) {
+      if (!settling || room!==2) statues.forEach(draw);
+    } else if (building(room)===2 && cleared(2)) draw(statues[1]);
     if (!scenicView && !activity) {
       floatCount = 0;
-      if ((room === 2 && has('marble') && settling) || (room === 5 && has('light'))) drawCollection();
-      const k = keepsakeSpots.findIndex(([r]) => r === room);
-      displayLights(room);
-      for(const item of rooms[room].objects){
-        if(item.id!=='work'||has(artifactKey(room,item.lines)))continue;
+      if(building(room)===2){
+        if(has('marble') && settling && room===2)drawCollection(2);
+        if(has('light'))drawCollection(5);
+      }
+      for(const id of parts){
+      const k=keepsakeSpots.findIndex(([r])=>r===id);
+      const offset=floatCount;
+      displayLights(id);
+      translateGeometry(offset,sectionX(id));
+      for(const item of rooms[id].objects){
+        if(item.id!=='work'||has(artifactKey(id,item.lines)))continue;
         const y=gentleMotion?.matches?3.58:3.58+.08*S(performance.now()*.003+item.X);
         cone(item.X,y,item.Z,0,.17,.23,'ffb53d',6,11);
         cone(item.X,y+.23,item.Z,.17,0,.21,'fff396',6,11);
       }
       if (k >= 0 && !has('find' + k)) {
-        const [, X, Z, Y] = keepsakeSpots[k],
+        const [, localX, Z, Y] = keepsakeSpots[k], X=localX+sectionX(id),
           t = performance.now() * 0.003,
           h = Y + 0.62 + 0.067 * S(t);
         box(X, h, Z, 0.25, 0.072, 0.075, '75faff');
         box(X, h - 0.09, Z, 0.074, 0.25, 0.071, '75faff');
+      }
       }
       drawTraveler(performance.now() / 1000);
       drawMovingGeometry();
@@ -6383,7 +6443,7 @@ function fieldDesk(id, cutIndex) {
     '<div class="firstFriend"><canvas width="64" height="64" aria-hidden="true"></canvas><div><strong>' +
     (cut ? cut[1] : 'Interview · ' + guest.name) + '</strong>' + (cut ? cut[2] : job.question) + '</div></div>' +
     (cut ? '<p><strong>From Fabián’s work</strong><br>' + cut[3] + '</p><div class="slug">' + guestLinks[id] + '</div>' :
-      '<p>Pick an angle or explore the gold lights first.'+(building(id)===2?' The side doors lead to the other GPG rooms.':'')+'</p>'), options);
+      '<p>Pick an angle or explore the gold lights first.'+(building(id)===2?' Follow the brass floor stripes to the other sections.':'')+'</p>'), options);
   panel.className = 'welcomeShow fieldDesk';
   paintGuide(panel.querySelector('canvas'), job.guest);
   panel.querySelector('button').focus({preventScroll:true});
@@ -6391,14 +6451,14 @@ function fieldDesk(id, cutIndex) {
 
 function careerBook() {
   showPage('paper10', 'Four workplaces · Six stories',
-    '<section>Follow the gold lights to two work stories per room. At GPG, explore Staffing, Telecom and Software.</section>',
+    '<section>Follow the gold lights to two work stories per section. At GPG, explore Staffing, Telecom and Software.</section>',
     sites.map(([, ,name],site)=>{
       const ids=careerRoute.filter(id=>building(id)===site);
       const found=ids.reduce((n,id)=>n+foundAt(id),0);
       const done=ids.every(id=>onTape(workplaces[id].guest));
       return [(done?'✓ ':'')+name+' · '+found+'/'+(ids.length*2),()=>{
         if(site!==2)return chapterPage(site);
-        showPage('paper10','GPG','<section>Enter through Staffing. The blue door leads to Telecom and the green door leads to Software.</section>',
+        showPage('paper10','GPG','<section>Staffing is in the center. From the entrance, walk left for Telecom or right for Software.</section>',
           ids.map(id=>[(onTape(workplaces[id].guest)?'✓ ':'')+sections[id]+' · '+foundAt(id)+'/2',()=>chapterPage(id)])
           .concat([['Enter GPG',()=>{visitLocation(0,3);travel(2)}],['All workplaces',careerBook]]));
       }];
@@ -6446,16 +6506,14 @@ function trackMission() {
     updateLabel($('#exit'), leave ? 'Leave · Q' : 'Leave for ' + workplaces[destination].name + ' · Q');
   }
   const targetRoom=next===undefined ? 1 : workplaceOf(next);
-  const door=room>=0 && !gallery && building(room)===2 && building(targetRoom)===2 &&
-    wingDoors(room).find(d=>d.to===targetRoom);
-  if (door && !homecoming()) {
+  if(building(room)===2 && building(targetRoom)===2 && !homecoming()){
     paintGuide(missionFace,next);
     updateLabel(chapter,'GPG · '+sections[room]);
-    updateLabel(objective,'Enter '+sections[targetRoom]);
-    const angle=Math.atan2(door.X-x,door.Z-z)-yaw;
+    updateLabel(objective,sections[targetRoom]+' · Talk to '+folk[next].name);
+    const angle=Math.atan2(sectionX(targetRoom)-1.22-x,2.72-z)-yaw;
     bearing.style.transform='rotate('+angle+'rad)';
     bearing.classList.remove('near');
-    mission.hidden=closest()?.label==='Enter '+workplaces[targetRoom].name;
+    mission.hidden=room===targetRoom && Math.hypot(x-sectionX(room)+.75,z-2.18)<1.5;
     return;
   }
   if (room >= 0 && (!atDesk || innerWidth <= 850)) {
@@ -7114,7 +7172,7 @@ function archive18() {
   showPage(
     'paper10',
     'Keepsakes',
-    '<section>Look for blue sparks in each room, including all three at GPG. The islanders may remember the things you find.</section>',
+    '<section>Look for blue sparks in each room, including all three sections at GPG. The islanders may remember the things you find.</section>',
     [...opts, ['The Unfinished Broadcast', () => tapeDesk(archive18)], ['Back', () => journal()]],
   );
 }
@@ -7181,7 +7239,7 @@ function tapeDesk(back = closePanel) {
   for (const i of available) opts.push(['♪ ' + folk[i].name, () => audition(i, again)]);
   opts.push(['Back', back]);
   const line = has('aired18') ? 'Fabián heard your show on the ferry.'
-    : n < 6 ? 'Record one voice in each room. GPG has three rooms.'
+    : n < 6 ? 'Record one voice in each room. GPG has three sections.'
     : room !== 1 ? 'Go to the studio to air your show.'
     : (prepared ? 'Your running order' : 'Melany’s running order') + ' · ' + order.map(i => folk[i].name).join(' → ');
   showPage('paper10', has('aired18') ? 'Your broadcast' : 'The Unfinished Broadcast',
@@ -7588,7 +7646,7 @@ function broadcastFrame(ms) {
     }))
       g.uniform1f(uniformLocation(name), v);
     const drift = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : Math.min(1, t / a.duration) - 0.5;
-    setCamera(X, H + drift * 0.19, Z, A + drift * 0.18, P);
+    setCamera(X+sectionX(r), H + drift * 0.19, Z, A + drift * 0.18, P);
     g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
     renderWorld();
   } finally {
@@ -7994,16 +8052,16 @@ function placeSet(marble) {
   placementStart = performance.now();
   message(marble ? 'Exhibition complete · GPG' : 'The shells ring out over the water.');
 }
-function drawCollection() {
+function drawCollection(id) {
   const t = performance.now() - placementStart < 830 && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     ? 1 : (performance.now() - placementStart) / 1000;
   for (let j = 0; j < 3; j++) {
     const k = smooth((t - j * 0.16) / 0.5);
     const X = (j - 1) * 1.65;
-    if (room === 2) bust(X, 1.95 + (1 - k) * 1.04, 8.2, j);
+    if (id === 2) bust(X, 1.95 + (1 - k) * 1.04, 8.2, j);
     else {
       const a = (j - 1) * 0.82;
-      const X = S(a) * .88, Z = 8.2 - C(a) * .88;
+      const X = sectionX(id)+S(a) * .88, Z = 8.2 - C(a) * .88;
       const Y = 2.48 + (1 - k) * 1.12;
       for (let v = -3; v <= 3; v++)
         box(X + v * 0.068, Y - Math.abs(v) * 0.022, Z, 0.075, 0.37 - Math.abs(v) * 0.044, 0.14,
@@ -8333,7 +8391,7 @@ function travel(i) {
     x = X;
     z = Z - 3.85;
   } else {
-    x = 0;
+    x = sectionX(i);
     z = 1.75;
   }
   canvas.animate?.([{ opacity: 0.15 }, { opacity: 1 }], { duration: 330 });
@@ -8366,11 +8424,11 @@ function closest() {
   }
   if (keyAway) return { label: 'Ferry to Sunbell', fn: visitKey };
   if (room >= 0) {
-    if (performance.now() - placementStart < 1300 && Math.hypot(x, z - 8.2) < 2.3) return null;
+    if (performance.now() - placementStart < 1300 && Math.hypot(x-sectionX(room), z - 8.2) < 2.3) return null;
     const k = keepsakeSpots.findIndex(([r]) => r === room);
     if (k >= 0) {
       const [, X, Z] = keepsakeSpots[k];
-      if (Math.hypot(x - X, z - Z) < 1.84) return { label: paperNames[k], fn: () => inspectPaper(k) };
+      if (Math.hypot(x - sectionX(room) - X, z - Z) < 1.84) return { label: paperNames[k], fn: () => inspectPaper(k) };
     }
   }
   if (room === 2 && earned(2) && Math.hypot(x + 3.5, z - 14) < 1.47)
@@ -8425,16 +8483,14 @@ function closest() {
         });
     });
   } else {
-    add(0, 0, 1.35, 'Go outside', () => travel(-1));
-    if(building(room)===2)for(const {X,Z,to} of wingDoors(room))
-      add(X,Z,2.05,'Enter '+workplaces[to].name,()=>travel(to));
+    add(0,-3.76,1.8,'Go outside',()=>travel(-1));
     const guest = workplaces[room].guest;
     if (room === 1 && tapeOrder.every(onTape))
       add(-.75, 2.18, 1.5, has('aired18') ? 'Your broadcast' : 'Prepare broadcast', () => tapeDesk());
-    else add(-.75, 2.18, 1.5, 'Radio desk · ' + folk[guest].name, () => fieldDesk(room));
+    else add(sectionX(room)-.75, 2.18, 1.5, 'Radio desk · ' + folk[guest].name, () => fieldDesk(room));
     if (room === 2 && total(3) === 3 && !has('marble') && Math.abs(x) < 2.23 && Math.abs(z - 8.2) < 2.14)
       return { label: 'Place the busts', fn: () => placeSet(true) };
-    if (room === 5 && total(0) === 3 && !has('light') && Math.hypot(x, z - 8.2) < 2.14)
+    if (room === 5 && total(0) === 3 && !has('light') && Math.hypot(x-sectionX(room), z - 8.2) < 2.14)
       return { label: 'Fit the shells', fn: () => placeSet(false) };
     for (let o of rooms[room].objects) {
       if(o.id==='work'){
@@ -8501,7 +8557,7 @@ function journal(tab = 0) {
   show(
     'Sunbell Cay',
     '<section class="lead25"><strong>' + headline + '</strong>Recordings ' + count +
-      '/6' + (count < 6 && !homecoming() ? '<div class="radioGuide">Gold diamonds mark work stories. Interview a guest in each room and take all six recordings to Amazon.</div>' : '') +
+      '/6' + (count < 6 && !homecoming() ? '<div class="radioGuide">Gold diamonds mark work stories. Interview a guest in each section and take all six recordings to Amazon.</div>' : '') +
       '</section><canvas width="620" height="490" id="map"></canvas><section>Stories ' +
       stories +
       '/' +
@@ -13545,7 +13601,7 @@ function climate(ms) {
     rain,
     bow: !scenicView && mode === 'Auto' ? Math.max(0, 1 - Math.abs(151 - u) / 9) : 0,
     phase: u / 300,
-    inside: room + 1,
+    inside: building(room) + 1,
     crt: state.crt ? 1 : 0,
   }))
     g.uniform1f(uniformLocation(name), v);
@@ -14603,15 +14659,24 @@ function groundHeight(X, Z) {
   if (h) return h.y;
   return Math.abs(X) < 1.72 && Z < 15.2 ? 0.86 : 0.81 - Math.max(0, Math.hypot(X, Z - 46) - 32.78) * 0.64;
 }
-// Only the arrow controls change the orbit. Cut foreground scenery away
-// instead of raising, turning or zooming the view when a wall intervenes.
+// Yaw and pitch are always manual, even beside a wall.
 function followPlayer() {
-  const wet = isUnderwater();
-  const base = wet ? swimHeight : groundHeight(x, z);
-  const tilt = pitch - 0.34;
-  const range = 4.08 * C(tilt);
-  setCamera(x - range * S(yaw), base + 1.12 - 4.08 * S(tilt), z - range * C(yaw), yaw, tilt + 0.08);
-  g.uniform4f(uniformLocation('orbit'), x, base, z, 1);
+  const wet=isUnderwater(),base=wet?swimHeight:groundHeight(x,z);
+  const tilt=pitch-.34,dx=-C(tilt)*S(yaw),dy=-S(tilt),dz=-C(tilt)*C(yaw);
+  const scene=wet||gallery ? null : cameraScenes[building(room)+1];
+  let safe=scene?armLimit(scene,x,base+1.12,z,dx,dy,dz):4.08;
+  if(gallery){
+    for(const [d,space] of [[dx,4.8-x],[-dx,4.8+x],[dz,9.8-z],[-dz,z-.2],[dy,4.8-base-1.12]])
+      if(d>0)safe=Math.min(safe,space/d);
+  }
+  const now=performance.now();
+  if(scene!==armScene||now-armTime>350)armLength=safe;
+  else armLength=Math.min(safe,armLength+(safe-armLength)*(1-Math.exp(-(now-armTime)/105)));
+  armTime=now;
+  armScene=scene;
+  // Close to a wall, lift the pivot above the traveler's head.
+  const lift=Math.max(0,1-armLength/1.6)*.95;
+  setCamera(x+armLength*dx,base+1.12+armLength*dy+lift,z+armLength*dz,yaw,tilt+.08);
 }
 function drawTraveler(t) {
   const wet = isUnderwater(),
@@ -14670,7 +14735,6 @@ function drawTraveler(t) {
 }
 
 function setCamera(X, H, Z, A, P) {
-  g.uniform4f(uniformLocation('orbit'), 0, 0, 0, 0);
   g.uniform3f(uniformLocation('eye'), X, H, Z);
   g.uniform3f(uniformLocation('forward'), S(A) * C(P), S(P), C(A) * C(P));
   g.uniform3f(uniformLocation('right'), C(A), 0, -S(A));
@@ -16533,7 +16597,56 @@ function drawFishing() {
   }
 }
 
+// North stays up. Use the same paths and landing points as the world.
+const compass=$('#compass37'), chart=compass.querySelector('canvas').getContext('2d');
+compass.onclick=()=>coastalTerrain(x,z)?showCoastalMap():journal();
+let lastMap='';
+function miniMap(){
+  compass.hidden=!!(!entered || hidden || room>=0 || keyAway || busy() || activity || diving || game ||
+    arrival || camcorder || scenicView || airing || fishing || !tray20.hidden);
+  if(compass.hidden)return;
+  const next=nextVoice();
+  const goal=homecoming()?(state.visits18?null:[-2,16.8]):sites[next===undefined?1:building(workplaceOf(next))];
+  const key=[Math.round(x*2),Math.round(z*2),Math.round(yaw*48),goal?.[0]].join('/');
+  if(key===lastMap)return;
+  lastMap=key;
+  const c=chart;
+  c.save();
+  c.translate(64,68);
+  const disc=(a,b,r,col)=>{
+    c.fillStyle=col;c.beginPath();c.arc(a,46-b,r,0,T);c.fill();
+  };
+  const line=(a,b,u,v,w,col)=>{
+    c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.moveTo(a,46-b);c.lineTo(u,46-v);c.stroke();
+  };
+  c.fillStyle='#21668a';c.fillRect(-64,-68,128,128);
+  for(const h of coastalIslands){
+    disc(h.x,h.z,14,'#389daa');
+    disc(h.x,h.z,11,'#f9da9c');
+    disc(h.x,h.z,8,'#65ad82');
+    line(h.x-h.u*10,h.z-h.v*10,h.u*29,46+h.v*29,2,'#daa975');
+  }
+  disc(0,46,36,'#48b7bb');disc(0,46,34,'#ffdf9f');disc(0,46,30,'#75bb83');
+  line(0,15,0,-3,3,'#fcbe7a');
+  for(const p of paths)line(...p,1.6,'#ffedbb');
+  for(const [a,b,,ink] of sites){
+    c.fillStyle='#172f4d';c.fillRect(a-4,42-b,8,8);
+    c.fillStyle='#fff4d1';c.fillRect(a-3,43-b,6,6);
+    c.fillStyle='#'+ink;c.fillRect(a-3,43-b,6,3);
+  }
+  if(goal){
+    const [a,b]=goal;
+    c.beginPath();c.arc(a,46-b,7,0,T);
+    c.strokeStyle='#7b4c22';c.lineWidth=3.5;c.stroke();
+    c.strokeStyle='#ffdf54';c.lineWidth=2;c.stroke();
+  }
+  c.translate(x,46-z);c.rotate(yaw);
+  c.beginPath();c.moveTo(0,-7);c.lineTo(5,5);c.lineTo(0,3);c.lineTo(-5,5);c.closePath();
+  c.strokeStyle='#11273e';c.lineWidth=3;c.stroke();c.fillStyle='#ff6261';c.fill();
+  c.restore();
+}
 function drawShortcuts() {
+  miniMap();
   const off = busy() || game || hidden || arrival || camcorder;
   if (game || activity || fishing) steps.hidden = true;
   lookPad.hidden = !!(busy() || game || hidden || arrival || activity || !tray20.hidden);
@@ -16649,6 +16762,10 @@ function frame(ms) {
     }
     if (canWalk(a, z)) x = a;
     if (canWalk(x, b)) z = b;
+    if(building(room)===2&&!gallery&&sectionAt(x)!==room){
+      room=sectionAt(x);
+      $('h1').textContent=workplaces[room].name;
+    }
 
     playerMoving = Math.hypot(u, v) > 0.03;
     playerRunning = !!(K('ShiftLeft') || K('ShiftRight'));
