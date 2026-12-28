@@ -2806,6 +2806,23 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
   #lookPad button:first-child {grid-column:2}
   #lookPad button:nth-child(2) {grid-column:1}
 }
+#missionFace,.firstFriend canvas{image-rendering:pixelated;border:2px solid var(--gold);border-radius:4px;flex:none}
+#missionFace{width:46px;height:46px;order:1}
+#panel.welcomeShow{width:min(554px,92vw);font-size:20px;line-height:1.4;bottom:8%;padding:18px 22px}
+#panel.welcomeShow h2{font-size:24px;color:var(--gold)}
+#panel.welcomeShow strong{color:var(--foam)}
+.firstFriend{display:flex;align-items:center;gap:14px;padding:12px;background:#0c203c;border-block:2px solid #407392}
+.firstFriend strong{display:block;margin-bottom:4px}
+.firstFriend canvas{width:80px;height:80px}
+.radioGuide{margin:5px auto;font-size:16px;line-height:1.4}
+@media(max-width:720px),(max-height:510px){
+ #missionFace{width:38px;height:38px}
+ #panel.welcomeShow{font-size:17px;padding:12px 14px;bottom:5%}
+ #panel.welcomeShow h2{font-size:20px}
+ .firstFriend{gap:10px;padding:8px}
+ .firstFriend canvas{width:60px;height:60px}
+}
+@media(max-height:510px){#missionFace{width:28px;height:28px}}
 #mission {
  position:fixed;width:max-content;max-width:94vw;left:50%;top:4%;transform:translateX(-50%);margin:0;
  display:flex;align-items:center;gap:11px;padding:7px 13px 8px 10px;
@@ -2844,6 +2861,7 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
 <button hidden id="local12"></button><button hidden id="snap10"></button><header><small>◆ COSTA VIDA</small><h1>Sunbell Cay</h1><div></div><canvas id="sun10" width="34" height="15"></canvas>
 <aside id="clock"></aside></header>
 <button id="mission" hidden title="Open story journal (J)">
+  <canvas id="missionFace" width="64" height="64" aria-hidden="true" hidden></canvas>
   <span id="bearing" aria-hidden="true"></span>
   <span><span id="chapter"></span><span id="objective"></span></span>
 </button>
@@ -5659,7 +5677,7 @@ function arrivalChatter(t) {
   if (!homecoming() && !tapeOrder.some(onTape)) {
     const premise = document.createElement('div');
     premise.style.color = '#9de5d2';
-    premise.textContent = cue === 1 ? 'Help us make a radio show for Fabián’s return.' : 'Record six voices. Start with Luz at Café Brisa.';
+    premise.textContent = cue === 1 ? 'Help us make a radio show for Fabián’s return.' : 'Look for Luz, the baker from Café Brisa.';
     cap.prepend(premise);
   }
   if (!cap.isConnected) document.body.append(cap);
@@ -5775,6 +5793,13 @@ function findFabian() {
 // The HUD and the journal use the same next unrecorded islander.
 const storyOrder = [0, 1, 4, 3, 5, 2];
 const nextVoice = () => storyOrder.find(i => !onTape(i));
+function paintGuide(canvas, i) {
+  if (canvas.dataset.guide === String(i)) return;
+  canvas.dataset.guide = i;
+  canvas.hidden = i === undefined;
+  if (!canvas.hidden) drawPortrait(canvas.getContext('2d'), i, 1, 1, false);
+}
+const missionFace = $('#missionFace');
 const mission = $('#mission');
 const bearing = $('#bearing');
 const objective = $('#objective');
@@ -5802,14 +5827,17 @@ function trackMission() {
     X = -2; Z = 16.8; radius = 1.85;
   } else if (next !== undefined) {
     const person = folk[next];
-    title = 'Broadcast  ·  ' + tapeOrder.filter(onTape).length + '/6 voices';
-    task = state.friends13?.[next]?.count ? 'Record ' + person.name + '’s story' : 'Talk to ' + person.name;
+    title = 'Radio show  ·  ' + tapeOrder.filter(onTape).length + '/6 voices';
+    task = 'Talk to ' + person.name;
+    if (next === 0 && Math.hypot(person.X - sites[0][0], person.Z - sites[0][1]) < 6.5)
+      task += ' by the café';
     X = person.X; Z = person.Z; radius = 2.65;
   } else {
-    title = 'Broadcast  ·  6/6 voices';
+    title = 'Radio show  ·  6/6 voices';
     task = atDesk ? 'Open journal to go live' : 'Enter Radio Marea';
     X = sites[1][0]; Z = sites[1][1] - 2.35; radius = 2.23;
   }
+  paintGuide(missionFace, homecoming() ? 6 : next);
   updateLabel(chapter, title);
   updateLabel(objective, task);
   const nearby = atDesk || Math.hypot(X - x, Z - z) <= radius;
@@ -5823,7 +5851,7 @@ function trackMission() {
 function lead() {
   if (homecoming() && !state.visits18) return ['Meet Fabián', findFabian];
   const i = nextVoice();
-  if (i !== undefined) return ['Visit ' + folk[i].name, () => visitPerson(i)];
+  if (i !== undefined) return ['Go straight to ' + folk[i].name, () => visitPerson(i)];
   if (has('aired18')) return ['Résumé & contact', showDesktop];
   return room === 1 ? ['Prepare broadcast', () => tapeDesk()] : ['Visit Radio Marea', visitStudio];
 }
@@ -6478,7 +6506,7 @@ function saveRecording(i, topic, back, play = false) {
   const count = tapeOrder.filter(onTape).length;
   const action = lead();
   const hint = count === 6 ? 'All six voices are ready for Radio Marea.'
-    : action[0] + ' next, or stay for another story.';
+    : 'Stay for another story or head straight to ' + folk[nextVoice()].name + '.';
   showPage('paper10', 'Recording saved · ' + folk[i].name,
     '<canvas class="print18 saved25" id="deck18" width="240" height="69"></canvas>' +
     '<section>“' + clipLine(i) + '”</section><section><strong>' + count +
@@ -7132,7 +7160,7 @@ function conversation(i) {
   };
   switchList(false);
   arrangeChoices();
-  showPageCount(memories[i].filter((_, k) => has('story' + i + k)).length + ' / ' + topics);
+
 }
 function notebook(tab) {
   panel.className = 'paper10';
@@ -7821,7 +7849,8 @@ function journal(tab = 0) {
   show(
     'Sunbell Cay',
     '<section class="lead25"><strong>' + headline + '</strong>Recordings ' + count +
-      '/6</section><canvas width="620" height="490" id="map"></canvas><section>Stories ' +
+      '/6' + (count < 6 && !homecoming() ? '<div class="radioGuide">Ask each friend about Fabián. Choose Record after a story to add it to his welcome-home radio show.</div>' : '') +
+      '</section><canvas width="620" height="490" id="map"></canvas><section>Stories ' +
       stories +
       '/' +
       totalStories +
@@ -11508,6 +11537,19 @@ function firstSteps() {
   steps.replaceChildren(hint);
   steps.hidden = false;
 }
+function welcomeShow() {
+  state.showIntroSeen = true;
+  const touch = window.matchMedia?.('(pointer: coarse)').matches;
+  show('A surprise for Fabián',
+    '<p>Fabián’s coming home! We’re putting together a radio show for his ferry ride. Can you record one story from each of six islanders?</p>' +
+    '<div class="firstFriend"><canvas width="64" height="64" aria-hidden="true"></canvas>' +
+    '<div><strong>Luz · Baker at Café Brisa</strong>Follow the gold arrow to Luz. ' +
+    (touch ? 'Tap Talk' : 'Press E') + ' to chat and ask her about Fabián.</div></div>' +
+    '<p>After her story, choose <strong>Record this for the broadcast</strong> to save it for the show.</p>',
+    [[touch ? 'Let’s go' : 'Let’s go  ·  E', () => closePanel(true)]]);
+  panel.className = 'welcomeShow';
+  paintGuide(panel.querySelector('canvas'), 0);
+}
 function land() {
   if (!arrival) return;
   $('#welcome19')?.remove();
@@ -11521,6 +11563,8 @@ function land() {
   playerHeading = pi;
   playerMoving = false;
   releaseWalk();
+  if (!state.showIntroSeen && !homecoming() && !tapeOrder.some(onTape) && !state.friends13?.[0]?.count)
+    welcomeShow();
   gain('card6');
   trackMission();
   firstSteps();
