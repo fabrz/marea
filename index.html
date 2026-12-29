@@ -3237,6 +3237,91 @@ body #panel.air9,body #panel.rack10{
 body #panel.air9{background-color:#352342;background-image:linear-gradient(145deg,#70345a,#2b2347 60%,#152033)}
 body #panel.air9 #studio9{box-shadow:0 0 0 2px #150e2c,0 0 0 4px #efa468}
 
+/* Sewn field book, with a foldout chart and gummed index tabs. */
+body #panel.paper10.log55 {
+ width:min(788px,94vw);max-height:91dvh;bottom:50%;transform:translate(-50%,50%);
+ border:5px solid #724032;border-radius:12px 18px 18px 12px;
+ padding:12px 22px 19px 34px;color:#293f43;font-size:18px;line-height:1.32;
+ background:
+  radial-gradient(ellipse at 10px 14px,#543136 0 3px,#a17b47 3px 4px,transparent 5px) 0 0/20px 29px repeat-y,
+  linear-gradient(90deg,#c4905e,transparent 21px,transparent 24px,#d8836f80 25px 26px,transparent 27px 97%,#edcc8e),
+  repeating-linear-gradient(transparent 0 24px,#5590852e 24px 25px),#fff0ca;
+ box-shadow:inset -3px 0 #fffae3,0 3px #d4aa72,0 6px #fff0bd,0 10px #713e2b,0 11px 0 2px #2b1f27,0 20px 38px #19142777;
+ scrollbar-color:#a15f3f #edc78e;
+}
+#panel.paper10.log55 h2{display:flex;align-items:center;gap:7px;font-size:24px;padding:0;margin:0;border:0;color:#154e50}
+#panel.paper10.log55 h2:before{display:none}
+#panel.log55 h2 canvas{position:static;flex:none;height:auto;cursor:default;image-rendering:pixelated}
+#panel.log55 .badge55{width:50px;rotate:-6deg;box-shadow:1px 2px #704c4059;outline:1px dashed #b88556;margin:2px 6px 3px 0}
+#panel.log55 .seal55{width:108px;rotate:-8deg;opacity:.86;margin-left:auto}
+#panel.log55 .index11{margin:10px 0 14px;gap:5px;border-bottom:2px solid #845539}
+#panel.log55 .index11 button{background:#f5d79c;color:#593b32;box-shadow:inset 0 4px var(--tab20);border-radius:5px 5px 0 0;min-height:35px;padding:7px 1px 5px}
+#panel.log55 .index11 button[aria-current]{background:var(--tab20);color:#fffae1;box-shadow:inset 0 3px #fff6ce40}
+#panel.log55 .index11 button:hover{outline:2px solid var(--tab20)}
+#panel.log55 .choice11{gap:5px 14px;margin-top:10px}
+#panel.paper10.log55 .choice11 button:not(.friend19){
+ background:#fffae370;color:#224547;text-align:left;box-shadow:none;border:0;border-bottom:2px dotted #b49062;
+ border-radius:0;min-height:34px;font-size:17px;padding:5px 7px;line-height:1.22;margin:0
+}
+#panel.paper10.log55 .choice11 button:not(.friend19):before{content:'›';color:#ba5439;margin-right:6px;font-weight:bold}
+#panel.paper10.log55 .choice11 button:not(.friend19):is(:hover,:focus-visible){background:#ffda85;outline:2px solid #b8753f}
+#panel.log55 .spread55{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:6px 18px;align-items:center}
+#panel.log55 :is(#map,#map13){
+ position:static;display:block;width:100%;height:auto;max-height:none;rotate:-1deg;grid-column:1;grid-row:1;
+ border:4px solid #fffce7;outline:1px solid #c29b61;box-shadow:2px 4px 1px #73422c57;margin:5px auto;image-rendering:auto
+}
+#panel.log55 section.lead25{background:none;color:#273f45;font-size:17px;padding:0;margin:0;border:0}
+#panel.log55 .lead25 strong{color:#963c2b;font-size:20px}
+#panel.log55 .radioGuide{color:#36484a;font-size:16px;line-height:1.35;margin:5px 0}
+#panel.log55 .lead25 button:not(.snapshot55){background:#145e59;color:#fff7d1;border-radius:5px;min-height:36px;box-shadow:0 3px #0c393c}
+#panel.log55 section.tally55{grid-column:1/-1;text-align:center;font-size:16px;color:#943d2d;padding:4px;margin:0;border-block:1px dashed #be8052}
+#panel.log55 .prints55{display:flex;justify-content:center;gap:4%;padding:6px 0}
+#panel.log55 button.snapshot55{
+ position:relative;display:block;width:min(72%,213px);padding:0;background:white;rotate:3deg;
+ margin:10px auto 14px;box-shadow:1px 3px 4px #6e3b2866;border:0;border-radius:0
+}
+#panel.log55 .prints55 button.snapshot55{width:min(30%,200px);margin:12px 0}
+#panel.log55 .prints55 button.snapshot55:.nly-child{width:55%}
+#panel.log55 button.snapshot55:.th-child(even){rotate:-4deg}
+#panel.log55 button.snapshot55:.efore{content:'';position:absolute;top:-7px;left:29%;width:42%;height:16px;background:repeating-linear-gradient(120deg,#f6d584cf 0 5px,#ebb96dad 5px 8px);rotate:-7deg}
+#panel.log55 button.snapshot55 canvas{position:static;display:block;width:100%;height:auto;cursor:pointer;image-rendering:auto}
+#panel.log55 button.snapshot55:.over{rotate:0deg;outline:2px solid #217265}
+#panel.log55 .friend19 canvas{rotate:-4deg;border:3px solid #fffdf4;border-bottom-width:7px;outline:0;box-shadow:1px 2px 2px #95755780}
+#panel.log55 .friend19:nth-child(even) canvas{rotate:4deg}
+#panel.log55 .shelf20 article{border-bottom:2px dashed #c49056}
+#panel.log55 .shelf20 article canvas:first-child{border:3px solid #fffbee;rotate:-2deg;box-shadow:1px 2px 2px #80543170}
+#panel.log55.page55-5 #map13{width:57%;float:left;margin:14px 20px 14px 0}
+#panel.log55.page55-5 .choice11{grid-template-columns:1fr;gap:3px}
+#panel.log55.page55-5 section{font-size:16px;line-height:1.32;margin:12px 0}
+@media(max-width:660px){
+ body #panel.paper10.log55{padding:11px 10px 16px 21px;border-width:3px;background-size:15px 29px,100% 100%,auto;background-repeat:repeat-y,no-repeat,repeat}
+ #panel.log55 .spread55{display:flex;flex-direction:column;gap:9px}
+ #panel.log55 :is(#map,#map13),#panel.log55.page55-5 #map13{width:min(98%,405px);float:none;margin:6px auto}
+ #panel.log55 .lead25 button.snapshot55{width:37%;float:left;margin:10px 12px 8px 2px}
+ #panel.log55 section.lead25{font-size:16px}
+ #panel.log55 .radioGuide{font-size:15px}
+ #panel.log55 .choice11{gap:4px 6px}
+ #panel.paper10.log55 .choice11 button:not(.friend19){font-size:15px;padding:6px 3px}
+ #panel.log55 .seal55{width:65px}
+ #panel.log55 .badge55{width:36px}
+ #panel.paper10.log55 h2{font-size:18px;gap:4px}
+ #panel.log55 .index11{gap:3px}
+ #panel.log55 .index11 button{font-size:14px;min-height:32px}
+}
+#panel.log55 .collection55{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:15px 0}
+#panel.log55 .collection55 div{display:flex;justify-content:center;flex-wrap:wrap;border:2px dashed #bda47a;padding:10px 2px 14px;border-radius:6px}
+#panel.log55 .collection55 strong{width:100%;text-align:center;margin-bottom:10px}
+#panel.log55 .collection55 canvas{position:static;width:28%;height:auto;cursor:default;image-rendering:pixelated}
+#panel.log55 .collection55 div:first-child canvas{width:14%}
+#panel.log55 .missing55{opacity:.32;filter:sepia(1)}
+#panel.log55 #map{cursor:zoom-in}
+#panel.log55 #map:hover{outline:2px solid #217265}
+#panel.log55 .choice11 button.trail55{background:#ffda85!important;outline:2px solid #b8753f}
+@media(max-width:660px){
+ #panel.log55 .collection55{grid-template-columns:1fr 1fr;gap:6px}
+ #panel.log55 .collection55 div:first-child{grid-column:span 2}
+}
+
 </style>
 </head>
 <body>
@@ -7025,10 +7110,17 @@ function castHead(n,t,talk,wave,wind){
     }
   }
   if(i===5||i===2)box(0,.295,-.327,.061,.019,.02,castInk);
-  const open=talk ? .058*mouthAmount(t):0;
-  box(0,.112-open*.55,-.271,.10,.021+open,.023,'682f38');
-  if(smile||talk)for(const s of castSides)seam(.047*s,.122,.082*s,.14,-.28,.017,'682f38');
-  if(talk||smile)box(0,.124,-.286,.084,.013,.01,linen);
+  // The lips share one contour. Keep the idle smile off the speaking pose.
+  const open=talk?mouthAmount(t):0;
+  if(open>.09){
+    const h=.018+.057*open,w=.047+.009*open;
+    const top=.133,low=top-h;
+    quad([-w*.78,low,-.278],[-w,top,-.278],[w,top,-.278],[w*.78,low,-.278],'682f38');
+    if(open>.42)seam(-.025,low+.009,.025,low+.009,-.28,.012,'ec9082');
+  }else{
+    seam(-.047,.12,.047,.12,-.28,.019,'682f38');
+    if(smile&&!talk)for(const s of castSides)seam(.044*s,.12,.078*s,.14,-.28,.017,'682f38');
+  }
   if(long){
     const end=i===4?-.22:i===9?-.385:-.45;
     const flutter=.022*S(t*2.3)+wind*.04;
@@ -8460,13 +8552,7 @@ function adventurePage() {
     'Adventures',
     '<section>' +
       status +
-      '</section><section>Recordings ' +
-      n +
-      '/6  ·  Shells ' +
-      total(0) +
-      '/3  ·  Busts ' +
-      total(3) +
-      '/3</section>',
+      '</section>',
     [
       [has('aired18') ? 'Your broadcast' : 'Career broadcast', () => tapeDesk(adventurePage)],
       ['Workplaces', careerBook],
@@ -9482,6 +9568,238 @@ function conversation(i) {
   arrangeChoices();
 
 }
+const prints55=new Map();
+function mountPhoto(where,i){
+  const b=document.createElement('button'),cv=document.createElement('canvas');
+  b.className='snapshot55';
+  b.setAttribute('aria-label','Open postcards · '+postcardViews[i][0]);
+  b.onclick=()=>has('card'+i)?showPostcard(i):postcardAlbum();
+  cv.width=360;cv.height=240;
+  if(!prints55.has(i)){
+    const scene=scenicView;
+    try{cv.getContext('2d').drawImage(souvenir(i),0,0,360,240)}
+    finally{scenicView=scene}
+    prints55.set(i,cv);
+  }
+  b.append(prints55.get(i));
+  where.prepend(b);
+}
+function bindBook(tab){
+  panel.classList.add('log55','page55-'+tab);
+  const title=panel.querySelector('h2'),seal=document.createElement('canvas');
+  seal.width=116;seal.height=52;seal.className='seal55';
+  seal.setAttribute('aria-hidden','true');
+  const c=seal.getContext('2d'),{o,line,r,type}=pixelBrush(c);
+  const red=['#ad4532','#835169','#21725e','#4a5d9a','#b85439','#22627a'][tab];
+  for(let j=0;j<3;j++)for(let a=2;a<70;a++)r(a,16+j*9+4*S(a*.17),1,2,red);
+  for(let j=0;j<2;j++)for(let a=0;a<150;a++){
+    if((a*7)%19===1)continue;
+    r(80+(24-j*4)*C(a*T/150),25+(24-j*4)*S(a*T/150),2,2,red);
+  }
+  type('CAY',72,11,red);type('0'+(tab+1),70,21,red,2);line(74,37,87,37,red,2);
+  title.append(seal);
+  const art=document.createElement('canvas');
+  art.width=58;art.height=46;art.className='badge55';art.setAttribute('aria-hidden','true');
+  const p=pixelBrush(art.getContext('2d')),ink='#193e48',sun='#f9b74c',cream='#fff6cf';
+  p.r(1,1,56,44,cream);p.r(4,4,50,38,'#6bcfc1');
+  p.o(40,16,8,8,sun);
+  for(let a=0;a<4;a++)p.r(4,26+4*a,50,4,['#267b88','#50bba8','#fff1b7','#f2b370'][a]);
+  if(tab===1||tab===4){
+    p.r(12,15,32,22,ink);p.r(15,18,26,16,cream);p.r(19,12,11,4,ink);
+    p.o(28,26,9,9,ink);p.o(28,26,5,5,'#39818d');p.r(25,22,3,3,cream);p.r(36,19,4,3,red);
+  }else if(tab===2||tab===3){
+    p.r(11,13,35,23,ink);p.r(13,15,31,19,red);
+    for(let x of [21,35]){p.o(x,23,6,6,cream);p.o(x,23,3,3,ink)}
+    p.r(18,31,21,3,sun);
+  }else{
+    p.line(17,35,22,17,ink,3);
+    for(let a=-2;a<=2;a++)p.line(21,15,21+6*a,8+3*a*a,ink,3);
+    p.line(22,14,31,23,ink,3);
+  }
+  title.prepend(art);
+  if(tab===2)fieldStamps();
+  const photos=postcardViews.map((_,i)=>i).filter(i=>has('card'+i));
+  if(tab===0)mountPhoto(panel.querySelector('.lead25'),photos.at(-1)??0);
+  if(tab===4){
+    const strip=document.createElement('div');strip.className='prints55';
+    panel.querySelector('.index11').after(strip);
+    for(let i of [...new Set([...photos].reverse().concat(0))].slice(0,3))mountPhoto(strip,i);
+  }
+}
+function fieldStamps(){
+  const strip=document.createElement('div');
+  strip.className='collection55';
+  for(const [kind,name,n,count] of [[0,'Recordings',6,tapeOrder.filter(onTape).length],[1,'Shells',3,total(0)],[2,'Busts',3,total(3)]]){
+    const page=document.createElement('div'),caption=document.createElement('strong');
+    caption.textContent=name+' '+count+'/'+n;
+    page.append(caption);
+    for(let j=0;j<n;j++){
+      const cv=document.createElement('canvas');
+      cv.width=48;cv.height=56;cv.setAttribute('aria-hidden','true');
+      const c=cv.getContext('2d'),{o,line,r}=pixelBrush(c);
+      const edge=['#186362','#a54b33','#63456d'][kind],hi=['#6bc4a4','#ff9563','#b393bf'][kind],ivory='#fff2c5';
+      r(3,3,42,50,edge);
+      for(let a=4;a<54;a+=6){
+        for(let x of [1,45])r(x,a,3,3,edge);
+        if(a<45)for(let y of [1,52])r(a,y,3,3,edge);
+      }
+      r(6,6,36,44,ivory);r(8,8,32,40,edge);
+      if(!kind){
+        r(10,19,28,19,hi);r(12,21,24,11,ivory);
+        for(let x of [18,30]){o(x,26,4,4,edge);o(x,26,2,2,hi)}
+        r(16,35,16,2,edge);
+        for(let k=0;k<7;k++){const h=1+(k*3+j)%5;r(14+3*k,16-h,2,h,hi)}
+      }else if(kind===1){
+        for(let k=-3;k<=3;k++){
+          o(24+k*3,20+k*k,4,5,ivory);line(23,37,23+k*3,20+k*k,ivory,4);
+        }
+        for(let k=-2;k<=2;k++)line(23,37,23+k*4,19+k*k,hi,2);
+        r(18,38,13,3,ivory);
+      }else{
+        o(24,23,8,10,hi);o(22,23,6,8,ivory);
+        for(let k=0;k<6;k++)o(17+k*3,16+(k+j)%3,3,3,hi);
+        r(18,22,3,2,edge);r(24,22,3,2,edge);r(21,27,4,1,edge);
+        r(21,30,6,4,ivory);o(24,35,11,3,ivory);r(18,37,12,3,hi);r(15,40,18,2,ivory);
+      }
+      if(j>=count)cv.className='missing55';
+      cv.style.rotate=((j*7+kind*5)%11-5)+'deg';
+      page.append(cv);
+    }
+    strip.append(page);
+  }
+  panel.querySelector('.index11').after(strip);
+}
+// A single chart projection for the foldout and the travel page.
+const X55=a=>Math.round(320+4.72*a),Y55=b=>Math.round(300+4.72*(46-b));
+function cayAtlas(cv,travel=false){
+  const c=cv.getContext('2d'),{r,o,line,type}=pixelBrush(c);
+  const ink='#173e49',sand='#ffd58e',paper='#fff4cf',leaf='#237964',coral='#ce493e';
+  const X=X55,Y=Y55;
+  const label=(s,x,y,size=2,col=ink)=>type(s,x-s.length*3*size+1,y-3*size,col,size);
+  function palm(x,y){
+    line(x,y,x+3,y-11,'#84492e',3);
+    for(const k of [-1,1]){
+      line(x+4,y-10,x+4+k*8,y-15,leaf,4);
+      line(x+4+k*8,y-15,x+4+k*11,y-11,leaf,3);
+      line(x+4,y-10,x+4+k*7,y-6,'#17595b',3);
+      line(x+4,y-11,x+4+k*3,y-18,'#509443',3);
+    }
+    r(x+3,y-9,3,3,sand);
+  }
+  function boat(x,y){
+    r(x,y-23,2,25,ink);
+    for(let j=0;j<19;j++){
+      r(x-j*.69,y-21+j,j*.69,1,paper);r(x+2,y-22+j,j*.48,1,j%7<3?'#e86545':paper);
+    }
+    for(let j=0;j<6;j++)r(x-16+j,y+j,33-j*2,1,j<2?sand:ink);
+    r(x-23,y+7,30,2,'#fff4ca');
+  }
+  r(0,0,640,540,'#6bc3bd');
+  for(let i=0;i<410;i++){
+    const a=i*103%640,b=i*137%540;
+    r(a,b,6+i%17,2,i%3?'#92d5c7':'#55afa9');
+    if(i%6===0)r(a-4,b+3,8,2,'#d3efcd');
+  }
+  for(let i=0;i<640;i+=64){
+    r(i,0,1,540,'#24697035');r(0,i,640,1,'#24697035');
+  }
+  // Reef shelves and the bright line of surf.
+  const land=[[320,300,160],...coastalIslands.map(h=>[X(h.x),Y(h.z),51])];
+  for(const [d,tint] of [[17,'#45a9a7'],[14,'#89dace'],[7,'#fffada'],[4,'#3a8576'],[2,'#c78b52'],[0,sand],[-5,'#fff0b4'],[-11,'#6aa46b'],[-15,'#a7cc73']]){
+    for(const [x,y,radius] of land){
+      const R=radius+d;
+      for(let j=-R;j<=R;j++){
+        const w=Math.round(Math.sqrt(R*R-j*j)),dx=2*S(j*.16+x)+1.5*S(j*.32);
+        r(x-w+dx,y+j,2*w+1,1,tint);
+      }
+    }
+  }
+  for(const [x,y,R] of land){
+    for(let j=0;j<R;j++){
+      let a=x+(R-21)*S(j*3.2)*S(j*43),b=y+(R-22)*C(j*3.2)*S(j*43);
+      r(a,b,6,2,'#80b45e');r(a+6,b-2,3,2,'#d4e881');
+    }
+    for(let j=0;j<(R>60?13:3);j++){
+      const t=j*2.4+.45;
+      palm(x+(R-26)*C(t),y+(R-26)*S(t)+5);
+    }
+  }
+  for(const h of coastalIslands){
+    for(const [w,col] of [[13,ink],[9,'#bd7644'],[4,sand]]){
+      line(X(h.u*31)-w/2,Y(46+h.v*31)-w/2,X(h.u*41)-w/2,Y(46+h.v*41)-w/2,col,w);
+    }
+    for(let j=32;j<=40;j+=1.5){
+      let a=X(h.u*j),b=Y(46+h.v*j);
+      line(a-6*h.v,b-6*h.u,a+6*h.v,b+6*h.u,'#885038',2);
+    }
+  }
+  for(let [a,b,u,v] of paths)line(X(a)-3,Y(b)-3,X(u)-3,Y(v)-3,'#ffe5a4',6);
+  for(let j=0;j<17;j++)r(313,453+j*4,15,3,'#8d563c');
+  r(308,516,26,5,ink);
+  boat(116,425);boat(514,156);
+  // Local landmarks in miniature.
+  for(const [i,[a,b,name]] of sites.entries()){
+    const x=X(a),y=Y(b),roof=['#4475a4','#c96843','#c67c38','#137c76'][i];
+    o(x,y+7,26,5,'#549464');
+    r(x-19,y-18,39,27,ink);r(x-17,y-17,34,23,paper);
+    for(let j=-1;j<=1;j++)r(x+j*11-3,y-9,6,15,ink);
+    if(i===3){
+      o(x,y-14,20,18,ink);o(x,y-14,18,16,roof);r(x-2,y-33,4,20,sand);
+      r(x-22,y-16,44,4,ink);
+    }else{
+      for(let j=0;j<12;j++)r(x-22+j*1.55,y-15-j,45-3*j,1,j<2?ink:roof);
+      if(i===1||i===2){
+        r(x-7,y-33,14,19,ink);r(x-5,y-31,10,15,sand);
+        if(i===2)o(x,y-25,4,4,paper);
+        else for(let k=0;k<3;k++)r(x-10+k*4,y-35-k*6,20-k*8,3,ink);
+      }
+    }
+    const text=name.toUpperCase(),w=text.length*12+14;
+    let u=i===3?x-36:i===2?x+14:x;
+    r(u-w/2,y+12,w,24,ink);label(text,u,y+23,2,paper);
+  }
+  for(let h of coastalIslands){
+    const x=X(h.x),y=Y(h.z);
+    if(h.i===0)for(let j=-1;j<=1;j++){
+      r(x+j*19-10,y-16,21,27,'#a56442');o(x+j*19,y,7,10,'#add175');r(x+j*19-10,y-19,20,5,paper);
+    }
+    if(h.i===2)for(let j=0;j<5;j++)o(x+9*C(j*T/5),y+9*S(j*T/5),9,9,coral);
+    if(h.i===2)o(x,y,6,6,sand);
+    if(h.i===4){
+      r(x-8,y-17,16,30,paper);r(x-8,y-6,16,9,coral);r(x-10,y-23,20,9,ink);r(x-6,y-21,12,5,sand);r(x-8,y-28,16,5,coral);
+    }
+    if(travel){
+      o(x+31,y-23,18,18,ink);o(x+31,y-23,15,15,paper);label(String(h.i+1),x+31,y-23,3);
+    }
+  }
+  // Compass rose, printer's border and paper creases.
+  for(let k=0;k<8;k++){
+    const t=k*T/8,len=k%2?19:33;
+    for(let j=0;j<len;j++)o(57+j*S(t),67-j*C(t),Math.ceil((len-j)/6),Math.ceil((len-j)/6),k===0?coral:ink);
+  }
+  o(57,67,4,4,paper);label('N',57,21,2);
+  for(let a of [213,426]){r(a,0,3,540,'#78422822');r(a+3,0,3,540,'#fffde660')}
+  for(let j=0;j<640;j+=16)for(let y of [3,534])r(j,y,10,3,paper);
+  for(let j=0;j<540;j+=16)for(let x of [3,634])r(x,j,3,10,paper);
+  if(!travel){
+    loot.forEach(([a,b],i)=>{
+      if(has(i))return;
+      const x=X(a),y=Y(b);
+      o(x,y,8,8,ink);
+      if(i<3)for(let k=-2;k<=2;k++)line(x,y+4,x+k*2,y-4+Math.abs(k),paper,2);
+      else for(let k=-5;k<=5;k++)r(x-5+Math.abs(k),y+k,11-2*Math.abs(k),1,'#ffbe49');
+    });
+    for(let n of coworkers){o(X(n.X),Y(n.Z),5,5,paper);o(X(n.X),Y(n.Z),4,4,ink)}
+    if(!state.bike){o(X(parkedBike[0]),Y(parkedBike[1]),8,8,ink);o(X(parkedBike[0]),Y(parkedBike[1]),5,5,'#62ffff')}
+  }
+  if(!keyAway&&!diving){
+    const [a,b]=room<0?[x,z]:sites[building(room)],u=X(a),v=Y(b);
+    o(u,v,11,11,ink);o(u,v,9,9,paper);o(u,v,7,7,coral);
+  }
+  r(472,490,144,32,ink);o(488,506,7,7,'#ff674e');label('YOU',travel?550:523,506,2,paper);
+  if(!travel){o(558,506,6,6,'#62ffff');label('BIKE',589,506,2,paper)}
+
+}
 function notebook(tab) {
   panel.className = 'paper10';
   let nav = document.createElement('div');
@@ -9495,6 +9813,7 @@ function notebook(tab) {
     nav.append(button);
   }
   panel.querySelector('h2').after(nav);
+  bindBook(tab);
   arrangeChoices();
 }
 function talk(n, greet = true) {
@@ -10139,7 +10458,7 @@ function journal(tab = 0) {
     'Sunbell Cay',
     '<section class="lead25"><strong>' + headline + '</strong>Recordings ' + count +
       '/6' + (count < 6 && !homecoming() ? '<div class="radioGuide">Pareto AI · three interviews → GPG · Esteban → Amazon · Melany → McKinsey · one report. Go live at Amazon.</div>' : '') +
-      '</section><canvas width="620" height="490" id="map"></canvas><section>Stories ' +
+      '</section><canvas width="640" height="540" id="map" aria-label="Sunbell Cay and the four workplaces"></canvas><section class="tally55">Stories ' +
       stories +
       '/' +
       totalStories +
@@ -10171,80 +10490,13 @@ function journal(tab = 0) {
   panel.querySelector('.lead25').append(shortcut);
   panel.querySelector('.choice11 button:last-child').classList.toggle('wide11',
     panel.querySelectorAll('.choice11 button').length % 2 === 1);
-  let m = $('#map').getContext('2d');
-  const { line, r, o, type } = pixelBrush(m),
-    ink = '#805442',
-    patina = '#b78b5f';
-  // Fold marks and tiny marginal drawings of the three finds.
-  for (let j = 0; j < 9; j++) {
-    const y = 55 + j * 46;
-    line(6, y, 60, y + 4, '#bbd4bb', 2);
-    line(24, y + 12, 71, y + 15, '#bbd4bb', 2);
-  }
-  for (let x of [204, 410]) {
-    r(x, 0, 4, 490, '#af7a4538');
-    r(x + 4, 0, 4, 490, '#fffef4aa');
-  }
-  for (let j = -3; j <= 3; j++) line(52, 410, 52 + j * 8, 370 + 2 * j * j, ink, 3);
-  for (let j = -2; j <= 2; j++) o(52 + j * 9, 375 + j * j * 2, 6, 5, patina);
-  r(43, 409, 22, 5, ink);
-  type('SHELL', 25, 428, ink, 2);
-  o(558, 374, 17, 22, ink);
-  o(557, 376, 14, 18, '#ffe4ab');
-  for (let j = 0; j < 7; j++) o(558 + 15 * C(j * 0.54), 365 - 12 * S(j * 0.54), 6, 6, patina);
-  r(549, 388, 18, 11, patina);
-  r(551, 375, 3, 3, ink);
-  r(562, 375, 3, 3, ink);
-  r(556, 381, 5, 2, ink);
-  o(558, 402, 25, 7, patina);
-  r(540, 407, 37, 6, ink);
-  type('BUST', 535, 428, ink, 2);
-  type('N', 553, 22, ink, 3);
-  for (let j = 0; j < 30; j++) {
-    r(560 - j * 0.4, 50 + j, j * 0.4 + 1, 1, ink);
-    r(561, 50 + j, j * 0.4 + 1, 1, patina);
-  }
-  const scale=4.25;
-  m.translate(310,276);
-  function drawLand(X,Z,r){
-    for(const [radius,ink] of [[r,'#edce92'],[r-2.2,'#a4c984']]){
-      m.fillStyle=ink;m.beginPath();m.arc(X*scale,(46-Z)*scale,radius*scale,0,T);m.fill();
-    }
-  }
-  for(const h of coastalIslands){
-    m.strokeStyle='#be8150';m.lineWidth=9;m.beginPath();m.moveTo(0,0);
-    m.lineTo(h.x*scale,(46-h.z)*scale);m.stroke();
-    drawLand(h.x,h.z,11);
-  }
-  drawLand(0,46,34);
-  m.strokeStyle='#f9dead';
-  m.lineWidth=5;
-  for(const [a,b,c,d] of paths){
-    m.beginPath();m.moveTo(a*scale,(46-b)*scale);m.lineTo(c*scale,(46-d)*scale);m.stroke();
-  }
-  function dot(X, Z, h, r, l) {
-    let a = X * scale,
-      b = (46 - Z) * scale;
-    m.fillStyle = h;
-    m.strokeStyle = '#19384e';
-    m.lineWidth = 3;
-    m.beginPath();
-    m.arc(a, b, r, 0, T);
-    m.fill();
-    m.stroke();
-    if (l) {
-      cayPixels(m, l, a + (l === workplaces[0].name ? -41 : l === workplaces[1].name ? 43 : 0), b + (l==="You"?19:-15));
-    }
-  }
-  sites.forEach(([a,b,name,h])=>dot(a,b,'#'+h,9,name));
-  loot.forEach(([a, b], i) => {
-    if (!has(i)) dot(a, b, i < 3 ? 'ivory' : '#ffb300', 8, i < 3 ? '' : '◆');
-  });
-  coworkers.forEach((n) => dot(n.X, n.Z, '#254864', 5));
-  if(!state.bike)dot(parkedBike[0],parkedBike[1],'#62ffff',6);
-  let [a, b] = room < 0 ? [x, Math.max(12, z)] : sites[building(room)];
-  dot(a, b, '#ff474f', 10, 'You');
-  m.fillStyle = 'ivory';
+  cayAtlas($('#map'));
+  $('#map').onclick=showCoastalMap;
+  $('#map').title='Open coastal trails';
+  const spread=document.createElement('div');
+  spread.className='spread55';
+  panel.querySelector('.index11').after(spread);
+  spread.append($('#map'),panel.querySelector('.lead25'),panel.querySelector('.tally55'));
 }
 
 function notes() {
@@ -15667,12 +15919,14 @@ function guestPortrait(c,i,t,mood,talking){
     }
   }
   r(31,36,2,2,shade);r(30,35,2,1,'#ffe2a5');
-  r(28,43,9,talking?4:2,ink);
-  if(mood!==5&&mood!==3){
-    r(26,42,2,2,ink);r(37,42,2,2,ink);
-    r(29,43,7,1,ivory);
+  if(talking){
+    r(28,42,9,4,ink);r(29,46,7,1,ink);r(30,45,5,1,'#ff937e');
+  }else{
+    r(28,43,9,2,ink);
+    if(mood!==5&&mood!==3){
+      r(26,42,2,2,ink);r(37,42,2,2,ink);r(29,43,7,1,ivory);
+    }
   }
-  if(talking)r(30,45,5,2,'#ff937e');
 }
 function drawPortrait(c, i, t, mood = 0, talking = false) {
   let { r, o, line } = pixelBrush(c),
@@ -15734,7 +15988,7 @@ function drawPortrait(c, i, t, mood = 0, talking = false) {
   let open = talking || mood === 2;
   r(30, 42, 8, open ? 4 : 1, ink);
   if (open) r(32, 44, 4, 2, '#ff9085');
-  if (mood === 1 || mood === 2) {
+  if (!open && mood === 1) {
     r(29, 41, 2, 1, ink);
     r(37, 41, 2, 1, ink);
   }
@@ -17158,7 +17412,7 @@ function showCoastalMap() {
   showPage(
     'paper10',
     'Coastal trails',
-    '<canvas id="map13" width="564" height="316" style="position:static;display:block;margin:auto;width:100%;height:auto;max-height:29vh;object-fit:contain"></canvas><section>Five wooden bridges lead out of Sunbell. Follow the shore or jump to a destination. Find the marble gate at Glasswater Bay to dive.</section>',
+    '<canvas id="map13" width="640" height="540" aria-label="Five coastal trails"></canvas><section>Pick a numbered island on the map or follow its bridge from Sunbell. Find the marble gate at Glasswater Bay to dive.</section>',
     [
       ...coastalIslands.map((h) => [
         h.i + 1 + '. ' + h.name + (h.office===null?'':' · '+sites[h.office][2]),
@@ -17172,44 +17426,21 @@ function showCoastalMap() {
       ['Journal', journal],
     ],
   );
-  let m = $('#map13').getContext('2d');
-  m.fillStyle = '#347999';
-  m.fillRect(0, 0, 564, 316);
-  for (let i = 0; i < 110; i++) {
-    m.fillStyle = i % 3 ? '#448bac' : '#65aecc';
-    m.fillRect((71 * i) % 564, (97 * i) % 316, 11, 2);
+  bindBook(5);
+  const chart=$('#map13'),links=panel.querySelectorAll('.choice11 button');
+  cayAtlas(chart,true);
+  function islandAt(e){
+    const rect=chart.getBoundingClientRect();
+    const a=(e.clientX-rect.left)*640/rect.width,b=(e.clientY-rect.top)*540/rect.height;
+    return coastalIslands.findIndex(h=>Math.hypot(a-X55(h.x),b-Y55(h.z))<56);
   }
-  m.translate(282, 205);
-  function disk(a, b, r, c) {
-    m.fillStyle = c;
-    m.beginPath();
-    m.arc(a, b, r, 0, T);
-    m.fill();
+  function highlight(i){
+    chart.style.cursor=i<0?'default':'pointer';
+    links.forEach((b,j)=>b.classList.toggle('trail55',i===j));
   }
-  function land(a, b, r) {
-    disk(a, b, r + 7, '#55cbc7');
-    disk(a, b, r + 3, '#ffe9a7');
-    disk(a, b, r, '#88bc68');
-  }
-  land(0, 0, 105);
-  for (let h of coastalIslands) {
-    let a = h.x * 3.23,
-      b = (46 - h.z) * 3.23;
-    m.strokeStyle = '#925847';
-    m.lineWidth = 9;
-    m.beginPath();
-    m.moveTo(a * 0.56, b * 0.56);
-    m.lineTo(a, b);
-    m.stroke();
-    land(a, b, 36);
-    disk(a, b, 16, '#fff2bc');
-    cayPixels(m, String(h.i + 1), a, b);
-  }
-  cayPixels(m, 'Sunbell', 0, 0);
-  if (!keyAway && !diving && room < 0) {
-    disk(x * 3.23, (46 - z) * 3.23, 9, '#fffcde');
-    disk(x * 3.23, (46 - z) * 3.23, 6, '#d43642');
-  }
+  chart.onpointermove=e=>highlight(islandAt(e));
+  chart.onpointerleave=()=>highlight(-1);
+  chart.onclick=e=>links[islandAt(e)]?.click();
 }
 function surfaceHUD(dt) {
   let wet = isUnderwater();
@@ -18298,7 +18529,7 @@ function drawFishing() {
 
 // North stays up. Use the same paths and landing points as the world.
 const compass=$('#compass37'), chart=compass.querySelector('canvas').getContext('2d');
-compass.onclick=()=>coastalTerrain(x,z)?showCoastalMap():journal();
+compass.onclick=showCoastalMap;
 let lastMap='';
 function miniMap(){
   compass.hidden=!!(!entered || hidden || room>=0 || keyAway || busy() || activity || diving || game ||
@@ -18327,18 +18558,23 @@ function miniMap(){
     line(u,v,u+3,v,1.4,'#3c8890');
   }
   for(const h of coastalIslands){
-    disc(h.x,h.z,14,'#389daa');
+    disc(h.x,h.z,14,'#7bcebf');
     disc(h.x,h.z,11,'#f9da9c');
     disc(h.x,h.z,8,'#65ad82');
     line(h.x-h.u*10,h.z-h.v*10,h.u*29,46+h.v*29,2,'#daa975');
   }
   disc(0,46,36,'#48b7bb');disc(0,46,34,'#ffdf9f');disc(0,46,30,'#75bb83');
+  for(let j=0;j<13;j++){
+    const a=24*C(j*2.4),b=46+24*S(j*2.4);
+    disc(a,b,2.1,'#2a7966');disc(a-.7,b+.7,1.2,'#b8dc7f');
+  }
   line(0,15,0,-3,3,'#fcbe7a');
   for(const p of paths)line(...p,1.6,'#ffedbb');
   for(const [a,b,,ink] of sites){
     c.fillStyle='#172f4d';c.fillRect(a-4,42-b,8,8);
     c.fillStyle='#fff4d1';c.fillRect(a-3,43-b,6,6);
     c.fillStyle='#'+ink;c.fillRect(a-3,43-b,6,3);
+    c.fillRect(a-2,41-b,4,2);c.fillStyle='#17334b';c.fillRect(a-1,46-b,2,3);
   }
   if(goal){
     const [a,b]=goal;
