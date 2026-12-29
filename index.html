@@ -1383,25 +1383,12 @@ body.vhs13 :is(nav, header, #play, #local12, #exit, #action, #extra, #snap10, #m
   display: block;
   color: #fff7ba;
 }
-#mailPic13 canvas,
 #clip13 {
   display: block;
   position: static;
   width: min(100%, 43vh);
   height: auto;
   margin: 12px auto;
-}
-#letter13 {
-  display: block;
-  width: 100%;
-  border: 3px solid #997149;
-  background: #fff9d9;
-  padding: 10px;
-  font: 18px/1.4 sans-serif;
-  color: #192746;
-  user-select: text;
-  touch-action: auto;
-  resize: vertical;
 }
 @media (max-width: 590px) {
   #rec13 button {
@@ -1549,120 +1536,6 @@ nav .shortcut:hover {
 #local12 {
   bottom: calc(5% + 60px);
 }
-#panel.desk {
-  width: min(820px, 94vw);
-  height: min(540px, 88dvh);
-  background: #173958;
-  padding: 0;
-  overflow: hidden;
-  border: 4px solid #92c2cf;
-  isolation: isolate;
-}
-#panel.desk canvas.wallpaper {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: default;
-  z-index: -1;
-}
-.osBar {
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 14px;
-  background: #1b3353;
-  color: #fff5d6;
-  box-shadow: inset 0 -3px #5187a4;
-  font-size: 19px;
-}
-.osBar.dock {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 46px;
-  background: #25456b;
-  box-shadow: inset 0 3px #a1d9da;
-  font-size: 17px;
-}
-.osIcons {
-  position: absolute;
-  inset: 45px auto 50px 4%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-}
-#panel .osIcons button,
-#panel .osIcons button:first-of-type {
-  padding: 6px 4px;
-  background: transparent;
-  box-shadow: none;
-  display: grid;
-  place-items: center;
-  gap: 4px;
-  width: 146px;
-  margin: 0;
-  color: white;
-  font-size: 18px;
-  text-shadow: 0 2px #132946;
-}
-#panel .osIcons span {
-  background: #152b50dd;
-  padding: 3px 6px 5px;
-}
-#panel .osIcons canvas {
-  position: static;
-  width: clamp(36px, 9vh, 62px);
-  height: auto;
-  cursor: pointer;
-}
-#panel .osIcons button:is(:hover, :focus-visible) {
-  outline: 2px dashed #fff0ab;
-  background: #3055a875;
-}
-#panel #logOut {
-  min-height: 30px;
-  padding: 3px 10px;
-  margin: 0;
-  font-size: 17px;
-}
-.mailWindow {
-  position: absolute;
-  inset: 5%;
-  padding: 10px 15px 14px;
-  overflow: auto;
-  background: #173451;
-  border: 3px solid #fceab8;
-  box-shadow: 5px 6px #10193485;
-  touch-action: pan-y;
-}
-#panel .mailWindow h2 {
-  background: #236c82;
-  color: #fff7ce;
-  padding: 6px;
-  font-size: 21px;
-}
-#panel .mailWindow section {
-  font-size: 17px;
-  line-height: 1.27;
-  margin: 8px 0;
-}
-#panel .mailWindow canvas {
-  max-height: 20vh;
-  max-width: 100%;
-  width: auto;
-  margin: auto;
-}
-#panel .mailWindow button {
-  font-size: 16px;
-}
-#panel .mailWindow textarea {
-  font:
-    18px/1.35 Cay,
-    monospace;
-}
 @media (max-width: 760px), (pointer: coarse) {
   #quickTools {
     max-width: 165px;
@@ -1686,25 +1559,8 @@ nav .shortcut:hover {
     max-width: 90vw;
     white-space: normal;
   }
-  #panel.desk .osBar {
-    font-size: 16px;
-  }
-  #panel.desk .osBar.dock {
-    font-size: 14px;
-  }
-  .mailWindow {
-    inset: 2%;
-  }
 }
 @media (max-height: 460px) {
-  .osIcons {
-    flex-direction: row;
-    inset: 50px 5px 50px;
-    align-items: center;
-  }
-  #panel .osIcons button {
-    max-width: 29vw;
-  }
   #quickTools {
     flex-wrap: nowrap;
     max-width: none;
@@ -2547,9 +2403,6 @@ nav,
 #panel:has(#studio9) h2,
 #panel.radio9 h2 {
   color: #ffa5be;
-}
-#panel:has(#letter13) {
-  border-top: 6px solid #cf5546;
 }
 #panel.start9 h2 {
   position: relative;
@@ -3458,6 +3311,118 @@ body #panel.final57 #seal57{float:right;width:106px;height:70px;margin:-4px 0 0 
  body #panel.final57 #seal57{width:77px;height:51px}
 }
 @media(max-width:365px){body #panel.onAir18 #mixDeck{width:70px}}
+
+/* Cay OS */
+body #panel.feature.desk{
+  width:min(840px,94vw);height:min(540px,90dvh);padding:0;border:3px solid #153743;
+  background:#155661;border-radius:12px;isolation:isolate;overflow:hidden;
+  box-shadow:0 0 0 3px #ffedb8,0 0 0 6px #163940,0 12px 0 #112d36,0 20px 48px #10233394;
+  display:flex;flex-direction:column;color:#153943;text-shadow:none;font-size:18px;line-height:1.35
+}
+body #panel.feature.desk[hidden]{display:none}
+#panel.desk canvas{display:block;position:static;height:auto;width:auto;image-rendering:pixelated;pointer-events:none;margin:0}
+#panel.desk #harbour58{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#panel.desk .bar58,#panel.desk .dock58{
+  display:flex;align-items:center;justify-content:space-between;background:#123d44;color:#fff2c8;
+  padding:6px 14px;gap:8px;box-shadow:0 3px #eeb254;flex:none
+}
+#panel.desk .bar58 strong{color:#ffda75;white-space:nowrap}
+.bar58 i{display:inline-block;width:19px;height:19px;border-radius:50%;margin-right:7px;vertical-align:middle;background:linear-gradient(#ffb95e 54%,transparent 54% 61%,#8ee1c1 61% 75%,transparent 75% 84%,#8ee1c1 84%)}
+#panel.desk .dock58{font-size:16px;box-shadow:0 -2px #79b7a5;background:#143d43ed;min-height:34px}
+body #panel.feature.desk button{
+  background:#215b59;color:#fff6d6;border:2px solid #153b42;box-shadow:inset 0 2px #ffffff24,0 2px #133238;
+  border-radius:6px;padding:7px 12px;margin:0;min-height:34px;font-size:17px;text-shadow:none;line-height:1.25;cursor:pointer
+}
+body #panel.feature.desk button.primary58,body #panel.desk #logOut{
+  color:#173f43;background:#ffcb6c;box-shadow:inset 0 -3px #d98e43,0 2px #153339
+}
+body #panel.desk #logOut{padding:3px 10px;min-height:31px;font-size:16px}
+body #panel.feature.desk button:is(:hover,:focus-visible){outline:2px solid #ffaf42;outline-offset:2px;filter:brightness(1.08)}
+#panel.desk .osIcons{margin:auto auto 4%;width:min(82%,560px);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible}
+body #panel.feature.desk .osIcons button{background:transparent;box-shadow:none;border:none;display:grid;justify-items:center;gap:6px;padding:6px 0;align-content:start}
+body #panel.desk .osIcons button>span{background:#103440f5;padding:5px 9px;border-radius:4px;box-shadow:0 2px #092631;color:#fff8e1}
+#panel.desk .osIcons canvas{width:clamp(46px,12vh,78px);filter:drop-shadow(0 4px #123e4b88);transition:transform .18s}
+body #panel.feature.desk .osIcons button:is(:hover,:focus-visible){outline:none}
+body #panel.feature.desk .osIcons button:is(:hover,:focus-visible)>span{background:#ffcf71;color:#163840;outline:2px solid #173942}
+@media(prefers-reduced-motion:no-preference){
+ #panel.desk .osIcons button:is(:hover,:focus-visible) canvas{transform:translateY(-6px) rotate(-5deg)}
+}
+#panel.desk .window58{
+  width:min(94%,740px);max-height:calc(100% - 74px);margin:auto;overflow:auto;touch-action:pan-y;
+  background:#fbebc4;border:3px solid #193e43;border-radius:7px;box-shadow:4px 6px #10273777;
+  scrollbar-color:#438475 #ffeecc;display:flex;flex-direction:column
+}
+.sheet58{padding:16px 21px;overflow:auto;touch-action:pan-y;scrollbar-color:#438475 #ffeecc;
+  background:repeating-linear-gradient(#fff2cf 0 26px,#f3e3be 26px 27px)}
+.tools58{display:flex;justify-content:center;gap:10px;padding:9px 12px 12px;background:#eddaa9;border-top:1px dashed #ab8258;flex:none}
+.id58{display:flex;align-items:center;gap:18px;color:#366259;font-size:17px}
+#panel.desk .id58 canvas{width:72px;border:4px solid #fff9e3;box-shadow:0 2px 0 #b48755,0 0 0 1px #b48755;transform:rotate(-4deg)}
+.id58 strong{display:block;color:#913d34;font-size:26px;margin-bottom:4px}
+.jobs58{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px;margin-top:13px;font-size:16px}
+.jobs58>div{border-top:1px dashed #b78f5a;padding-top:7px;color:#21655f}
+.jobs58 strong{color:#913d34;font-size:18px}
+body #panel.desk .jobs58 p{margin:3px 0 0;color:#193e43;font-size:17px;line-height:1.33}
+#panel.desk .contact58{width:min(92%,500px)}
+#panel.desk :is(.contact58,.post58):before{content:'';height:7px;flex:none;background:repeating-linear-gradient(120deg,#c45341 0 15px,#fff1cd 15px 23px,#216762 23px 38px,#fff1cd 38px 46px)}
+.address58{display:flex;gap:9px;margin:18px 0 8px}
+.address58 input{min-width:0;flex:1;background:#fff9e3;color:#17494c;border:1px solid #c79757;font:16px monospace;padding:6px;user-select:text;touch-action:auto}
+#status58{font-size:16px;line-height:1.4;color:#295951}
+.post58 #status58{padding:5px 16px 9px;text-align:center}
+.post58 .sheet58{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#panel.desk #mailPic13 canvas{width:100%;height:auto;box-shadow:1px 3px 4px #5a361c66;transform:rotate(-1.5deg)}
+.views58,.stamps58{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:16px}
+.views58{justify-content:space-between;text-align:center}
+body #panel.desk .views58 button{width:36px;flex:none;padding:0}
+#panel.desk .views58 button:before{content:"";display:inline-block;border:solid #fff5cd;border-width:0 3px 3px 0;width:8px;height:8px;transform:translateX(-2px) rotate(-45deg)}
+#panel.desk .views58 button:first-child:before{transform:translateX(2px) rotate(135deg)}
+body #panel.desk .stamps58 button{padding:2px;border:2px dotted #b88259;background:#fff7de;box-shadow:none;border-radius:0}
+body #panel.desk .stamps58 button[aria-pressed=true]{border:2px solid #10635d;box-shadow:0 0 0 2px #e39e43;transform:rotate(-5deg)}
+#panel.desk .stamps58 canvas{width:32px}
+.note58{border-left:1px dashed #b98651;padding-left:19px;display:flex;flex-direction:column;font-size:16px;min-width:0}
+.note58 strong{font-size:20px;color:#923d32}
+#letter13{display:block;width:100%;min-height:106px;flex:1;resize:none;touch-action:auto;user-select:text;
+ padding:6px 10px 8px;margin:10px 0 3px;color:#183a45;border:1px solid #ba925b;
+ background:repeating-linear-gradient(#fffae8 0 26px,#e0d9bc 26px 27px) 0 5px;font:16px/27px monospace}
+.count58{text-align:right;color:#396761}
+@media(max-width:690px){
+ #panel.desk .osIcons{width:98%;gap:2px;margin-bottom:9%}
+ body #panel.desk .osIcons button>span{padding:5px;font-size:15px}
+ #panel.desk .bar58,#panel.desk .dock58{padding:6px 8px;font-size:15px}
+ .bar58 i{width:13px;height:13px;margin-right:4px}
+ .jobs58,.post58 .sheet58{grid-template-columns:1fr;gap:10px}
+ .sheet58{padding:12px}
+ .note58{border:0;padding:0}
+ #panel.desk #mailPic13 canvas{width:min(100%,26dvh,220px);margin:auto}
+ .views58,.stamps58{margin-top:6px;font-size:15px}
+ .id58{gap:12px;font-size:15px}
+ .id58 strong{font-size:20px}
+ #panel.desk .id58 canvas{width:58px}
+ body #panel.desk .tools58 button{padding:6px;font-size:15px}
+ .tools58{gap:8px;padding:8px 4px 10px}
+ .address58 input{font-size:13px}
+ .post58 #status58{font-size:14px;padding:5px 8px}
+ body #panel.feature.desk:has(.post58,.cv58){height:91dvh}
+}
+@media(max-height:510px){
+ #panel.desk .window58{max-height:calc(100% - 53px)}
+ .post58 #status58{font-size:14px;padding:3px}
+ #panel.desk .osIcons{margin-bottom:1%}
+}
+
+@media(max-width:690px){
+ .post58 .sheet58{padding:9px 11px;gap:6px}
+ .note58 strong{font-size:17px}
+ #letter13{margin:5px 0 0;height:92px;min-height:92px}
+ #panel.desk .stamps58 canvas{width:28px}
+ .count58{font-size:14px}
+ #panel.desk .post58{max-height:calc(100% - 62px)}
+}
+@media(max-width:355px){
+ .address58{flex-direction:column}
+ #panel.desk .bar58 i{display:none}
+ body #panel.desk #logOut{padding:2px 5px;font-size:14px}
+ body #panel.desk .osIcons button>span{font-size:14px;padding:4px 2px}
+}
 
 </style>
 </head>
@@ -8529,7 +8494,7 @@ function showFinale(a){
     r(54,34+5*j,35,3,'#227372');
     for(let k=0;k<50;k++)r(k,24+9*j+Math.round(3*S(k*.17)),1,2,ink);
   }
-  scenicView={shot:-3,start:performance.now()};
+  scenicView={shot:-3,start:performance.now(),ending:a};
   guideKeys();
 }
 function renderFinale(ms,photo=false){
@@ -10928,13 +10893,11 @@ onkeydown = (e) => {
     if (['Escape', 'Enter', 'Space', 'KeyE'].includes(e.code)) land();
     return;
   }
-  if (activeView === 'desk' && e.code === 'Escape') {
+  if ((activeView==='desk'||activeView==='letterDesk') && e.code==='Escape'){
     e.preventDefault();
-    return (desktopReturn || closePanel)();
-  }
-  if (activeView === 'letterDesk' && e.code === 'Escape' && e.target?.tagName !== 'TEXTAREA') {
-    e.preventDefault();
-    return $('#letter13').dataset.back === 'desk' ? showDesktop() : closePanel();
+    if(e.target?.tagName==='TEXTAREA')e.target.blur();
+    else $('#logOut').click();
+    return;
   }
   if (activeView === 'start9' && e.code === 'Escape') {
     e.preventDefault();
@@ -14796,128 +14759,232 @@ function renderLanding(ms) {
 }
 
 // Cay OS. The desk uses local assets and hands outgoing messages to the visitor's mail app.
-let desktopReturn = null;
-function desktopWallpaper(cv) {
-  const c = cv.getContext('2d'),
-    { r, o, line } = pixelBrush(c);
-  const colors = ['#325190', '#496ab4', '#6688c9', '#8eacd5', '#ffc191', '#ffd795', '#ffe5a0'];
-  for (let y = 0; y < 85; y++) r(0, y, 240, 1, colors[Math.min(6, Math.floor(y / 13))]);
-  o(161, 62, 23, 23, '#fff8bb');
-  for (let i = 0; i < 18; i++) {
-    const x = (i * 83) % 242,
-      y = 12 + ((i * 17) % 48);
-    r(x, y, 12 + (i % 8), 2, '#ffe5c5');
-    r(x + 5, y - 2, 7, 2, '#ffe5c5');
+// Cay OS — a tiny animated harbour and three local apps.
+let desktopReturn=null,deskTick=-1;
+const cayAddress='fabianbarzuna@gmail.com';
+const deskNames=['Résumé','Write postcard','Email Fabián'];
+function animateCay(ms){
+  const tick=Math.floor(ms/125);
+  if(tick===deskTick)return;
+  deskTick=tick;
+  const cv=$('#harbour58');
+  if(!cv)return;
+  const c=cv.getContext('2d'),{r,o,line}=pixelBrush(c);
+  const t=tick/8,ink='#153c48',cream='#fff2c1',red='#ec5340';
+  // Keep the lighthouse and the horizon in frame on tall screens.
+  const w=Math.max(116,Math.round(160*(panel.clientWidth||790)/(panel.clientHeight||494)));
+  if(cv.width!==w)cv.width=w;
+  const sun=Math.round(w*.42);
+  const sky=c.createLinearGradient(0,0,0,88);
+  ['#257eaa','#61bece','#fdd69c','#ff956c'].forEach((k,i)=>sky.addColorStop(i/3,k));
+  r(0,0,w,89,sky);
+  o(sun,62,27,27,'#ffe49c');o(sun,62,23,23,'#fff8bf');
+  for(let j=0;j<13;j++){
+    const x=(j*89+t*(j%3+1)*.38)%(w+55)-40,y=20+j*23%51;
+    r(x,y,27,2,'#fff0ca');r(x+7,y-2,13,2,'#fff0ca');r(x+11,y-4,6,2,'#fff0ca');
+    r(x+16,y+3,18,1,'#ffe2b2');
   }
-  for (let i = 0; i < 240; i++) {
-    const h = 8 + 9 * S(i * 0.054) + 6 * C(i * 0.11);
-    r(i, 85 - h, 1, h + 1, '#686c9e');
+  for(let x=0;x<w;x++){
+    const y=75+6*S(x*.075)+2*C(x*.24)+S(x*.48);
+    r(x,y,1,90-y,'#837590');r(x,y+3,1,88-y,'#556c86');
   }
-  r(0, 85, 240, 67, '#287699');
-  for (let i = 0; i < 280; i++)
-    r((i * 89) % 240, 86 + ((i * 11) % 49), 2 + (i % 9), 1, i % 3 ? '#429cb2' : '#88c7c1');
-  for (let y = 0; y < 45; y++)
-    r(159 - 7 * S(y * 4.5) - 4, y + 85, 5 + (y % 13), 1, y % 2 ? '#ffe9a1' : '#ffaa74');
-  o(207, 126, 54, 17, '#233e54');
-  for (const [x, y, h] of [
-    [196, 67, 48],
-    [232, 41, 79],
-  ]) {
-    for (let k = 0; k < h; k++) r(x + 8 * S((k / h) * 1.7), y + k, 3 + (k / h) * 3, 1, '#172f47');
-    for (let j = -3; j <= 3; j++) {
-      const a = j * 0.48;
-      for (let k = 0; k < 32; k++)
-        r(x + S(a) * k, y - C(a) * k * 0.76 + k * k * 0.019, 5 - k * 0.12, 1 + 5 * S(k * 0.1), '#17394b');
-    }
+  r(0,88,w,72,'#217692');r(0,89,w,12,'#3da6ac');r(0,101,w,17,'#238fa1');
+  for(let j=0;j<250;j++)r((j*71+2*S(j+t))%w,89+j*19%64,2+j%8,1,j%3?'#4cb5b5':'#92dcce');
+  for(let j=0;j<46;j++)r(sun+12*S(j*41+t*.93)-j%9,88+j,5+j%11,1,j%3?'#ffe1a1':'#ffad6f');
+  const x=Math.round(w*.78),y=78;
+  o(x,90,37,6,ink);o(x,85,27,7,'#255662');o(x,80,21,5,'#367655');
+  o(x-3,79,17,3,'#74a653');
+  for(let j=0;j<35;j++){
+    const a=5+Math.floor(j/10);
+    r(x-a-1,45+j,2*a+3,1,ink);
+    r(x-a,45+j,2*a,1,j%18<9?cream:red);
+    r(x+2,45+j,a-2,1,j%18<9?'#d7ae88':'#ac4041');
   }
-  for (let j = 0; j < 3; j++) {
-    let x = 114 + j * 10,
-      y = 34 - 6 * S(j * 2);
-    line(x - 3, y - 2, x, y, '#17394b');
-    line(x, y, x + 3, y - 2, '#17394b');
+  r(x-9,43,19,3,ink);r(x-6,35,13,8,ink);r(x-4,36,9,6,'#ffb338');
+  r(x-3,37,5,4,cream);r(x,24,1,11,ink);r(x+1,24,8,4,red);
+  for(let j=0;j<6;j++)r(x-j-1,29+j,3+2*j,1,j===5?ink:red);
+  for(let j=0;j<3;j++)r(x-2,48+10*j,3,5,ink);
+  for(let j=0;j<4;j++){
+    const a=sun-20+j*10,b=40-6*S(j)+2*S(t+j),d=2*S(3*t+j);
+    line(a-3,b-d,a,b,ink);line(a,b,a+3,b-d,ink);
   }
-}
-function desktopIcon(cv, i) {
-  const { r, line, o } = pixelBrush(cv.getContext('2d')),
-    ink = '#172946',
-    white = '#fffae0';
-  if (i === 0) {
-    r(5, 1, 15, 22, ink);
-    r(6, 2, 13, 20, white);
-    r(8, 4, 5, 5, '#58a9ba');
-    for (let y of [11, 14, 17]) r(8, y, 9, 1, ink);
-    r(14, 5, 8, 5, '#db514d');
-    r(16, 6, 4, 1, white);
-  } else {
-    r(1, 4, 22, 16, ink);
-    r(2, 5, 20, 14, white);
-    if (i === 1) {
-      r(4, 7, 16, 10, '#50bfc9');
-      o(14, 10, 3, 3, '#ffda63');
-      r(4, 14, 16, 3, '#366aba');
-      line(8, 15, 7, 10, ink);
-      r(5, 9, 6, 2, '#12635e');
-      r(7, 8, 2, 4, '#12635e');
-    } else {
-      line(2, 18, 12, 10, '#6f98bc');
-      line(21, 18, 12, 10, '#6f98bc');
-      line(2, 5, 12, 13, ink);
-      line(21, 5, 12, 13, ink);
-      r(10, 12, 5, 4, '#db514d');
+  const boat=(t*3+w*.28)%(w+52)-26,b=100+S(t*2);
+  r(boat-25,b+2,41,1,cream);r(boat-15,b+4,24,1,'#b1f0d9');
+  r(boat-8,b-12,4,6,ink);r(boat-8,b-11,4,2,red);
+  r(boat-12,b-8,21,6,cream);r(boat-4,b-12,10,4,cream);
+  for(let j=0;j<5;j++)r(boat-10+4*j,b-7,2,3,ink);
+  r(boat-2,b-11,6,2,ink);r(boat-14,b-3,29,2,red);r(boat-12,b-1,24,2,ink);
+  for(const side of [-1,1]){
+    const edge=side<0?w-1:0;
+    for(let j=0;j<14;j++){
+      const a=edge+side*(j*7%49),b=147+10*C(j);
+      o(a,b,14,17,ink);
+      line(a,b,a+side*6,b-18,j%2?'#18735a':'#268461',6);
+      if(j%3===0){
+        for(let k=0;k<5;k++)o(a+4*S(k*T/5),b-13+4*C(k*T/5),3,3,k%2?red:'#ff8560');
+        o(a,b-13,2,2,'#ffdc76');
+      }
     }
   }
 }
-function showDesktop() {
-  if (activeView !== 'desk' && activeView !== 'letterDesk')
-    desktopReturn = activeView === 'start9' ? showTitle : null;
-  show('Cay OS', '', []);
-  activeView = 'desk';
-  panel.className = 'feature desk';
-  panel.innerHTML =
-    '<canvas class="wallpaper" width="240" height="148" aria-hidden="true"></canvas><div class="osBar"><strong>◆ Cay OS</strong><span>Fabián Barzuna</span></div><div class="osIcons"></div><div class="osBar dock"><span id="deskStatus">Sunbell Cay  ·  Home</span><button id="logOut">Exit  ×</button></div>';
-  desktopWallpaper($('.wallpaper'));
-  const actions = [
-    [
-      'Résumé',
-      'Download PDF',
-      () => {
-        const a = document.createElement('a');
-        a.download = 'Fabian-Barzuna-Resume.pdf';
-        a.href = resumePDF;
-        document.body.append(a);
-        a.click();
-        a.remove();
-      },
-    ],
-    ['Write postcard', 'Open Sunbell Post', () => postOffice(true)],
-    [
-      'Email Fabián',
-      'fabianbarzuna@gmail.com',
-      () => {
-        window.location.href = 'mailto:fabianbarzuna@gmail.com?subject=Hello%20from%20Sunbell%20Cay';
-      },
-    ],
-  ];
-  actions.forEach(([name, info, fn], i) => {
-    const button = document.createElement('button');
-    button.innerHTML = '<canvas width="24" height="24" aria-hidden="true"></canvas><span>' + name + '</span>';
-    button.title = info;
-    button.onclick = fn;
-    button.onfocus = button.onpointerenter = () => updateLabel($('#deskStatus'), info);
-    $('.osIcons').append(button);
-    desktopIcon(button.querySelector('canvas'), i);
+function deskIcon(cv,i){
+  const {r,o,line}=pixelBrush(cv.getContext('2d')),ink='#163947',paper='#fff2c6',red='#ec5843';
+  if(i===0){
+    r(4,5,20,22,ink);r(5,6,18,20,'#e69a46');r(7,2,20,23,ink);r(8,3,18,21,paper);
+    r(10,6,7,7,'#62b7b6');o(13,9,2,2,ink);r(10,12,7,1,ink);
+    for(let j=0;j<3;j++){r(19,6+3*j,5,1,ink);r(10,15+j*3,12-j,1,'#598280')}
+    r(20,17,6,12,red);o(23,18,5,5,ink);o(23,18,4,4,'#f9b540');o(23,18,2,2,'#ffe880');
+  }else if(i===1){
+    r(1,5,30,22,ink);r(2,6,28,20,paper);r(4,8,24,15,'#69caca');
+    o(20,14,5,5,'#ffdb70');r(4,17,24,6,'#2087a1');r(17,19,7,1,paper);
+    o(10,21,6,2,ink);line(10,21,8,12,ink,2);
+    for(let j=-2;j<=2;j++)line(9,12,9+j*3,9+j*j,'#18604c',2);
+    r(22,3,7,8,red);r(24,5,3,3,paper);
+  }else{
+    for(let j=0;j<10;j++)r(15-j*1.5,3+j,2+j*3,1,ink);
+    r(1,12,30,16,ink);r(2,12,28,15,'#eaa05e');r(6,6,20,16,ink);r(7,7,18,14,paper);
+    r(10,10,12,1,'#468785');r(10,13,8,1,'#468785');
+    for(let j=0;j<14;j++){r(2,13+j,1+j*1.6,1,'#ffce72');r(29-j*1.6,13+j,1+j*1.6,1,'#ffe49a')}
+    line(2,13,16,21,ink);line(29,13,16,21,ink);o(16,21,4,4,red);r(15,19,2,3,paper);
+  }
+}
+function cayShell(title,body,back,home=false){
+  show(title,'');
+  next=null;
+  activeView=home?'desk':'letterDesk';
+  panel.className='feature desk';
+  panel.innerHTML=`<canvas id="harbour58" width="256" height="160" aria-hidden="true"></canvas>
+    <div class="bar58"><strong><i></i>Cay OS</strong><span>${title}</span>
+    <button id="logOut">${home?'Exit':back===showDesktop?'Desktop':'Close'} ×</button></div>${body}`;
+  $('#logOut').onclick=back;
+  deskTick=-1;
+  animateCay(quietCast?.matches?0:performance.now());
+}
+function showDesktop(){
+  if(activeView!=='desk'&&activeView!=='letterDesk'){
+    const ending=scenicView?.ending;
+    desktopReturn=activeView==='start9'?showTitle:ending?()=>showFinale(ending):closePanel;
+  }
+  cayShell('Fabián Barzuna','<div class="osIcons"></div><div class="dock58"><span>Sunbell Cay</span><span id="deskStatus">Costa Rica</span></div>',desktopReturn||closePanel,true);
+  const actions=[resumeDesk,()=>postOffice(true),contactDesk];
+  actions.forEach((fn,i)=>{
+    const b=document.createElement('button');
+    b.innerHTML='<canvas width="32" height="32" aria-hidden="true"></canvas><span>'+deskNames[i]+'</span>';
+    b.onclick=fn;
+    b.onfocus=b.onpointerenter=()=>updateLabel($('#deskStatus'),['Experience & PDF','Sunbell Post','Contact card'][i]);
+    $('.osIcons').append(b);
+    deskIcon(b.firstChild,i);
   });
-  $('#logOut').onclick = desktopReturn || closePanel;
+  $('.osIcons button').focus({preventScroll:true});
 }
-function mountLetter() {
-  const win = document.createElement('div');
-  win.className = 'mailWindow';
-  win.append(...panel.childNodes);
-  panel.innerHTML = '<canvas class="wallpaper" width="240" height="148" aria-hidden="true"></canvas>';
-  panel.append(win);
-  desktopWallpaper($('.wallpaper'));
-  panel.className = 'feature desk';
-  activeView = 'letterDesk';
+function downloadCay(name,url){
+  const a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+}
+function identity58(){
+  return '<div class="id58"><canvas width="64" height="64" aria-hidden="true"></canvas><div><strong>Fabián Barzuna</strong><div>Marketplace operations · Costa Rica</div></div></div>';
+}
+function resumeDesk(){
+  const roles=[
+    ['Pareto AI','Senior Project Manager','I build the systems that match AI projects with experts. Automating that match cut staffing time in half across a network of 10,000+ active freelancers.'],
+    ['GPG','Technical Project Manager','I recruited 50+ engineers and technicians across Central America and helped connect 20+ public institutions on Costa Rica’s national investment platform.'],
+    ['Amazon','Alexa Project Manager','My teams produced over 25,000 hours of audio a year. I built quality checks in Python and AWS that cut rework by 40%.'],
+    ['McKinsey','Senior Data Analyst','I built models and benchmarks to help Fortune 500 clients compare performance across markets.']
+  ];
+  cayShell('Résumé',`<div class="window58"><div class="sheet58 cv58">
+    ${identity58()}<div class="jobs58">${roles.map(([name,role,text])=>`<div><strong>${name}</strong> · ${role}<p>${text}</p></div>`).join('')}</div>
+    </div><div class="tools58"><button class="primary58">Download PDF</button><button>Email Fabián</button></div></div>`,showDesktop);
+  drawPortrait($('.id58 canvas').getContext('2d'),6,0,1);
+  $('.primary58').onclick=()=>downloadCay('Fabian-Barzuna-Resume.pdf',resumePDF);
+  $('.tools58 button:last-child').onclick=contactDesk;
+  $('.primary58').focus({preventScroll:true});
+}
+function contactDesk(){
+  cayShell('Contact',`<div class="window58 contact58"><div class="sheet58">
+    ${identity58()}<div class="address58"><input readonly aria-label="Email address" value="${cayAddress}"><button>Copy</button></div>
+    <div id="status58" role="status">Open a draft in your email app or copy my address.</div></div>
+    <div class="tools58"><button class="primary58">Email Fabián</button><button>Write postcard</button></div></div>`,showDesktop);
+  drawPortrait($('.id58 canvas').getContext('2d'),6,0,1);
+  $('.address58 button').onclick=async()=>{
+    const status=$('#status58'),field=$('.address58 input');
+    try{
+      await navigator.clipboard.writeText(cayAddress);
+      updateLabel(status,'Email address copied.');
+    }catch{
+      field.focus();field.select();updateLabel(status,'Address selected. Use Copy on your device.');
+    }
+  };
+  $('.primary58').onclick=()=>{window.location.href='mailto:'+cayAddress+'?subject=Hello%20from%20Sunbell%20Cay'};
+  $('.tools58 button:last-child').onclick=()=>postOffice(true);
+  $('.primary58').focus({preventScroll:true});
+}
+// Keep unfinished notes in memory only. Never insert a player's text as HTML.
+const postDraft58={view:0,stamp:0,text:''};
+function postage58(c,stamp){
+  const {o,r}=pixelBrush(c);
+  r(778,39,80,90,'#ffedbf');
+  if(stamp===0){
+    o(818,98,20,14,'#a5494f');
+    for(let j=0;j<4;j++)o(790+j*18,70-11*S(pi*j/3),7,10,'#a5494f');
+  }else if(stamp===1){
+    o(818,86,23,30,'#ffab30');o(832,56,16,7,'#318570');
+  }else{
+    for(let j=0;j<5;j++)o(818+18*S(T*j/5),84+18*C(T*j/5),15,15,'#e04664');
+    o(818,84,9,9,'#ffd442');
+  }
+}
+function postOffice(fromDesktop=false){
+  const options=postcardViews.map((_,i)=>i).filter(i=>[0,2,5].includes(i)||has('card'+i));
+  const stamps=['Paw print','Mango','Hibiscus'],draft=postDraft58;
+  if(!options.includes(draft.view))draft.view=0;
+  cayShell('Sunbell Post',`<div class="window58 post58"><div class="sheet58">
+    <div class="front58"><div id="mailPic13"></div>
+    <div class="views58"><button aria-label="Previous view"></button><span id="mailLabel13"></span><button aria-label="Next view"></button></div>
+    <div class="stamps58">${stamps.map(s=>`<button aria-label="${s}" title="${s}"><canvas width="80" height="90" aria-hidden="true"></canvas></button>`).join('')}<span></span></div></div>
+    <div class="note58"><strong>To Fabián Barzuna</strong><div>${cayAddress}</div>
+    <textarea id="letter13" maxlength="650" rows="4" aria-label="Message for Fabián" placeholder="Dear Fabián…"></textarea>
+    <div class="count58"></div></div></div>
+    <div id="status58" role="status">Attach the saved picture in your email app.</div>
+    <div class="tools58"><button class="primary58">Open email draft</button><button>Save picture</button></div></div>`,fromDesktop===true?showDesktop:closePanel);
+  const letter=$('#letter13'),status=$('#status58'),buttons=panel.querySelectorAll('.stamps58 button');
+  const hint=status.textContent;
+  letter.value=draft.text;
+  letter.oninput=()=>{
+    draft.text=letter.value;
+    updateLabel(status,hint);
+    updateLabel($('.count58'),draft.text.length+' / 650');
+  };
+  letter.oninput();
+  let card;
+  function draw(){
+    card=souvenir(draft.view);
+    postage58(card.getContext('2d'),draft.stamp);
+    card.setAttribute('aria-label',postcardViews[draft.view][0]);
+    $('#mailPic13').replaceChildren(card);
+    updateLabel($('#mailLabel13'),postcardViews[draft.view][0]);
+    updateLabel($('.stamps58 span'),stamps[draft.stamp]);
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(draft.stamp===i)));
+  }
+  panel.querySelectorAll('.views58 button').forEach((b,i)=>b.onclick=()=>{
+    draft.view=options[(options.indexOf(draft.view)+(i?1:-1)+options.length)%options.length];draw();
+  });
+  buttons.forEach((b,i)=>{
+    const c=b.firstChild.getContext('2d');
+    c.translate(-778,-39);postage58(c,i);
+    b.onclick=()=>{draft.stamp=i;draw()};
+  });
+  $('.tools58 button:last-child').onclick=()=>downloadCay('Sunbell-Post.png',card.toDataURL());
+  $('.primary58').onclick=()=>{
+    const line=letter.value.trim();
+    if(!line){letter.focus();updateLabel(status,'Write a message before opening your draft.');return}
+    const title=postcardViews[draft.view][0];
+    const body=line+'\n\n'+title+'\nSunbell Post · '+stamps[draft.stamp];
+    state.post13=true;save();
+    window.location.href='mailto:'+cayAddress+'?subject='+encodeURIComponent('Postcard · '+title)+'&body='+encodeURIComponent(body);
+    updateLabel(status,'Draft requested. Review and send it in your email app.');
+  };
+  draw();
+  $('.views58 button:last-child').focus({preventScroll:true});
 }
 
 const broadcastMessage =
@@ -17904,89 +17971,6 @@ function drawYardDogs(t) {
 }
 
 // ── Post office ──
-function postOffice(fromDesktop = false) {
-  const desk = fromDesktop === true;
-  let options = postcardViews.map((v, i) => i).filter((i) => [0, 2, 5].includes(i) || has('card' + i));
-  let which = 0,
-    stamp = 0;
-  showPage(
-    'paper10',
-    'Sunbell Post',
-    '<div id="mailPic13"></div><section id="mailLabel13"></section><textarea id="letter13" maxlength="650" rows="3" aria-label="Message for Fabián" placeholder="Dear Fabián…"></textarea><section>Write to fabianbarzuna@gmail.com. Your email app will open a draft with your note, postcard title and stamp. Attach the saved image there if you like.</section>',
-    [
-      [
-        'Change view',
-        () => {
-          which = (which + 1) % options.length;
-          draw();
-        },
-      ],
-      [
-        'Change stamp',
-        () => {
-          stamp = (stamp + 1) % 3;
-          draw();
-        },
-      ],
-      [
-        'Save picture',
-        () => {
-          let a = document.createElement('a');
-          a.download = 'Sunbell-Post.png';
-          a.href = card.toDataURL();
-          a.click();
-        },
-      ],
-      [
-        'Open email draft',
-        () => {
-          let line = $('#letter13').value.trim();
-          if (!line) {
-            $('#letter13').focus();
-            return;
-          }
-          let title = postcardViews[options[which]][0];
-          let url =
-            'mailto:fabianbarzuna@gmail.com?subject=' +
-            encodeURIComponent('Postcard · ' + title) +
-            '&body=' +
-            encodeURIComponent(line + '\n\n' + title + '\nSunbell Post · ' + stamps[stamp]);
-          state.post13 = true;
-          save();
-          window.location.href = url;
-          updateLabel($('#mailLabel13'), 'Draft requested  ·  Send it in your email app.');
-        },
-      ],
-      [desk ? 'Desktop' : 'Close', desk ? showDesktop : closePanel],
-    ],
-  );
-  mountLetter();
-  $('#letter13').dataset.back = desk ? 'desk' : 'world';
-  const stamps = ['Paw print', 'Mango', 'Hibiscus'];
-  let card;
-  function draw() {
-    card = souvenir(options[which]);
-    let c = card.getContext('2d'),
-      { o, r } = pixelBrush(c);
-    r(778, 39, 80, 90, '#ffedbf');
-    if (!stamp) {
-      o(818, 98, 20, 14, '#a5494f');
-      for (let j = 0; j < 4; j++) o(790 + j * 18, 70 - 11 * S((pi * j) / 3), 7, 10, '#a5494f');
-    }
-    if (stamp === 1) {
-      o(818, 86, 23, 30, '#ffab30');
-      o(832, 56, 16, 7, '#318570');
-    }
-    if (stamp === 2) {
-      for (let j = 0; j < 5; j++) o(818 + 18 * S((T * j) / 5), 84 + 18 * C((T * j) / 5), 15, 15, '#e04664');
-      o(818, 84, 9, 9, '#ffd442');
-    }
-    $('#mailPic13').replaceChildren(card);
-    updateLabel($('#mailLabel13'), postcardViews[options[which]][0] + '  ·  ' + stamps[stamp]);
-  }
-  draw();
-}
-
 // ── Soundtrack and music player ──
 const songs = [
   ['Somewhere in December', 93, 0, '0245764202476542', '0314', '243965', 'ffb47b'],
@@ -19045,6 +19029,7 @@ function frame(ms) {
   if ((dock.hidden || fishing) && !tray20.hidden) openPocket(false);
   updateOverlay(ms);
   if (activeView === 'album13') updateDisc();
+  if(activeView==='desk' && !quietCast?.matches)animateCay(ms);
   let local = !busy() && !game && !hidden && nearbyActivity();
   $('#local12').hidden = !local || local[0] === 'Wave';
   if (local) labelActivity(local[0]);
