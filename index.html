@@ -2160,65 +2160,21 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
  .firstFriend canvas{width:60px;height:60px}
 }
 @media(max-height:510px){#missionFace{width:28px;height:28px}}
-#panel.welcomeShow.inspection{
-  width:min(920px,94vw);bottom:6%;padding:18px 20px;
-  font-size:19px;line-height:1.38;
-}
-#panel.inspection .displayCase{
-  display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);
-  gap:22px;align-items:center;margin-top:15px;
-}
-#panel.inspection .turntable{
-  position:relative;display:grid;place-items:center;isolation:isolate;
-  border:2px solid #487695;box-shadow:0 0 0 2px var(--ink);
-  background:radial-gradient(ellipse at 50% 60%,#327b8b,#1d4666 59%,#102442);
-  overflow:hidden;
-}
-.turntable:before,.turntable:after{
-  content:'';position:absolute;pointer-events:none;z-index:-1;
-}
-.turntable:before{
-  width:86%;height:25%;bottom:7%;border-radius:50%;
-  background:radial-gradient(ellipse,#0a223a 10%,#205575 57%,#317993 68%,#93f0d2 69%,#143753 71%);
-  box-shadow:0 3px #77abc0,0 7px #102340,0 10px #0b223b66;
-}
-.turntable:after{
-  inset:9px;
-  background:linear-gradient(var(--gold),var(--gold)) left top,
-    linear-gradient(var(--gold),var(--gold)) right top,
-    linear-gradient(var(--gold),var(--gold)) left bottom,
-    linear-gradient(var(--gold),var(--gold)) right bottom;
-  background-size:10px 3px;background-repeat:no-repeat;
-}
-#panel.inspection .turntable canvas{
-  display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y;
-}
-#panel.inspection .turntable canvas:active{cursor:grabbing}
 #panel.inspection .slug{margin:0;color:var(--foam);line-height:1.45}
 #panel.inspection p{margin:10px 0 12px}
 #panel.inspection .displayActions{display:flex;flex-wrap:wrap;gap:11px}
 #panel.inspection .displayActions :is(button,.paperButton){margin:0;min-height:42px;font-size:16px;padding-inline:11px}
 @media(max-width:800px),(max-height:540px){
-  #panel.welcomeShow.inspection{font-size:16px;padding:12px 15px 16px}
-  #panel.inspection .displayCase{gap:15px;grid-template-columns:minmax(0,35%) minmax(0,1fr);margin-top:10px}
   #panel.inspection .slug{font-size:14px}
 }
 @media(max-width:630px) and (min-height:481px){
-  #panel.welcomeShow.inspection{width:min(94vw,460px)}
-  #panel.inspection .displayCase{display:flex;flex-direction:column;align-items:stretch;gap:12px}
-  #panel.inspection .turntable{width:min(100%,36dvh,286px);align-self:center}
   #panel.inspection .displayActions :is(button,.paperButton){flex:1 1 auto}
-}
-@media(max-height:480px){
-  #panel.welcomeShow.inspection{bottom:4%;max-height:92dvh}
-  #panel.inspection .turntable{position:sticky;top:0;align-self:start}
 }
 #panel.start9 button:nth-of-type(3){width:calc(100% - 8px);color:var(--milk)}
 #panel.start9 button:nth-of-type(2),#panel.start9 button:nth-of-type(3){min-height:38px;font-size:17px}
 #panel.onRoute button:first-of-type:focus-visible{outline:none;filter:none}
 #panel.onRoute .routeProgress{margin-bottom:12px}
 @media(max-width:630px) and (min-height:481px){
-  #panel.inspection.onRoute .turntable{width:min(100%,30dvh,272px)}
   #panel.inspection.onRoute .displayActions button{padding-inline:7px;font-size:15px}
 }
 #panel .routeProgress{display:flex;gap:5px;margin-top:9px}
@@ -2491,13 +2447,20 @@ body :is(#exit,#extra,#play,#skipLanding,#mission):is(:hover,:focus-visible){bor
 #panel.welcomeShow{bottom:var(--south);padding:15px 18px;font-size:18px;width:min(620px,94vw)}
 #panel.welcomeShow .firstFriend{background:#0b343b;border:0;border-left:3px solid var(--sun);padding:8px 12px;border-radius:5px}
 .firstFriend canvas{width:64px;height:64px}
-#panel.welcomeShow.inspection{width:min(800px,94vw);font-size:18px;bottom:var(--south);padding:14px 16px 16px}
-#panel.inspection .displayCase{grid-template-columns:minmax(0,34%) minmax(0,1fr);margin-top:10px;gap:16px}
-#panel.inspection .turntable{
-  border-radius:10px;border:1px solid #84c2a4;box-shadow:none;
-  background:radial-gradient(ellipse at 50% 60%,#479388,#15505a 65%,#0a303b)
+#panel.welcomeShow.inspection{
+  width:min(624px,94vw);padding:11px 15px 13px;line-height:1.32;
+  max-height:60dvh;overflow-y:auto
 }
-#panel.inspection .turntable:before{filter:hue-rotate(-24deg)}
+#panel.welcomeShow.inspection h2{margin:0 0 4px;font-size:20px}
+#panel.inspection .slug{font-size:14px;line-height:1.25}
+#panel.inspection .routeProgress{margin:5px 0 0}
+#panel.inspection p{margin:8px 0 10px}
+#panel.inspection .displayActions{gap:8px}
+#panel.inspection .displayActions :is(button,.paperButton){min-height:36px;padding:6px 10px}
+@media(max-height:480px){
+  #panel.welcomeShow.inspection{width:min(740px,96vw);max-height:53dvh}
+  #panel.inspection .slug,#panel.inspection .routeProgress{display:none}
+}
 #panel .routeProgress i{background:#417875;height:4px;border-radius:2px}
 #panel .routeProgress .taken{background:var(--mint)}
 #panel .routeProgress .current{background:var(--sun)}
@@ -8038,102 +8001,6 @@ function drawMark(canvas,id){
 function guestAt(id){
   return storyOrder.find(i=>workplaceOf(i)===building(id)&&!onTape(i))??workplaces[id].guest;
 }
-// Reuse one transparent drawing surface across all visits. The gallery uses the
-// same geometry builders as the rooms, without the fixed pedestal or camera.
-function makeTurntable(){
-  const view=document.createElement('canvas');
-  view.width=384;view.height=336;
-  const gl=view.getContext('webgl',{alpha:true,antialias:true});
-  if(!gl)return null;
-  const program=gl.createProgram();
-  function compile(type,source){
-    const shader=gl.createShader(type);
-    gl.shaderSource(shader,source);
-    gl.compileShader(shader);
-    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
-    gl.attachShader(program,shader);
-    gl.deleteShader(shader);
-  }
-  compile(gl.VERTEX_SHADER,`
-    attribute vec3 position,paint;
-    uniform vec2 turn;
-    uniform float scale;
-    varying lowp vec3 color;
-    void main(){
-      float x=dot(position.xz,turn);
-      float z=dot(position.xz,vec2(-turn.y,turn.x));
-      float y=position.y*.963+z*.27;
-      gl_Position=vec4(x*scale,y*scale*1.142857-.61,(z*.963-position.y*.27)*.48,1.);
-      color=paint*(1.06-.09*z)+vec3(.02,.03,.045)*position.y;
-    }`);
-  compile(gl.FRAGMENT_SHADER,`
-    precision mediump float;
-    varying lowp vec3 color;
-    void main(){gl_FragColor=vec4(color,1.);}`);
-  gl.linkProgram(program);
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
-  gl.useProgram(program);
-  gl.enable(gl.DEPTH_TEST);
-  const turn=gl.getUniformLocation(program,'turn'),scale=gl.getUniformLocation(program,'scale');
-  const pos=gl.getAttribLocation(program,'position'),paint=gl.getAttribLocation(program,'paint');
-  gl.enableVertexAttribArray(pos);gl.enableVertexAttribArray(paint);
-  const fixed=gl.createBuffer(),moving=gl.createBuffer();
-  let count,animate,angle,last,hold,drag;
-  function draw(buffer,n){
-    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-    gl.vertexAttribPointer(pos,3,gl.FLOAT,false,STRIDE*4,0);
-    gl.vertexAttribPointer(paint,3,gl.FLOAT,false,STRIDE*4,12);
-    gl.drawArrays(gl.TRIANGLES,0,n);
-  }
-  function render(ms,force=false){
-    if(panel.hidden||!view.isConnected)return;
-    const still=gentleMotion?.matches;
-    if(!force && (still || ms-last<1000/30))return;
-    if(!drag && !still && ms>hold)angle+=Math.min(ms-last,80)*T/18500;
-    last=ms;
-    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.uniform2f(turn,C(angle),S(angle));
-    draw(fixed,count);
-    if(animate){
-      const data=workshop.mesh(animate,still?0:ms*.001);
-      gl.bindBuffer(gl.ARRAY_BUFFER,moving);
-      gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
-      draw(moving,data.length/STRIDE);
-    }
-  }
-  view.onpointerdown=e=>{
-    if(!e.isPrimary||e.button!==0)return;
-    view.setPointerCapture(e.pointerId);
-    drag={x:e.clientX,angle};
-  };
-  view.onpointermove=e=>{
-    if(!drag||!view.hasPointerCapture(e.pointerId))return;
-    angle=drag.angle-(e.clientX-drag.x)*T/view.clientWidth;
-    render(performance.now(),true);
-  };
-  view.onlostpointercapture=()=>{drag=null;hold=performance.now()+2600};
-  function mount(slot,id,k){
-    const {model,motion}=workshop.preview(id,k);
-    gl.bindBuffer(gl.ARRAY_BUFFER,fixed);
-    gl.bufferData(gl.ARRAY_BUFFER,model,gl.STATIC_DRAW);
-    count=model.length/STRIDE;
-    animate=motion;
-    // Frame the entire sweep, including the nearest and furthest corners.
-    let radius=.87,top=1.55;
-    for(let j=0;j<model.length;j+=STRIDE){
-      const r=Math.hypot(model[j],model[j+2]);
-      radius=Math.max(radius,r);
-      top=Math.max(top,model[j+1]*.963+r*.27);
-    }
-    gl.uniform1f(scale,Math.min(.91/radius,1.30/top));
-    angle=.34;drag=null;last=performance.now();hold=last+550;
-    view.setAttribute('aria-label',artifactNames[id][k]+' · Drag to rotate');
-    slot.append(view);
-    render(last,true);
-  }
-  return {mount,render};
-}
-let turntable;
 // The six guided stops use the same exhibits, dialogue and recordings as free play.
 const highlights={
   4:{site:3,k:0,topic:0,label:'Yingtao',title:'Building a team'},
@@ -8644,9 +8511,8 @@ function inspectWork(id,k,guide=null){
   const slug=guide ? sites[building(id)][2]+' · '+title+' · '+guide.count+'/6 recorded' :
     sites[building(id)][2]+' · '+title+' · '+foundAt(id)+'/'+job.cuts.length+' exhibits found';
   show(guide?guide.title:artifactNames[id][k],
-    '<div class="displayCase"><div class="turntable"></div><div>'+
     '<div class="slug">'+slug+'</div>'+(guide?guide.progress:'')+
-    '<p>'+job.cuts[k][3]+'</p><div class="displayActions">'+(paper?paperLink(paper):'')+'</div></div></div>',opts);
+    '<p>'+job.cuts[k][3]+'</p><div class="displayActions">'+(paper?paperLink(paper):'')+'</div>',opts);
   panel.className='welcomeShow fieldDesk inspection';
   if(room>=0&&building(id)===building(room)&&!gallery){
     const [u,Z]=workSpots[id][k],X=u+sectionX(id);
@@ -8657,15 +8523,6 @@ function inspectWork(id,k,guide=null){
       {duration:240,delay:360,fill:'backwards',easing:'ease-out'});
   }
   panel.querySelector('.displayActions').append(...panel.querySelectorAll(':scope > button'));
-  const slot=panel.querySelector('.turntable');
-  turntable??=makeTurntable();
-  if(turntable)turntable.mount(slot,id,k);
-  else{
-    slot.className='workBrand';
-    const mark=document.createElement('canvas');
-    slot.append(mark);
-    drawMark(mark,id);
-  }
 }
 function fieldDesk(id){
   const job=workplaces[id],i=guestAt(id),report=isReport(i);
@@ -19465,7 +19322,6 @@ function saveSnapshot(){
 }
 
 function frame(ms) {
-  turntable?.render(ms);
   if (fishing && !canFish()) stowRod();
   drawShortcuts();
   trackMission();
