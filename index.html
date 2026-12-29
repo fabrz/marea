@@ -3926,9 +3926,12 @@ const workplaces = [
 const careerRoute = [3,2,5,4,1,0];
 const team=[4,5,3,1];
 const workplaceOf=i=>i===0||i===1||i===2?i:3;
-const isReport=i=>i===0||i===2;
+const isReport=i=>i===0;
+// A saved GPG report keeps its original audio and title until replaced.
+const reportOnTape=i=>isReport(i)||(i===2&&!airing?.curated&&state.reports?.[2]&&state.excerpts?.[2]==null);
+const clipName=i=>i===2&&state.replayStop==null&&reportOnTape(i)?'GPG':folk[i].name;
 const storyOrder=[4,5,3,2,1,0];
-const reportId=i=>airing?.curated&&isReport(i)?highlights[i].site:i===2?(state.reports?.[2]?.[0]??2):workplaceOf(i);
+const reportId=i=>i===2?(reportOnTape(i)?state.reports[2][0]:[4,2,5][airing?.curated?0:state.excerpts?.[2]??0]):workplaceOf(i);
 const reportCut=i=>workplaces[reportId(i)].cuts[state.reports?.[i]?.[1]??0];
 const brandArt = [
   [
@@ -5960,7 +5963,7 @@ let folk = [
     ],
   ],
   [
-    'GPG','Report','78bdb0','3c2735','f3b69b',[[0,0,'']],
+    'Esteban','GPG · Delivery','e5d2b6','34262b','e6a47b',[[15.35,7.8,'going over the launch plan']],
   ],
   [
     'Tony',
@@ -6022,7 +6025,8 @@ let folk = [
 const coworkers=team.map(i=>folk[i]);
 // 6 is the host, 7 and 8 are the dogs. Marilyn stays inside the research wing.
 const marilyn=folk[9]={i:9,name:'Marilyn',job:'Pareto Research',X:11,Z:5.85,shirt:'292738',hair:'301f25',skin:'ce8e66',angle:0,step:0,route:[]};
-const colleagues=[...coworkers,marilyn];
+const esteban=folk[2];
+const colleagues=[...coworkers,esteban,marilyn];
 // ── Collision tests and islander navigation ──
 function isClear(a, b, blocks, height = -Infinity, padding = 0) {
   for (let i = 0; i < blocks.length; i++) {
@@ -6047,6 +6051,7 @@ function canWalk(a, b) {
   return room < 0
     ? ((Math.abs(a) < 1.28 && b > -2.9 && b < 15) || Math.hypot(a, b - 46) < 33.8) && isClear(a, b, outblocks)
     : Math.abs(a) < (building(room)===2?21.54:room===3?29.04:room===1?14.04:6.54) && b > -3.12 && b < 13.81 &&
+      (building(room)!==2||Math.hypot(a-esteban.X,b-esteban.Z)>.7) &&
       (room!==3||Math.hypot(a-marilyn.X,b-marilyn.Z)>.72) && isClear(a,b,building(room)===2?gpgBlocks:rooms[room].blocks);
 }
 function path(n, X, Z) {
@@ -6085,8 +6090,8 @@ function path(n, X, Z) {
   }
 }
 let panel = $('#panel'),
-  guidedRide = null,
-  busy = () => !panel.hidden || !!guidedRide;
+  guidedRide = null, guidedWalk = null,
+  busy = () => !panel.hidden || !!guidedRide || !!guidedWalk;
 function advance(n, dt) {
   let phase = Math.floor(((state.time + n.i * 3) % 300) / 50);
   routine19(n, phase);
@@ -6171,6 +6176,21 @@ function person(n) {
       box(j * 0.12, b + 1.55, -0.15, 0.14, 0.26 - 0.023 * Math.abs(j), 0.36, hair);
     box(0, b + 0.7, -0.225, 0.15, 0.27, 0.055, cream);
     box(0.152, b + 0.825, -0.213, 0.075, 0.034, 0.024, 'ffad56');
+  } else if(i===2){
+    box(0,b+.49,-.218,.24,.5,.045,'fffaf2');
+    box(0,b+1.31,-.327,.14,.027,.035,dark);
+    box(-.08,b+1.61,-.12,.49,.16,.39,hair);
+    box(.18,b+1.55,-.24,.27,.13,.19,hair);
+    box(0,b+1.033,-.274,.39,.073,.03,'835948');
+    for(const s of [-1,1]){
+      for(const d of [-1,1]){
+        box(.159*s,b+1.3+.089*d,-.334,.247,.023,.035,dark);
+        box(.159*s+.117*d,b+1.218,-.334,.022,.184,.035,dark);
+      }
+      box(.27*s,b+1.06,-.274,.09,.14,.03,'835948');
+      box(.064*s,b+1.204,-.302,.132,.031,.024,'614035');
+      box(.157*s,b+.6,-.235,.052,.34,.04,'f5e7cf');
+    }
   } else if (i === 5) {
     for (let j = -2; j <= 2; j++)
       for (let k = -1; k <= 1; k++)
@@ -6189,8 +6209,7 @@ function person(n) {
   } else {
     for (let j = -2; j <= 2; j++)
       box(j * 0.123, b + 1.49 + 0.048 * S(i + 4 * j), -0.304, 0.121, 0.128, 0.043, hair);
-    if (i === 2 || i === 6) box(0, b + 1.33, -0.315, 0.43, 0.023, 0.028, dark);
-    if (i === 2) cone(0, b + 1.62, 0.18, 0.21, 0.11, 0.28, hair);
+    if (i === 6) box(0, b + 1.33, -0.315, 0.43, 0.023, 0.028, dark);
     if (i === 0) {
       cone(0, b + 1.69, 0, 0.57, 0.54, 0.07, 'ffcf72');
       cone(0, b + 1.76, 0, 0.36, 0.29, 0.23, 'ffdc89');
@@ -6455,13 +6474,19 @@ function renderWorld() {
       for(const id of parts){
         displayLights(id);
       }
-      if(room===3){
-        const {X,Z}=marilyn;
-        marilyn.angle=Math.atan2(x-X,Z-z);
-        person(marilyn);
+      const host=room===3?marilyn:building(room)===2&&interviewShot?.i!==2?esteban:null;
+      if(host){
+        const {X,Z}=host;
+        host.angle=Math.atan2(x-X,Z-z);
+        person(host);
         const h=3.1+.06*S(islandMotion*3);
         cone(X,h,Z,0,.14,.19,'70f2ef',6,11);
         cone(X,h+.19,Z,.14,0,.19,cream,6,11);
+      }
+      if(guidedWalk?.guest && guidedWalk.guest.i!==2){
+        const n=guidedWalk.guest;
+        n.angle=Math.atan2(x-n.X,n.Z-z);
+        person(n);
       }
       if(interviewShot)person(interviewShot);
       else drawTraveler(performance.now() / 1000);
@@ -6570,9 +6595,9 @@ const storyReplies = {
   ],
   12: ['And on recording day?', 'How big did it get?'],
   13: ['How did Fabián handle reviews?'],
-  20: ['Did he need the English?'],
-  21: ['Which did you like best?'],
-  22: ['Which part?'],
+  20: ['What would they be waiting for?', 'When did the two groups get together?'],
+  21: ['Where did he find them?', 'How long did that take?'],
+  22: ['Why would that matter?', 'Who arranged all that?'],
   30: ['Could you reach him?'],
   31: ['Give me an example.'],
   32: ['Why would that help?'],
@@ -6720,10 +6745,11 @@ function peoplePage() {
   const note = document.createElement('p');
   note.className = 'inspiration';
   note.textContent =
-    'Melany, Tony, Yingtao, Filippo and Marilyn shared recommendations for Fabián. Their island roles and dialogue are fictionalized. The cast uses AI-generated voices.';
+    'Melany, Tony, Yingtao, Filippo and Marilyn shared recommendations for Fabián. All island roles and conversations are fictionalized. Voices are synthetic.';
   panel.append(note);
 }
 const connections = {
+  2:'GPG · Software, staffing and telecom projects',
   9:'Worked with Fabián on research at Pareto AI',
   1: 'Worked with Fabián at Amazon Linguistic Services',
   3: 'Worked with Fabián on a frontier AI project',
@@ -6732,6 +6758,12 @@ const connections = {
 };
 let selectedVisit = null;
 function visitPerson(i) {
+  if(i===2){
+    visitLocation(0,3);
+    travel(4);
+    x=esteban.X;z=esteban.Z-1.6;yaw=pitch=0;playerHeading=pi;
+    return;
+  }
   if(i===9){
     visitLocation(0,3);
     travel(3);
@@ -6882,7 +6914,7 @@ const highlights={
   4:{site:3,k:0,topic:0,label:'Yingtao',title:'Building a team'},
   5:{site:3,k:7,topic:2,label:'Filippo',title:'Paying the experts'},
   3:{site:3,k:5,topic:2,label:'Tony',title:'Rescuing a deadline'},
-  2:{site:4,k:1,label:'GPG',title:'Launching software'},
+  2:{site:4,k:1,topic:0,label:'Esteban',title:'Launching software'},
   1:{site:1,k:0,topic:1,label:'Melany',title:'Teaching Alexa'},
   0:{site:0,k:0,label:'McKinsey',title:'Finding a market'}
 };
@@ -6917,36 +6949,130 @@ function routeIntro(){
   const count=completedStops();
   if(count||state.interview)return resumeGuide();
   show('Costa Vida FM',
-    '<p>You’re making a radio profile of Fabián Barzuna. Collect four interviews and two project reports. Then hear your show on the air.</p>'+
+    '<p>You’re making a radio profile of Fabián Barzuna. Collect five interviews and one project report. Then hear your show on the air.</p>'+
     '<div class="firstFriend"><canvas width="64" height="64"></canvas><div><strong>First stop · Pareto AI</strong>Yingtao worked with Fabián on a team of at least fifty experts.</div></div>'+
-    '<p>You’ll cycle between workplaces automatically. '+(window.matchMedia?.('(pointer: coarse)').matches?'Tap the gold button':'Press E or click the gold button')+' to continue.</p>',
+    '<p>You’ll walk to each exhibit and cycle between workplaces automatically. '+(window.matchMedia?.('(pointer: coarse)').matches?'Tap the gold button':'Press E or click the gold button')+' to continue.</p>',
     [['Meet Yingtao',resumeGuide],['Explore freely',leaveGuide]]);
   panel.className='welcomeShow';
   paintGuide(panel.querySelector('canvas'),4);
   guideKeys();
 }
 function leaveGuide(){
-  const besideExhibit=interviewShot||panel.classList.contains('inspection');
   closePanel(true);
-  if(besideExhibit && room>=0){
-    x=sectionX(room);z=1.75;yaw=pitch=0;playerHeading=pi;armScene=null;
-  }
   trackMission();
   firstSteps();
 }
-function moveToStop(i){
-  const {site,k}=highlights[i];
-  steps.hidden=true;
-  if(room!==site||gallery||keyAway||diving){
-    visitLocation(0,3);
-    travel(site);
+// Keep each interview close to its exhibit, facing an open aisle.
+const guestSpots={4:[-2.45,9.65],5:[-22.35,4.65],3:[-9.2,5.3],2:[esteban.X,esteban.Z],1:[1.55,7.45]};
+function exhibitSpot(i){
+  const {site,k}=highlights[i],[a,b]=workSpots[site][k];
+  // Approach the launch model from the left, behind the long counter.
+  return i===2?[18.55,11.15]:[sectionX(site)+a,b+(b<1?1.92:-1.92)];
+}
+function guestActor(i){
+  const [X,Z]=guestSpots[i];
+  return {...folk[i],X,Z,angle:0,step:0,route:[1]};
+}
+function walkPath(goal,guest){
+  // Use the same collision tests as manual movement, including all three GPG wings.
+  const clear=([a,b])=>canWalk(a,b)&&(!guest||Math.hypot(a-guest.X,b-guest.Z)>.73);
+  const visible=([a,b],[c,d])=>{
+    const n=Math.ceil(Math.hypot(c-a,d-b)*10);
+    for(let j=1;j<=n;j++)if(!clear([a+(c-a)*j/n,b+(d-b)*j/n]))return false;
+    return true;
+  };
+  const start=[x,z],queue=[start],parent=new Map([[start,null]]),seen=new Set([start.join()]);
+  for(const p of queue){
+    if(visible(p,goal)){
+      const points=[goal];
+      for(let q=p;q;q=parent.get(q))points.unshift(q);
+      // Remove grid stair steps and round only those corners with room to spare.
+      const path=[start];
+      for(let j=0;j<points.length-1;){
+        let k=points.length-1;
+        while(k>j+1&&!visible(points[j],points[k]))k--;
+        path.push(points[k]);j=k;
+      }
+      const curve=travelPath(path,3);
+      for(let d=0;d<curve.length;d+=.08)if(!clear(curve.at(d)))return travelPath(path,0);
+      return curve;
+    }
+    for(const [dx,dz] of [[.5,0],[-.5,0],[0,.5],[0,-.5]]){
+      const next=[p[0]+dx,p[1]+dz],key=next.join();
+      if(seen.has(key))continue;
+      seen.add(key);
+      if(!clear(next))continue;
+      parent.set(next,p);
+      queue.push(next);
+    }
   }
-  const [a,b]=workSpots[site][k],side=b<1?-1:1;
-  x=sectionX(site)+a;z=b-1.92*side;
-  if(!canWalk(x,z)){x=sectionX(site);z=1.75}
-  yaw=side<0?pi:0; pitch=0;playerHeading=pi-yaw;
-  state.bike=false;playerMoving=false;armScene=null;
+}
+function walkTo(goal,label,guest,done){
+  closePanel(true);
   releaseWalk();
+  steps.hidden=true;
+  state.bike=playerRunning=false;
+  armScene=null;
+  const arrive=()=>{
+    [x,z]=goal;
+    if(building(room)===2)room=sectionAt(x);
+    $('h1').textContent=workplaces[room].name;
+    playerMoving=false;
+    yaw=pitch=0;
+    playerHeading=pi;
+    done();
+  };
+  if(Math.hypot(x-goal[0],z-goal[1])<.25||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return arrive();
+  const path=walkPath(goal,guest);
+  if(!path)return arrive();
+  guidedWalk={...path,guest,arrive,elapsed:0,duration:.5+path.length/4.1};
+  rideCaption.textContent='◆  '+label;
+  skipLanding.textContent='Skip walk ▸';
+  skipLanding.hidden=rideCaption.hidden=false;
+  document.body.classList.add('landing');
+  walkFrame(0);
+}
+function finishWalk(){
+  const {arrive}=guidedWalk;
+  guidedWalk=null;
+  skipLanding.hidden=rideCaption.hidden=true;
+  skipLanding.textContent='Skip  ▸';
+  document.body.classList.remove('landing');
+  arrive();
+}
+function walkFrame(dt){
+  const w=guidedWalk;
+  w.elapsed+=dt;
+  if(w.elapsed>=w.duration)return finishWalk();
+  const d=travelDistance(w,.42);
+  const [a,b]=w.at(d-.28),[c,e]=w.at(d+.28);
+  [x,z]=w.at(d);
+  if(building(room)===2)room=sectionAt(x);
+  playerMoving=true;
+  stridePhase=d*2.78;
+  playerHeading=pi-Math.atan2(c-a,e-b);
+  const [u,v]=w.at(d-1.1),[m,n]=w.at(d+2.4);
+  const aim=Math.atan2(m-u,n-v);
+  yaw=w.elapsed===0?aim:yaw+Math.atan2(S(aim-yaw),C(aim-yaw))*(1-Math.exp(-7*dt));
+  pitch=-.09;
+  islandMotion+=dt;
+}
+function enterStop(i){
+  const site=i===undefined?1:highlights[i].site;
+  if(room<0||building(room)!==building(site)||gallery||diving||keyAway){
+    visitLocation(0,3);
+    travel(building(site));
+    x=0;z=-1.9;
+  }
+  if(i===undefined)return walkTo([-.75,1.5],'Broadcast studio',null,studioGuide);
+  if(state.interview?.i===i&&!isReport(i))return meetGuest(i);
+  const guest=isReport(i)?null:guestActor(i);
+  walkTo(exhibitSpot(i),highlights[i].title,guest,()=>showStop(i));
+}
+function meetGuest(i){
+  const guest=guestActor(i),saved=state.interview?.i===i?state.interview:null;
+  state.interview=saved||{i,page:0};
+  walkTo([guest.X,guest.Z-1.65],'Meet '+guest.name,guest,()=>guidedInterview(i,state.interview.page,state.interview.answer));
 }
 // Each leg starts and ends at a door. Reverse the last leg for the studio return.
 const cycleStops=[-1,3,2,1,0];
@@ -6968,8 +7094,11 @@ function cyclePath(from,to){
     const k=points.indexOf(doors[j]);
     if(k>0 && k<points.length-1)points.splice(k-left,1+left+right);
   }
+  return travelPath(points,4);
+}
+function travelPath(points,passes){
   // Round corners before measuring distance, keeping speed steady across short segments.
-  for(let pass=0;pass<4;pass++){
+  for(let pass=0;pass<passes;pass++){
     const curve=[points[0]];
     for(let j=1;j<points.length;j++){
       const [a,b]=points[j-1],[c,d]=points[j];
@@ -7000,9 +7129,14 @@ function resumeGuide(){
   unlockAudio();
   const i=routeVoice(),target=i===undefined?1:building(highlights[i].site);
   const from=cycleStops.indexOf(building(room)),to=cycleStops.indexOf(target);
-  // Free-roam shortcuts from elsewhere on foot still resume directly.
+  // Free-roam shortcuts from elsewhere on foot go straight to the building.
   if(from===to || gallery || keyAway || diving || (room<0 && Math.hypot(x,z-2.85)>.5) ||
      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return enterStop(i);
+  const start=()=>beginRide(i,target,from,to);
+  if(room>=0)return walkTo([0,-1.9],'To '+(i===undefined?'the studio':sites[target][2]),null,start);
+  start();
+}
+function beginRide(i,target,from,to){
   closePanel(true);
   if(room>=0)travel(-1);
   releaseWalk();
@@ -7029,14 +7163,18 @@ function finishRide(){
   releaseWalk();
   enterStop(i);
 }
+function travelDistance(r,ramp){
+  const t=r.elapsed,end=r.duration-t,speed=r.length/(r.duration-ramp);
+  if(t<ramp)return speed*t*t/(2*ramp);
+  if(end<ramp)return r.length-speed*end*end/(2*ramp);
+  return speed*(t-ramp/2);
+}
 function rideFrame(dt){
   const r=guidedRide;
   r.elapsed+=dt;
   if(r.elapsed>=r.duration)return finishRide();
   // Ease into cruising speed, then coast up to the entrance.
-  const t=r.elapsed,end=r.duration-t,ramp=.75;
-  const speed=r.length/(r.duration-ramp);
-  const d=speed*(t<ramp?t*t/(2*ramp):end<ramp?r.length/speed-end*end/(2*ramp):t-ramp/2);
+  const d=travelDistance(r,.75);
   const angle=(back,ahead)=>{
     const [a,b]=r.at(d-back),[c,e]=r.at(d+ahead);
     return Math.atan2(c-a,e-b);
@@ -7051,25 +7189,21 @@ function rideFrame(dt){
   state.time=(state.time+dt*300/cycleSeconds)%300;
   coworkers.forEach(n=>advance(n,dt));
 }
-function enterStop(i){
-  if(i===undefined)return studioGuide();
-  moveToStop(i);
-  if(state.interview?.i===i && !isReport(i))
-    return guidedInterview(i,state.interview.page,state.interview.answer);
+function showStop(i){
   const {site,k,label,title}=highlights[i];
   const count=completedStops();
   const following=storyOrder.find(v=>v!==i&&!onTape(v));
   const to=state.replayStop==null?following:storyOrder[count+1];
   const primary=isReport(i)
     ? ['Save report → '+(to===undefined?'Studio':sites[building(highlights[to].site)][2]),()=>commitStop(i)]
-    : ['Talk to '+label+' →',()=>guidedInterview(i,0)];
+    : ['Talk to '+label+' →',()=>meetGuest(i)];
   const progress='<div class="routeProgress" aria-hidden="true">'+storyOrder.map((v,j)=>
     '<i class="'+(j<count?'taken':j===count?'current':'')+'"></i>').join('')+'</div>';
   inspectWork(site,k,{title,progress,primary,count});
   guideKeys();
 }
 function guidedInterview(i,page,answer){
-  const {topic,site,k}=highlights[i], n=folk[i];
+  const {topic,site}=highlights[i], n=folk[i];
   const [, ...lines]=memories[i][topic],last=page===lines.length-1;
   const replies=storyReplies[''+i+topic]||[];
   const prompt=replies[page];
@@ -7082,8 +7216,7 @@ function guidedInterview(i,page,answer){
   options.push(['Explore freely',leaveGuide]);
   show(n.name+' · '+sites[building(site)][2],'<p>'+line+'</p>',options);
   panel.className='dialog';
-  const [a,b]=workSpots[site][k],side=b<1?-1:1;
-  interviewShot={...n,X:sectionX(site)+a+side*1.55,Z:b-side*.6,angle:side>0?0:pi,step:0,route:[1]};
+  interviewShot=guestActor(i);
   attachFace(i,line);
   arrangeChoices();
   showPageCount((page+1)+' / '+lines.length);
@@ -7106,9 +7239,6 @@ function commitStop(i){
   resumeGuide();
 }
 function studioGuide(){
-  visitLocation(0,3);
-  travel(1);
-  z=3.9;yaw=0;pitch=0;
   const replay=state.replayStop!=null;
   const draft=state.draft19||[];
   const order=!replay && draft.length===6 && new Set(draft).size===6 && draft.every(i=>tapeOrder.includes(i))?draft:tapeOrder;
@@ -7173,11 +7303,14 @@ function inspectWork(id,k,guide=null){
 function fieldDesk(id){
   const job=workplaces[id],i=guestAt(id),report=isReport(i);
   const opts=report ? job.cuts.map((cut,k)=>[artifactNames[id][k],()=>inspectWork(id,k)])
-    : team.filter(n=>workplaceOf(n)===id).sort((a,b)=>Number(onTape(a))-Number(onTape(b))).map(n=>[(onTape(n)?'✓ ':'')+'Interview '+folk[n].name,()=>talk(folk[n])]);
-  if(building(id)===2)for(const j of [2,5,4])if(j!==id)opts.push([sections[j]+' reports',()=>fieldDesk(j)]);
+    : building(id)===2?[]:team.filter(n=>workplaceOf(n)===id).sort((a,b)=>Number(onTape(a))-Number(onTape(b))).map(n=>[(onTape(n)?'✓ ':'')+'Interview '+folk[n].name,()=>talk(folk[n])]);
+  if(building(id)===2){
+    opts.push(['Interview Esteban',()=>talk(esteban)],...job.cuts.map((cut,k)=>[artifactNames[id][k],()=>inspectWork(id,k)]));
+    for(const j of [2,5,4])if(j!==id)opts.push([sections[j]+' exhibits',()=>fieldDesk(j)]);
+  }
   if(id===3)opts.push(['Visit Marilyn · Research →',()=>visitPerson(9)]);
   opts.push(['Explore the room',closePanel]);
-  const hint=report?'Choose one project for the broadcast. You can also inspect the gold diamonds in person.':
+  const hint=building(id)===2?'Esteban is in the Software wing. Record one of his stories or look around the three sections.':report?'Choose one project for the broadcast. You can also inspect the gold diamonds in person.':
     'Ask about a project. '+(id===3?'Choose a story from each of the three interviews. Marilyn’s research wing is on the right.':'Melany worked with Fabián at Amazon.');
   show(job.office,'<div class="workBrand"><canvas></canvas></div><p>'+hint+'</p>',opts);
   panel.className='welcomeShow fieldDesk';
@@ -7288,8 +7421,9 @@ function lead() {
 }
 function peopleStatus(i) {
   const n = memories[i].filter((_, j) => has('story' + i + j)).length;
-  if (!n && !onTape(i) && !state.friends13?.[i]?.count) return 'Yet to meet';
-  return 'Met · ' + n + '/' + memories[i].length + ' stories' + (onTape(i) ? ' · Recorded' : '');
+  const recorded=onTape(i)&&!reportOnTape(i);
+  if (!n && !recorded && !state.friends13?.[i]?.count) return 'Yet to meet';
+  return 'Met · ' + n + '/' + memories[i].length + ' stories' + (recorded ? ' · Recorded' : '');
 }
 function profile19(i) {
   const n = folk[i],
@@ -7298,13 +7432,13 @@ function profile19(i) {
   const list = memories[i].flatMap(([q, ...p], k) =>
     has('story' + i + k) ? [[q, () => say(n.name, p, () => profile19(i), storyReplies[i + '' + k])]] : [],
   );
-  if (onTape(i)) list.push(['♪ ' + clipTitle(i), () => audition(i, () => profile19(i))]);
+  if (onTape(i)&&!reportOnTape(i)) list.push(['♪ ' + clipTitle(i), () => audition(i, () => profile19(i))]);
   showPage(
     'paper10',
     n.name + '  ·  ' + n.job,
     (connections[i] ? '<section class="inspiration">' + connections[i] + '</section>' : '') +
       '<section>' +
-      (i===9?'Inside Pareto AI · Research wing':'Near ' + place) + '</section><section>' +
+      (i===2?'Inside GPG · Software wing':i===9?'Inside Pareto AI · Research wing':'Near ' + place) + '</section><section>' +
       (list.length ? 'Stories & recordings' : 'Stop by and say hello.') +
       '</section>',
     [
@@ -7335,7 +7469,7 @@ function adventurePage() {
     ? 'Fabián is back. Meet him by the pier.'
     : n === 6
       ? 'Bring your recordings to Amazon and go live.'
-      : 'Collect four interviews and two project reports. Broadcast them at Amazon.';
+      : 'Collect five interviews and one project report. Broadcast them at Amazon.';
   show(
     'Adventures',
     '<section>' +
@@ -7690,24 +7824,25 @@ const onTape = (i) => has('reel' + i);
 let airing = null,
   cueBus = null;
 // One stand-alone excerpt per topic. Older tapes retain their original sound cues.
-const excerptPages = [[3,1,1], [1,3,1,2], [1,1,1], [1,3,1], [1,3,1], [1,3,1,1,3]];
+const excerptPages = [[3,1,1], [1,3,1,2], [3,2,3], [1,3,1], [1,3,1], [1,3,1,1,3]];
 function clipLine(i){
   if(airing?.curated && i!==6){
     const {site,k,topic}=highlights[i];
-    return isReport(i)?workplaces[site].cuts[k][3]:memories[i][topic][excerptPages[i][topic]];
+    return reportOnTape(i)?workplaces[site].cuts[k][3]:memories[i][topic][excerptPages[i][topic]];
   }
-  if(isReport(i))return reportCut(i)[3];
+  if(reportOnTape(i))return reportCut(i)[3];
   if(i===6)return radioLines[6];
   const k=state.excerpts?.[i]??0;
   return memories[i][k]?.[excerptPages[i][k]] || memories[i][0][1];
 }
 function clipTitle(i){
-  if(airing?.curated && isReport(i))return workplaces[highlights[i].site].cuts[highlights[i].k][1];
-  if(isReport(i))return reportCut(i)[1];
+  if(airing?.curated && reportOnTape(i))return workplaces[highlights[i].site].cuts[highlights[i].k][1];
+  if(reportOnTape(i))return reportCut(i)[1];
   return memories[i]?.[state.excerpts?.[i]]?.[0] || tapeNames[i];
 }
 function saveRecording(i,topic,back){
   if(state.interview?.i===i)delete state.interview;
+  if(i===2 && state.reports)delete state.reports[2];
   (state.excerpts??={})[i]=topic;
   gain('reel'+i);save();
   const count=tapeOrder.filter(onTape).length,n=nextVoice();
@@ -7733,12 +7868,12 @@ function tapeDesk(back = closePanel) {
   } else if (room === 1) opts.push(['Go live', () => runBroadcast(order)]);
   else opts.push(['Go to Amazon studio', visitStudio]);
   if (n >= 2) opts.push(['Edit mix', () => openMix(room === 1, again)]);
-  for (const i of available) opts.push(['♪ ' + folk[i].name, () => audition(i, again)]);
+  for (const i of available) opts.push(['♪ ' + clipName(i), () => audition(i, again)]);
   opts.push(['Back', back]);
   const line = has('aired18') ? 'Your career profile is on the air.'
-    : n < 6 ? 'Three interviews at Pareto, one GPG report, Melany at Amazon and a McKinsey report.'
+    : n < 6 ? 'Three interviews at Pareto, Esteban at GPG, Melany at Amazon and a McKinsey report.'
     : room !== 1 ? 'Go to the studio to air your show.'
-    : (prepared ? 'Your running order' : 'Melany’s running order') + ' · ' + order.map(i => folk[i].name).join(' → ');
+    : (prepared ? 'Your running order' : 'Melany’s running order') + ' · ' + order.map(i => clipName(i)).join(' → ');
   showPage('paper10', has('aired18') ? 'Your broadcast' : 'Career broadcast',
     '<canvas class="print18" id="deck18" width="240" height="69"></canvas><section>' +
     n + '/6 recorded · ' + line + '</section>', opts);
@@ -7771,7 +7906,7 @@ function drawTape(order) {
       19,
       id == null ? '#2a4e61' : ['#ffc365', '#64deda', '#dca3ee', '#a5cefb', '#eb9975', '#94dd94'][id],
     );
-    if (id != null) type(folk[id].name[0], x + 4, 36, ink);
+    if (id != null) type(clipName(id)[0], x + 4, 36, ink);
   }
 }
 const mixPalette = ['#ffbe69', '#6ae6ca', '#e4b7ff', '#aad4ff', '#ff8664', '#bfeb82', '#ffe9ad'];
@@ -7803,7 +7938,7 @@ function mixDeck(order, selected, progress = -1) {
       const h = 2 + Math.abs(S(j * (0.4 + i * 0.2)) * C(0.13 * j)) * 8;
       r(X + j, 17 - h, 1, 2 * h, mixPalette[i]);
     }
-    type(i === 6 ? 'F' : folk[i].name[0], X + w / 2 - 4, 33, mixPalette[i]);
+    type(i === 6 ? 'F' : clipName(i)[0], X + w / 2 - 4, 33, mixPalette[i]);
     if (k === selected) r(X, 42, w - 1, 2, ivory);
   });
   if (progress >= 0) r(42 + t * 168, 1, 2, 31, ivory);
@@ -7846,7 +7981,7 @@ function spliceTape(
     ]);
   if (rest.length) {
     for (const i of rest)
-      opts.push(['+ ' + folk[i].name + ' · ' + clipTitle(i), () => refresh([...order, i], order.length)]);
+      opts.push(['+ ' + clipName(i) + ' · ' + clipTitle(i), () => refresh([...order, i], order.length)]);
     opts.push(['Let Melany finish', () => refresh([...order, ...rest], Math.max(0, order.length - 1))]);
   }
   if (order.length > 1) opts.push(['← Earlier', () => shift(-1)], ['Later →', () => shift(1)]);
@@ -7901,7 +8036,7 @@ function spliceTape(
   panel.classList.add('console19');
   order.forEach((i, k) => {
     const b = document.createElement('button');
-    b.textContent = folk[i].name;
+    b.textContent = clipName(i);
     b.setAttribute('aria-pressed', String(k === index));
     b.onclick = () => refresh(order, k);
     $('#track19').append(b);
@@ -7948,7 +8083,7 @@ function runBroadcast(order, preview = null, guided = false, curated=guided&&sta
 function audition(i, back) {
   showPage(
     'paper10',
-    folk[i].name + '  ·  ' + clipTitle(i),
+    clipName(i) + '  ·  ' + clipTitle(i),
     '<canvas class="print18" id="deck18" width="240" height="69"></canvas><section>“' +
       clipLine(i) +
       '”</section>',
@@ -7966,7 +8101,7 @@ function audition(i, back) {
   activeView = 'audition18';
   drawTape([i]);
   soundscape(i, false);
-  narrate(clipLine(i), isReport(i)?6:i);
+  narrate(clipLine(i), reportOnTape(i)?6:i);
 }
 function cutCue(fade = false) {
   if (!cueBus) return;
@@ -8115,15 +8250,15 @@ function broadcastFrame(ms) {
     }
     a.duration = Math.max(a.step, clipLine(i).length / 17 + 1);
     a.spoken = false;
-    warmVoice(clipLine(i), isReport(i)?6:i);
+    warmVoice(clipLine(i), reportOnTape(i)?6:i);
     stopNarration();
-    updateLabel($('#airLabel'),i===6?'Fabián · Closing remarks':workplaces[reportId(i)].name+' · '+(isReport(i)?clipTitle(i):folk[i].name));
-    updateLabel($('#airWords'), isReport(i)?clipLine(i):'“'+clipLine(i)+'”');
+    updateLabel($('#airLabel'),i===6?'Fabián · Closing remarks':workplaces[reportId(i)].name+' · '+(reportOnTape(i)?clipTitle(i):folk[i].name));
+    updateLabel($('#airWords'), reportOnTape(i)?clipLine(i):'“'+clipLine(i)+'”');
     soundscape(i, true);
   }
   if (!a.spoken && t > 0.72) {
     a.spoken = true;
-    narrate(clipLine(i), isReport(i)?6:i);
+    narrate(clipLine(i), reportOnTape(i)?6:i);
   }
   const progress = (index + Math.min(1, t / a.duration)) / a.order.length;
   $('#vu18').style.width = progress * 100 + '%';
@@ -8181,7 +8316,26 @@ const memories = [
       'That’s why I liked his training sessions. You could disagree over a label and go back to the recording together.',
     ],
   ],
-  [],
+  [
+    [
+      'How did the launches get quicker?',
+      'See that little rocket? Getting the software ready was one part of a launch. Sometimes the people who’d actually use it spent weeks waiting for us.',
+      'For an engineer to finish connecting the accounting system. Fabián figured the clerks could start practicing approvals with sample invoices while that work was still going on.',
+      'They’d test it together as soon as the system was connected. By starting training early, Fabián helped cut a six or seven month rollout down to three or four.',
+    ],
+    [
+      'Who handled the installations?',
+      'That depended on the town. If you need a technician on site in another country on Tuesday morning, it helps to know somebody who already lives there.',
+      'Fabián worked with local partners to find more than fifty engineers and technicians across all seven countries in Central America.',
+      'About two weeks to fill a role, usually. Then you had to make sure the equipment would be there when they arrived.',
+    ],
+    [
+      'When can you switch a phone system?',
+      'Depends who’s calling. Think about the main number at a hospital. Would you pick midnight to switch the phones over?',
+      'It sounds like a quiet time, but that might be the very line the night staff use for urgent calls. You’d want to try forwarding a call first.',
+      'At GPG, Fabián coordinated the equipment deliveries and the local crews. He’d work out with each customer when it was safe to make the switch.',
+    ],
+  ],
   [
     [
       'Did you work with him for long?',
@@ -8268,7 +8422,7 @@ memories[9]=[
 const introductions = [
   'You’re looking for Fabián? Here, take the chair in the shade.',
   'Fabián? We worked together at Amazon. Hang on, let me turn this down a bit.',
-  'You should see the stack of books Fabián left on my desk.',
+  'Hi, I’m Esteban. Are you here for the software launch? Or did you want to hear about the other projects at GPG?',
   'Fabián led a project I was on. I think I asked him more questions than anyone else on the team.',
   'Come around this side, out of the wind. You wanted to hear about our work at Pareto?',
   'I worked with Fabián as an expert consultant at Pareto AI. What would you like to know?',
@@ -8926,6 +9080,7 @@ function closest() {
     });
   } else {
     add(0,-3.76,1.8,'Go outside',()=>travel(-1));
+    if(room===4)add(esteban.X,esteban.Z,2.5,'Talk to Esteban',()=>talk(esteban));
     if(room===3)add(marilyn.X,marilyn.Z,2.5,'Talk to Marilyn',()=>talk(marilyn));
     const guest=guestAt(room);
     if (room === 1 && tapeOrder.every(onTape))
@@ -8960,7 +9115,7 @@ function pet(i) {
 function journal(tab = 0) {
   if (!Number.isInteger(tab)) tab = 0;
   let totalStories = memories.reduce((a, list) => a + list.length, 0),
-    stories=[...team,9].reduce((n,i)=>n+memories[i].filter((_,j)=>has('story'+i+j)).length,0);
+    stories=[...team,2,9].reduce((n,i)=>n+memories[i].filter((_,j)=>has('story'+i+j)).length,0);
   let close = ['Close  ·  J', closePanel];
   if (tab === 1) return peoplePage();
   if (tab === 2) return adventurePage();
@@ -9001,7 +9156,7 @@ function journal(tab = 0) {
   show(
     'Sunbell Cay',
     '<section class="lead25"><strong>' + headline + '</strong>Recordings ' + count +
-      '/6' + (count < 6 && !homecoming() ? '<div class="radioGuide">Pareto AI · three interviews → GPG · one report → Amazon · Melany → McKinsey · one report. Go live at Amazon.</div>' : '') +
+      '/6' + (count < 6 && !homecoming() ? '<div class="radioGuide">Pareto AI · three interviews → GPG · Esteban → Amazon · Melany → McKinsey · one report. Go live at Amazon.</div>' : '') +
       '</section><canvas width="620" height="490" id="map"></canvas><section>Stories ' +
       stories +
       '/' +
@@ -9115,7 +9270,7 @@ function notes() {
     'Help · Controls',
     '<section><strong>Explore</strong><br>WASD to walk · Shift to run · Arrow keys to look. Press E by the bicycle near the pier. B parks or mounts it. The turquoise dot marks the parked bike. Tap the mission or press Enter to join the guided story. Use Esc to explore again. J opens the journal. On touchscreens use the movement pad and camera arrows.</section>' +
     '<section><strong>Interact</strong><br>Approach someone or an object, then press E or tap the prompt. Doors face the pier. Q leaves a building. R returns to the pier.</section>' +
-    '<section><strong>Career broadcast</strong><br>Interview Yingtao, Filippo and Tony at Pareto, choose one GPG report, record Melany at Amazon and add one McKinsey report. Go live at Amazon. Gold diamonds mark projects, green marks visited exhibits and blue marks equipment. Blue dots mark islanders, gold diamonds mark busts.</section>' +
+    '<section><strong>Career broadcast</strong><br>Interview Yingtao, Filippo and Tony at Pareto, interview Esteban at GPG, record Melany at Amazon and add one McKinsey report. Go live at Amazon. Gold diamonds mark projects, green marks visited exhibits and blue marks equipment. Blue dots mark islanders, gold diamonds mark busts.</section>' +
     '<section><strong>Arcade</strong><br>Use E at the cabinet on the right or G to play. V opens all games. Arrows select, E or Space confirms, Esc pauses. T opens Tide Tails.</section>' +
     '<section><strong>Tools</strong><br>J Journal · I Pocket · P Photo · K Camcorder · L CD player · M Sound · H Hide interface. Progress saves in this browser when storage is available.</section>',
     [
@@ -9224,10 +9379,10 @@ let keys = {},
 
 // ── Keyboard, mouse and touch controls ──
 onkeydown = (e) => {
-  if(guidedRide){
+  if(guidedWalk||guidedRide){
     if(['Escape','Enter','Space','KeyE'].includes(e.code)){
       e.preventDefault();
-      if(!e.repeat)finishRide();
+      if(!e.repeat)guidedWalk?finishWalk():finishRide();
     }
     return;
   }
@@ -12597,7 +12752,7 @@ function localSpeech(line,i,finished) {
   let preferred = [
     'Samantha|Aria|Susan',
     'Ava|Victoria|Allison|Jenny|Fiona|Serena|Samantha',
-    'Karen|Hazel|Moira',
+    'Daniel|Aaron|Nathan|Guy|David',
     'Alex|Evan|Mark',
     'Tessa|Zira|Kate',
     'Oliver|Fred|James',
@@ -12684,7 +12839,7 @@ skipLanding.id = 'skipLanding';
 skipLanding.textContent = 'Skip  ▸';
 skipLanding.hidden = true;
 document.body.append(skipLanding);
-skipLanding.onclick = () => guidedRide ? finishRide() : land();
+skipLanding.onclick = () => guidedWalk ? finishWalk() : guidedRide ? finishRide() : land();
 function enterIsland() {
   unlockAudio();
   closePanel(true);
@@ -14177,7 +14332,7 @@ function dogArt(c, x, y, i, t, back = false) {
     if (!i) r(X - 1, Y + 6, 3, 3, '#ff8597');
   }
 }
-// Four island portraits, using the same 64-pixel grid as the original cast.
+// Island portraits, using the same 64-pixel grid as the original cast.
 function guestPortrait(c, i, t, mood, talking) {
   const { o, r, line } = pixelBrush(c),
     n = folk[i],
@@ -14188,8 +14343,8 @@ function guestPortrait(c, i, t, mood, talking) {
     paper = '#fff2d0',
     sides = [-1, 1],
     long = i === 1 || i === 4 || i===9,
-    glint = { 1: '#936044', 3: '#63505a', 4: '#42405a', 5: '#60404a', 9:'#644039' }[i],
-    shade = { 1: '#be7053', 3: '#a3533b', 4: '#ce856c', 5: '#ca7967', 9:'#a85e44' }[i];
+    glint = { 2:'#634739', 1: '#936044', 3: '#63505a', 4: '#42405a', 5: '#60404a', 9:'#644039' }[i],
+    shade = { 2:'#bb7554', 1: '#be7053', 3: '#a3533b', 4: '#ce856c', 5: '#ca7967', 9:'#a85e44' }[i];
   if (long) {
     o(32, 35, 24, 29, ink);
     r(8, 31, 48, 27, ink);
@@ -14250,6 +14405,19 @@ function guestPortrait(c, i, t, mood, talking) {
         r(29 + s * 13, 54, 7, 5, '#45bcbe');
         r(30 + s * 13, 54, 4, 1, '#bbffea');
       }
+  } else if(i===2){
+    o(31,14,19,10,ink);
+    o(31,14,18,9,hair);
+    o(25,11,11,9,hair);
+    line(19,10,27,7,glint,2);
+    for(const s of sides){
+      line(32+s*17,16,32+s*17,29,hair,4);
+      line(32+s*15,39,32+s*10,47,'#835343',3);
+      line(32+s*10,47,32,50,'#835343',3);
+      line(32,39,32+s*6,40,'#6c4134',2);
+      line(32+s*13,52,32+s*8,63,'#baa48d',2);
+    }
+    r(25,55,15,9,'#fff9ee');
   } else if (i === 3) {
     for (const s of sides) {
       r(30 + s * 17, 19, 5, 11, '#7f6965');
@@ -14291,7 +14459,7 @@ function guestPortrait(c, i, t, mood, talking) {
       r(x, y + 2, 2, 1, '#97725c');
     }
     r(x - 3, 37, 6, 1, shade);
-    if (i === 5) {
+    if (i === 5 || i===2) {
       r(x - 5, 26, 11, 2, ink);
       r(x - 5, 38, 11, 2, ink);
       for (let d of sides) {
@@ -14341,10 +14509,6 @@ function drawPortrait(c, i, t, mood = 0, talking = false) {
     return;
   }
   if (connections[i]) return guestPortrait(c, i, t, mood, talking);
-  if (i === 2) {
-    o(21, 13, 11, 10, ink);
-    o(21, 13, 10, 9, hair);
-  }
   if (!(i % 2) && i !== 6) {
     o(30, 36, 22, 24, ink);
     o(30, 36, 20, 23, hair);
@@ -15347,7 +15511,7 @@ function activities() {
     'Island life',
     '<section>Press F or tap the local prompt. Sit at the pier or a bench, get coffee by the pier, visit the dogs by the hammock, or play the studio keys.</section><section><strong>Fishing · ' +
       (state.fishCount || 0) +
-      ' released</strong><br>Stand by the water and press Space or tap the fish. When the float dips, press again to reel in. Walk away to pack up.</section><section>Press H to hide the interface. Wave with Y near a neighbor.</section><section><strong>Lantern Night · Optional finale</strong><br>Hear all 18 work stories, clear the six arcade games and finish seven Dead Air shifts.<br>' +
+      ' released</strong><br>Stand by the water and press Space or tap the fish. When the float dips, press again to reel in. Walk away to pack up.</section><section>Press H to hide the interface. Wave with Y near a neighbor.</section><section><strong>Lantern Night · Optional finale</strong><br>Hear all '+memories.flat().length+' work stories, clear the six arcade games and finish seven Dead Air shifts.<br>' +
       (remaining.length
         ? 'Stories left  ·  ' + remaining.map(([n, k]) => n.name + ' ' + k).join(', ') + '<br>'
         : '') +
@@ -17105,7 +17269,8 @@ function frame(ms) {
   let dt = Math.max(0, Math.min(0.05, (ms - last) / 1000));
   last = ms;
 
-  if(guidedRide)rideFrame(dt);
+  if(guidedWalk)walkFrame(dt);
+  else if(guidedRide)rideFrame(dt);
   if (airing) {
     broadcastFrame(ms);
     requestAnimationFrame(frame);
