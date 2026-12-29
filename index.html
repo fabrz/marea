@@ -4238,7 +4238,7 @@ const workplaces = [
       ['Bring in a local listener', 'How would you say it?', 'The listener understands every word. She still asks to do a second take, the way she’d say it at home.',
        'Fabián wrote Python checks that caught cases where the same words got different labels. A linguist still had to listen. Sometimes both labels were right. The team cut rework by 40%.'],
       ['Check the recording kit', 'Before the red light', 'The narrator has a reserved hour and no way to record. Getting the kit to the right studio protects the whole session.',
-       'Fabián coordinated devices and recording hardware for Alexa and Audible sessions. Across nine countries, the wider operation grew from 30 people to 100 on ten teams.']
+       'Fabián found recording hubs for each language and region, arranged devices and got recording gear to Alexa and Audible actors. His group grew from four linguists to twelve. The wider operation grew from 30 to 100 people across nine countries.']
     ]
   },
   {
@@ -4246,7 +4246,7 @@ const workplaces = [
     question: 'A client is opening three offices in Central America next week. One technician knows the system inside out. How do you cover all three sites?',
     cuts: [
       ['Find local crews', 'Seven countries on call', 'Local partners have people in all three cities. The specialist can walk them through the installation by video.',
-       'The technician’s at the door. The phones are still in a warehouse. That’s the kind of mix-up Fabián had to prevent at GPG. He arranged deliveries, booked local crews and checked when the customer could let them in.'],
+       'A company needs a technician in another country by Tuesday. Who can get there? Companies across Latin America hired GPG to find people for jobs like that. Fabián lined up the crew, the equipment and a time the customer could let them in.'],
       ['Check the project brief', 'Public services in Costa Rica', 'Two offices only need cabling. That leaves the specialist free to set up the server at the third.',
        'In Costa Rica, Fabián helped connect over 20 public institutions on a national investment platform. He also helped build chat tools that could submit a public service request directly to a government system.']
     ]
@@ -4258,7 +4258,7 @@ const workplaces = [
       ['Call past contributors', 'A familiar voice', 'An expert who did well last month is free tonight. She can skip the general test and go straight to training for this task.',
        'Fabián lined up 100 experts overnight. Within 48 hours, 75 were doing the work. Fabián knew who’d done similar work before. They could skip the general test and go straight into training for this job.'],
       ['Count accepted answers', 'What passed review?', 'Two teams sent the same number of answers. One needed twice as many corrections. Each extra review takes time and costs money.',
-       'Fabián tracked the cost of each accepted answer, including review and rework. On one project he reduced the contributor group by about 30%. Output held steady and a larger share passed review.']
+       'Two teams each turned in 100 answers. Team B needed twice as many corrections as Team A. Which team cost more per approved answer?']
     ]
   },
   {
@@ -6278,6 +6278,14 @@ function hall(i){
   }
 }
 // Local coordinates on a waist-high base. The entrance-wall exhibits face the aisle.
+// Representative country coordinates for the exhibit, not office or worker locations.
+const workRegions=[
+  ['Africa',[['Kenya',0,38],['Nigeria',9,8],['South Africa',-29,25]]],
+  ['Asia',[['India',22,79],['Philippines',12,122],['Vietnam',16,107],['Taiwan',24,121],['Japan',37,138],['South Korea',36,128]]],
+  ['Americas',[['Mexico',23,-102],['United States',39,-99],['Canada',56,-106],['Brazil',-12,-52],['Argentina',-36,-65]]],
+  ['Europe',[['France',46,2],['United Kingdom',54,-3]]]
+];
+const workPins=workRegions.flatMap(([,pins])=>pins);
 const workshop=(()=>{
   const ink='202742', brass='f5ac39', gold='ffda65', coral='e44440', mint='54d5b0',
     teal='117c82', sea='318ed1', ivory='fff2cf', oak='99462d', plum='77529a',
@@ -6462,16 +6470,67 @@ const workshop=(()=>{
     cone(0,0,0,.52,.39,.124,oak);
     cone(0,.12,0,.09,.09,.23,brass);
     arc(0,.94,.03,.737,-pi*.36,pi*.65,.059,brass);
-    const r=.63;
-    function point(j,k){
-      const t=j*T/16,p=(k-4)*pi/8;
-      return [r*S(t)*C(p),.94+r*S(p),-r*C(t)*C(p)];
+  }
+  // Pixel coastlines wrapped around the brass globe. Cache the map between frames.
+  const shores=[
+    [[-168,68],[-150,57],[-128,54],[-115,26],[-83,8],[-98,24],[-80,26],[-60,52],[-85,73],[-150,71]],
+    [[-73,60],[-44,58],[-16,81],[-60,83]],
+    [[-80,10],[-60,9],[-35,-6],[-49,-28],[-69,-56],[-76,-18]],
+    [[-18,15],[-6,36],[33,31],[52,10],[40,-6],[35,-25],[18,-36],[10,-8],[7,4],[-13,5]],
+    [[-10,36],[3,56],[29,71],[92,76],[178,66],[153,49],[128,44],[120,23],[105,16],[104,1],[90,24],[78,7],[69,22],[53,27],[44,13],[33,32],[17,44]],
+    [[112,-21],[137,-12],[153,-25],[146,-39],[113,-34]]
+  ];
+  function landAt(lon,lat){
+    return lat<-69||shores.some(poly=>{
+      let inside=false;
+      for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+        const [a,b]=poly[i],[c,d]=poly[j];
+        if((b>lat)!==(d>lat)&&lon<a+(c-a)*(lat-b)/(d-b))inside=!inside;
+      }
+      return inside;
+    });
+  }
+  const rad=pi/180;
+  const unit=(lat,lon)=>[S(lon*rad)*C(lat*rad),S(lat*rad),C(lon*rad)*C(lat*rad)];
+  const nodes=Array.from({length:19*37},(_,i)=>unit(10*Math.floor(i/37)-90,10*(i%37)-180));
+  const tiles=nodes.map((_,i)=>{
+    const lat=10*Math.floor(i/37)-85,lon=10*(i%37)-175;
+    return lat<-69?ivory:landAt(lon,lat)?(i%3?lime:mint):i%5?'2587ac':'318fba';
+  });
+  let idleGlobe;
+  function spinGlobe(time){
+    const start=floatCount;
+    const shot=objectShot?.id===3&&objectShot.k===3?objectShot:null;
+    if(!shot&&idleGlobe&&floatCount+idleGlobe.length<=vertexBuffer.length){
+      vertexBuffer.set(idleGlobe,floatCount);
+      floatCount+=idleGlobe.length;
+      return;
     }
-    const land=[0,0x1804,0x381c,0x7898,0xED11,0xc73b,0x6012,0];
-    for(let j=0;j<16;j++)for(let k=0;k<8;k++)
-      quad(point(j,k),point(j+1,k),point(j+1,k+1),point(j,k+1),
-        land[k]&(1<<j)?lime:k===7?ivory:sea,0,.84+.14*C(j*T/16)+.03*k);
-    for(const j of [-2,1,4])cone(...point(j,5),.042,.066,.18,coral,6);
+    const selected=shot?.pin;
+    const turn=shot?.turn;
+    const t=turn&&!gentleMotion?.matches?smooth(Math.max(0,Math.min(1,(performance.now()-turn.start)/530))):1;
+    const yaw=turn?turn.from+turn.delta*t:31*rad;
+    const tilt=turn?turn.tilt+(turn.end-turn.tilt)*t:0;
+    if(shot){shot.longitude=yaw;shot.latitude=tilt}
+    const c=C(yaw),s=S(yaw),ct=C(tilt),st=S(tilt);
+    function point([u,v,w],r){
+      const depth=w*c+u*s;
+      return [r*(u*c-w*s),.94+r*(v*ct-depth*st),-r*(depth*ct+v*st)];
+    }
+    const grid=nodes.map(n=>point(n,.63));
+    for(let i=0;i<18*37;i++){
+      if(i%37===36)continue;
+      quad(grid[i],grid[i+1],grid[i+38],grid[i+37],tiles[i],0,.9+.13*grid[i][1]);
+    }
+    for(const pin of workPins){
+      const [u,v,w]=point(unit(pin[1],pin[2]),.644);
+      if(w>-.05||(pin!==selected&&selected&&Math.hypot(u,v-.94)<.096))continue;
+      const active=pin===selected;
+      if(active)disk(u,v,w-.025,.079+.009*S(time*5),.018,ink);
+      disk(u,v,w-.045,active?.058:.025,.015,active?gold:ivory,8);
+      if(active)disk(u,v,w-.063,.029,.014,coral,8);
+    }
+    if(!shot&&!idleGlobe)idleGlobe=vertexBuffer.slice(start,floatCount);
   }
   function scales(){
     cone(0,0,0,.45,.27,.16,oak);
@@ -6622,6 +6681,7 @@ const workshop=(()=>{
   ];
   // Only moving parts go into the per-frame buffer.
   const motion=new Map([
+    [globe,spinGlobe],
     [clock,t=>{
       for(const [a,r] of [[t*.17,.273],[t*1.7,.427]])
         strip(0,.8,r*S(a),.8+r*C(a),-.347,.052,ink);
@@ -7759,7 +7819,7 @@ const storyReplies = {
     ],
     'Oh, so you’re saying yes?',
   ],
-  12: ['And on recording day?', 'How big did it get?'],
+  12: ['Where will people hear it?', 'And on recording day?', 'How big did it get?'],
   13: ['How did Fabián handle reviews?', 'Did you ever disagree?'],
   20: ['What would they be waiting for?', 'When could they try it for real?'],
   21: ['Who did Fabián call?', 'How long did that take?'],
@@ -8155,7 +8215,7 @@ function meetGuest(i){
   const saved=state.interview?.i===i?state.interview:null;
   state.interview=saved||{i,page:0};
   releaseWalk();
-  guidedInterview(i,state.interview.page,state.interview.answer);
+  guidedInterview(i,state.interview.page,state.interview.answer,state.interview.extra);
 }
 // Each leg starts and ends at a door. Reverse the last leg for the studio return.
 const cycleStops=[-1,3,2,1,0];
@@ -8343,18 +8403,23 @@ function showStop(i){
   inspectWork(site,k,{title,progress,primary,count,note:fieldNotes[i]});
   guideKeys();
 }
-function guidedInterview(i,page,answer){
+function guidedInterview(i,page,answer,extra=false){
   const previousShot=interviewShot;
-  const {topic,site}=highlights[i], n=folk[i];
+  const {site}=highlights[i], n=folk[i];
+  const topic=extra&&i===1?2:highlights[i].topic;
   const [, ...lines]=memories[i][topic],last=page===lines.length-1;
   const replies=storyReplies[''+i+topic]||[];
   const prompt=replies[page];
   const previous=replies[page-1];
   const line=(Array.isArray(previous)?previous[answer]?.[1]:null)??lines[page];
-  state.interview={i,page,answer};
+  state.interview={i,page,answer,extra};
   save();
-  const options=last?[['Save interview & continue →',()=>commitStop(i)]]:
-    (Array.isArray(prompt)?prompt:[[prompt||'Continue →']]).map(([text],j)=>[text,()=>guidedInterview(i,page+1,j)]);
+  const options=last?[['Save interview & continue →',()=>{
+    if(extra)gain('story'+i+topic);
+    commitStop(i);
+  }]]:
+    (Array.isArray(prompt)?prompt:[[prompt||'Continue →']]).map(([text],j)=>[text,()=>guidedInterview(i,page+1,j,extra)]);
+  if(last&&i===1&&!extra)options.push([memories[1][2][0],()=>guidedInterview(i,0,undefined,true)]);
   options.push(['Explore freely',leaveGuide]);
   show(n.name+' · '+sites[building(site)][2],'<p>'+line+'</p>',options);
   panel.className='dialog';
@@ -8507,6 +8572,56 @@ function saveFinale(order,curated){
   const link=document.createElement('a');
   link.download='Costa-Vida-FM.png';link.href=card.toDataURL();link.click();
 }
+// Change only the caption and controls. The camera stays with the exhibit.
+function exhibitChoices(text,choices){
+  const caption=panel.querySelector('p'),row=panel.querySelector('.displayActions');
+  caption.setAttribute('aria-live','polite');
+  caption.textContent=text;
+  row.replaceChildren();
+  for(const [label,action] of choices){
+    const button=document.createElement('button');
+    button.textContent=label;
+    button.onclick=action;
+    row.append(button);
+  }
+  panel.scrollTop=0;
+  row.querySelector('button').focus({preventScroll:true});
+}
+function exploreGlobe(back){
+  const regions=()=>exhibitChoices('Places connected to Fabián’s work at Pareto. Pick a region to turn the globe.',[
+    ...workRegions.map(([name,pins])=>[name,()=>visit(name,pins,0)]),['Back to exhibit',back]
+  ]);
+  function visit(name,pins,index){
+    const pin=pins[index];
+    if(objectShot){
+      const from=objectShot.longitude??31*pi/180,delta=pin[2]*pi/180-from;
+      objectShot.pin=pin;
+      objectShot.turn={from,delta:Math.atan2(S(delta),C(delta)),start:performance.now(),
+        tilt:objectShot.latitude??0,end:pin[1]*pi/180};
+    }
+    exhibitChoices(name+'  ◆  '+pin[0]+'  ·  '+(index+1)+' / '+pins.length,[
+      ['Next →',()=>visit(name,pins,(index+1)%pins.length)],
+      ['← Previous',()=>visit(name,pins,(index+pins.length-1)%pins.length)],
+      ['Regions',regions],['Back to exhibit',back]
+    ]);
+  }
+  regions();
+}
+function compareBatches(back){
+  const again=['Try again',()=>compareBatches(back)],exit=['Back to exhibit',back];
+  const result=choice=>{
+    const why=['Right. Team A cost more per approval, even with fewer corrections.','Check the number that passed. Team B cost less per approval.'][choice];
+    exhibitChoices(why+' A cost $600 ÷ 75 = $8 each. B cost $700 ÷ 100 = $7 each. Fabián counted review time and rework in both totals.',[exit,again]);
+    note(choice===0?76:60);
+  };
+  function figures(choice){
+    const reply=['Could be. How many answers passed?','Extra corrections cost money. How many answers passed?','Exactly. We need the cost and the number approved.'][choice];
+    exhibitChoices(reply+' In this example, A spent $600 for 75 approvals. B spent $700 for 100. Which cost more per approval?',[
+      ['Team A',()=>result(0)],['Team B',()=>result(1)],exit
+    ]);
+  }
+  exhibitChoices(workplaces[3].cuts[1][3],[...['Team A','Team B','Need more info'].map((label,i)=>[label,()=>figures(i)]),exit]);
+}
 function inspectWork(id,k,guide=null){
   const job=workplaces[id], i=guestAt(id), report=isReport(i);
   gain(artifactKey(id,k));
@@ -8516,6 +8631,20 @@ function inspectWork(id,k,guide=null){
     saveRecording(i,null,()=>fieldDesk(id));
   }]);
   const paper=paperAt(id,k);
+  if(id===3&&(k===3||k===1)){
+    const open=k===3?exploreGlobe:compareBatches;
+    opts.push([k===3?'Where did the work reach?':'Compare costs',()=>{
+      const caption=panel.querySelector('p').textContent;
+      const row=panel.querySelector('.displayActions'),buttons=[...row.children];
+      open(()=>{
+        if(objectShot)delete objectShot.pin;
+        panel.querySelector('p').textContent=caption;
+        row.replaceChildren(...buttons);
+        buttons[0].focus({preventScroll:true});
+        panel.scrollTop=0;
+      });
+    }]);
+  }
   if(paper)opts.push(['Ask Marilyn',()=>talk(marilyn)]);
   else if(!report)opts.push(['Interview '+folk[i].name,()=>talk(folk[i])]);
   opts.push(['Keep exploring',closePanel]);
@@ -9070,11 +9199,11 @@ function verseLog() {
 
 function marketPlan(index){
   const answers=[
-    ['I’d call two local shopkeepers’ associations on opposite sides of town and ask for introductions. If everyone sends us to the same three shops, we’ve got a problem.',
+    [(has('story21')?'Remember Esteban’s question? Who’s already in town? ':'')+'I’d call shopkeepers’ associations on opposite sides of the city and ask for introductions. If both send us to the same three shops, we’ve got a problem.',
      'I’d pay for a few visits on Monday and map the results on Tuesday. That gives us three days to find people in the neighborhoods we missed.'],
     [(has('story11')?'Remember Melany’s cold room? ':'')+'Two people can give you different prices and both be right. I’d pay them to check the same item in the same shop and photograph the shelf label.',
-     'See the small print? One price needs a loyalty card. I’d check which price the client wants, put that photo in the instructions and try again before sending everyone out.'],
-    ['I’d start with a small paid trial. Say we pay for ten visits but only get eight usable prices. I’d divide the whole cost, including travel and review, by eight.',
+     'I’d check the small print. Maybe one price needs a loyalty card. I’d check which price the client wants, put that photo in the instructions and try again before sending everyone out.'],
+    [(has('story52')?'Remember Filippo’s point about paying the reviewer? ':'')+'Say we pay for ten visits and get eight usable prices. I’d add up the visits, travel and review time, then divide the cost by eight.',
      'If travel’s eating the budget, I’d group nearby shops into one trip. If that leaves a neighborhood out, I’d call the client while we still have time to change the plan.']
   ];
   const prompts=['What would you do on Tuesday?', 'What would you look for?', 'What if it costs too much?'];
@@ -9099,7 +9228,7 @@ const onTape = (i) => has('reel' + i);
 let airing = null,
   cueBus = null;
 // One stand-alone excerpt per topic. Older tapes retain their original sound cues.
-const excerptPages = [[3,1,1], [1,3,1,2], [3,2,3], [1,3,2], [2,3,1], [1,3,2,1,3]];
+const excerptPages = [[3,1,1], [1,3,2,2], [3,2,3], [1,3,2], [2,3,1], [1,3,2,1,3]];
 function clipLine(i){
   if(airing?.curated && i!==6){
     const {site,k,topic}=highlights[i];
@@ -9626,7 +9755,8 @@ const memories = [
       'Same recording. Now I’m answering a question. Fabián was good at explaining distinctions like that when he trained people to label speech.',
     ],
     [
-      'How do you record in so many places?',
+      'How did a recording session come together?',
+      'Say I hand Fabián a script in Spanish. Before he could find a local recording hub, what do you think he’d ask me?',
       'You need people who know how a line would sound where it’s going to be heard. Fabián helped find local teams for each region.',
       'And there’s the day of the session. Have the right devices arrived? Can the recording be made in private? He coordinated those details for Alexa and Audible.',
       'The wider operation grew from thirty people to a hundred. Ten teams in nine countries. Some days I can barely get six people into this studio.',
@@ -9647,8 +9777,8 @@ const memories = [
     ],
     [
       'Who handled the installations?',
-      'If I need somebody on site by Tuesday morning, my first question is, who’s already in town?',
-      'Local partners. That’s how Fabián found over fifty engineers and technicians across all seven countries in Central America.',
+      'I’d always start with the same question. Who’s already in town?',
+      'He’d call our local partners. That’s how Fabián found over fifty engineers and technicians across all seven countries in Central America.',
       'Usually about two weeks to fill a spot. Then we’d be on the phone finding out whether the equipment would get there before they did.',
     ],
     [
@@ -17258,7 +17388,7 @@ function frameExhibit(ms){
   const space=Math.max(.17,Math.min(.72,(panel.offsetTop-12)/innerHeight));
   // Shift the optical centre into the unobstructed part of the viewport.
   const lens=Math.min(1.44,2.3*canvas.width/canvas.height,space*2.64);
-  const d=3.85-.48*t;
+  const d=3.85-(objectShot.id===3&&objectShot.k===3?.86:.48)*t;
   const pose=[X-d*S(angle),3.27-.31*t,Z-d*C(angle),angle,
     -Math.atan((.96-.31*t)/d)];
   focusCamera(objectShot,pose,ms,680,1-space,lens);
