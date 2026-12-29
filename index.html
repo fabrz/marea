@@ -899,14 +899,6 @@ body:has(#panel.start9:not([hidden])) #front10 {
   color: #162544;
   text-shadow: none;
 }
-#print10 canvas {
-  position: static;
-  width: 98%;
-  height: auto;
-  margin: 12px 1%;
-  rotate: -1deg;
-  box-shadow: 3px 5px #b89561;
-}
 #snap10 {
   position: fixed;
   bottom: 26%;
@@ -1809,29 +1801,6 @@ nav .shortcut:hover {
     width: 82px;
   }
 }
-/* Sunbell portable stereo */
-#panel.album13 {
-  width: min(684px, 94vw);
-  padding: 15px 20px 20px;
-  background: #12334b;
-  color: #fff1c8;
-  border-color: #69c7bd;
-  border-radius: 8px;
-}
-#panel.album13 h2,
-.liner20,
-.readout20 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-#panel.album13 h2 {
-  font-size: 21px;
-  border: 0;
-  color: #fff1c8;
-}
-#panel.album13 h2:before,
 #panel.paper10 h2:before {
   content: '';
   display: inline-block;
@@ -1844,221 +1813,6 @@ nav .shortcut:hover {
     repeating-linear-gradient(#ff9567 0 3px, transparent 3px 5px);
   margin: 0 6px 0 0;
   vertical-align: middle;
-}
-#panel.album13 button {
-  min-height: 44px;
-  margin: 0;
-  font-size: 17px;
-  padding: 6px;
-  color: #16364a;
-  text-shadow: none;
-  background: #e9f2df;
-  box-shadow:
-    inset 0 3px white,
-    inset 0 -4px #95b3ad,
-    0 0 0 2px #254557,
-    0 3px #254557;
-}
-#panel.album13 .pixelWord svg {
-  filter: none;
-}
-#panel.album13 button:is(:hover, :focus-visible) {
-  outline: 3px solid #ffbc59;
-  outline-offset: 1px;
-  z-index: 1;
-}
-#panel.album13 button:active {
-  transform: translateY(2px);
-}
-#panel #close20 {
-  margin-left: auto;
-  background: #234860;
-  color: #a4ede0;
-  box-shadow: none;
-  padding: 6px 12px;
-}
-.deck20 {
-  display: grid;
-  grid-template-columns: 42% 1fr;
-  align-items: center;
-  gap: 18px;
-  padding: 18px;
-  border-radius: 36px 18px 22px 36px;
-  background: linear-gradient(135deg, #fffde6, #d8e5d8 65%, #b4cec4);
-  box-shadow:
-    inset 0 4px white,
-    inset 0 -6px #86a8a7,
-    0 5px #091d32;
-}
-.lid20 {
-  position: relative;
-  aspect-ratio: 1;
-  background: #50bbaf;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 4px #244960,
-    inset 4px 5px #aaffde,
-    inset -6px -7px #197e86;
-  display: grid;
-  place-items: center;
-}
-#disc20 {
-  position: absolute;
-  inset: 7%;
-  border-radius: 50%;
-  background: conic-gradient(
-    #83b1aa,
-    #d2faff,
-    #c7bcf5,
-    #fce4ab,
-    #b1fae0,
-    #6a9baf,
-    #f5fffc,
-    #c6b8ed,
-    #ffeabd,
-    #91d7cf,
-    #83b1aa
-  );
-  border: 3px solid #20546a;
-  box-shadow: inset 0 0 0 3px #e8fff7;
-  animation: spin20 9s linear infinite paused;
-}
-#disc20:after {
-  content: '';
-  position: absolute;
-  inset: 10%;
-  border: 2px solid #3568818a;
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px #ffffff69;
-}
-.playing20 #disc20 {
-  animation-play-state: running;
-}
-@keyframes spin20 {
-  to {
-    transform: rotate(360deg);
-  }
-}
-#panel.album13 canvas {
-  position: static;
-  height: auto;
-  cursor: inherit;
-}
-#panel.album13 #cover13 {
-  width: 65%;
-  z-index: 1;
-  box-shadow:
-    0 0 0 3px #183952,
-    3px 5px #1c476395;
-}
-.console20 {
-  min-width: 0;
-}
-.lcd20 {
-  background: #b3cf94;
-  color: #183f38;
-  padding: 10px 12px;
-  border: 4px solid #254656;
-  box-shadow:
-    inset 3px 3px #86ac79,
-    0 2px #fff;
-  text-shadow: none;
-}
-.readout20 {
-  font-size: 15px;
-  border-bottom: 2px dotted #628362;
-  padding-bottom: 4px;
-}
-#song20 {
-  display: block;
-  padding: 0.52em 0 0.24em;
-  word-spacing: 0.07em;
-  font-size: 20px;
-  min-height: 2.6em;
-  color: inherit;
-}
-#meter20 {
-  display: block;
-  width: 100%;
-}
-.keys20 {
-  margin: 14px 2px 12px;
-  display: grid;
-  grid-template-columns: 1fr 1.55fr 1fr;
-  gap: 9px;
-}
-#panel .keys20 button {
-  border-radius: 16px;
-}
-#panel #play20 {
-  background: #ff876b;
-  box-shadow:
-    inset 0 4px #ffbf93,
-    inset 0 -4px #c75349,
-    0 0 0 2px #254557,
-    0 3px #254557;
-}
-#panel #mix20 {
-  background: none;
-  box-shadow: none;
-  font-size: 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: auto;
-}
-#mix20:before {
-  content: '';
-  background: #8ca69c;
-  width: 38px;
-  height: 15px;
-  border: 2px solid #234657;
-  box-shadow: inset 16px 0 #fffde1;
-}
-#mix20[aria-checked='true']:before {
-  background: #128473;
-  box-shadow: inset -16px 0 #fffde1;
-}
-.liner20 {
-  font-size: 15px;
-  color: #9dded5;
-  margin: 19px 2px 9px;
-}
-#list20 {
-  position: relative;
-  overflow: auto;
-  max-height: clamp(108px, 29dvh, 216px);
-  background: #ffefc8;
-  scrollbar-color: #44847f #f1d5a6;
-  overscroll-behavior: contain;
-}
-#panel #list20 button {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 50px 26px 1fr 20px;
-  text-align: left;
-  gap: 10px;
-  padding: 7px 12px;
-  width: 100%;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: inset 0 -1px #a5755460;
-  outline-offset: -3px;
-  min-height: 54px;
-}
-#list20 canvas {
-  width: 50px;
-}
-#list20 b {
-  color: #16364a;
-  word-spacing: 0.055em;
-}
-#panel #list20 button:hover {
-  background: #ffdfa0;
-}
-#panel #list20 button[aria-current='true'] b {
-  color: #073f3b;
 }
 #panel .shelf20 article strong {
   margin-bottom: 4px;
@@ -2077,136 +1831,6 @@ nav .shortcut:hover {
 }
 .steps20 i.ink20 {
   background: #187567;
-}
-#panel .liner20 b {
-  color: #fff2c3;
-}
-#panel .lid20:before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  width: 25%;
-  height: 5%;
-  z-index: 2;
-  background: repeating-linear-gradient(90deg, #24465b 0 3px, #466679 3px 6px);
-  border: 2px solid #16374e;
-  border-radius: 5px;
-}
-#panel.album13 .console20 {
-  position: relative;
-}
-#panel #mix20 {
-  font-size: 15px;
-}
-#panel #mix20:after {
-  content: '';
-  width: 32px;
-  height: 14px;
-  background: repeating-linear-gradient(90deg, #547f83 0 3px, transparent 3px 6px);
-}
-
-#panel.album13 #disc20:before {
-  position: absolute;
-  content: '';
-  inset: 2%;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle, #24465b21 0 1px, transparent 1px 3px);
-}
-
-#panel #list20 button[aria-current='true'] {
-  background: #96e1c6;
-}
-#list20 button[aria-current='true']:after {
-  content: '♪';
-}
-#panel #list20 button:focus-visible {
-  outline-color: #bb4b24;
-}
-@media (max-width: 570px) {
-  #panel.album13 {
-    padding: 10px;
-  }
-  .deck20 {
-    grid-template-columns: 1fr;
-    padding: 13px;
-    gap: 12px;
-    border-radius: 18px;
-  }
-  .lid20 {
-    width: min(37vw, 18dvh);
-    justify-self: center;
-  }
-  #panel.album13 h2 {
-    font-size: 17px;
-  }
-  .liner20 {
-    font-size: 13px;
-  }
-  #song20 {
-    font-size: 17px;
-  }
-  .lcd20 {
-    padding: 6px 10px;
-  }
-  .keys20 {
-    margin: 10px 2px 5px;
-  }
-  #panel #list20 button {
-    font-size: 15px;
-    gap: 5px;
-    padding-inline: 6px;
-  }
-  #list20 {
-    max-height: clamp(92px, calc(74dvh - 335px), 200px);
-  }
-}
-@media (max-height: 600px) {
-  #panel.album13 {
-    padding: 8px 12px;
-  }
-  .deck20 {
-    grid-template-columns: 23% 1fr;
-    padding: 10px;
-    gap: 12px;
-    border-radius: 14px;
-  }
-  .console20 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 5px 12px;
-  }
-  .lcd20 {
-    grid-row: 1/3;
-    padding: 6px;
-  }
-  .keys20 {
-    margin: 0;
-  }
-  .liner20 {
-    margin: 10px 0 3px;
-  }
-  #song20 {
-    font-size: 16px;
-  }
-  .readout20 {
-    font-size: 12px;
-  }
-  #list20 {
-    max-height: clamp(54px, calc(89dvh - 250px), 160px);
-  }
-}
-@media (max-width: 570px) and (max-height: 600px) {
-  .lid20 {
-    display: none;
-  }
-  .deck20,
-  .console20 {
-    display: block;
-  }
-  .readout20 {
-    font-size: 14px;
-  }
 }
 /* Pocket tools and idle exploration */
 #quickTools {
@@ -2460,19 +2084,6 @@ nav,
     display: none;
   }
 }
-@media (max-height: 600px) {
-  #panel.album13 .deck20 {
-    grid-template-columns: min(23%, 32dvh) 1fr;
-  }
-  #panel.album13 .keys20 {
-    gap: 6px;
-  }
-  #panel.album13 #mix20:after {
-    display: none;
-  }
-}
-
-
 #firstSteps {
  position:fixed; top:max(82px,15%); left:50%; transform:translateX(-50%);
  width:max-content; max-width:76vw; padding:7px 14px; text-align:center;
@@ -3424,12 +3035,181 @@ body #panel.desk .stamps58 button[aria-pressed=true]{border:2px solid #10635d;bo
  body #panel.desk .osIcons button>span{font-size:14px;padding:4px 2px}
 }
 
+/* Sunbell Records and the photo case */
+body #panel:is(.album13,.photos59,.viewer59,.tapeReview13){
+  --cream59:#fff1c9;
+  width:min(94vw,796px);padding:14px 18px 18px;border:3px solid #12343b;
+  border-radius:17px;background:linear-gradient(115deg,#21746a,#133d46 72%);
+  box-shadow:0 0 0 3px #ffe2a6,0 0 0 6px #192f38,0 10px 0 4px #122734,0 17px 38px #102338a8;
+  text-shadow:none;color:var(--cream59);font-size:18px;line-height:1.32
+}
+body #panel:is(.album13,.photos59,.viewer59,.tapeReview13) h2{
+ display:flex;align-items:center;color:#ffedbb;font-size:22px;margin:0;padding:0 0 10px;border:none;gap:9px
+}
+body #panel:is(.album13,.photos59,.viewer59,.tapeReview13) h2:before{
+ content:'';flex:none;width:25px;height:25px;background:linear-gradient(#ffb955 50%,transparent 50%),repeating-linear-gradient(#ff8664 0 3px,transparent 3px 5px);border-radius:50%;margin:0
+}
+body #panel:is(.album13,.photos59,.viewer59,.tapeReview13) button,body.vhs13 #rec13 button{
+ color:#133940;background:#fff0c8;border:2px solid #102f37;text-shadow:none;margin:0;
+ font-size:17px;line-height:1.2;padding:7px 12px;min-height:36px;border-radius:7px;
+ box-shadow:inset 0 -3px #d5b885,0 2px #122e35;touch-action:manipulation
+}
+body #panel:is(.album13,.photos59,.viewer59,.tapeReview13) button:is(:hover,:focus-visible),body.vhs13 #rec13 button:is(:hover,:focus-visible){
+ outline:2px solid #ffb849;outline-offset:2px;filter:brightness(1.06);z-index:1
+}
+body #panel:is(.photos59,.viewer59,.tapeReview13)>button{margin:5px 7px 0 0}
+body #panel:is(.photos59,.viewer59,.tapeReview13)>button:first-of-type,body #panel #play20,body.vhs13 #rec13 #still59{
+ background:#ffca60;box-shadow:inset 0 -4px #d88837,0 2px #142f38
+}
+body #panel.album13 #close20{margin-left:auto;min-height:30px;font-size:16px;padding:4px 12px}
+.deck20{
+ display:grid;grid-template-columns:46% 1fr;gap:15px;padding:15px;align-items:center;
+ background:linear-gradient(115deg,#fff2cb,#e9ca94);border:3px solid #112f38;
+ box-shadow:inset 0 3px #ffffef,inset 0 -5px #bc9466,0 2px #6ba59a;border-radius:15px;color:#1b4244
+}
+.lid20{display:grid;align-items:center;position:relative;aspect-ratio:1.63;background:#143841;border-radius:10px 50% 50% 10px;box-shadow:inset 0 3px 6px #071927,0 2px #ffffe4}
+#disc20{
+ position:absolute;width:58%;right:1.5%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,transparent 66%,#fff9dca8 68%,#607981 70%),
+ repeating-radial-gradient(circle,transparent 0 3px,#1c3a5420 3px 4px),
+ conic-gradient(#faeacd,#87b5c9,#e2ffd0,#b7a7e3,#ffdfbf,#e7fafb,#68b4c8,#faeacd);
+ animation:spin59 6s linear infinite paused
+}
+@keyframes spin59{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){.playing20 #disc20{animation-play-state:running}}
+#disc20:before,#disc20:after{content:'';position:absolute;inset:21%;border-radius:50%;background:linear-gradient(var(--label) 50%,transparent 50%),repeating-linear-gradient(var(--shine) 0 5%,var(--label) 5% 9%);border:2px solid #fff8df}
+#disc20:after{inset:41%;background:#123540;box-shadow:0 0 0 4px #9caeba}
+#disc20 i{position:absolute;top:25%;left:46%;background:#ffdf8d;width:9%;aspect-ratio:1;border-radius:50%;z-index:1}
+#panel.album13 canvas{display:block;position:static;height:auto;image-rendering:pixelated;cursor:inherit;pointer-events:none}
+#panel.album13 #cover13{position:relative;z-index:1;width:63%;margin-left:3%;box-shadow:0 0 0 3px #f9f2d8,0 0 0 5px #182f3e,5px 6px 0 2px #102b3b77;rotate:-3deg}
+.console20{min-width:0;display:grid;gap:9px}
+.lcd20{padding:8px 13px;background:#bce3bc;color:#153e39;border:3px solid #173439;border-radius:7px;box-shadow:inset 2px 3px #79aa95,0 2px #fff5df}
+.readout20,.liner20{display:flex;align-items:center;justify-content:space-between;font-size:15px}
+#song20{display:block;font-size:clamp(17px,2.65vw,23px);margin:3px 0 6px}
+#panel.album13 #meter20{width:100%}
+.keys20{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:6px}
+#panel .keys20 i{display:inline-block;width:18px;height:13px;background:currentColor;clip-path:polygon(0 0,18% 0,18% 45%,100% 0,100% 100%,18% 55%,18% 100%,0 100%)}
+#next20 i{transform:scaleX(-1)}
+body #panel.album13 #mix20{display:flex;align-items:center;justify-content:center;gap:9px;background:transparent;border:0;box-shadow:none;font-size:16px;padding:2px;min-height:25px}
+#mix20:before{content:'';width:32px;height:15px;border-radius:10px;background:radial-gradient(circle at 8px,#fff6dc 5px,transparent 6px),#806a54;border:2px solid #253b39}
+#mix20[aria-checked=true]:before{background:radial-gradient(circle at 24px,#ffdc7d 5px,transparent 6px),#226958}
+.liner20{padding:13px 4px 7px;color:#b2e7cc}
+.liner20 b{color:#fff1c9;font-size:17px}
+#list20{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:auto;max-height:min(29dvh,214px);padding:5px;touch-action:pan-y;scrollbar-color:#fdb65e #123941}
+body #panel.album13 #list20 button{
+ display:grid;grid-template-columns:45px auto 1fr;align-items:center;text-align:left;gap:8px;
+ color:#fff3d5;background:#103740;border:1px solid #52887d;padding:5px;box-shadow:none;font-size:16px
+}
+body #panel.album13 #list20 button[aria-current=true]{color:#163836;background:#ffce75;border-color:#fff4d1}
+#panel.album13 #list20 canvas{width:45px}
+#list20 b{font-weight:normal}
+#list20 span{opacity:.8}
+body #panel.photos59,body #panel.viewer59,body #panel.tapeReview13{text-align:center;border-radius:9px}
+.tabs59{display:flex;gap:7px;justify-content:center}
+body #panel.photos59 .tabs59 button{background:#17444a;border-bottom:0;box-shadow:none;border-radius:9px 9px 0 0;color:#fff0cb}
+body #panel.photos59 .tabs59 button[aria-pressed=true]{background:#ffedbd;color:#16383e}
+.book59{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px;padding:22px 16px 16px;
+ background:linear-gradient(90deg,transparent 48%,#945c372e 49.8%,#fffae1 50.2%,transparent 52%),repeating-linear-gradient(#ffedbf 0 26px,#f6dfae 26px 27px);
+ border-radius:5px;box-shadow:0 4px #c69462,0 6px #092f36;max-height:51dvh;overflow:auto;touch-action:pan-y;scrollbar-color:#af8358 #ffedbf
+}
+body #panel.photos59 .book59 .print59{
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;position:relative;
+ background:#fffbdf;padding:6px 6px 9px;border:0;color:#21464b;
+ border-radius:0;box-shadow:1px 3px 4px #59372569;font-size:15px;rotate:-2deg
+}
+body #panel.photos59 .book59 .print59:nth-child(even){rotate:2deg}
+#panel .print59 canvas{position:static;width:100%;height:auto;display:block;pointer-events:none}
+#panel .print59:before{content:'';position:absolute;top:-6px;left:29%;width:42%;height:14px;rotate:-5deg;background:repeating-linear-gradient(110deg,#dd735acf 0 7px,#f59a70ca 7px 10px)}
+body #panel.photos59 .book59 .missing59{background:#f1daaa;color:#624939;box-shadow:none;border:1px dashed #ae8255}
+#panel .print59.missing59:before{background:#bc945f80}
+.empty59{grid-column:1/-1;max-width:350px;padding:26px 0;margin:auto;color:#1a4746}
+.hint59{font-size:16px;line-height:1.4;margin:14px 0 4px}
+#print10{display:flex;align-items:center;justify-content:center;gap:10px}
+#panel.viewer59 #print10 canvas{display:block;max-height:55dvh;max-width:80%;height:auto;width:auto;rotate:-1deg;box-shadow:2px 4px #0a2939;margin:6px 0;border:5px solid #fff3d5;object-fit:contain}
+body #panel.viewer59 #print10 button{flex:none;padding:7px 10px}
+#print10 button:before{content:'';display:block;border:solid #184248;border-width:0 3px 3px 0;width:10px;height:10px;transform:rotate(135deg)}
+#print10 button:last-child:before{transform:rotate(-45deg)}
+#panel.tapeReview13 #clip13{width:min(100%,65dvh);max-height:55dvh;border:5px solid #fff0c6}
+/* Finder markings stay out of the saved image. */
+body.vhs13 #vhs13{box-shadow:0 0 0 4px #ffdf9a,0 0 0 100vmax #0c2832}
+body.vhs13 #finder59{display:grid;position:fixed;inset:0;margin:auto;width:min(100vw,133.333dvh);height:min(75vw,100dvh);pointer-events:none;place-items:center;z-index:3}
+#finder59 i{width:17%;aspect-ratio:1.4;--tick:linear-gradient(#fff6d9 0 0);background:
+ var(--tick) top left,var(--tick) top right,var(--tick) bottom left,var(--tick) bottom right,
+ var(--tick) top left,var(--tick) top right,var(--tick) bottom left,var(--tick) bottom right;
+ background-size:22% 2px,22% 2px,22% 2px,22% 2px,2px 28%,2px 28%,2px 28%,2px 28%;background-repeat:no-repeat;filter:drop-shadow(1px 1px #19393c)}
+body.vhs13 #rec13{inset:auto auto max(12px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);width:max-content;max-width:96vw;align-items:center;justify-content:center;padding:7px 9px 10px;gap:6px;background:#10393df5;border:2px solid #ffe6af;border-radius:13px;box-shadow:0 4px #09242e}
+body.vhs13 #rec13 #tape13{color:white;background:#bb4337;box-shadow:inset 0 -3px #922e34,0 2px #13283e}
+body.record59 #rec13 #tape13{background:#ffdb96;color:#872d28}
+body.vhs13 #rec13 button:disabled{opacity:.55;pointer-events:none}
+body.vhs13 :is(#firstSteps,#welcome19,#steps,#route25){visibility:hidden}
+@media(max-width:650px){
+ body #panel:is(.album13,.photos59,.viewer59,.tapeReview13){padding:10px}
+ body #panel:is(.album13,.photos59,.viewer59,.tapeReview13) h2{font-size:18px}
+ .deck20{grid-template-columns:1fr;gap:10px;padding:11px}
+ .lid20{width:min(60%,28dvh);margin:auto}
+ #panel.album13 #meter20{height:12px}
+ .console20{gap:7px}
+ .lcd20{padding:6px 10px}
+ #list20{grid-template-columns:1fr;max-height:clamp(75px,calc(88dvh - 455px),29dvh)}
+ .book59{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 11px;gap:16px 12px}
+ body #panel:is(.photos59,.viewer59,.tapeReview13) button{font-size:15px;padding:6px 8px}
+ #panel.viewer59 #print10 canvas{max-width:calc(100% - 80px)}
+ #panel.viewer59 #print10 canvas:only-child{max-width:95%}
+ #print10{gap:4px}
+ body.vhs13 #rec13{flex-wrap:wrap;gap:5px;padding:5px 4px 7px}
+ body.vhs13 #rec13 button{padding:5px;font-size:14px}
+}
+@media(max-height:560px){
+ .deck20{grid-template-columns:32% 1fr;padding:9px;gap:10px}
+ .lid20{width:100%}
+ .console20{gap:4px}
+ .lcd20{padding:5px 9px}
+ #song20{font-size:16px;margin:1px 0}
+ #panel.album13 #meter20{height:8px}
+ #list20{max-height:clamp(66px,calc(89dvh - 259px),170px)}
+ .liner20{padding:7px 4px 1px}
+ #panel.viewer59 #print10 canvas{max-height:41dvh}
+}
+@media(max-width:425px) and (max-height:560px){.lid20{display:none}.deck20{grid-template-columns:1fr}}
+#finder59{display:none}
+#traveler59{position:absolute;top:4%;pointer-events:auto;font-size:16px;padding:6px 10px 8px;color:#fff3cb;background:#10373fe6;border:1px solid #ffdf98;border-radius:7px;text-shadow:none;box-shadow:0 2px #10343a}
+#traveler59:is(:focus-visible,:hover){outline:2px solid #ffbd56}
+#panel.album13 :is(#song20,#list20 b,.keys20 i){color:inherit}
+#panel.album13 i,#finder59 i{padding:0}
+#panel:is(.album13,.photos59,.viewer59,.tapeReview13) .pixelWord svg,#rec13 .pixelWord svg{filter:none}
+body.vhs13 #lookPad:not([hidden]){z-index:4;bottom:82px}
+body.vhs13 #pad{bottom:82px}
+@media(min-width:651px){.book59{max-height:min(59dvh,450px)}}
+@media(max-width:650px){
+ body.vhs13 #traveler59{top:-48px}
+}
+@media(max-aspect-ratio:1/1){
+ body.vhs13 #finder59:before{content:'';position:absolute;inset:-11px;border:4px solid #255654;outline:3px solid #e5bd78;border-radius:13px}
+ body.vhs13 #traveler59{top:-55px}
+}
+@media(min-aspect-ratio:1/1) and (max-width:650px){body.vhs13 #traveler59{top:3%;font-size:14px}}
+body.vhs13 #shots59{display:flex;align-items:center;gap:7px}
+#shots59 canvas{position:static;width:31px;height:23px;object-fit:cover;rotate:-6deg;border:2px solid white;box-shadow:0 1px 3px #122e38}
+#cameraName59{display:none}
+@media(max-aspect-ratio:4/5) and (min-height:560px){
+ body.vhs13 #cameraName59{
+   display:flex;align-items:center;gap:10px;position:absolute;top:calc(-50dvh + 37.5vw + 18px);
+   font-size:18px;color:#ffedbd;letter-spacing:1px
+ }
+ #cameraName59:before,#cameraName59:after{content:'';display:block;width:36px;height:12px;background:linear-gradient(#ff8062 33%,#ffcf71 33% 66%,#66bbad 66%);transform:skew(-24deg)}
+ body.vhs13 #finder59:after{content:'';position:absolute;inset:-80vh -20px 100%;margin-bottom:11px;z-index:-1;background:repeating-linear-gradient(45deg,#14383b 0 2px,#113437 2px 5px)}
+ body.vhs13 #traveler59{top:-65px}
+}
+@media(max-width:365px){#shots59 canvas{display:none}}
+
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <canvas id="vhs13" width="640" height="480"></canvas>
-<div id="rec13"><button id="tape13">Record</button><button id="zoom13">Zoom · Z</button><button id="quit13">Exit</button></div><div hidden id="dive13"><span id="depth13"></span><button id="rise13">Up</button><button id="sink13">Down</button><button id="land13">Shore</button></div><canvas id="front10" width="320" height="160"></canvas>
+<div id="finder59"><div id="cameraName59">Sunbell Optical</div><button id="traveler59">Hide traveler</button><i aria-hidden="true"></i></div>
+<div id="rec13"><button id="shots59">Album</button><button id="zoom13">Zoom · Z</button><button id="still59">Photo · C</button><button id="tape13">Record</button><button id="quit13">Exit</button></div><div hidden id="dive13"><span id="depth13"></span><button id="rise13">Up</button><button id="sink13">Down</button><button id="land13">Shore</button></div><canvas id="front10" width="320" height="160"></canvas>
 <button hidden id="local12"></button><button hidden id="snap10"></button><button id="compass37" hidden title="Open map" aria-label="Open map"><canvas width="128" height="128"></canvas></button>
 <button id="mission" hidden title="Continue the story (Enter)">
   <canvas id="missionFace" width="64" height="64" aria-hidden="true" hidden></canvas>
@@ -9825,19 +9605,22 @@ function conversation(i) {
 
 }
 const prints55=new Map();
-function mountPhoto(where,i){
-  const b=document.createElement('button'),cv=document.createElement('canvas');
-  b.className='snapshot55';
-  b.setAttribute('aria-label','Open postcards · '+postcardViews[i][0]);
-  b.onclick=()=>has('card'+i)?showPostcard(i):postcardAlbum();
-  cv.width=360;cv.height=240;
+function cardThumbnail(i){
   if(!prints55.has(i)){
-    const scene=scenicView;
+    const scene=scenicView,cv=document.createElement('canvas');
+    cv.width=360;cv.height=240;
     try{cv.getContext('2d').drawImage(souvenir(i),0,0,360,240)}
     finally{scenicView=scene}
     prints55.set(i,cv);
   }
-  b.append(prints55.get(i));
+  return prints55.get(i);
+}
+function mountPhoto(where,i){
+  const b=document.createElement('button');
+  b.className='snapshot55';
+  b.setAttribute('aria-label','Open postcards · '+postcardViews[i][0]);
+  b.onclick=()=>has('card'+i)?showPostcard(i):postcardAlbum();
+  b.append(cardThumbnail(i));
   where.prepend(b);
 }
 function bindBook(tab){
@@ -10696,7 +10479,7 @@ function journal(tab = 0) {
       ['Workplaces', careerBook],
       ['About Fabián', about19],
       ['Write postcard', postOffice],
-      ['Postcards', postcardAlbum],
+      ['Photo album', postcardAlbum],
 
       ['Olivia', () => pet(0)],
       ['Popeye', () => pet(1)],
@@ -10920,6 +10703,10 @@ onkeydown = (e) => {
   if (camcorder) {
     if (e.code === 'Escape' || e.code === 'KeyK') {
       if (!e.repeat) closeCamcorder();
+      return;
+    }
+    if (e.code === 'KeyC') {
+      if (!e.repeat) takePhoto();
       return;
     }
     if (e.code === 'KeyR') {
@@ -16981,16 +16768,21 @@ function nearestPhoto() {
 }
 function takePhoto() {
   let i = nearestPhoto();
-  if (busy() || game || arrival) return;
+  if (busy() || game || arrival || pendingPhoto) return;
   const animal = inView19();
+  if(camcorder && animal<0){
+    if(i>=0)gain('card'+i);
+    pendingPhoto=i>=0?postcardViews[i][0]:shotPlace59();
+    return;
+  }
   if (animal >= 0) {
     gain('wild' + animal);
-    pendingPhoto = true;
+    pendingPhoto = wild19[animal][0];
     message(wild19[animal][0] + ' · Field journal');
     return;
   }
   if (i < 0) {
-    pendingPhoto = true;
+    pendingPhoto = shotPlace59();
     return;
   }
   gain('card' + i);
@@ -17071,57 +16863,74 @@ function souvenir(i) {
   }
   return cv;
 }
-function showPostcard(i, flip = false) {
-  showPage(
-    'paper10',
-    postcardViews[i][0],
-    '<div id="print10"></div><section>' + postcardViews[i][9] + '</section>',
-    [
-      [flip ? 'See photo' : 'Turn over', () => showPostcard(i, !flip)],
-      [
-        'Save PNG',
-        () => {
-          let a = document.createElement('a');
-          a.download = 'Sunbell-Cay-0' + (i + 1) + (flip ? '-back' : '') + '.png';
-          a.href = pic.toDataURL('image/png');
-          a.click();
-        },
-      ],
-      ['Album', postcardAlbum],
-      ['Back to town', closePanel],
-    ],
-  );
-  let pic = flip ? reverse(i) : souvenir(i);
-  $('#print10').append(pic);
+const cardHints59=['Middle of the pier','Pareto path','Pier tip','Beach west of Pareto','Outside the station','South of GPG','Arrive at Sunbell Cay'];
+function postcardAlbum(){photoBook(false)}
+function photoBook(roll){
+  const total=postcardViews.filter((_,i)=>has('card'+i)).length;
+  showPage('photos59','Sunbell Album',
+    '<div class="tabs59"><button>Postcards · '+total+'/7</button><button>My photos · '+film59.length+'</button></div>'+
+    '<div class="book59"></div><div class="hint59">'+(roll?
+      'Your last eight shots stay here until you reload. Open a print to save it.':
+      'Look for the gold camera at each spot and press C to collect the view.')+'</div>',
+    [['Camera',openCamcorder],['Journal',()=>journal()],['Close',closePanel]]);
+  const tabs=panel.querySelectorAll('.tabs59 button');
+  tabs.forEach((b,i)=>{
+    b.setAttribute('aria-pressed',String(!!i===roll));
+    b.onclick=()=>photoBook(!!i);
+  });
+  const grid=$('.book59');
+  if(roll&&!film59.length){
+    grid.innerHTML='<div class="empty59">Your first print goes here.<br>Open Camera to frame a shot, or press C while exploring.</div>';
+  }
+  (roll?film59:postcardViews).forEach((v,i)=>{
+    const open=roll||has('card'+i);
+    const tile=document.createElement(open?'button':'div');
+    tile.className='print59'+(open?'':' missing59');
+    const title=roll?'No. '+v.number+' · '+v.label:open?v[0]:cardHints59[i];
+    tile.innerHTML='<canvas width="240" height="160" aria-hidden="true"></canvas><span>'+title+'</span>';
+    grid.append(tile);
+    const c=tile.firstChild.getContext('2d');
+    if(open){
+      const pic=roll?v.cv:cardThumbnail(i);
+      const scale=Math.max(240/pic.width,160/pic.height);
+      c.drawImage(pic,(240-pic.width*scale)/2,(160-pic.height*scale)/2,pic.width*scale,pic.height*scale);
+      tile.onclick=()=>roll?showPrint59(i):showPostcard(i);
+    }else{
+      const {r,o,type}=pixelBrush(c);
+      c.scale(2,2);
+      const ink='#8a6950',paper='#f7e6bd';
+      r(0,0,120,80,'#dfc99c');
+      for(let k=0;k<120;k++)r(k,55+5*S(k*.13+i)+3*C(k*.24),1,36,'#cbb489');
+      o(83,23,12,12,paper);
+      r(39,27,42,28,ink);r(48,22,16,6,ink);r(68,30,9,4,paper);
+      o(59,41,11,11,paper);o(59,41,8,8,ink);o(56,39,2,2,paper);
+      type('0'+(i+1),6,6,ink);
+    }
+  });
+  tabs[+roll].focus({preventScroll:true});
 }
-function postcardAlbum() {
-  showPage(
-    'paper10',
-    'Postcards  ·  ' + postcardViews.filter((v, i) => has('card' + i)).length + '/7',
-    '<section>A gold camera marks a collectible view. Elsewhere, C saves a snapshot.</section>' +
-      postcardViews
-        .map((v, i) =>
-          has('card' + i)
-            ? ''
-            : '<section>◇ ' +
-              [
-                'Middle of the pier',
-                'Pareto path',
-                'Pier tip',
-                'Beach west of Pareto',
-                'Outside the station',
-                'South of GPG',
-                'Arrive at Sunbell Cay',
-              ][i] +
-              '</section>',
-        )
-        .join(''),
-    [
-      ...postcardViews.flatMap((v, i) => (has('card' + i) ? [[v[0], () => showPostcard(i)]] : [])),
-      ['Journal', journal],
-      ['Close', closePanel],
-    ],
-  );
+function showPostcard(i,flip=false){showPrint59(i,flip)}
+function showPrint59(i,flip=null){
+  const roll=flip===null,shot=roll?film59[i]:null;
+  const ids=roll?film59.map((_,j)=>j):postcardViews.flatMap((_,j)=>has('card'+j)?[j]:[]);
+  const pic=roll?shot.cv:flip?reverse(i):souvenir(i);
+  const move=d=>showPrint59(ids[(ids.indexOf(i)+d+ids.length)%ids.length],roll?null:false);
+  const name=roll?shot.file:'Sunbell-Cay-0'+(i+1)+(flip?'-back':'')+'.png';
+  showPage('viewer59',roll?'No. '+shot.number+' · '+shot.label:postcardViews[i][0],
+    '<div id="print10"></div>'+(roll?'':'<div class="hint59">'+postcardViews[i][9]+'</div>'),
+    [...(roll?[]:[[flip?'See photo':'Turn over',()=>showPostcard(i,!flip)]]),
+      ['Save PNG',()=>downloadCay(name,pic.toDataURL())],['Album',()=>photoBook(roll)],['Close',closePanel]]);
+  const stage=$('#print10');
+  stage.append(pic);
+  if(ids.length>1){
+    for(const dir of [-1,1]){
+      const b=document.createElement('button');
+      b.setAttribute('aria-label',dir===1?'Next photo':'Previous photo');
+      b.onclick=()=>move(dir);
+      if(dir===1)stage.append(b);else stage.prepend(b);
+    }
+  }
+  if(!quietCast?.matches)pic.animate?.([{transform:flip?'scaleX(.1)':'translateY(6px)',opacity:.5},{transform:'none',opacity:1}],{duration:200});
 }
 function paintStamps() {
   panel.className = 'paper10';
@@ -17161,7 +16970,7 @@ function paintStamps() {
   }
 }
 
-$('#snap10').onclick = takePhoto;
+$('#snap10').onclick = ()=>nearestPhoto()>=0||inView19()>=0?takePhoto():openCamcorder();
 let activity = null,
   stridePhase = 0,
   playerHeading = pi,
@@ -17206,6 +17015,7 @@ function followPlayer() {
   setCamera(x+armLength*dx,base+1.12+armLength*dy+lift,z+armLength*dz,yaw,tilt+(guidedWalk ? .19 : guidedRide?.pan ?? .08));
 }
 function drawTraveler(t) {
+  if(camcorder?.noTraveler)return;
   const wet = isUnderwater(),
     bike = state.bike && room < 0 && !keyAway && !wet;
   const move = playerMoving ? stridePhase : 0;
@@ -18276,13 +18086,13 @@ function musicPlayer(i = currentTrack(), play = false) {
     'Sunbell Records',
     `
  <div class="deck20">
- <div class="lid20"><div id="disc20"></div><canvas width="120" height="96" id="cover13"></canvas></div>
+ <div class="lid20"><div id="disc20"><i></i></div><canvas width="120" height="96" id="cover13"></canvas></div>
  <div class="console20"><div class="lcd20"><div class="readout20"><span id="track20"></span><span id="status20"></span><span id="time20"></span></div>
  <strong id="song20" aria-live="polite"></strong>
  <canvas id="meter20" width="156" height="10"></canvas></div>
- <div class="keys20"><button id="prev20" aria-label="Previous song">◀◀</button><button id="play20"></button><button id="next20" aria-label="Next song">▶▶</button></div>
+ <div class="keys20"><button id="prev20" aria-label="Previous song"><i></i></button><button id="play20"></button><button id="next20" aria-label="Next song"><i></i></button></div>
  <button role="switch" id="mix20">Follow island</button></div></div>
- <div class="liner20"><b>TRACK LIST</b><span>COSTA VIDA &nbsp; / &nbsp; SB–012</span></div><div id="list20"></div>`,
+ <div class="liner20"><b>Track list</b><span>Costa Vida · SB-012</span></div><div id="list20"></div>`,
     [['Close', closePanel]],
   );
   const close = panel.lastElementChild;
@@ -18316,6 +18126,7 @@ function musicPlayer(i = currentTrack(), play = false) {
     $('#list20').append(btn);
   });
   updateDisc(true);
+  $('#play20').focus({preventScroll:true});
 }
 function updateDisc(force = false) {
   const i = currentTrack(),
@@ -18333,6 +18144,8 @@ function updateDisc(force = false) {
     $('#play20').textContent = playing ? 'Pause' : 'Play';
     $('#mix20').setAttribute('aria-checked', selectedTrack < 0);
     if (changed) {
+      lid.style.setProperty('--label','#'+songs[i][5]);
+      lid.style.setProperty('--shine','#'+songs[i][6]);
       const cover = $('#cover13');
       drawRecordSleeve(cover, i);
       if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
@@ -18352,10 +18165,10 @@ function updateDisc(force = false) {
   else if (playing && audio && nextNoteTime >= audio.currentTime)
     discPosition = Math.max(0, beatIndex - (nextNoteTime - audio.currentTime) / step) % 128;
   const seconds = Math.floor(discPosition * step),
-    clock = '0:' + String(seconds).padStart(2, '0');
+    clock = Math.floor(seconds/60)+':' + String(seconds%60).padStart(2, '0');
   if ($('#time20').textContent !== clock) $('#time20').textContent = clock;
   const { r } = pixelBrush($('#meter20').getContext('2d'));
-  r(0, 0, 156, 10, '#b3cf94');
+  r(0, 0, 156, 10, '#bce3bc');
   for (let j = 0; j < 32; j++) r(j * 4, 2, 3, 7, j * 4 <= discPosition ? '#183f38' : '#93af7d');
   for (let j = 0; j < 6; j++) {
     const h = playing
@@ -18389,6 +18202,12 @@ function openCamcorder() {
   camcorder = { cv, c: cv.getContext('2d'), zoom: 1, time: 0, stamp: 0 };
   document.body.classList.add('vhs13');
   $('#tape13').textContent = 'Record · R';
+  $('#shots59').disabled=false;
+  lastPrint59();
+  $('#zoom13').textContent='1x · Z';
+  updateLabel($('#traveler59'),'Hide traveler');
+  $('#still59').textContent='Photo · C';
+  document.body.classList.remove('record59');
 }
 function closeCamcorder() {
   if (!camcorder) return;
@@ -18397,11 +18216,11 @@ function closeCamcorder() {
     return;
   }
   camcorder = null;
-  document.body.classList.remove('vhs13');
+  document.body.classList.remove('vhs13','record59');
 }
 function toggleRecording() {
   let a = camcorder;
-  if (!a) return;
+  if (!a || a.rec?.state==='inactive') return;
   if (a.rec?.state === 'recording') {
     a.rec.stop();
     return;
@@ -18448,7 +18267,9 @@ function toggleRecording() {
     };
     rec.start(500);
     a.time = performance.now();
-    $('#tape13').textContent = 'Stop';
+    $('#tape13').textContent = 'Stop · R';
+    $('#shots59').disabled=true;
+    document.body.classList.add('record59');
   } catch {
     if (a.bus) master.disconnect(a.bus);
     a.rec = null;
@@ -18478,7 +18299,7 @@ function captureFrame(ms) {
   if (!a || ms - a.stamp < 33) return;
   a.stamp = ms;
   let c = a.c,
-    w = Math.min(canvas.width, (canvas.height * 4) / 3) / a.zoom,
+    w = Math.min(canvas.width, (canvas.height * 4) / 3),
     h = w * 0.75;
   c.imageSmoothingEnabled = false;
   c.fillStyle = '#000';
@@ -18489,17 +18310,14 @@ function captureFrame(ms) {
     (canvas.height - h) / 2,
     w,
     h,
-    -5 + 2 * S(ms * 0.006),
-    -5 + 2 * S(ms * 0.009),
-    650,
-    490,
+    0,0,640,480,
   );
   c.globalCompositeOperation = 'screen';
-  c.globalAlpha = 0.135;
+  c.globalAlpha = 0.075;
   c.drawImage(a.cv, 3, 0);
   c.globalCompositeOperation = 'source-over';
   c.globalAlpha = 1;
-  c.fillStyle = '#23143b27';
+  c.fillStyle = '#23143b17';
   for (let j = 0; j < 480; j += 3) c.fillRect(0, j, 640, 1);
   for (let j = 0; j < 180; j++) {
     c.fillStyle = j % 2 ? '#ffcada55' : '#a2fffa55';
@@ -18510,16 +18328,36 @@ function captureFrame(ms) {
   let { r, type } = pixelBrush(c),
     rec = a.rec?.state === 'recording',
     t = rec ? Math.floor((ms - a.time) / 1000) : 0;
-  type(rec ? 'REC' : 'STBY', 50, 31, '#ffffff', 3);
-  if (rec && ms % 1000 < 670) r(24, 32, 17, 17, '#ff2439');
-  type('DEC 17 2002', 28, 430, '#fff4ca', 3);
-  type('00 ' + String(t).padStart(2, '0'), 502, 430, 'white', 3);
-  type(a.zoom + 'X', 545, 31, 'white', 3);
+  r(20,20,113,31,'#10373fe6');
+  r(29,29,12,12,rec?'#ff6553':'#80e7bf');
+  type(rec?'REC':'STBY',51,25,'#fff1c4',3);
+  r(540,20,80,31,'#10373fe6');
+  type(a.zoom+'X',551,25,'#ffda82',3);
+  for(let j=0;j<3;j++)r(590+j*8,39-j*5,5,4+j*5,'#99e8c0');
+  r(20,379,171,30,'#10373fe6');
+  type('SUNBELL CAY',30,387,'#ffdf92',2);
+  r(518,379,102,30,'#10373fe6');
+  type(String(t).padStart(2,'0')+'    45',529,387,'#fff2ce',2);
+  for(let k=0;k<10;k++)r(566+k,401-k*1.5,2,2,'#fff2ce');
+  if(rec)r(20,413,600*t/45,4,'#ff7955');
+  if(a.lastShot && ms-a.lastShot>1400){
+    updateLabel($('#still59'),'Photo · C');
+    a.lastShot=0;
+  }
   if (t >= 45) closeCamcorder();
 }
 function bindCoastalControls() {
   $('#tape13').onclick = toggleRecording;
-  $('#zoom13').onclick = () => (camcorder.zoom = (camcorder.zoom % 3) + 1);
+  $('#zoom13').onclick = () => {
+    camcorder.zoom=camcorder.zoom%3+1;
+    updateLabel($('#zoom13'),camcorder.zoom+'x · Z');
+  };
+  $('#shots59').onclick=()=>photoBook(true);
+  $('#still59').onclick=takePhoto;
+  $('#traveler59').onclick=()=>{
+    camcorder.noTraveler=!camcorder.noTraveler;
+    updateLabel($('#traveler59'),camcorder.noTraveler?'Show traveler':'Hide traveler');
+  };
   $('#quit13').onclick = closeCamcorder;
   $('#rise13').onpointerdown = (e) => {
     e.target.setPointerCapture(e.pointerId);
@@ -18623,7 +18461,7 @@ const pocketItems=[
   ['Music','L',musicPlayer,'M8 5l13-3v15h-2v2h-5v-5h4V8l-7 1v11H9v2H3v-5h5z','#a2ebe0'],
   ['Video','K',openCamcorder,'M2 6h14v13H2zm15 4 6-4v13l-6-4z','#9cc8ff','M5 9h8v6H5z'],
   ['Map','',()=>compass.click(),'M2 5l7-3 7 3 6-3v16l-6 3-7-3-7 3z','#9dd68c','M8 4h2v13H8zM15 6h2v13h-2z'],
-  ['Cards','',postcardAlbum,'M1 4h22v16H1z','#ffcb63','M3 6l9 7 9-7v3l-9 7-9-7z'],
+  ['Album','',postcardAlbum,'M1 4h22v16H1z','#ffcb63','M3 6l9 7 9-7v3l-9 7-9-7z'],
   ['Help','',notes,'M2 4h8v2h4V4h8v16h-8v1h-4v-1H2z','#ffbca4','M11 7h2v12h-2zM4 8h5v2H4zm0 4h5v2H4zm11-4h5v2h-5z']
 ];
 let wheelIndex=0;
@@ -18633,7 +18471,7 @@ const slices=pocketItems.map(([label,key,run,shape,color,detail],j)=>{
   b.style.setProperty('--petal',color);
   b.style.left=50+34*S(a)+'%';
   b.style.top=50-34*C(a)+'%';
-  b.setAttribute('aria-label',(['Arcade','Music','Camcorder','Map','Postcards','Help'][j])+(key?' ('+key+')':''));
+  b.setAttribute('aria-label',(['Arcade','Music','Camcorder','Map','Photo album','Help'][j])+(key?' ('+key+')':''));
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+shape+'"/>'+(detail?'<path fill="#143e43" d="'+detail+'"/>':'')+'</svg><span>'+label+'</span>';
   b.onclick=()=>{openPocket(false);run()};
   b.onpointerenter=()=>selectTool(j);
@@ -19002,7 +18840,7 @@ function drawShortcuts() {
     inView19() >= 0
       ? wild19[inView19()][0] + ' (C)'
       : near < 0
-        ? 'Save snapshot (C)'
+        ? 'Open camera · C for quick photo'
         : has('card' + near)
           ? 'View postcard (C)'
           : 'Collect postcard (C)';
@@ -19011,14 +18849,38 @@ function drawShortcuts() {
     snap.setAttribute('aria-label', title);
   }
 }
-let pendingPhoto = false;
-function saveSnapshot() {
-  pendingPhoto = false;
-  const a = document.createElement('a');
-  a.download = 'Costa-Vida-' + Date.now() + '.png';
-  a.href = canvas.toDataURL('image/png');
-  a.click();
-  canvas.animate?.([{ opacity: 0.3 }, { opacity: 1 }], { duration: 220 });
+// A local roll, bounded separately from the persistent collectible cards.
+let pendingPhoto=false,shotNumber=0;
+const film59=[];
+function shotPlace59(){
+  return room>=0?workplaces[building(room)]?.name||'Sunbell Cay':isUnderwater()?'Underwater':'Sunbell Cay';
+}
+function lastPrint59(){
+  if(!film59.length)return;
+  const slot=$('#shots59');
+  const cv=slot.querySelector('canvas')||document.createElement('canvas');
+  cv.width=80;cv.height=60;
+  const src=film59[0].cv,scale=Math.max(80/src.width,60/src.height);
+  cv.getContext('2d').drawImage(src,(80-src.width*scale)/2,(60-src.height*scale)/2,src.width*scale,src.height*scale);
+  slot.prepend(cv);
+}
+function saveSnapshot(){
+  const label=pendingPhoto;
+  pendingPhoto=false;
+  const cv=document.createElement('canvas');
+  const w=camcorder?Math.min(canvas.width,canvas.height*4/3):canvas.width;
+  const h=camcorder?w*.75:canvas.height;
+  cv.width=Math.round(w);cv.height=Math.round(h);
+  cv.getContext('2d').drawImage(canvas,(canvas.width-w)/2,(canvas.height-h)/2,w,h,0,0,cv.width,cv.height);
+  const file='Costa-Vida-'+Date.now()+'.png';
+  film59.unshift({cv,file,label,number:++shotNumber});
+  if(film59.length>8)film59.pop();
+  if(camcorder){
+    lastPrint59();
+    camcorder.lastShot=performance.now();
+    updateLabel($('#still59'),'Saved '+shotNumber);
+  }else downloadCay(file,cv.toDataURL());
+  if(!quietCast?.matches)(camcorder?.cv||canvas).animate?.([{filter:'brightness(1.85)'},{filter:'none'}],{duration:220});
 }
 
 function frame(ms) {
@@ -19130,9 +18992,9 @@ function frame(ms) {
   );
   g.uniform1f(
     uniformLocation('lens'),
-    room >= 0
+    (camcorder?.zoom||1)*(room >= 0
       ? Math.min(1.12, (1.05 * canvas.width) / canvas.height)
-      : Math.min(guidedRide ? 1.32 : 1.69, (1.12 * canvas.width) / canvas.height + 0.22),
+      : Math.min(guidedRide ? 1.32 : 1.69, (1.12 * canvas.width) / canvas.height + 0.22)),
   );
   g.uniform1f(uniformLocation('t'), ms * 0.001);
   if(interviewShot){
