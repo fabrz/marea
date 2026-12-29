@@ -3294,6 +3294,7 @@ if (!g) {
     '" download="Fabian-Barzuna-Resume.pdf">Résumé PDF</a>  ·  <a style="color:ivory" href="mailto:fabianbarzuna@gmail.com">Email Fabián</a></article>';
   throw Error('WebGL unavailable');
 }
+const canBake=g.getParameter(g.MAX_TEXTURE_IMAGE_UNITS)>8;
 let program = g.createProgram();
 function shader(type, s) {
   let h = g.createShader(type);
@@ -3336,10 +3337,13 @@ shader(
   common +
     `
 uniform vec2 spots[13];
+${canBake?'#define BAKED_SHADE':''}
+#ifdef BAKED_SHADE
+uniform sampler2D shadeMap;
+#endif
 uniform sampler2D cedar,beach,meadow,pavers,plaster,ceramic,weave,shingles;
 float hash(vec2 a){vec3 h=fract(a.xyx*.1031);h+=dot(h,h.yzx+33.33);return fract((h.x+h.y)*h.z);}
 float noise(vec2 a){vec2 u=fract(a),i=floor(a);u=u*u*(3.-2.*u);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);}
-float fb(vec2 a){return noise(a)*.52+noise(a*2.1)*.27+noise(a*4.3)*.14+noise(a*9.)*.07;}
 void main(){
 vec2 uv=(2.*gl_FragCoord.xy-size)/size.y;
 vec3 ray=normalize(forward*lens+right*uv.x+up*uv.y);
@@ -3368,9 +3372,10 @@ if(kind==11.)rgb+=col*.59;
 }
 rgb+=vec3(.09,.21,.18)*shafts*shafts*h;
 gl_FragColor=vec4(floor(rgb*64.+.5)/64.,1.);return;}
-vec3 mist=mix(vec3(.72,.945,1.),vec3(1.,.61,.43),dusk);
-mist=mix(mist,vec3(.19,.23,.48),night);
-mist=mix(mist,vec3(.59,.72,.8),rain*.76);
+// A warm horizon between the sea and the ultramarine sky.
+vec3 mist=mix(vec3(.83,.958,.98),vec3(1.,.653,.433),dusk);
+mist=mix(mist,vec3(.182,.248,.494),night);
+mist=mix(mist,vec3(.59,.72,.8),rain*.79);
 vec3 color=col;
 vec3 sunDir=normalize(vec3(.59,.045+.71*max(0.,sin(phase*4.20)),cos(phase*4.20)));
 float glare=distance(ray,sunDir);
@@ -3378,53 +3383,76 @@ float glare=distance(ray,sunDir);
 float dist=length(eye-p);
 if(kind<0.){
 float h=max(.001,ray.y);
-
-vec3 top=mix(vec3(.055,.335,.81),vec3(.42,.26,.63),dusk);
-top=mix(top,vec3(.027,.035,.17),night);
-color=mix(mist,top,smoothstep(0.,.71,h));
+vec3 top=mix(vec3(.089,.273,.704),vec3(.34,.237,.61),dusk);
+top=mix(top,vec3(.022,.032,.15),night);
+vec3 skyBand=mix(vec3(.148,.705,.956),vec3(.94,.419,.46),dusk);
+skyBand=mix(skyBand,vec3(.077,.098,.32),night);
+color=mix(mist,skyBand,smoothstep(0.,.26,h));
+color=mix(color,top,smoothstep(.18,.84,h));
 vec2 stars=floor(ray.xy*310.+ray.z*91.);
 color+=night*step(.998,hash(stars))*smoothstep(.06,.21,h)*(.64+.28*sin(t*2.+stars.x));
 float moon=distance(ray,normalize(vec3(.49,.36,1.)));
 color+=night*vec3(.82,.95,1.)*(.21*exp(-moon*10.)+step(moon,.052));
-vec2 s=ray.xz/(h+.14)*1.18+vec2(.012*t,0.);
-float b=fb(s)+.04*noise(s*19.)-.16*h+.115*rain;
-float edge=smoothstep(.49,.501,b)*smoothstep(.012,.125,h);
-vec3 cloud=mix(vec3(.67,.73,.94),vec3(1.,.995,.93),floor(4.*smoothstep(.485,.66,b+.09*h))/4.);
-cloud=mix(cloud,vec3(.95,.45,.57)+.29*cloud,dusk*.81);
-cloud=mix(cloud,vec3(.13,.15,.36),night*.96);
-color=mix(color,cloud,edge);
-color+=.062*step(.61,fb(ray.xz/(h+.04)*2.-t*.009))*(1.-night);
-color+=vec3(1.,.78,.43)*(1.-night)*(.39*exp(-glare*5.)+.93*step(glare,.058));
-color=mix(color,vec3(.32,.44,.57)+b*.33,rain*.76);
+// Cut-paper cumulus. A scalloped silhouette, flat base and two broad planes of color.
+if(ray.y>0.){
+  vec2 s=ray.xz/(h+.26)*1.16+vec2(.009*t,0.);
+  float shape=.65*noise(s)+.26*noise(s*2.3)+.09*noise(s*5.);
+  float b=shape-.093*h+.099*rain;
+  float edge=smoothstep(.493,.501,b)*smoothstep(.025,.095,h);
+  float value=b+.064*h+.035*cos(s.x*4.1+s.y*2.5);
+  vec3 shade=mix(vec3(.612,.791,.953),vec3(.745,.379,.614),dusk);
+  vec3 cream=mix(vec3(1.,.992,.892),vec3(1.,.793,.49),dusk);
+  vec3 cloud=mix(shade,mix(shade,cream,.59),smoothstep(.527,.535,value));
+  cloud=mix(cloud,cream,smoothstep(.572,.581,value));
+  float lining=(1.-smoothstep(.503,.521,b))*smoothstep(.04,.28,h);
+  cloud=mix(cloud,cream,.8*lining);
+  cloud=mix(cloud,vec3(.106,.135,.311)+.094*cloud,night);
+  color=mix(color,cloud,edge);
+  float wisps=noise(ray.xz*vec2(4.,5.)+vec2(.02*t,0.)+h*22.);
+  color+=.12*smoothstep(.70,.79,wisps)*(1.-edge)*(1.-night)*smoothstep(.055,.17,h);
+  float aureole=.22*exp(-glare*5.)+.14*(1.-smoothstep(.08,.1,glare));
+  color+=vec3(1.,.71,.32)*(1.-night)*(aureole+.9*step(glare,.058));
+  color=mix(color,vec3(.29,.403,.552)+b*.356,rain*.77);
+}
 float arc=length(vec2(ray.x,ray.y+.05));
 if(ray.z>.1)color+=bow*max(0.,1.-abs(arc-.59)*22.)*(.12+.13*cos(86.*arc+vec3(0.,2.,4.)));
 if(ray.y<-.0001){
 vec2 w=eye.xz-ray.xz*eye.y/ray.y;
-float r=length((w-vec2(0,46)))-34.;
-float depth=min(r,length(w-vec2(22,6))-6.);
-vec2 a=w;
-float ripple=noise(a*vec2(.85,4.)+vec2(.3,.63)*t);
-float surf=depth+.3*ripple+.18*sin(3.*depth-t*1.6);
-color=mix(vec3(.55,.98,.87),vec3(.02,.76,.78),smoothstep(0.,6.,surf+fb(a)*2.));
-color=mix(color,vec3(.035,.36,.68),smoothstep(7.,29.,depth));
-
-color=mix(color,vec3(.03,.2,.59),smoothstep(13.,58.,depth)*.8);
-float pool=1.-smoothstep(2.,10.,depth);
-color+=pool*(.09*noise(a*5.)+.06*step(.63,fb(a*.53)));
-float line=abs(noise(a*1.4+.24*sin(t+a.yx))-.5);
-color+=.13*(1.-smoothstep(.015,.08,line))+.07*(ripple-.5);
-
-color+=.18*pool*(1.-smoothstep(.015,.065,abs(noise(a*1.12+.5*sin(t*.7+a.yx*.33))-.52)));
+// Fold the shoreline at x=0. The five outlying islands share three radii.
+vec2 shore=vec2(abs(w.x),w.y-46.);
+float depth=min(length(shore)-34.,length(shore-vec2(22.,-40.))-6.);
+depth=min(depth,min(length(shore-vec2(49.,0.)),min(length(shore-vec2(0.,49.)),length(shore-34.64823)))-12.);
+float travel=length(w-eye.xz);
+float nearSea=1.-smoothstep(14.,49.,travel);
+float ripple=noise(w*vec2(.88,3.7)+vec2(.21,.58)*t);
+float swell=noise(w*.43+vec2(-.13,.057)*t);
+float surf=depth+.47*(swell-.5)+.13*sin(2.2*depth-1.42*t+w.x*.68);
+float reef=surf+1.8*swell;
+color=mix(vec3(.556,.957,.803),vec3(.026,.787,.77),smoothstep(0.,4.,reef));
+color=mix(color,vec3(.012,.585,.772),smoothstep(3.8,9.,reef));
+color=mix(color,vec3(.047,.304,.645),smoothstep(9.,26.,reef));
+color=mix(color,vec3(.075,.213,.535),smoothstep(26.,53.,reef));
+float pool=1.-smoothstep(2.,9.,depth);
+// Broken ribbons of light, softened toward the horizon.
+float line=abs(noise(w*1.23+.26*sin(t*.81+w.yx))-.5);
+color+=nearSea*(.052*step(.6,swell)+.1*(ripple-.49)+.15*pool*(1.-smoothstep(.009,.056,line)));
+color+=vec3(.186,.186,.148)*nearSea*smoothstep(.753,.804,ripple);
 if(depth<10.&&depth>1.){
 vec2 fish=fract((w+vec2(.44*t,.12*sin(3.*t+w.x)))/vec2(3.,1.5))-.5;
 if(length(fish*vec2(13.,22.))<1.||length((fish-vec2(.08,0.))*17.)<.64)color*=vec3(.43,.71,.72);}
 color=mix(color,vec3(.07,.14,.35)+ripple*.06,night*.89);
 color=mix(color,vec3(.79,.33,.46)+.2*ripple,dusk*.48);
-float path=abs(ray.x-mix(sunDir.x,.42,night));
-if(ray.z*mix(sunDir.z,1.,night)>.0)color+=vec3(1.,.87,.53)*smoothstep(.55,.85,ripple)*max(0.,1.-4.*path);
-if(surf<.42+.21*sin(t*1.4+w.x)||abs(surf-1.06-.26*sin(t))<.075||ripple>.88)color=mix(color,vec3(.94,1.,.98),.78-.51*night);
+vec2 lightAxis=normalize(mix(sunDir.xz,vec2(.49,1.),night));
+float path=dot(normalize(ray.xz+vec2(.00001)),lightAxis);
+vec3 shine=mix(vec3(1.,.793,.424),vec3(.509,.698,1.),night);
+color+=shine*smoothstep(.638,.776,ripple)*smoothstep(.941,.998,path)*(.68-.48*rain)*nearSea;
+float lace=1.-smoothstep(.06,.116,abs(surf-1.02-.18*sin(t*1.32)));
+float foam=max(1.-smoothstep(.27,.39,surf),lace*smoothstep(.15,.38,swell));
+foam=max(foam,step(.855,ripple)*nearSea*.65);
+color=mix(color,mix(vec3(.971,1.,.943),vec3(.368,.629,.84),night),.88*foam);
 if(abs(w.x-.45)<1.65&&w.y<13.&&w.y>-3.)color*=vec3(.53,.76,.8);
-color=mix(color,mist,smoothstep(52.,170.,length(w)));
+color=mix(color,vec3(.31,.51,.658),rain*.48);
+color=mix(color,mist,smoothstep(49.,155.,travel));
 }
 }else{
 // Anchor patterns to the architecture, never the camera. Keep the character
@@ -3440,10 +3468,6 @@ if(kind==1.||kind==12.||kind==13.||kind==14.||kind==15.){
 }else if(kind==3.||kind==16.){
   if(kind==3.)color*=texture2D(beach,p.xz/5.8).rgb*2.;
   else color*=texture2D(meadow,p.xz/4.7).rgb*2.;
-  vec2 q=p.xz-vec2(.94,.67);
-  float shade=min(length(q-vec2(-3.25,16.2)),length(q-vec2(4.8,16.)));
-  shade=min(shade,min(length(q-vec2(10,19)),length(q-vec2(-10,20))));
-  if(shade+noise(p.xz*2.)*.68<2.4)color*=vec3(.77,.79,.83);
 }else if(kind==4.){
   color*=.48+texture2D(meadow,leafUV).a;
 }else if(kind==17.){
@@ -3463,8 +3487,22 @@ if(kind==1.||kind==12.||kind==13.||kind==14.||kind==15.){
   color*=mix(1.03,.84+.20*step(.15,fract(p.y*5.))+.045*hash(floor(vec2((p.x+p.z)*4.,p.y*5.))),1.-smoothstep(11.,34.,dist));
 }
 if(inside<.5){
-color*=mix(vec3(1.),vec3(1.13,.73,.62),dusk);
-color*=mix(vec3(1.),vec3(.23,.32,.62),night);
+#ifdef BAKED_SHADE
+if(p.y<1.03 && (kind==3.||kind==16.||kind==17.||kind==1.||kind==13.||kind==14.)){
+  float coverage=texture2D(shadeMap,(p.xz+vec2(64.,16.))/128.).a;
+  color*=mix(vec3(1.),vec3(.58,.72,.82),coverage*(1.-night*.8)*(1.-rain*.53));
+}
+#endif
+// Cool cast shadows under moving cloud banks. Keep signage and the player crisp.
+if(kind==3.||kind==16.||kind==17.||kind==4.||kind==8.||kind==18.){
+  float bank=noise(p.xz*.058+vec2(.012*t,-.005*t));
+  float sunlit=smoothstep(.361,.418,bank);
+  vec3 skyLight=mix(vec3(.768,.876,1.04),vec3(1.063,1.027,.958),sunlit);
+  color*=mix(skyLight,vec3(1.),max(night,rain));
+  if(kind==4.)color+=vec3(.027,.042,.008)*sunlit*(1.-night);
+}
+color*=mix(vec3(1.),vec3(1.13,.748,.661),dusk);
+color*=mix(vec3(1.),vec3(.238,.362,.647),night);
 float lane=length(p.xz-vec2(-19.6,47.));
  if(p.y<3.&&p.z<21.&&p.z>16.&&abs(p.x+7.)<4.){
  vec2 cafe=vec2(abs(p.x+7.)-1.46,p.z-21.);
@@ -3744,6 +3782,116 @@ let wood = '935635',
 function stop(x, z, w, d = w) {
   blocks.push([x, z, w / 2 + 0.2, d / 2 + 0.2]);
 }
+// A single layer of painted shade, projected from the fixed outdoor geometry.
+// Eight-unit WebGL devices keep their texture slots for the original materials.
+function bakeShade(){
+  if(!canBake)return;
+  const side=1536, map=document.createElement('canvas');
+  map.width=map.height=side;
+  const ctx=map.getContext('2d'),v=vertexBuffer;
+  ctx.setTransform(side/128,0,0,side/128,side/2,side/8);
+  const X=j=>v[j]+.52*(v[j+1]-.81),Z=j=>v[j+2]+.29*(v[j+1]-.81);
+  ctx.beginPath();
+  let count=0;
+  for(let a=0;a<floatCount;a+=3*STRIDE){
+    const b=a+STRIDE,c=b+STRIDE;
+    if(v[a+6]<0||v[a+6]===6||v[a+6]===10||Math.abs(v[a])>56||v[a+2]<-5||v[a+2]>106||
+       Math.max(v[a+1],v[b+1],v[c+1])<1.05)continue;
+    const u=X(a),w=Z(a),dx=X(b)-u,dz=Z(b)-w,ex=X(c)-u,ez=Z(c)-w;
+    const area=dx*ez-dz*ex;
+    if(Math.abs(area)<.006||Math.abs(area)>45)continue;
+    // Keep winding consistent so intersecting silhouettes form one shape.
+    ctx.moveTo(u,w);
+    if(area>0){ctx.lineTo(u+dx,w+dz);ctx.lineTo(u+ex,w+ez)}
+    else {ctx.lineTo(u+ex,w+ez);ctx.lineTo(u+dx,w+dz)}
+    ctx.closePath();
+    if(++count%512===0){ctx.fill();ctx.beginPath()}
+  }
+  ctx.fill();
+  const target=g.TEXTURE_2D;
+  g.activeTexture(g.TEXTURE0+8);
+  g.bindTexture(target,g.createTexture());
+  g.texImage2D(target,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,map);
+  for(const p of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(target,p,g.CLAMP_TO_EDGE);
+  for(const p of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(target,p,g.LINEAR);
+  g.uniform1i(g.getUniformLocation(program,'shadeMap'),8);
+  g.activeTexture(g.TEXTURE0);
+}
+
+// Folded banana leaves and two-tone heliconia bracts in the existing beds.
+// No draws from the world seed, so paths and collision anchors stay put.
+function heliconia(x,z,size,base=.82){
+  for(let i=0;i<9;i++){
+    const a=i*2.4+x,reach=size*(.65+.23*C(i*3)),h=size*(.63+.23*S(i*7));
+    const point=(t,w)=>[x+reach*(t*S(a)+w*C(a)),base+h*(2.7*t-2*t*t)-Math.abs(w)*.43,z+reach*(t*C(a)-w*S(a))];
+    for(let j=0;j<4;j++){
+      const u=j/4,v=u+.25;
+      for(const s of [-1,1]){
+        const edge=t=>point(t-.051*S(pi*t),s*.173*S(pi*t));
+        quad(point(u,0),point(v,0),edge(v),edge(u),['146956','349545','65ae43'][i%3],4,(s>0?.79:1.08)+.046*j);
+      }
+    }
+  }
+  for(const s of [-1,1]){
+    const a=x+.22*s,b=z+s*.13,h=size*(1.16+.17*s);
+    cone(a,base,b,.024,.013,h,'306238',4);
+    for(let k=0;k<5;k++){
+      const side=k%2?1:-1,y=base+h*(.55+k*.099),r=size*(.23-.019*k);
+      const tip=[a+r*side,y+.19*size,b+.08*s],root=[a,y,b];
+      for(const f of [-1,1]){
+        const fold=[a+.66*r*side,y+.024*size,b+.084*f];
+        tri(root,fold,tip,f===1?'e73934':'fb6835',4);
+        tri(root,tip,[a,y+.11*size,b],'ffc446',4);
+      }
+    }
+  }
+}
+// Repeating enamel stripes and brass-capped bollards on the landings.
+function quayPost(x,z,tall){
+  cone(x,1.05,z,.133,.133,.39,'14696c',8);
+  for(const y of [1.08,1.36])cone(x,y,z,.14,.14,.045,'ffe5a7',8);
+  cone(x,1.7,z,.16,.152,.09,'184753',8);
+  cone(x,1.79,z,.125,.115,tall ? .28 : .105,'fff0af',8,9);
+  if(tall)cone(x,2.07,z,.2,.048,.14,'216764',8);
+}
+function promenadeArt(){
+  for(const side of [-1,1]){
+    for(let i=0;i<7;i++)quayPost(side*1.54,-3+i*2.88,i===0||i===5);
+    for(let j=0;j<38;j++){
+      const z=-3+j*.48;
+      box(side*1.44,.864,z,.22,.012,.457,'116c74');
+      box(side*1.305,.864,z,.043,.012,.457,'ffeabd');
+    }
+    for(const h of coastalIslands){
+      const at=(r,b,y)=>[h.u*r+h.v*b,y,46+h.v*r-h.u*b];
+      for(let j=0;j<26;j++){
+        const d=31+.36*j,y=.891+.06*S(pi*j/26);
+        if(j%5===0){
+          const [x,,z]=at(d,1.5*side,y);
+          quayPost(x,z,j===0||j===25);
+        }
+        const p=(r,b)=>at(d+r,b*side,y);
+        quad(p(0,1.29),p(.347,1.29),p(.347,1.56),p(0,1.56),'14666d');
+        quad(p(0,1.22),p(.347,1.22),p(.347,1.28),p(0,1.28),'ffecc6');
+      }
+    }
+  }
+  // Eight enamel points echo the compass in the map room.
+  for(const z of [1.8,10.44]){
+    const p=(a,r,y)=>[r*S(a),y,z+r*C(a)];
+    for(let j=0;j<24;j++){
+      const a=j*T/24,b=a+T/24;
+      tri(p(a,.83,.87),p(b,.83,.87),[0,.87,z],'155565');
+      quad(p(a,.83,.87),p(b,.83,.87),p(b,.89,.87),p(a,.89,.87),'ffcd73');
+      if(j%3===0)for(const s of [-1,1])
+        tri(p(a,0,.879),p(a,j%6?.48:.78,.879),p(a+s*pi/8,.234,.879),s<0?'f8b551':'fff2bb');
+    }
+  }
+  for(const [x,z] of [[-2.65,15.5],[3.75,15.8],[-4.1,22.5],[6.27,22.6],[17.64,28.35],[-6.45,33.2],
+    [17,47],[13,61],[-14,62],[1.2,60.7],[-18.6,68.3],[18.5,68.3],[-31.1,79.3],[31.1,79.3],
+    [-38,78],[38,78],[-31,83],[31,83]])heliconia(x,z,1.45);
+}
+
 function shadow(x, z, r, y = 0.811, col = 'ceaa77') {
   cone(x, y, z, r, r, 0.002, col, 10, 0, 0, 0, 0.58);
 }
@@ -3786,14 +3934,24 @@ for (let i = 0; i < 32; i++) {
   if (Math.abs(x) < 18 && z < 0) continue;
   x += 21 * S(a);
   z += 17 * C(a);
-  cone(x, 0, z, r, r * 0.55, h * 0.54, '508795', 8, 0, 3);
-  cone(x + 3, h * 0.54, z, r * 0.55, r * 0.16, h * 0.46, '528f86', 8, 0, -3);
-  for (let j = 0; j < 5; j++)
-    cone(x + r * C(j), 0, z + r * S(j), r * 0.44, 0.6, h * 0.42 * R() + 2, '3b8482', 7);
+  // Layer the distant headlands like flat washes of ink.
+  function ridge(X,Z,R,H,lean){
+    cone(X,-.1,Z,R,R*.72,H*.33+.1,'406785',8,0,lean*.3);
+    cone(X+lean*.3,H*.33,Z,R*.72,R*.56,H*.37,'447f86',8,0,lean*.7);
+    cone(X+lean,H*.7,Z,R*.57,R*.28,H*.3,'378975',8,0,-lean*.28);
+    for(let k=0;k<4;k++){
+      const a=k*2.4+i;
+      cone(X+lean*.72+R*.19*C(a),H*.96,Z+R*.19*S(a),R*.19,R*.105,
+        .45+R*(.08+.04*S(a)),k%2?'61985e':'357764',6);
+    }
+  }
+  ridge(x,z,r,h,3);
+  for(let j=0;j<5;j++)
+    ridge(x+r*C(j),z+r*S(j),r*.44,h*.42*R()+2,S(j)*1.8);
 }
 function palm(x, z, h, lean = 1, y = 0.81) {
   if (y < 1) stop(x, z, 0.45);
-  if (Math.hypot(x, z - 46) < 31) shadow(x + 0.47, z, 1.2);
+  if (!canBake && Math.hypot(x, z - 46) < 31) shadow(x + 0.47, z, 1.2);
   for (let i = 0; i < 12; i++) {
     let a = i / 12,
       b = (i + 1) / 12;
@@ -3831,9 +3989,9 @@ function palm(x, z, h, lean = 1, y = 0.81) {
           pt(b, 0),
           pt(b + 0.09, w * 0.85),
           pt(u + 0.107, w),
-          ['207350', '55a836', '96ca35'][i % 3],
+          ['146654', '479941', '9ec83f'][i % 3],
           4,
-          (s > 0 ? 0.83 : 1.05) * (0.82 + 0.33 * R()),
+          (s > 0 ? .84 : 1.06) * (.71 + .32*u + .19 * R()),
         );
       }
     }
@@ -3842,6 +4000,7 @@ function palm(x, z, h, lean = 1, y = 0.81) {
     cone(x + C(i * 2) * 0.22, y - 0.35, z + S(i * 2) * 0.22, 0.13, 0.17, 0.29, '784624', 6);
 }
 function garden(x, z, r) {
+  heliconia(x,z,Math.min(1.7,r*.73));
   cone(x,.813,z,r,r,.002,'8bb443',10,finish.grass,0,0,.58);
   for (let j = 0; j < Math.ceil(10 * r); j++) {
     let a = R() * T,
@@ -4012,58 +4171,285 @@ function workplaceSign(i,x,y,z,width) {
     quad([X,Y,Z],[X+n*u,Y,Z],[X+n*u,Y-u,Z],[X,Y-u,Z],color,11);
   }
 }
-// Each roof can be recognized from across the square.
-function landmark(x,z,i){
-  const gold='ffc565', ink='253451', white='fff3c9';
-  if(!i){
-    box(x,4.76,z-2.5,.31,2.5,.38,ink);
-    cone(x,6.86,z-2.8,.23,.22,.4,gold);
-  }else if(i===1){
-    // A pair of oversized headphones curls over the radio.
-    for(let j=0;j<24;j++){
-      const p=(k,r,d)=>[x+r*C(k*pi/24),4.72+r*S(k*pi/24),z+d];
-      const k=j+1;
-      quad(p(j,3,-.83),p(k,3,-.83),p(k,3.37,-.83),p(j,3.37,-.83),ink);
-      quad(p(j,3.37,-.83),p(k,3.37,-.83),p(k,3.37,.52),p(j,3.37,.52),gold);
-      quad(p(j,3.09,-.84),p(k,3.09,-.84),p(k,3.16,-.84),p(j,3.16,-.84),'ff8461',11);
+// The lantern house and the garden pavilion echo the vaulted interiors.
+function civicExterior(i,x,z,f){
+  if(i!==2&&i!==3)return;
+  const lab=i===3,sides=[-1,1],cream='fae4b4',gold='e7a847',night='193244',
+    frame=lab?'14534d':'773a2f',sea='267f7a',clay='ca4f32';
+  const B=(a,y,b,w,h,d,c,m)=>box(x+a,y,f+b,w,h,d,c,m);
+  const L=(a,y,b,r,u,h,c,n=12,m)=>cone(x+a,y,f+b,r,u,h,c,n,m);
+  // A raised fanlight with alternating panes, tucked under the eaves.
+  function fan(a,y,b,r,tint){
+    const point=(j,k)=>[x+a+k*r*C(j*pi/10),y+k*r*.77*S(j*pi/10),f+b];
+    for(let j=0;j<10;j++){
+      tri(point(j,.85),point(j+1,.85),point(0,0),j%2?tint:gold);
+      quad(point(j,.85),point(j+1,.85),point(j+1,1),point(j,1),cream);
     }
-    for(let s of [-1,1]){
-      box(x+s*2.72,2.16,z-.25,.52,2.59,2.46,ink);
-      box(x+s*3.23,2.41,z-.25,.58,2.1,2.12,'df454e');
-      box(x+s*3.56,2.74,z-.25,.24,1.48,1.49,gold);
-      stop(x+s*2.97,z-.25,1.18,2.46);
-    }
-  }else if(i===2){
-    // Two turrets share one tiled arcade and a single entrance.
-    for(const s of [-1,1]){
-      const a=x+s*3.6, c=s<0?'247999':'348364';
-      stop(a,z,2.56,3.28);
-      box(a,.81,z,2.52,4.24,3.32,'f8c277',finish.stucco);
-      for(let k of [-1,1]){
-        box(a+k*.49,1.6,z-1.69,.68,2.26,.12,ink,finish.window);
-        box(a+k*.49,1.47,z-1.77,.85,.15,.23,white);
+    B(a,y-.052,b-.01,2*r+.04,.071,.093,cream);
+  }
+  // Brass rails under a cantilevered shop sign, set back from its face.
+  const lip=lab?-.94:-.54;
+  B(0,3.14,lip/2,4.08,.084,-lip,gold);
+  B(0,3.23,lip/2,3.97,1.17,-lip,frame,finish.siding);
+  B(0,4.4,lip/2,4.15,.09,-lip+.07,cream);
+  for(const s of sides){
+    B(s*.72,.86,-.262,.096,2.22,.176,frame);
+    B(s*.72,2.98,-.28,.155,.14,.18,gold);
+    B(1.55*s,1.18,-.18,1.19,.22,.32,frame,finish.frieze);
+    for(const d of [-1,1])B(1.55*s+d*.64,1.41,-.16,.086,1.69,.1,cream);
+  }
+  if(lab){
+    // Fluted stone drum below the compound-curved glass roof.
+    B(0,4.16,2,5.14,.35,4.29,frame,finish.siding);
+    L(0,4.46,2,2.98,3.08,.16,gold,16);
+    L(0,4.62,2,3.08,2.92,.17,frame,16);
+    const r=[2.92,2.81,2.46,1.86,1.08,.51],h=[4.79,5.47,6.14,6.68,7.09,7.25];
+    for(let j=0;j<5;j++){
+      const p=(k,l,d=0)=>[x+(r[l]+d)*S(k*T/16),h[l],z+(r[l]+d)*C(k*T/16)];
+      for(let k=0;k<16;k++){
+        const panel=j<1?(k%2?'177269':'1c9182'):(k%2?'59d5cc':'39afa9');
+        quad(p(k,j),p(k+1,j),p(k+1,j+1),p(k,j+1),panel,finish.window,.84+.13*S(k*.71));
+        const [u,y,v]=p(k,j,.018),[a,Y,b]=p(k,j+1,.018);
+        cone(u,y,v,.049,.044,Y-y,k%2?cream:frame,5,0,a-u,b-v);
       }
-      box(a,4,z-1.77,2.61,.35,.49,c);
-      box(a,4.95,z,2.92,.23,3.67,white);
-      cone(a,5.18,z,1.67,1.07,1.18,c,12);
-      cone(a,6.36,z,1.14,1.14,1.18,white,12);
-      cone(a,7.54,z,1.24,1.24,.19,ink,12);
-      cone(a,7.73,z,1.07,1.07,.89,s<0?'ffcb53':'7ffad3',12,11);
-      for(let k=0;k<8;k++)cone(a+1.07*S(k*pi/4),7.73,z+1.07*C(k*pi/4),.056,.056,.9,ink);
-      cone(a,8.62,z,1.46,.08,1.29,c,12,finish.roof);
-      cone(a,9.91,z,.08,.04,.75,gold);
-      tri([a,10.66,z],[a,10.04,z],[a+s,10.43,z],s<0?'ff575b':'ffa83a');
+      if(j===1||j===3)L(0,h[j],2,r[j]+.047,r[j]+.043,.078,gold,16);
     }
-  }else{
-    for(let k=0;k<9;k++){
-      const t=k*T/9;
-      cone(x,7.11,z,.09,.62,.63,k%2?'e95973':'ff9461',7,0,1.28*S(t),1.28*C(t));
-      cone(x+1.28*S(t),7.74,z+1.28*C(t),.62,.025,.38,k%2?'ff8191':'ffae71',7,0,.42*S(t),.42*C(t));
+    for(const s of sides){
+      // Slim corner trellises, fern baskets and two pale vertical lanterns.
+      for(const b of [.03,3.93]){
+        B(2.32*s,1.1,b,.24,3.19,.27,frame);
+        B(2.32*s,3.86,b,.39,.27,.39,cream);
+        B(2.32*s,1.15,b,.35,.39,.38,gold);
+      }
+      B(s*2.48,3.48,2,.24,.56,4.36,frame,finish.frieze);
+      B(s*2.48,3.95,2,.3,.1,4.44,gold);
+      B(s*2.19,2.48,-.257,.23,.51,.22,'ffdc89',11);
+      B(s*2.19,2.98,-.257,.33,.1,.3,frame);
+      B(s*2.19,2.38,-.257,.3,.1,.29,gold);
+      for(let j=0;j<4;j++){
+        const a=s*(2.26-.13*S(j*2)),y=4.49-.29*j;
+        cone(x+a,y,f-.33,.12,.23,-.29,j%2?'458848':'88be4b',5,0,.13*s,-.03);
+        L(a-s*.12,y-.26,-.51,.13,.075,.16,j%2?'e8585b':'ffab61',6);
+      }
+      for(let j=0;j<3;j++)B(s*2.465,1.28,1.5+j,.15,2.14,.079,cream);
     }
-    cone(x,7.38,z,.7,.49,1.13,gold,10);
-    cone(x,8.51,z,.49,.09,.3,'fff7a7',10,11);
+    // Sunlit water lily: folded rose petals overlap a wider jade calyx.
+    L(0,7.19,2,.69,.56,.25,frame,16);
+    L(0,7.44,2,.57,.74,.22,gold,16);
+    for(let layer=0;layer<3;layer++){
+      const n=layer===2?7:10;
+      for(let j=0;j<n;j++){
+        const a=(j+.45*layer)*T/n,level=7.39+.14*layer;
+        const pt=(d,b,h)=>[x+d*S(a)+b*C(a),level+h,z+d*C(a)-b*S(a)];
+        const span=[2.05,1.73,1.02][layer],rise=[.43,1.04,1.47][layer];
+        const base=pt(.23,0,0),tip=pt(span,0,rise),ridge=pt(.68*span,0,.72*rise+.16);
+        for(const s of sides){
+          const edge=pt(.66*span,s*(layer===2?.44:.56),.46*rise);
+          tri(base,ridge,edge,['318253','d94961','ff7957'][layer],0,s===1?1:.86);
+          tri(ridge,edge,tip,['8ccc54','ff7894','ffb373'][layer],0,s===1?.96:1.09);
+        }
+      }
+    }
+    L(0,7.7,2,.38,.44,1.31,'ffb03c');
+    L(0,9.01,2,.44,.13,.38,'ffeb7b',10,11);
+    return;
+  }
+  // Three bays of a tropical station, linked by one copper gutter line.
+  B(0,4.18,2,5.26,.24,4.33,cream);
+  for(let j=0;j<4;j++){
+    const w=2.86-j*.45,d=2.44-j*.37,y=4.42+j*.39;
+    const p=(s,t,k)=>[x+s*(w-k*.41),y+k*.39,z+t*(d-k*.34)];
+    for(const s of sides){
+      quad(p(s,-1,0),p(s,1,0),p(s,1,1),p(s,-1,1),clay,finish.roof,s===1?.8:1);
+      quad(p(-1,s,0),p(1,s,0),p(1,s,1),p(-1,s,1),j%2?'d56840':clay,finish.roof);
+    }
+  }
+  B(0,5.97,2,2.45,.19,2.05,frame);
+  L(0,6.16,2,1.11,.15,.71,sea,8,finish.roof);
+  L(0,6.87,2,.14,.04,.53,gold);
+  for(const s of sides){
+    const a=s*3.6,glaze=s<0?'205276':'227463',bright=s<0?'57bbc9':'7ab859';
+    stop(x+a,z,2.56,3.28);
+    B(a,.81,2,2.52,4.86,3.32,'ea9e58',finish.stucco);
+    B(a,.82,2,2.57,.61,3.39,glaze,finish.frieze);
+    B(a,4.14,2,2.76,.57,3.55,glaze,finish.frieze);
+    B(a,4.71,2,2.82,.11,3.62,gold);
+    for(const q of sides){
+      B(a+q*1.14,1.21,.29,.22,2.95,.23,cream);
+      B(a+q*1.14,3.74,.29,.36,.31,.35,frame);
+      B(a+q*.47,1.63,.266,.75,1.64,.14,night,finish.window);
+      B(a+q*.47,1.53,.19,.91,.13,.32,cream);
+      B(a+q*.47,1.64,.17,.066,1.59,.08,gold);
+      B(a+q*.47,2.74,.17,.76,.073,.09,cream);
+      B(a+q*.47,3.87,.07,.29,.32,.3,glaze);
+      for(const b of [1,2,3]){
+        B(a+q*1.27,1.67,b,.06,2.01,.75,glaze,finish.window);
+        B(a+q*1.28,1.54,b,.16,.14,.84,cream);
+      }
+    }
+    fan(a,3.31,.17,1.0,glaze);
+    // Two storeys of stepped glazed tile lead into octagonal lanterns.
+    B(a,4.82,2,2.6,.78,3.4,glaze);
+    for(let j=-2;j<=2;j++){
+      B(a+j*.46,4.93,.26,.31,.56,.1,night);
+      B(a+j*.46,4.98,.19,.14,.44,.06,bright);
+    }
+    B(a,5.6,2,2.9,.17,3.7,cream);
+    L(a,5.77,2,1.69,1.13,.71,glaze,8,finish.roof);
+    L(a,6.48,2,1.19,1.19,.16,gold,8);
+    L(a,6.64,2,1.01,1.01,1.14,'ffce78',8,11);
+    for(let j=0;j<8;j++){
+      const t=j*pi/4;
+      L(a+1.04*S(t),6.63,2+1.04*C(t),.123,.089,1.16,night,6);
+    }
+    L(a,7.78,2,1.16,1.26,.18,cream,8);
+    L(a,7.96,2,1.41,1.2,.22,glaze,8);
+    L(a,8.18,2,1.2,.73,.53,bright,8,finish.roof);
+    L(a,8.71,2,.73,.15,.84,glaze,8,finish.roof);
+    L(a,9.55,2,.15,.09,.47,gold,8);
+    L(a,10.02,2,.19,.015,.22,gold);
+    tri([x+a,9.99,z],[x+a,9.6,z],[x+a+s*.91,9.81,z],s<0?'ef5146':'ffb337');
+    B(2.22*s,.86,-.19,.27,3.37,.4,cream);
+    B(2.22*s,1.08,-.19,.37,.32,.48,glaze);
+    B(2.22*s,3.81,-.19,.44,.3,.49,glaze);
+  }
+  // Clock dormer and brass minute markers above the departure hall.
+  B(0,4.47,.37,2.01,1,.99,frame);
+  const dial=(j,r,b)=>[x+r*S(j*T/24),5.48+r*C(j*T/24),f+b];
+  for(let j=0;j<24;j++){
+    const p=(r,b)=>dial(j,r,b),q=(r,b)=>dial(j+1,r,b);
+    quad(p(1.01,-.16),q(1.01,-.16),q(1.01,.97),p(1.01,.97),frame);
+    quad(p(1.01,-.16),q(1.01,-.16),q(.86,-.16),p(.86,-.16),gold);
+    tri(p(.86,-.16),q(.86,-.16),dial(0,0,-.16),cream);
+    if(j%2===0){
+      const [X,Y,Z]=p(.7,-.19);
+      box(X,Y-.055,Z,.082,.11,.037,night);
+    }
   }
 }
+
+// Glasswater's brass chart room and Mango Grove's portable radio.
+// Shallow relief at the entrance keeps both cycle approaches open.
+function coastalExterior(i,x,z,f){
+  if(i!==0 && i!==1)return;
+  const sides=[-1,1],brass='e7a847',light='ffdb79',cream='fae4b4',ink='182947';
+  const block=(a,y,b,w,h,d,c,m=0)=>box(x+a,y,z+b,w,h,d,c,m);
+  const drum=(a,y,b,r,R,h,c,m=0,n=16)=>cone(x+a,y,z+b,r,R,h,c,n,m);
+  // A lathed profile facing either the path or the sea.
+  function rim(X,Y,Z,r,R,d,c,m=0,s=0){
+    const p=(t,w,b)=>[X+(s?s*b:w*C(t)),Y+w*S(t),Z+(s?w*C(t):b)];
+    for(let j=0;j<16;j++){
+      const a=j*T/16,b=(j+1)*T/16;
+      if(R)quad(p(a,r,0),p(b,r,0),p(b,R,d),p(a,R,d),c,m,d ? .93+.15*S(a) : 1);
+      else tri(p(a,r,0),p(b,r,0),p(0,0,d),c,m);
+    }
+  }
+  if(i===0){
+    // The cylindrical lantern rises from the square villa on a stepped cornice.
+    const peacock='1a617a',marine='21456e',turquoise='4ebcb1';
+    block(0,4.68,0,5.41,.19,4.89,marine);
+    block(0,4.87,0,5.23,.13,4.74,brass);
+    drum(0,4.99,0,2.6,2.19,.64,peacock,finish.roof);
+    drum(0,5.61,0,2.24,2.24,.14,light);
+    drum(0,5.74,0,2.12,2.12,1.76,marine);
+    for(let j=0;j<16;j++){
+      const a=j*T/16,b=a+T/16;
+      const p=(t,y,r)=>[x+r*S(t),y,z+r*C(t)];
+      quad(p(a+.027,6.03,2.16),p(b-.027,6.03,2.16),p(b-.027,7.18,2.16),p(a+.027,7.18,2.16),
+           j%4===0?'ffca69':'73caca',j%4===0?11:finish.window);
+      drum(2.13*S(a),5.67,2.13*C(a),.075,.064,1.79,cream,0,6);
+    }
+    drum(0,7.34,0,2.37,2.37,.16,brass);
+    drum(0,7.5,0,2.54,2.42,.2,marine);
+    // Two-tone copper gores and bright meridians beneath a weather vane.
+    const dome=(j,k,r)=>[x+r*C(k*pi/12)*S(j*T/16),7.7+2.09*S(k*pi/12),z+r*C(k*pi/12)*C(j*T/16)];
+    for(let j=0;j<16;j++)for(let k=0;k<6;k++){
+      const a=dome(j,k,2.41),b=dome(j,k+1,2.41);
+      quad(a,b,dome(j+1,k+1,2.41),dome(j+1,k,2.41),j%2?peacock:'237e89',0,.84+.043*k);
+      cone(a[0],a[1],a[2],.047,.046,b[1]-a[1],j%4?turquoise:light,5,0,b[0]-a[0],b[2]-a[2]);
+    }
+    drum(0,9.68,0,.5,.35,.25,brass);
+    drum(0,9.93,0,.075,.075,1.36,ink);
+    drum(0,11.16,0,.19,.03,.33,light);
+    block(0,10.54,0,2.21,.09,.09,brass);
+    tri([x-1.58,10.58,z],[x-.73,10.96,z],[x-.73,10.2,z],light);
+    for(const s of sides)quad([x+.65,10.58,z],[x+1.16,10.58,z],[x+1.47,10.58+s*.32,z],[x+.95,10.58+s*.32,z],'db593b');
+    // The moving sails sweep across the dial like compass needles.
+    rim(x,7.09,z-2.38,2.29,2.04,.16,marine);
+    rim(x,7.09,z-2.42,2.32,2.2,0,brass);
+    for(let j=0;j<32;j++){
+      const p=(k,r)=>[x+r*S(k*T/32),7.09+r*C(k*T/32),z-2.45];
+      tri(p(j-.27,2.23),p(j+.27,2.23),p(j,j%4?2.07:1.76),j%4?cream:light);
+    }
+    // Curved timber arches give the square windows a deeper shaded reveal.
+    for(const s of sides){
+      block(s*1.65,5.46,-1.66,.16,.23,1.34,brass);
+      block(s*1.86,8.19,-1.66,.14,.18,1.34,brass);
+      block(s*2.2,.83,-2.43,.39,.41,.42,marine);
+      block(s*2.2,2.93,-2.43,.46,.23,.45,brass);
+      for(let j=0;j<3;j++){
+        const b=(j-1)*1.24;
+        for(let k=0;k<10;k++){
+          const p=(u,r)=>[x+s*2.48,3.31+r*S(u*pi/10),z+b+r*C(u*pi/10)];
+          quad(p(k,.45),p(k,.6),p(k+1,.6),p(k+1,.45),marine);
+          tri(p(k,.45),p(k+1,.45),[x+s*2.48,3.31,z+b],peacock);
+        }
+        block(s*2.43,1.33,b-.6,.13,2.02,.105,marine);
+      }
+      block(s*2.43,1.33,1.84,.13,2.02,.105,marine);
+      block(s*2.42,4.13,0,.21,.16,4.05,peacock);
+    }
+    return;
+  }
+
+  const coral='da444d',cherry='89264a',cyan='71eee1',plum='432e4e';
+  // Padded headphone arch. The outer shell and inner cushion are closed
+  // on both faces so the silhouette also reads from the return bridge.
+  const hoop=(k,r,d)=>[x+r*C(k*pi/24),4.62+r*S(k*pi/24),z+d];
+  for(let j=0;j<24;j++){
+    const band=(r,R,d,D,c,m=0)=>quad(hoop(j,r,d),hoop(j+1,r,d),hoop(j+1,R,D),hoop(j,R,D),c,m);
+    band(3.98,3.98,-.89,.89,coral);
+    band(3.27,3.27,-.6,.6,plum);
+    for(const s of sides){
+      band(3.98,3.49,s*.89,s*.89,ink);
+      band(3.49,3.27,s*.89,s*.6,j%3?'483454':'302640');
+      band(3.94,3.79,s*.9,s*.9,'ff9554');
+      band(3.61,3.55,s*.9,s*.9,cyan,11);
+    }
+  }
+  for(const s of sides){
+    // Tilting ear pads and concentric driver caps facing the sea.
+    block(s*2.77,1.78,-.25,.7,2.95,2.46,ink);
+    block(s*3.36,1.99,-.25,.68,2.54,2.31,coral);
+    block(s*3.59,3.78,0,.46,1.28,1.43,ink);
+    block(s*3.59,4.03,0,.49,.23,1.47,brass);
+    const X=x+s*3.69;
+    rim(X,3.26,z-.25,1.18,1.06,.21,cherry,0,s);
+    rim(X+s*.21,3.26,z-.25,1.06,.92,.07,light,0,s);
+    rim(X+s*.28,3.26,z-.25,.92,0,0,ink,0,s);
+    rim(X+s*.31,3.26,z-.25,.7,.58,0,cyan,11,s);
+    rim(X+s*.32,3.26,z-.25,.38,0,.07,coral,0,s);
+    // Chrome-edged woofers in the original front window openings.
+    const a=x+s*1.54;
+    block(s*1.54,1.39,-2.16,1.43,1.69,.14,cherry);
+    rim(a,2.26,f-.25,.69,.615,-.09,brass);
+    rim(a,2.26,f-.34,.615,.493,-.03,ink);
+    rim(a,2.26,f-.37,.493,.225,.12,'495174');
+    rim(a,2.26,f-.35,.225,0,-.064,cyan,11);
+    for(let j=0;j<3;j++)block(s*1.54,1.01+j*.1,-2.115,1.06,.045,.065,ink);
+    // Tiny lamp strips pick up the colors of the two indoor wings.
+    block(s*3.36,2.22,-1.417,.17,1.78,.053,s>0?cyan:light,11);
+    block(s*2.26,4.47,0,.16,.05,4.33,brass);
+  }
+  // Retractable aerial raked out past the arch, with a ruby beacon.
+  drum(-1.34,5.39,1.06,.34,.25,.34,ink);
+  cone(x-1.34,5.72,z+1.06,.133,.063,3.99,ink,8,0,-1.85,.32);
+  for(const j of [.25,.5,.75])cone(x-1.34-1.85*j,5.72+3.99*j,z+1.06+.32*j,.14,.14,.18,brass,8,0,-.08,.014);
+  drum(-3.19,9.58,1.38,.17,.36,.27,coral);
+  drum(-3.19,9.85,1.38,.36,.23,.33,'ff7454',11);
+  drum(-3.19,10.18,1.38,.23,.03,.12,cream,11);
+}
+
 const gentleMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 function sails(t){
   const [X,Z]=sites[0], a=gentleMotion?.matches ? .52 : t*.47+.52;
@@ -4077,39 +4463,14 @@ function sails(t){
   cone(X,6.87,Z-3.03,.19,.21,.41,'ffc04b');
 }
 function officeFacade(x,z,i){
-  const ink='233852', brass='ffc662', ivory='fff0c8', tile='cd5638';
+  const ink='233852', brass='ffc662', ivory='fff0c8';
   const trim=officeTrim[i], w=[4.78,4.82,4.9,4.84,4.74,3.6][i], d=2, f=z-d;
   const B=(a,y,b,W,H,D,c,m=0)=>box(x+a,y,f+b,W,H,D,c,m);
   const L=(a,y,b,r,t,h,c,n=10,m=0)=>cone(x+a,y,f+b,r,t,h,c,n,m);
-  function gable(a,y,b,r,h,depth,color){
-    for(const s of [-1,1]){
-      const u=x+a+s*r,v=x+a;
-      quad([u,y,f+b],[u,y,f+b+depth],[v,y+h,f+b+depth],[v,y+h,f+b],color,finish.roof,s<0?1.04:.79);
-      for(let j=0;j<=8;j++){
-        const k=j/8;
-        B(a+s*r*k,y+h*(1-k),b+depth/2,.095,.087,depth+.08,color);
-      }
-      cone(x+a,y+h,f+b,.083,.083,-h,ivory,6,0,s*r);
-    }
-    tri([x+a-r,y,f+b+.03],[x+a+r,y,f+b+.03],[x+a,y+h,f+b+.03],ivory);
-    tri([x+a-r,y,f+b+depth],[x+a+r,y,f+b+depth],[x+a,y+h,f+b+depth],ivory);
-  }
-  function dial(a,y,b,r,clock){
-    for(let j=0;j<16;j++){
-      const t=j*T/16,u=t+T/16;
-      const p=(q,h)=>[x+a+h*S(q),y+h*C(q),f+b];
-      quad(p(t,r),p(u,r),p(u,r*.81),p(t,r*.81),brass);
-      tri(p(t,r*.81),p(u,r*.81),p(0,0),clock?ivory:ink);
-    }
-    if(clock){
-      B(a,y,b-.04,.075,r*.61,.055,ink);
-      B(a+r*.23,y,b-.04,r*.51,.075,.055,ink);
-    }else B(a,y-r*.19,b-.04,r*.38,r*.38,.045,brass);
-  }
   stop(x,z,4.65,4.46);
-  shadow(x+.23,z,3.24);
+  if(!canBake)shadow(x+.23,z,3.24);
   const h=[4.72,4.36,4.41,4.25,4.47,4.25][i];
-  B(0,.81,d,w,h-.81,d*2,['eac684','c6414a','ffdb9a','306661','38797d','f7ebd9'][i],i===1?finish.siding:finish.stucco);
+  B(0,.81,d,w,h-.81,d*2,['fae4b4','ca404d','ffdb9a','306661'][i],i===1?finish.siding:finish.stucco);
   B(0,.82,d,w+.14,.38,d*2+.12,trim,finish.frieze);
   for(const s of [-1,1]){
     const a=s*(w/4+.32),W=w/2-.95;
@@ -4133,11 +4494,8 @@ function officeFacade(x,z,i){
     B(s*.15,1.63,-.33,.06,.42,.05,brass);
   }
   if(i===0){
-    // Coastal villa with ceramic roof, a smoking chimney and a lookout.
-    gable(0,h,-.46,2.82,1.68,4.92,'274973');
-    B(-1.19,5.1,2,.48,1.06,.53,'ae5c42');
-    B(-1.19,6.04,2,.64,.13,.66,ivory);
-    dial(0,5.33,-.49,.39,false);
+    box(x,4.76,z-2.5,.31,2.5,.38,ink);
+    cone(x,6.86,z-2.8,.23,.22,.4,brass);
     for(const s of [-1,1]){
       L(s*2.19,.86,-.46,.15,.14,3.64,ivory);
       for(let j=0;j<5;j++)B(s*(1+j*.29),4.03,-.59,.062,.49,.061,ivory);
@@ -4149,37 +4507,13 @@ function officeFacade(x,z,i){
     for(const s of [-1,1]){
       B(2.22*s,1.16,-.16,.31,3.29,.39,ink);
       for(let k=0;k<3;k++)B(2.22*s,3.36+k*.34,-.38,.33,.11,.08,brass,11);
-      dial(s*1.54,2.26,-.21,.58,false);
+      stop(x+s*2.97,z-.25,1.18,2.46);
     }
     for(let k=-6;k<=6;k++)B(k*.21,4.94,.63,.13,.27+.84*Math.abs(S(k*1.23+.3)),.17,k%2?'ffb231':'94efdf',11);
-    L(0,5.44,2,.12,.045,2.3,ink);
-    for(let k=0;k<3;k++)B(0,6.37+k*.41,2,1.94-.41*k,.08,.1,ivory);
     B(0,3.16,-.33,5.15,.18,1.12,brass,11);
-  }else if(i===2){
-    for(const s of [-1,1])for(const a of [.89,2.26]){
-      L(a*s,.87,-.41,.16,.13,3.44,ivory);
-      for(let y of [.87,3.04,4.16])B(a*s,y,-.41,.44,.2,.45,ivory);
-    }
-    for(let j=0;j<4;j++)L(0,4.34+j*.24,2,3.67-.59*j,3.14-.59*j,.26,j%2?'c14f35':tile,8,finish.roof);
-    L(0,5.3,2,1.31,.18,.82,trim);
-    L(0,6.08,2,.16,.06,.54,brass);
-  }else if(i===3){
-    for(let s of [-1,1]){
-      B(s*2.24,.84,-.09,.18,3.51,.27,brass);
-      for(let j=0;j<7;j++)L(s*2.28,4.1-j*.31,-.28,.27,.12,.38,j%2?'62a441':'428052',6);
-    }
-    for(let j=0;j<5;j++){
-      const r=k=>2.93*C(k*pi/10),y=k=>4.27+2.67*S(k*pi/10);
-      L(0,y(j),2,r(j),r(j+1),y(j+1)-y(j),'49ac9c',12,finish.window);
-      L(0,y(j),2,r(j)+.045,r(j)+.045,.075,brass,12);
-      for(let k=0;k<12;k++){
-        const a=k*T/12,v=r(j+1)-r(j);
-        cone(x+r(j)*S(a),y(j),z+r(j)*C(a),.046,.046,y(j+1)-y(j),ivory,5,0,v*S(a),v*C(a));
-      }
-    }
-    L(0,6.88,2,.33,.07,.65,brass);
   }
-  landmark(x,z,i);
+  civicExterior(i,x,z,f);
+  coastalExterior(i,x,z,f);
   workplaceSign(i,x,3.81,f-(i===3?1.03:.67),3.76);
 }
 const coastalIslands = [
@@ -4213,8 +4547,6 @@ sites.forEach(([x,z],i)=>officeFacade(x,z,i));
   }
   for(let n=0;n<3;n++)cone(X+n*.23,1.14,Z,.075,.098,.2,'ffffff',8);
 }
-box(-6.89, 4.1, 21, 0.57, 1.89, 0.55, 'a5593a');
-box(-6.89, 5.96, 21, 0.74, 0.18, 0.73, '724336');
 for (let i = 0; i < 38; i++) {
   let z = -3 + i * 0.48;
   box(0, 0.66, z, 3.31 + R() * 0.14, 0.18 + R() * 0.02, 0.458, ['cb9159', 'e2ad71', 'd29962'][i % 3], 1);
@@ -4365,7 +4697,7 @@ function lane(x, z, a, b) {
         0.48,
         0.46,
         0.018,
-        ['edc48a', 'f4d39b', 'e6b97c'][Math.floor(R() * 3)],
+        ['e5ad79', 'efc995', 'd99768'][Math.floor(R() * 3)],
         7,finish.path,
       );
     }
@@ -4712,7 +5044,6 @@ function buildIsland(h) {
       for (let b of [-1.5, 1.5]) {
         let [x, , z] = p(a, b, Y);
         cone(x, 0, z, 0.105, 0.09, 1.84, wood);
-        cone(x, 1.78, z, 0.125, 0.1, 0.16, 'ffd478', 6, 9);
         if (j < 25) quad(p(a, b, 1.61), p(a + 1.8, b, 1.61), p(a + 1.8, b, 1.69), p(a, b, 1.69), 'ddac69');
       }
   }
@@ -4742,18 +5073,13 @@ function buildIsland(h) {
       let H = 1.9 + R() * 1.7;
       cone(X + b, Y - 0.36, Z + d, 0.18, 0.12, H, wood,8,finish.bark);
       obstaclesAt(h, b, d, 0.31);
-      for (let k = 0; k < 3; k++)
-        cone(
-          X + b + 0.54 * C(k * 2),
-          Y + H - 0.85,
-          Z + d + 0.52 * S(k * 2),
-          1.23,
-          0.37,
-          1.52,
-          ['267143', '69a939', '46973b'][k],
-          7,
-          4,
-        );
+      for(let k=0;k<4;k++){
+        const a=k*2+j, crown=k===3,
+          cx=X+b+(crown?0:.72*C(a)),cz=Z+d+(crown?0:.72*S(a)),
+          cy=Y+H+(crown?-.04:-.88+.13*C(a));
+        cone(cx,cy,cz,.52,1.07,.43,crown?'438541':'246846',7,4);
+        cone(cx,cy+.43,cz,1.07,.54,.71,crown?'9ec844':['338247','73ab34','47973b'][k],7,4,.13);
+      }
       for (let k = 0; k < 4; k++)
         cone(
           X + b + S(k * 2),
@@ -4837,6 +5163,8 @@ function buildIsland(h) {
 let coastSeed = seed;
 for (let h of coastalIslands) buildIsland(h);
 seed = coastSeed;
+promenadeArt();
+if(canBake)bakeShade();
 let outdoors = [0, floatCount / STRIDE],
   pieces = loot.map(([X, Z], i) =>
     chunk(() => {
@@ -7445,7 +7773,9 @@ function rideFrame(dt){
   playerHeading=pi-angle(.65,.65);
   const [doorX,doorZ]=r.at(r.length),turn=smooth(1-(r.length-d)/9);
   yaw=angle(2,4)*(1-turn)+Math.atan2(doorX-x,doorZ+3.85-z)*turn;
-  pitch=-.08+.11*turn;
+  pitch=-.08-.09*turn;
+  // Lift the view as the destination comes into sight.
+  r.pan=.16+.14*smooth(1-(r.length-d)/16);
   islandMotion+=dt;
   state.time=(state.time+dt*300/cycleSeconds)%300;
   coworkers.forEach(n=>advance(n,dt));
@@ -14422,23 +14752,13 @@ function updateAmbience(ms) {
 
 function scenery(t) {
   sails(t);
-  const pulse = 0.5 + 0.5 * S(t * 2.8);
-  cone(12, 7.68, 28, 0.11 + 0.09 * pulse, 0.06, 0.19, pulse > 0.43 ? 'ff3424' : '832833', 7, 11);
-  for (let j = 0; j < 5; j++) {
-    const p = (t * 0.28 + j / 5) % 1,
-      w = 0.095 + 0.09 * S(pi * p);
-    cone(
-      -8.19 + p * p * 0.65 + 0.06 * S(t * 2 + j),
-      6.14 + p * 1.7,
-      23,
-      w,
-      w * 0.8,
-      0.13 * (1 - p) + 0.04,
-      'f6e7d4',
-      6,
-    );
+  // Station clock shares the island clock, including the fractional hour.
+  const [X,Z]=sites[2],hour=5.5+state.time/18;
+  for(const [angle,r,w] of [[T*hour,.63,.032],[T*hour/12,.44,.056]]){
+    const p=(a,b)=>[X+a*S(angle)+b*C(angle),5.48+a*C(angle)-b*S(angle),Z-2.23];
+    quad(p(-.11,-w),p(r,-w),p(r,w),p(-.11,w),'193244');
   }
-
+  box(X-.005,5.42,Z-2.255,.12,.12,.03,'cf462f');
   for (let [A, B] of [
     [-5.35, 6.6],
     [10, 8],
@@ -15594,7 +15914,7 @@ function followPlayer() {
   armScene=scene;
   // Close to a wall, lift the pivot above the traveler's head.
   const lift=Math.max(0,1-armLength/1.6)*.95;
-  setCamera(x+armLength*dx,base+1.12+armLength*dy+lift,z+armLength*dz,yaw,tilt+(guidedWalk ? .19 : .08));
+  setCamera(x+armLength*dx,base+1.12+armLength*dy+lift,z+armLength*dz,yaw,tilt+(guidedWalk ? .19 : guidedRide?.pan ?? .08));
 }
 function drawTraveler(t) {
   const wet = isUnderwater(),
@@ -17664,7 +17984,7 @@ function frame(ms) {
     uniformLocation('lens'),
     room >= 0
       ? Math.min(1.12, (1.05 * canvas.width) / canvas.height)
-      : Math.min(1.69, (1.12 * canvas.width) / canvas.height + 0.22),
+      : Math.min(guidedRide ? 1.32 : 1.69, (1.12 * canvas.width) / canvas.height + 0.22),
   );
   g.uniform1f(uniformLocation('t'), ms * 0.001);
   if(interviewShot){
