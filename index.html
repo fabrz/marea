@@ -4236,7 +4236,7 @@ const workplaces = [
     question: 'The studio has one hour left. An Alexa line sounds odd in Mexico and the next narrator has no microphone. Where do you start?',
     cuts: [
       ['Bring in a local listener', 'How would you say it?', 'The listener understands every word. She still asks to do a second take, the way she’d say it at home.',
-       'At Amazon, Fabián found local teams to adapt and review speech. His own group grew from four linguists to twelve. He helped train new hires to hear how context changes meaning.'],
+       'Fabián wrote Python checks that caught cases where the same words got different labels. A linguist still had to listen. Sometimes both labels were right. The team cut rework by 40%.'],
       ['Check the recording kit', 'Before the red light', 'The narrator has a reserved hour and no way to record. Getting the kit to the right studio protects the whole session.',
        'Fabián coordinated devices and recording hardware for Alexa and Audible sessions. Across nine countries, the wider operation grew from 30 people to 100 on ten teams.']
     ]
@@ -4246,7 +4246,7 @@ const workplaces = [
     question: 'A client is opening three offices in Central America next week. One technician knows the system inside out. How do you cover all three sites?',
     cuts: [
       ['Find local crews', 'Seven countries on call', 'Local partners have people in all three cities. The specialist can walk them through the installation by video.',
-       'Through local partners, Fabián sourced over 50 engineers and technicians across all seven Central American countries for GPG. Roles typically took about two weeks to fill.'],
+       'The technician’s at the door. The phones are still in a warehouse. That’s the kind of mix-up Fabián had to prevent at GPG. He arranged deliveries, booked local crews and checked when the customer could let them in.'],
       ['Check the project brief', 'Public services in Costa Rica', 'Two offices only need cabling. That leaves the specialist free to set up the server at the third.',
        'In Costa Rica, Fabián helped connect over 20 public institutions on a national investment platform. He also helped build chat tools that could submit a public service request directly to a government system.']
     ]
@@ -4256,17 +4256,17 @@ const workplaces = [
     question: 'A research team needs expert judgments by Friday. The inbox is full of applications, but very few answers have passed review. Where do you look?',
     cuts: [
       ['Call past contributors', 'A familiar voice', 'An expert who did well last month is free tonight. She can skip the general test and go straight to training for this task.',
-       'Who’s ready to start? Fabián used past reviews and test results to bring experienced people straight into project training. The share of applicants who started work rose from 5% to 20%. A first task took about three days.'],
+       'Fabián lined up 100 experts overnight. Within 48 hours, 75 were doing the work. Fabián knew who’d done similar work before. They could skip the general test and go straight into training for this job.'],
       ['Count accepted answers', 'What passed review?', 'Two teams sent the same number of answers. One needed twice as many corrections. Each extra review takes time and costs money.',
        'Fabián tracked the cost of each accepted answer, including review and rework. On one project he reduced the contributor group by about 30%. Output held steady and a larger share passed review.']
     ]
   },
   {
-    name: 'GPG · Software', office: 'GPG · Software', role: 'Software delivery', guest: 2,
+    name: 'GPG · Software', office: 'GPG · Software', role: 'Client delivery · 2024–25', guest: 2,
     question: 'A client spots a duplicate invoice during testing. The new software goes live on Monday. What should the team do this afternoon?',
     cuts: [
       ['Trace the invoice', 'Paid twice?', 'One copy came by post. A clerk had already typed in the emailed copy. Both records point to the same purchase order.',
-       'On software projects at GPG, Fabián sat down with clients and engineers to follow invoices from intake to approval. Passing those details straight to the accounting system cut manual work by as much as 75%.'],
+       'On a software engagement in 2024–25, Fabián sat down with clients and engineers to follow invoices from intake to approval. Passing those details straight to the accounting system cut manual work by as much as 75%.'],
       ['Rehearse the launch', 'Two clocks running', 'While the engineer checks the import, the clerks practice approvals with sample invoices. Both groups are ready for a joint test tomorrow.',
        'Fabián managed more than 40 software implementations at once. Letting independent phases run together brought delivery times down from six or seven months to three or four.']
     ]
@@ -4290,7 +4290,7 @@ const isReport=i=>i===0;
 const reportOnTape=i=>isReport(i)||(i===2&&!airing?.curated&&state.reports?.[2]&&state.excerpts?.[2]==null);
 const clipName=i=>i===2&&state.replayStop==null&&reportOnTape(i)?'GPG':folk[i].name;
 const storyOrder=[4,5,3,2,1,0];
-const reportId=i=>i===2?(reportOnTape(i)?state.reports[2][0]:[4,2,5][airing?.curated?0:state.excerpts?.[2]??0]):workplaceOf(i);
+const reportId=i=>i===2?(reportOnTape(i)?state.reports[2][0]:[4,2,5][airing?.curated?highlights[2].topic:state.excerpts?.[2]??0]):workplaceOf(i);
 const reportCut=i=>workplaces[reportId(i)].cuts[state.reports?.[i]?.[1]??0];
 const brandArt = [
   [
@@ -5709,12 +5709,12 @@ function paperLink([name,,,id]){
 }
 const caseFiles={
   3:[
-    ['Overnight alarm clock','Who actually started?', 'Fabián could reach past contributors quickly. On one urgent assignment he brought 100 experts together overnight. By the end of the second day, 75 were producing work.'],
-    ['Delivery globe','Which deadlines counted?', 'Across 15 markets, Fabián worked on 21 engagements worth $14.8 million. His teams delivered 98% of full production projects on time. Pilots had their own deadlines while the brief was still changing.'],
+    ['Overnight alarm clock','Who actually started?', 'How long from application to first task? Fabián shortened the wait to about three days. Returning experts could skip a repeat test and still get training on the new brief. The share of applicants who started rose from 5% to 20%.'],
+    ['Delivery globe','Which deadlines counted?', 'Once a project went into full production, the team had a firm brief and a deadline. Fabián’s teams delivered 98% of those projects on time. He tracked early trials separately because the customer was still testing the brief.'],
     ['Review scales','What did a good answer cost?', 'An answer could take an hour to write and another hour of a specialist’s time to review. Fabián counted review and rework when setting rates and client prices. He managed six figures in monthly costs.'],
-    ['Deadline hourglass','Two deadlines in trouble', 'Two engagements worth $1.53 million had fallen behind. Fabián changed when contributors handed in their work so reviewers could send it back while people were still available. Both projects recovered.'],
+    ['Deadline hourglass','Two deadlines in trouble', 'Two projects worth $1.53 million between them were running late. Fabián moved the handoffs earlier so experts could fix mistakes before they signed off for the day. Both projects got back on schedule.'],
     ['Recruiter’s magnifying glass','Finding the right specialty', 'Who can start this week? A list of 140,000 leads can look reassuring. For a new study, Fabián started with the 10,000+ active experts. Matching credentials with earlier work and reviewer notes halved the time it took to assemble a team.'],
-    ['Payroll register','Who checked the answer?', 'When an expert wrote an answer and another checked it, both needed to appear in the pay run. Fabián automated the weekly reconciliation so the team could focus on discrepancies.'],
+    ['Payroll register','Who checked the answer?', 'Some contributors barely had time for the job. Others needed several rounds of review. Fabián cut the group by about 30%. The smaller team kept up the same pace, and more of its work passed review.'],
     ...research,
   ],
   1:[
@@ -7748,9 +7748,6 @@ function show(title, body, options = []) {
 }
 // Keys follow the same villager and topic indexes as the saved stories.
 const storyReplies = {
-  '00': ['How many cooks do they have?', 'Did he count those hours?'],
-  '01': ['What did they talk about?'],
-  '02': ['Was he right?'],
   10: ['How did that work on Alexa?', 'How big was his team?'],
   11: [
     [
@@ -7763,19 +7760,23 @@ const storyReplies = {
     'Oh, so you’re saying yes?',
   ],
   12: ['And on recording day?', 'How big did it get?'],
-  13: ['How did Fabián handle reviews?'],
-  20: ['What would they be waiting for?', 'When did the two groups get together?'],
-  21: ['Where did he find them?', 'How long did that take?'],
+  13: ['How did Fabián handle reviews?', 'Did you ever disagree?'],
+  20: ['What would they be waiting for?', 'When could they try it for real?'],
+  21: ['Who did Fabián call?', 'How long did that take?'],
   22: ['Why would that matter?', 'Who arranged all that?'],
-  30: ['Could you reach him?'],
-  31: ['Give me an example.'],
-  32: ['Why would that help?'],
-  40: ['How many of you were there?'],
-  41: ['What would you mark?', 'How did Fabián handle it?'],
+  30: ['Could you reach him?', 'How did the rest of the team feel?'],
+  31: ['Give me an example.', 'Who could you ask?'],
+  32: ['Even an hour mattered?', 'How was Fabián about that?'],
+  40: ['How big was your group?', 'Did you feel ready to start?'],
+  41: ['Which one would you flag?', 'How did Fabián handle it?'],
   42: ['What was he like with everyone?'],
-  50: ['And if you wanted the details?'],
-  51: ['Would you have to redo them?'],
-  52: ['How did he set the rates?'],
+  50: ['Could you dig into the details?', 'When did that matter?'],
+  51: ['Would you have to redo them?', 'Who could you take that to?'],
+  52: ['Who set the rates?', 'Did that include review time?'],
+  54: ['What would you look for?', 'Did he follow through?'],
+  90: ['Which part was tricky?', 'How did he help?'],
+  91: ['Would a third opinion help?', 'What did Fabián do?'],
+  92: ['What were you measuring?', 'So the final score hides something?'],
   53: ['How would you estimate it?', 'And then?'],
 };
 function say(name, lines, end = closePanel, replies = [], finalChoices = null) {
@@ -8006,12 +8007,12 @@ function guestAt(id){
 }
 // The six guided stops use the same exhibits, dialogue and recordings as free play.
 const highlights={
-  4:{site:3,k:0,topic:0,label:'Yingtao',title:'Building a team'},
-  5:{site:3,k:7,topic:2,label:'Filippo',title:'Paying the experts'},
+  4:{site:3,k:0,topic:0,label:'Yingtao',title:'Who started work?'},
+  5:{site:3,k:7,topic:2,label:'Filippo',title:'A smaller team'},
   3:{site:3,k:5,topic:2,label:'Tony',title:'Rescuing a deadline'},
-  2:{site:4,k:1,topic:0,label:'Esteban',title:'Launching software'},
-  1:{site:1,k:0,topic:1,label:'Melany',title:'Teaching Alexa'},
-  0:{site:0,k:0,label:'McKinsey',title:'Finding a market'}
+  2:{site:2,k:0,topic:1,label:'Esteban',title:'Local crews'},
+  1:{site:1,k:0,topic:1,label:'Melany',title:'A second listen'},
+  0:{site:0,k:0,label:'McKinsey',title:'Where to expand?'}
 };
 let guidedArrival=false,interviewShot=null;
 function routeVoice(){
@@ -8045,8 +8046,8 @@ function routeIntro(){
   const count=completedStops();
   if(count||state.interview)return resumeGuide();
   show('Costa Vida FM',
-    '<p>You’re making a radio profile of Fabián Barzuna. Collect five interviews and one project report. Then hear your show on the air.</p>'+
-    '<div class="firstFriend"><canvas width="64" height="64"></canvas><div><strong>First stop · Pareto AI</strong>Yingtao worked with Fabián on a team of at least fifty experts.</div></div>'+
+    '<p>Kapil, you’re on the air tonight. What’s it like to work with Fabián Barzuna? Bring five interviews and a market report back to the studio for your show.</p>'+
+    '<div class="firstFriend"><canvas width="64" height="64"></canvas><div><strong>First stop · Pareto AI</strong>Fabián once lined up 100 experts overnight. How many started work? Check the card file, then ask Yingtao what it was like on his team.</div></div>'+
     '<p>Follow the gold arrows to each workplace. '+(window.matchMedia?.('(pointer: coarse)').matches?'Use the left pad to ride. Tap Enter at the door.':'Ride with WASD. Look with the arrow keys. Press E at the door.')+'</p>',
     [['Ride to Pareto AI',resumeGuide],['Explore freely',leaveGuide]]);
   panel.className='welcomeShow';
@@ -8320,6 +8321,15 @@ function drawCycleTrail(t){
   cone(a,y,b-2.55,.02,.24,.32,'ffae37',6,11);
   cone(a,y+.32,b-2.55,.24,.02,.26,'fff193',6,11);
 }
+// Written follow-ups stay separate from the recorded recollections.
+const fieldNotes={
+  4:['Who qualified?', 'I checked past assignments, test scores and notes from reviewers. Across projects, the share of applicants who started work went from 5% to 20%. It usually took about three days to get to that first task.'],
+  5:['What did it cost?', 'I counted the hours spent writing, checking and fixing answers, then worked out the cost per accepted answer. I also automated the weekly payment checks. That left us time to look into anything that didn’t add up.'],
+  3:['How many projects?', 'I was responsible for 21 projects across 15 markets, worth $14.8 million altogether. I used Python and SQL to compare upcoming orders with the hours experts had available. That told me when to start recruiting.'],
+  2:['How did you save time?', 'On the software side, I had over 40 rollouts going at once. We let clerks practice with sample invoices while engineers connected the accounting software. That helped bring a six or seven month rollout down to three or four.'],
+  1:['Who reported to you?', 'I started with four linguists. Eventually twelve reported to me. Across nine countries, we had about a hundred people on ten teams. I’d look at the work coming in for each language to see where we needed help.'],
+  0:['Open on the coast?', 'Maybe. There’s room to win customers there, but how much would it cost to supply that store? I’d check the delivery routes first. At McKinsey I built comparisons like these for consultants.']
+};
 function showStop(i){
   const {site,k,label,title}=highlights[i];
   const count=completedStops();
@@ -8330,7 +8340,7 @@ function showStop(i){
     : ['Talk to '+label+' →',()=>meetGuest(i)];
   const progress='<div class="routeProgress" aria-hidden="true">'+storyOrder.map((v,j)=>
     '<i class="'+(j<count?'taken':j===count?'current':'')+'"></i>').join('')+'</div>';
-  inspectWork(site,k,{title,progress,primary,count});
+  inspectWork(site,k,{title,progress,primary,count,note:fieldNotes[i]});
   guideKeys();
 }
 function guidedInterview(i,page,answer){
@@ -8380,7 +8390,7 @@ function studioGuide(){
   const order=!replay && draft.length===6 && new Set(draft).size===6 && draft.every(i=>tapeOrder.includes(i))?draft:tapeOrder;
   showPage('paper10','Ready to broadcast',
     '<canvas class="print18" id="deck18" width="240" height="69"></canvas>'+
-    '<section>Six recordings, one show. You’re in the Amazon studio. Press play to hear your mix with captions.</section>',
+    '<section>All six clips are in. Play the show as it stands, or change the running order.</section>',
     [['Play broadcast',()=>runBroadcast(order,null,true)],
       ...(replay?[]:[['Edit mix',()=>openMix(true,studioGuide)]]),['Explore freely',leaveGuide]]);
   panel.classList.add('studio57');
@@ -8410,7 +8420,7 @@ function showFinale(a){
     ['Explore freely',leaveGuide]];
   if(!a.guided)opts.push(['Remix',()=>spliceTape(order.slice(),5,true)]);
   showPage('paper10','Show complete',
-    '<section>These people know me from different chapters of my life. You’re the first to get us all on one pier. Thanks for listening. <strong>— Fabián</strong></section>',opts);
+    '<section>Thanks for the show, Kapil. My turn to ask a question. Meet me on the pier? <strong>— Fabián</strong></section>',opts);
   panel.classList.add('final57');
   const seal=document.createElement('canvas');
   seal.id='seal57';seal.width=106;seal.height=70;
@@ -8487,7 +8497,7 @@ function saveFinale(order,curated){
   c.fillStyle='#16414c';c.font='bold 46px Cay,monospace';
   c.fillText('Costa Vida FM',30,657);
   c.fillStyle='#b94638';c.font='30px Cay,monospace';
-  c.fillText('SUNBELL CAY   /   111.1',631,654,420);
+  c.fillText('SUNBELL CAY   /   94.7',631,654,420);
   c.fillStyle='#265b60';c.font='25px Cay,monospace';
   c.fillText(order.map(i=>i===0?'McKinsey':curated?folk[i].name:clipName(i)).join('  /  ')+'  /  Fabián',30,699,1020);
   for(let i=0;i<36;i++){
@@ -8510,12 +8520,23 @@ function inspectWork(id,k,guide=null){
   else if(!report)opts.push(['Interview '+folk[i].name,()=>talk(folk[i])]);
   opts.push(['Keep exploring',closePanel]);
   const title=paper?'Research':job.role;
-  if(guide)opts.splice(0,opts.length,guide.primary,['Explore freely',leaveGuide]);
+  if(guide){
+    const [question,answer]=guide.note;
+    const toggleNote=event=>{
+      const button=event.currentTarget,open=button.getAttribute('aria-pressed')!=='true';
+      button.setAttribute('aria-pressed',String(open));
+      button.textContent=open?'Back to exhibit':question;
+      panel.querySelector('p').textContent=open?'Fabián’s notes · '+answer:body;
+      panel.scrollTop=0;
+    };
+    opts.splice(0,opts.length,guide.primary,[question,toggleNote],['Explore freely',leaveGuide]);
+  }
+  const body=guide&&id===0&&k===0?'Try a market comparison. A retailer sells twice as much on the coast as it does inland. But the coastal market is four times bigger, so the retailer’s share is actually twice as high inland. Where would you open the next store?':job.cuts[k][3];
   const slug=guide ? sites[building(id)][2]+' · '+title+' · '+guide.count+'/6 recorded' :
     sites[building(id)][2]+' · '+title+' · '+foundAt(id)+'/'+job.cuts.length+' exhibits found';
   show(guide?guide.title:artifactNames[id][k],
     '<div class="slug">'+slug+'</div>'+(guide?guide.progress:'')+
-    '<p>'+job.cuts[k][3]+'</p><div class="displayActions">'+(paper?paperLink(paper):'')+'</div>',opts);
+    '<p>'+body+'</p><div class="displayActions">'+(paper?paperLink(paper):'')+'</div>',opts);
   panel.className='welcomeShow fieldDesk inspection';
   if(room>=0&&building(id)===building(room)&&!gallery){
     const [u,Z]=workSpots[id][k],X=u+sectionX(id);
@@ -9047,11 +9068,28 @@ function verseLog() {
   );
 }
 
+function marketPlan(index){
+  const answers=[
+    ['I’d call two local shopkeepers’ associations on opposite sides of town and ask for introductions. If everyone sends us to the same three shops, we’ve got a problem.',
+     'I’d pay for a few visits on Monday and map the results on Tuesday. That gives us three days to find people in the neighborhoods we missed.'],
+    [(has('story11')?'Remember Melany’s cold room? ':'')+'Two people can give you different prices and both be right. I’d pay them to check the same item in the same shop and photograph the shelf label.',
+     'See the small print? One price needs a loyalty card. I’d check which price the client wants, put that photo in the instructions and try again before sending everyone out.'],
+    ['I’d start with a small paid trial. Say we pay for ten visits but only get eight usable prices. I’d divide the whole cost, including travel and review, by eight.',
+     'If travel’s eating the budget, I’d group nearby shops into one trip. If that leaves a neighborhood out, I’d call the client while we still have time to change the plan.']
+  ];
+  const prompts=['What would you do on Tuesday?', 'What would you look for?', 'What if it costs too much?'];
+  say('Fabián',answers[index],()=>pierQuestions(true),[prompts[index]]);
+}
 function meetFabian(){
   state.visits18=(state.visits18||0)+1;
   save();
-  show('Fabián','<p>You’ve heard from the team. Want to ask me about a staffing decision or a project here in Costa Rica?</p>',[
-    ['Ask about your work',about19],['Résumé & contact',showDesktop],['Workplaces',careerBook],['Keep exploring',closePanel]
+  pierQuestions(false);
+}
+function pierQuestions(returning){
+  const question=returning?'What else would you want to check before Friday?':'Say it’s Monday. A client wants grocery prices from ten neighborhoods by Friday, in a city where we’ve never worked. What worries you most?';
+  show('Fabián','<p>'+question+'</p>',[
+    ['Finding local people',()=>marketPlan(0)],['Trusting the prices',()=>marketPlan(1)],
+    ['Staying on budget',()=>marketPlan(2)],['Ask about your work',about19],['Résumé & contact',showDesktop],['Workplaces',careerBook],['Keep exploring',closePanel]
   ]);
   panel.className='chat11';attachFace(6,'');arrangeChoices();
 }
@@ -9061,7 +9099,7 @@ const onTape = (i) => has('reel' + i);
 let airing = null,
   cueBus = null;
 // One stand-alone excerpt per topic. Older tapes retain their original sound cues.
-const excerptPages = [[3,1,1], [1,3,1,2], [3,2,3], [1,3,1], [1,3,1], [1,3,1,1,3]];
+const excerptPages = [[3,1,1], [1,3,1,2], [3,2,3], [1,3,2], [2,3,1], [1,3,2,1,3]];
 function clipLine(i){
   if(airing?.curated && i!==6){
     const {site,k,topic}=highlights[i];
@@ -9072,10 +9110,19 @@ function clipLine(i){
   const k=state.excerpts?.[i]??0;
   return memories[i][k]?.[excerptPages[i][k]] || memories[i][0][1];
 }
+function airHeading(i){
+  if(i===6)return 'Fabián · Closing remarks';
+  const office=workplaces[reportId(i)].name;
+  if(reportOnTape(i))return office+' · '+clipTitle(i);
+  const topic=airing?.curated?highlights[i].topic:state.excerpts?.[i]??0;
+  const cues={11:'“It’s cold.” Request or answer?',21:'Who did Fabián call?',32:'Why does an hour matter?',40:'How big was the group?',52:'How did Fabián set rates?'};
+  return folk[i].name+' · '+(cues[''+i+topic]||clipTitle(i));
+}
 function clipTitle(i){
   if(airing?.curated && reportOnTape(i))return workplaces[highlights[i].site].cuts[highlights[i].k][1];
   if(reportOnTape(i))return reportCut(i)[1];
-  return memories[i]?.[state.excerpts?.[i]]?.[0] || tapeNames[i];
+  const topic=airing?.curated?highlights[i]?.topic:state.excerpts?.[i];
+  return memories[i]?.[topic]?.[0] || tapeNames[i];
 }
 function saveRecording(i,topic,back){
   if(indoor?.i===i)indoor=null;
@@ -9208,7 +9255,7 @@ function spliceTape(
     refresh(a, dest);
   };
   if (order.length === 6 && !canAir) opts.push(['Go to Amazon studio', visitStudio]);
-  if (order.length === 6 && canAir) opts.push(['Go live  ·  111.1 FM', () => runBroadcast(order,null,back===studioGuide)]);
+  if (order.length === 6 && canAir) opts.push(['Go live  ·  94.7 FM', () => runBroadcast(order,null,back===studioGuide)]);
   if (order.length >= 2)
     opts.push([
       'Preview join',
@@ -9290,7 +9337,7 @@ function runBroadcast(order, preview = null, guided = false, curated=guided&&sta
   unlockAudio();
   const settings = mixSettings();
   show(
-    preview ? 'Soundcheck' : '111.1 FM',
+    preview ? 'Soundcheck' : '94.7 FM',
     '<div id="airLabel"></div><p id="airWords"></p><canvas id="mixDeck" width="252" height="56"></canvas><div id="vu18"></div>',
     guided ? [['Next clip',()=>{
       if(airing.index>=6)return finishBroadcast(airing);
@@ -9499,7 +9546,7 @@ function broadcastFrame(ms) {
     a.spoken = false;
     warmVoice(clipLine(i), reportOnTape(i)?6:i);
     stopNarration();
-    updateLabel($('#airLabel'),i===6?'Fabián · Closing remarks':workplaces[reportId(i)].name+' · '+(reportOnTape(i)?clipTitle(i):folk[i].name));
+    updateLabel($('#airLabel'),airHeading(i));
     updateLabel($('#airWords'), reportOnTape(i)?clipLine(i):'“'+clipLine(i)+'”');
     soundscape(i, true);
   }
@@ -9595,14 +9642,14 @@ const memories = [
     [
       'How did the launches get quicker?',
       'See that little rocket? Getting the software ready was one part of a launch. Sometimes the people who’d actually use it spent weeks waiting for us.',
-      'For an engineer to finish connecting the accounting system. Fabián figured the clerks could start practicing approvals with sample invoices while that work was still going on.',
+      'An engineer had to hook up the accounting system. Fabián figured the clerks could practice approving invoices in the meantime, so we gave them a few samples.',
       'They’d test it together as soon as the system was connected. By starting training early, Fabián helped cut a six or seven month rollout down to three or four.',
     ],
     [
       'Who handled the installations?',
-      'That depended on the town. If you need a technician on site in another country on Tuesday morning, it helps to know somebody who already lives there.',
-      'Fabián worked with local partners to find more than fifty engineers and technicians across all seven countries in Central America.',
-      'About two weeks to fill a role, usually. Then you had to make sure the equipment would be there when they arrived.',
+      'If I need somebody on site by Tuesday morning, my first question is, who’s already in town?',
+      'Local partners. That’s how Fabián found over fifty engineers and technicians across all seven countries in Central America.',
+      'Usually about two weeks to fill a spot. Then we’d be on the phone finding out whether the equipment would get there before they did.',
     ],
     [
       'When can you switch a phone system?',
@@ -9621,14 +9668,14 @@ const memories = [
     [
       'What did you go to him for?',
       'Guidance, mostly. You know when the instructions make perfect sense until you get to the thing sitting right in front of you?',
-      'Say an answer is correct, but it leaves out a step the instructions ask for. Do I send it back? If I guess wrong, I could have twenty of those to redo.',
+      'Say the answer’s right, but they’ve skipped a step we asked for. Do I send it back? If I guess wrong, I could have twenty of those to redo.',
       'On our project I could go back to Fabián as often as I needed to. On a short job, losing even half a day to a question like that matters.',
     ],
     [
       'What if a project fell behind?',
-      'I can tell you what a delay looks like from my end. It’s usually a question that’s been sitting there since yesterday.',
+      'You know when I’d start to worry? When I’d finished my part and I was still waiting to hear back.',
       'Say I turn something in at five and it needs another pass. I’m still here at five past. If nobody spots it until six, you’ve lost me till tomorrow.',
-      'That’s why I appreciated how quickly he got back to me. I could finish the work while I still had it in front of me.',
+      'He’d get back to me while I still had the work open. I could usually fix it right there and then.',
     ],
   ],
   [
@@ -9640,8 +9687,8 @@ const memories = [
     ],
     [
       'How do you get fifty people to agree?',
-      'Suppose you’re rating two answers. One gets the number right, but the calculation underneath is wrong. The other gets halfway through and stops.',
-      'I’d flag the first one. Someone else might prefer it because the final number is right. Before we do fifty more, we need to know what counts as a good answer.',
+      'Here, try one. You’ve got two answers to a math problem. One gets the right number by accident. The other gets halfway through and stops.',
+      'I’d flag the first one. The person next to me might give it full marks. You want to sort that out before we each do another fifty.',
       'Fabián could make that distinction clear to a whole group. He also set up checks so experts could review doubtful cases before the work went to the lab.',
     ],
     [
@@ -9672,8 +9719,8 @@ const memories = [
     [
       'What happens when a deadline won’t work?',
       'Say I’ve booked two days to review a batch. Then the client asks for a written explanation with every score. That changes what fits in two days.',
-      'I’d time a few examples and tell Fabián how many I could actually finish. He understood the task well enough to see where the time went.',
-      'He’d take that back to the project team. As an expert, it makes a difference when you know someone will actually raise the issue.',
+      'I’d try a few with a timer running. Then I could show Fabián how much of my afternoon went into the explanations.',
+      'He’d take those numbers back to the team. I liked that I didn’t have to wait until I’d missed the deadline to have that conversation.',
     ],
     [
       'Did anything change when people spoke up?',
@@ -9684,25 +9731,25 @@ const memories = [
   ],
 ];
 memories[9]=[
-  ['How did you work together?', 'I was on the research side at Pareto. I could tell Fabián what I wanted to find out. Sometimes I had a much harder time explaining what I needed someone to actually do.',
+  ['How did you work together?', 'I could tell Fabián exactly what I wanted to find out. Ask me to write down what an expert should do on Monday morning, though, and I’d get stuck.',
     'Try writing instructions for an expert sometime. You get halfway through the first example and realize you’ve left a whole decision up to them.',
     'That’s where I liked having Fabián around. He could work through that first example with the experts and stay with the project until we had data we could use.'],
   ['What if two experts disagree?', 'I’d want to hear why. Say you ask two people to pick the better answer. One likes how concise it is. The other thinks it skips an important step.',
     'You can hire a third person to break the tie, but you still haven’t decided how much detail you want.',
-    'I trusted Fabián with those conversations. He could get everyone talking about the exact sentence that bothered them. That gave us something we could fix.'],
-  ['Which paper should I start with?', 'See the little frog on the stairs? That’s LEAP. Fabián and I worked on that paper together.',
+    'He’d ask us to point to the sentence we disagreed about. Sometimes it turned out we were reading the instructions two different ways.'],
+  ['Which study should I start with?', 'See the little frog on the stairs? That’s LEAP. Fabián and I worked on that paper together.',
     'Think of two students who both get full marks. One needed a hint. The other needed a whole afternoon of tutoring. You’d never know from the grades.',
-    'So we looked at every attempt. If you only had time for five tries, would you still have picked the same model? That was the part I kept coming back to.']
+    'Exactly. We looked at how the models did along the way. If you only had five tries, would you still pick the one that won in the end?']
 ];
 const introductions = [
-  'You’re looking for Fabián? Here, take the chair in the shade.',
+  '',
   'Fabián? We worked together at Amazon. Hang on, let me turn this down a bit.',
-  'Hi, I’m Esteban. Are you here for the software launch? Or did you want to hear about the other projects at GPG?',
+  'Hi, I’m Esteban. Did you see the toolbox on your way in? Ask me how we got crews out to all those sites.',
   'Fabián led a project I was on. I think I asked him more questions than anyone else on the team.',
   'Come around this side, out of the wind. You wanted to hear about our work at Pareto?',
-  'I worked with Fabián as an expert consultant at Pareto AI. What would you like to know?',
+  'Fabián? I worked with him at Pareto. Are you asking about the work itself or what it was like to be on his team?',
 ];
-introductions[9]='Hi, I’m Marilyn. We made a little exhibit for each of our five papers. Are you here to ask about Fabián?';
+introductions[9]='Hi, I’m Marilyn. I worked with Fabián on the research side of Pareto. Have you had a look around yet?';
 function arrangeChoices(cols = 2) {
   let buttons = Array.from(panel.querySelectorAll(':scope > button'));
   if (!buttons.length) return;
@@ -14297,12 +14344,12 @@ let activeView = '',
   scenicView = null,
   productionGame = null,
   activeSpeech = null,
-  station = 1081;
+  station = 917;
 
 // ── Narration, title screen and arrival ──
 const speechEngine = window.speechSynthesis;
 // A clip is keyed by both speaker and exact caption. Revised lines fall back to local speech.
-const recordedLines = new Set('0-18be15e6 0-1cd26ee1 0-268cb683 0-2b7d4c24 0-337d0617 0-3b257309 0-4988540f 0-5b1f935c 0-69c9de96 0-770071e8 0-84b2ece7 0-8619c4a9 0-8a02a10f 0-8d9f0639 0-990a074d 0-9e08a8df 0-9f9f5535 0-a57fbc20 0-a6bf6897 0-a866af68 0-b01f9324 0-b924364c 0-c064392e 0-c515f85b 0-c5467ed9 0-d346264c 0-d497880f 0-d8ace021 0-f4a400e 0-ffd0f78b 1-10fac962 1-12318af9 1-13edea1b 1-15478d42 1-186a96cd 1-1dfa5012 1-1fbb7d74 1-27d03799 1-2b9f1d6d 1-2ef6cf8 1-324406dd 1-482b5d47 1-487ed2a8 1-5336c5ec 1-550151c2 1-64c1c2c5 1-65184a01 1-697a2479 1-6a9fddf8 1-7381bf05 1-7857a70f 1-801ac0d2 1-86ff92ae 1-888527de 1-9f2bb967 1-a6838f8 1-a92c7e4e 1-acf69193 1-bb2db24d 1-bcebfaf8 1-c7a60333 1-c93bf1da 1-d4512f27 1-db74da44 1-dc5be92e 1-df16617e 1-df859009 1-e05d1c35 1-e8acff08 1-f14ce9c8 1-f445d8e5 1-f75a0d19 1-fa906894 2-167a3b4b 2-3e2a9181 2-47cb7094 2-59a09d27 2-627de45a 2-6d7efbfa 2-81cae9c7 2-8bba0711 2-8e61dd80 2-ab4acb4a 2-b1359b16 2-b3efcc84 2-b7b462c7 2-c60057bd 2-d7243290 2-e49c70d 2-f7030949 3-15a778a1 3-1f79596 3-2994a800 3-30ef4833 3-3728d035 3-3f2af238 3-420e1c23 3-50bbb2ff 3-59824cad 3-6d2edb9f 3-78265dbc 3-79f342b8 3-7c8de3f9 3-969e1cb3 3-98529900 3-99e4a513 3-a0fc382d 3-a4b231bb 3-a8b40fe6 3-a9d0a70b 3-aa13b99a 3-b7fcbfd2 3-be83409d 3-c2ce0afe 3-c65d6b1a 3-d59a04f3 3-d5f9160d 3-e0cb040 3-e200689 3-ec0f33a9 3-f2b69450 3-f6332518 4-1d900706 4-280fc350 4-2efb08 4-33e109f2 4-3768eee5 4-3c37f903 4-3ec681cb 4-3f300be1 4-47faa7b1 4-4d65a997 4-570ee246 4-5b817c1e 4-631bb2ab 4-6c998bf5 4-7d9853ff 4-8a7d10b8 4-9cbea491 4-9f478138 4-b8daceab 4-b9c28602 4-c4685ae7 4-da3f6815 4-dc6c6f43 4-e0919605 4-e47c77c 4-e5f48e55 4-e67e887d 4-e783a6f4 4-f1774b6b 4-ff648eb9 5-115b856e 5-12edea78 5-142a21ec 5-142f42da 5-1555d408 5-29b032a3 5-2cbe3c5f 5-2effa513 5-3067f247 5-3e0b8b77 5-431bc32f 5-44e3d685 5-479ccd3c 5-69ae8a8e 5-6d779dcf 5-7257ee83 5-73a9625d 5-7976d71 5-7b58ae50 5-7d678613 5-803e2629 5-88b483f9 5-92ba355a 5-95c77e54 5-a647645a 5-a8313bcd 5-b618af23 5-b9fb3ef3 5-bc9642e9 5-c1cbfe34 5-c2aa8fdc 5-c7daff77 5-ce01288c 5-d40b6afa 5-d73d0f96 5-e09d9b44 5-e270077 5-e8a1750b 6-15392523 6-1a0f8a37 6-1e14076f 6-20019ca9 6-22287f0b 6-2c842198 6-2e169704 6-2f368f62 6-311dc5f5 6-40cdf522 6-4c3d0034 6-520cdda1 6-52f15abd 6-5f76683b 6-63208ebd 6-646d3907 6-6558aeb 6-698c4545 6-8447c9a0 6-879746b1 6-963f50fc 6-9a0a928b 6-a68b8c23 6-a830508 6-ab40e435 6-abec571a 6-bceceb9e 6-c339f237 6-c4f2c627 6-cb0af9f6 6-cbd92322 6-d18e8922 6-e5a20012 6-e5d6d40d 6-eb88ab3a 6-f5bce7fd'.split(' '));
+const recordedLines = new Set('1-10fac962 1-1fbb7d74 1-2b9f1d6d 1-2ef6cf8 1-65184a01 1-888527de 1-9f2bb967 1-a6838f8 1-a92c7e4e 1-bcebfaf8 1-c7a60333 1-c93bf1da 1-dc5be92e 1-e8acff08 1-fa906894 3-1f79596 3-2994a800 3-30ef4833 3-3f2af238 3-50bbb2ff 3-78265dbc 3-f6332518 4-4d65a997 4-5b817c1e 4-6c998bf5 4-9cbea491 4-da3f6815 4-e0919605 4-e67e887d 5-142f42da 5-1555d408 5-2effa513 5-3e0b8b77 5-431bc32f 5-69ae8a8e 5-7976d71 5-7b58ae50 5-88b483f9 5-c2aa8fdc 5-c7daff77 5-d73d0f96 6-15392523 6-1e14076f 6-20019ca9 6-22287f0b 6-2c842198 6-2f368f62 6-40cdf522 6-4c3d0034 6-520cdda1 6-52f15abd 6-63208ebd 6-ab40e435 6-abec571a 6-cb0af9f6 6-e5d6d40d'.split(' '));
 const voiceCache = new Map();
 function voiceKey(line, i) {
   let code = 2166136261;
@@ -14538,7 +14585,7 @@ function enterIsland() {
   arrival = { start: performance.now(), elapsed: 0 };
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return land();
   warmVoice(introductions[4],4);
-  warmVoice('I can hear you all the way down here!', 0);
+  warmVoice(memories[4][highlights[4].topic][1],4);
   document.body.classList.add('landing');
   skipLanding.hidden = false;
   note(62);
@@ -14863,7 +14910,8 @@ function identity58(){
 function resumeDesk(){
   const roles=[
     ['Pareto AI','Senior Project Manager','I build the systems that match AI projects with experts. Automating that match cut staffing time in half across a network of 10,000+ active freelancers.'],
-    ['GPG','Technical Project Manager','I recruited 50+ engineers and technicians across Central America and helped connect 20+ public institutions on Costa Rica’s national investment platform.'],
+    ['Software client · 2024–25','Technical Project Manager','I worked with clients and engineers to send invoice details straight into accounting systems, cutting manual processing by up to 75%.'],
+    ['GPG · 2023','Technical Project Manager','I recruited 50+ engineers and technicians across Central America and helped connect 20+ public institutions on Costa Rica’s national investment platform.'],
     ['Amazon','Alexa Project Manager','My teams produced over 25,000 hours of audio a year. I built quality checks in Python and AWS that cut rework by 40%.'],
     ['McKinsey','Senior Data Analyst','I built models and benchmarks to help Fortune 500 clients compare performance across markets.']
   ];
@@ -14964,22 +15012,22 @@ function postOffice(fromDesktop=false){
 }
 
 const broadcastMessage =
-  'Hi, ElevenLabs. Fabián here. My favorite part of a recording session is when someone stops the tape and says, “Hang on. My grandmother would never say it that way.” At Alexa I managed teams of freelance language specialists. I’d love to help you find the right person to hear that line in a dub, and make sure there’s time in the schedule to fix it. Thanks for tuning in.';
+  'Kapil, it’s Fabián. Here’s a question for you. Imagine a hundred shop visits in one day. Sounds like we’re ahead of schedule, right? Now put a pin on the map for each visit. What if they’re all on the same two streets?';
 function tuneRadio(delta = 0) {
   unlockAudio();
-  station = Math.min(1111, Math.max(1071, station + delta));
-  let found = station === 1111;
+  station = Math.min(947, Math.max(907, station + delta));
+  let found = station === 947;
   showPage(
     'radio9',
-    'Radio Marea  ·  ' + (station / 10).toFixed(1) + ' FM',
+    'Costa Vida  ·  ' + (station / 10).toFixed(1) + ' FM',
     '<div class="dial9"><div style="left:' +
-      (station - 1071) * 2.45 +
+      (station - 907) * 2.45 +
       '%"></div></div><section>' +
       (found
-        ? '◆ The Eleventh Frequency · A separate message · Synthetic reading<br>' + broadcastMessage
-        : station === 1091
+        ? '◆ Field recording · A note from the pier<br>' + broadcastMessage
+        : station === 927
           ? 'Harbor bulletin. One last signal at the far right of the dial.'
-          : 'A penciled note on the receiver reads “Four ones, for the people who listen closely.”') +
+          : 'Someone penciled “94.7” beside the dial.') +
       '</section>',
     [
       ['− 1', () => tuneRadio(-10)],
@@ -15005,11 +15053,10 @@ function tuneRadio(delta = 0) {
     ],
   );
   if (found) {
-    gain('eleven');
     [62, 69, 74].forEach((n, j) => note(n, j * 0.13));
     if (muted || !narrate(broadcastMessage, 6, true))
       $('#panel section').append('  ·  Narration off or unavailable.');
-  } else note(68 + (station - 1071) / 10, 0, 0.24);
+  } else note(68 + (station - 907) / 10, 0, 0.24);
 }
 
 const days = [
@@ -15024,7 +15071,7 @@ const days = [
   crew = ['Emi', 'Ken', 'Rio', 'Yingtao'];
 
 // ── Dead Air production game ──
-// Radio Marea. All comparisons can also be played with captions alone.
+// Costa Vida FM. All comparisons can also be played with captions alone.
 const takes = [
   [
     'Local flavor',
@@ -15743,7 +15790,7 @@ function airEnd(s) {
           pts +
           '  ·  Best ' +
           state.airBest[s.day] +
-          (s.day === 6 ? '  ◆  A new signal! Tune to 111.1 FM.' : '  ·  Shift saved.')
+          (s.day === 6 ? '  ◆  A new signal! Tune to 94.7 FM.' : '  ·  Shift saved.')
         : 'Deliver every tape and reach the target. Try booking multiple specialists before advancing.') +
       '</section>',
     [
@@ -15753,7 +15800,7 @@ function airEnd(s) {
               'Hear festival sign-off',
               () =>
                 narrate(
-                  'This is Melany on Radio Marea. Thanks for keeping the lights on all the way down the pier. Good night, Sunbell!',
+                  'This is Melany on Costa Vida FM. Thanks for keeping the lights on all the way down the pier. Good night, Sunbell!',
                   1,
                 ),
             ],
@@ -15763,9 +15810,9 @@ function airEnd(s) {
         ? [
             s.day === 6
               ? [
-                  'Tune 111.1',
+                  'Tune 94.7',
                   () => {
-                    station = 1111;
+                    station = 947;
                     tuneRadio();
                   },
                 ]
@@ -16914,7 +16961,7 @@ const postcardViews = [
     'Popeye stayed by my feet. Olivia tried to bring the ocean home.',
   ],
   [
-    'Radio Marea after hours',
+    'Costa Vida FM after hours',
     12,
     24,
     11,
@@ -17575,7 +17622,7 @@ function startActivity(kind, seat) {
     ];
   }
   if (kind === 'keys') {
-    title = 'Radio Marea  ·  Electric piano';
+    title = 'Costa Vida FM  ·  Electric piano';
     line = 'Play 1–8 or tap the keys. Try 3 5 6 7 6 5 4 1.';
     opts = ['A', 'B', 'D', 'E', 'F#', 'A', 'B', 'D'].map((n, i) => [n, () => playKey(i)]);
     if (cleared(1) >= 3)
@@ -17862,12 +17909,12 @@ function festivalText(s, t) {
     'Fabián  ·  “I thought I’d have to introduce you to everyone. They’ve been telling me stories about you all evening.”',
     'Fabián  ·  “Stay for the next song. I want you to hear how it sounds from here.”',
     'COSTA VIDA  ·  A hometown by Fabián Barzuna',
-    'With Melany, Tony, Yingtao, Filippo and Marilyn',
+    'With Melany, Esteban, Tony, Yingtao, Filippo and Marilyn',
     'And Olivia & Popeye  ·  Always first to the beach',
     'Until the next ferry  ·  Thank you for playing',
   ];
   activityMessage(lines[step]);
-  if (step === 2 || step === 3) narrate(lines[step].split('“')[1], 6);
+  if (step === 2 || step === 3) narrate(lines[step].split('“')[1].replace(/”$/, ''), 6);
   if (step >= 4) {
     let prev = $('#credit12');
     if (prev) prev.remove();
@@ -19466,9 +19513,9 @@ function frame(ms) {
   requestAnimationFrame(frame);
 }
 speechEngine?.getVoices();
-if (window.location?.hash === '#1111') {
-  station = 1111;
-  showPage('radio9', '111.1 FM', '<p>A special broadcast for the ElevenLabs team.</p>', [
+if (window.location?.hash === '#field') {
+  station = 947;
+  showPage('radio9', '94.7 FM', '<p>A field question for Kapil from Fabián.</p>', [
     ['Listen', () => tuneRadio()],
     ['Title', showTitle],
   ]);
