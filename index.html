@@ -3501,7 +3501,7 @@ let common = `precision highp float;
 uniform vec3 eye,forward,right,up;
 
 uniform vec2 size;
-uniform float t,lens,dusk,night,rain,bow,inside,phase,crt,wet13;
+uniform float frameShift,t,lens,dusk,night,rain,bow,inside,phase,crt,wet13;
 varying vec3 p,col;
 varying float kind;
 varying vec2 leafUV;
@@ -3522,6 +3522,7 @@ if(mat==6.){p.y+=.13*sin(pos.x*4.+t*4.);p.x+=4.*sin(t*.24+pos.z);p.y+=.4*sin(t+p
 vec3 v=p-eye;
 float d=dot(v,forward);
 vec2 q=vec2(dot(v,right)*size.y/size.x,dot(v,up))*lens;
+q.y+=frameShift*d;
 gl_Position=vec4(q,d*1.0006-.14,d);
 }`,
 );
@@ -3539,7 +3540,7 @@ float hash(vec2 a){vec3 h=fract(a.xyx*.1031);h+=dot(h,h.yzx+33.33);return fract(
 float noise(vec2 a){vec2 u=fract(a),i=floor(a);u=u*u*(3.-2.*u);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);}
 void main(){
 vec2 uv=(2.*gl_FragCoord.xy-size)/size.y;
-vec3 ray=normalize(forward*lens+right*uv.x+up*uv.y);
+vec3 ray=normalize(forward*lens+right*uv.x+up*(uv.y-frameShift));
 
 if(wet13>.5){
 float D=length(eye-p);
@@ -5809,6 +5810,7 @@ function displayLights(i){
     const {X:a,Z:b,id,lines}=item;
     const work=id==='work',done=work&&has(artifactKey(i,lines));
     if(work)workshop.animate(i,lines,a,b,t*.5);
+    if(objectShot&&work&&objectShot.id===i&&objectShot.k===lines)continue;
     const glow=done?'7ce0ad':work?'ffc355':'6deaf6';
     const r=work?1.23+.055*S(t):.91;
     for(let j=0;j<20;j++){
@@ -7689,7 +7691,7 @@ function renderWorld() {
         person(n);
       }
       if(interviewShot)person(interviewShot);
-      else drawTraveler(performance.now() / 1000);
+      else if(!objectShot)drawTraveler(performance.now() / 1000);
       drawMovingGeometry();
     }
 
@@ -8195,7 +8197,7 @@ function guestActor(i){
 }
 // The route supplies directions only. Build a half-metre grid once per stop
 // from the same collision checks used for walking, including GPG's open floor.
-let indoor=null,roomView=null;
+let indoor=null,roomView=null,objectShot=null;
 function aisleMap(X,Z){
   const cells=new Map(),queue=[];
   const id=(a,b)=>a*256+b;
@@ -8232,6 +8234,7 @@ function aisleMap(X,Z){
 function indoorAction(){
   if(!indoor||gallery||room<0)return null;
   const {X,Z,i,guest}=indoor;
+  if(indoor.exit)return atExit()?{label:'Go outside',fn:leaveBuilding}:null;
   if(Math.hypot(x-X,z-Z)>2.3)return null;
   if(i===undefined)return {label:'Prepare broadcast',fn:studioGuide};
   if(state.interview?.i===i)return {label:'Resume · '+guest.name,fn:()=>meetGuest(i)};
@@ -8371,7 +8374,30 @@ function resumeGuide(){
   if(from===to || gallery || keyAway || diving)return enterStop(i);
   closePanel(true);
   const exiting=room>=0;
-  if(exiting)travel(-1);
+  if(exiting){
+    releaseWalk();
+    playerMoving=playerRunning=false;
+    const X=0,Z=-3.76;
+    indoor={exit:true,i,X,Z,path:aisleMap(X,Z),origin:[x,z]};
+    return;
+  }
+  startLeg(i,from,to,false);
+}
+function atExit(){
+  return Math.hypot(x,z+3.76)<=1.8;
+}
+function leaveBuilding(){
+  if(room<0)return;
+  if(gallery)return artRoom();
+  if(!indoor?.exit)return travel(-1);
+  if(!atExit())return message('Follow the gold arrows to the exit');
+  const {i}=indoor,from=cycleStops.indexOf(building(room));
+  const to=cycleStops.indexOf(i===undefined?1:building(highlights[i].site));
+  travel(-1);
+  startLeg(i,from,to,true);
+}
+function startLeg(i,from,to,exiting){
+  const target=cycleStops[to];
   releaseWalk();
   steps.hidden=true;
   armScene=null;
@@ -8385,7 +8411,20 @@ function resumeGuide(){
     pitch=0;
   }
   playerHeading=pi-yaw;
-  state.bike=true;
+  state.bike=!exiting;
+  if(exiting){
+    // Keep the bicycle beside the first stretch of the new route.
+    const [u,v]=points[1];
+    const angle=Math.atan2(u-x,v-z);
+    parkedBike=[u,v,pi-angle+.75];
+    for(const side of [1,-1,0]){
+      const X=x+1.18*S(angle)+side*1.14*C(angle),Z=z+1.18*C(angle)-side*1.14*S(angle);
+      if(canWalk(X,Z)&&Math.abs(groundHeight(X,Z)-groundHeight(x,z))<.2){
+        parkedBike=[X,Z,pi-angle+.75];
+        break;
+      }
+    }
+  }
   resetCycle();
   playerMoving=playerRunning=false;
   lastMap='';
@@ -8609,6 +8648,14 @@ function inspectWork(id,k,guide=null){
     '<div class="slug">'+slug+'</div>'+(guide?guide.progress:'')+
     '<p>'+job.cuts[k][3]+'</p><div class="displayActions">'+(paper?paperLink(paper):'')+'</div></div></div>',opts);
   panel.className='welcomeShow fieldDesk inspection';
+  if(room>=0&&building(id)===building(room)&&!gallery){
+    const [u,Z]=workSpots[id][k],X=u+sectionX(id);
+    const facing=Z<1?pi:0;
+    const offset=Math.atan2(X-x,Z-z)-facing;
+    objectShot={id,k,X,Z,facing,side:S(offset)<0?-1:1,from:roomView,started:performance.now()};
+    if(!quietCast?.matches)objectShot.reveal=panel.animate?.([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],
+      {duration:240,delay:360,fill:'backwards',easing:'ease-out'});
+  }
   panel.querySelector('.displayActions').append(...panel.querySelectorAll(':scope > button'));
   const slot=panel.querySelector('.turntable');
   turntable??=makeTurntable();
@@ -8686,7 +8733,10 @@ function storyShortcut(){
     guideKeys();
     return;
   }
-  if(rideRoute&&room<0&&!diving&&!keyAway)return routeMenu();
+  if(rideRoute&&room<0&&!diving&&!keyAway){
+    if(!state.bike&&nearBike()&&!routeAtDoor()&&bikeAvailable())return ride();
+    return routeMenu();
+  }
   if(homecoming()&&state.replayStop==null)return findFabian();
   if(!completedStops()&&!state.interview)return routeIntro();
   resumeGuide();
@@ -8733,8 +8783,8 @@ function trackMission() {
   const distance=rideRoute?Math.round(rideRoute.length*(1-rideRoute.nearest/(rideRoute.points.length-1))+
     Math.hypot(x-rideRoute.points[rideRoute.nearest][0],z-rideRoute.points[rideRoute.nearest][1])):0;
   const riding=state.bike&&!playerMoving&&rideRoute?.nearest===0;
-  const hint=riding?(document.body.classList.contains('touch20')?'Left pad to ride':'WASD to ride'):distance+' m · Route';
-  const targetName=indoor&&(i===undefined?'Broadcast console':state.interview?.i===i?task:'Find · '+highlights[i].title);
+  const hint=rideRoute&&!state.bike&&nearBike()?'Ride bike':riding?(document.body.classList.contains('touch20')?'Left pad to ride':'WASD to ride'):distance+' m · Route';
+  const targetName=indoor&&(indoor.exit?'Walk to the exit':i===undefined?'Broadcast console':state.interview?.i===i?task:'Find · '+highlights[i].title);
   updateLabel(objective,indoor?targetName:rideRoute?(routeAtDoor()?routeButton()+key:riding?hint:hint+key):(done?'Meet Fabián':task)+key);
   if(room>=0)updateLabel($('#exit'),document.body.classList.contains('touch20')?'Leave':'Leave · Q');
   const near=indoor?!!indoorAction():Math.hypot(a-x,b-z)<2;
@@ -10615,9 +10665,15 @@ function travel(i) {
 function closest() {
   const exhibit=indoorAction();
   if(exhibit)return exhibit;
+  if(indoor?.origin&&!gallery){
+    const [a,b]=indoor.origin;
+    if(Math.hypot(x-a,z-b)<.65)return null;
+    indoor.origin=null;
+  }
   const guest=indoor?.guest;
   if(guest&&!gallery&&Math.hypot(x-guest.X,z-guest.Z)<1.65)
     return {label:'Talk to '+guest.name,fn:()=>meetGuest(guest.i)};
+  if(rideRoute&&!state.bike&&nearBike()&&bikeAvailable()&&!routeAtDoor())return {label:'Ride bike',fn:ride};
   if(routeAtDoor())return {label:'Enter '+sites[rideRoute.target][2],fn:()=>enterStop(rideRoute.i)};
   // Keep the journal destination selected until the player walks away.
   if (selectedVisit) {
@@ -10670,7 +10726,7 @@ function closest() {
   if (room < 0) {
     if(!state.bike && nearBike() && bikeAvailable())add(parkedBike[0],parkedBike[1],2.15,'Ride bike',ride);
     sites.forEach(([X,Z,name],i)=>{
-      if(state.bike && rideRoute?.departure===i)return;
+      if(rideRoute?.departure===i)return;
       add(X,Z-2.35,2.23,'Enter '+name,()=>travel(i));
     });
     coworkers.forEach((n) => add(n.X, n.Z, 2.65, 'Talk to ' + n.name, () => talk(n)));
@@ -10695,7 +10751,7 @@ function closest() {
         });
     });
   } else {
-    add(0,-3.76,1.8,'Go outside',()=>travel(-1));
+    add(0,-3.76,1.8,'Go outside',leaveBuilding);
     if(room===4)add(esteban.X,esteban.Z,2.5,'Talk to Esteban',()=>talk(esteban));
     if(room===3)add(marilyn.X,marilyn.Z,2.5,'Talk to Marilyn',()=>talk(marilyn));
     const guest=guestAt(room);
@@ -10836,7 +10892,7 @@ $('#book').onclick = () => (busy() ? closePanel() : journal());
 $('#action').onclick = () => closest()?.fn();
 $('#exit').onclick = () => {
   closePanel();
-  if (room >= 0) travel(-1);
+  leaveBuilding();
 };
 
 const locations = Object.create(null);
@@ -11125,8 +11181,8 @@ onkeydown = (e) => {
   }
   if (e.code === 'KeyE') return closest()?.fn();
   if (e.code.startsWith('Arrow')) e.preventDefault();
-  if (e.code === 'KeyQ' && room >= 0) return travel(-1);
-  if (e.code === 'KeyR' && room >= 0) travel(-1);
+  if (e.code === 'KeyQ' && room >= 0) return leaveBuilding();
+  if (e.code === 'KeyR' && room >= 0 && indoor?.exit) return leaveBuilding();
   keys[e.code] = 1;
   if (e.code == 'KeyM') toggle();
   if (e.code == 'KeyH') {
@@ -14510,6 +14566,8 @@ function unlockAudio() {
     } catch {}
 }
 function resetView() {
+  objectShot?.reveal?.cancel();
+  objectShot=null;
   interviewShot=null;
   airing = null;
   cutCue();
@@ -17267,6 +17325,37 @@ function groundHeight(X, Z) {
   return Math.abs(X) < 1.72 && Z < 15.2 ? 0.86 : 0.81 - Math.max(0, Math.hypot(X, Z - 46) - 32.78) * 0.64;
 }
 // Yaw and pitch are always manual, even beside a wall.
+// Ease from the current view without changing the manual camera or the player's position.
+function focusCamera(subject,pose,ms,duration,shift=0,lens=Math.min(1.12,1.05*canvas.width/canvas.height)){
+  const normal=Math.min(1.12,1.05*canvas.width/canvas.height);
+  const {from,started}=subject;
+  if(from&&!quietCast?.matches&&ms<started+duration){
+    const t=smooth(Math.max(0,(ms-started)/duration));
+    for(let k=0;k<5;k++){
+      const d=pose[k]-from[k];
+      pose[k]=from[k]+t*(k===3?Math.atan2(S(d),C(d)):d);
+    }
+    if(subject===objectShot)pose[1]+=.55*S(pi*t);
+    shift+=((from[5]??0)-shift)*(1-t);
+    lens+=((from[6]??normal)-lens)*(1-t);
+  }
+  g.uniform1f(uniformLocation('frameShift'),shift);
+  g.uniform1f(uniformLocation('lens'),lens);
+  roomView=[...pose,shift,lens];
+  setCamera(...pose);
+}
+function frameExhibit(ms){
+  const {X,Z,facing,side,started}=objectShot;
+  const t=quietCast?.matches?1:smooth(Math.min(1,Math.max(0,(ms-started)/1450)));
+  const angle=facing+side*(.38-.27*t);
+  const space=Math.max(.17,Math.min(.72,(panel.offsetTop-12)/innerHeight));
+  // Shift the optical centre into the unobstructed part of the viewport.
+  const lens=Math.min(1.44,2.3*canvas.width/canvas.height,space*2.64);
+  const d=3.85-.48*t;
+  const pose=[X-d*S(angle),3.27-.31*t,Z-d*C(angle),angle,
+    -Math.atan((.96-.31*t)/d)];
+  focusCamera(objectShot,pose,ms,680,1-space,lens);
+}
 function followPlayer() {
   const wet=isUnderwater(),base=wet?swimHeight:groundHeight(x,z);
   const tilt=pitch-.34,dx=-C(tilt)*S(yaw),dy=-S(tilt),dz=-C(tilt)*C(yaw);
@@ -19419,7 +19508,7 @@ function frame(ms) {
   extra.hidden = !opt || busy();
   if (opt && extra.textContent !== opt[0]) extra.textContent = opt[0];
   $('#play').hidden = room < 0 || busy() || gallery;
-  $('#exit').hidden = room < 0 || busy();
+  $('#exit').hidden = room < 0 || busy() || (indoor?.exit && !gallery && !atExit());
   if (!busy() && tray20.hidden) {
     islandMotion += dt;
     state.time = (state.time + dt * 300 / cycleSeconds) % 300;
@@ -19505,19 +19594,14 @@ function frame(ms) {
     const lens=Math.min(1.12,1.05*canvas.width/canvas.height);
     const pitch=-Math.atan(Math.min(.65,(1-space)/lens));
     const shot=[interviewShot.X-.17*side,.82+1.37*scale,interviewShot.Z-distance*side,side<0?pi:0,pitch];
-    const {from,started}=interviewShot;
-    if(from&&!quietCast?.matches&&ms<started+650){
-      const t=smooth(Math.max(0,(ms-started)/650));
-      for(let k=0;k<5;k++){
-        const d=shot[k]-from[k];
-        shot[k]=from[k]+t*(k===3?Math.atan2(S(d),C(d)):d);
-      }
-    }
-    setCamera(...shot);
+    focusCamera(interviewShot,shot,ms,650);
+  }else if(objectShot){
+    frameExhibit(ms);
   }else followPlayer();
 
   g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
   renderWorld();
+  if(objectShot||interviewShot)g.uniform1f(uniformLocation('frameShift'),0);
   if (pendingPhoto) saveSnapshot();
   captureFrame(ms);
   requestAnimationFrame(frame);
