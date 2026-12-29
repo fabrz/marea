@@ -437,7 +437,7 @@ body:has(#panel:not([hidden])) :is(header, nav, #msg, #pad, #play, #exit, #actio
   touch-action: none;
   -webkit-touch-callout: none;
 }
-#tailPad span {
+#tailPad > span {
   flex: 0.5;
 }
 #tailPad button {
@@ -464,7 +464,7 @@ body:has(#panel:not([hidden])) :is(header, nav, #msg, #pad, #play, #exit, #actio
   #tailHelp {
     font-size: 14px;
   }
-  #tailPad span {
+  #tailPad > span {
     display: none;
   }
   #tailPad {
@@ -491,7 +491,7 @@ body:has(#panel:not([hidden])) :is(header, nav, #msg, #pad, #play, #exit, #actio
     font-size: 15px;
     letter-spacing: 0;
   }
-  #tailPad span {
+  #tailPad > span {
     display: none;
   }
 }
@@ -2364,53 +2364,8 @@ nav button.shortcut {
   height: 44px;
   min-height: 44px;
 }
-#quickTools #snap10 {
-  order: 3;
-}
-#quickTools #pocket20 {
-  order: 2;
-}
-#quickTools #tray20 {
-  position: absolute;
-  right: 0;
-  bottom: 60px;
-  display: flex;
-  gap: 12px;
-  padding: 12px;
-  background: #132e48f5;
-  box-shadow: var(--rim);
-}
-#quickTools #tray20[hidden] {
-  display: none;
-}
-#quickTools #snap10.ready {
-  background: #1b4565;
-  outline: 0;
-}
-#quickTools #snap10.ready svg {
-  color: #ffcd6e;
-}
-#quickTools #snap10.ready:before {
-  content: '✦';
-  position: absolute;
-  left: -7px;
-  top: -12px;
-  color: #ffce62;
-  background: #19324f;
-  width: 20px;
-  padding: 0;
-  font-size: 18px;
-}
-#quickTools button.ready:not(#snap10),
-#quickTools button[aria-expanded='true'] {
-  box-shadow:
-    inset 0 4px #12344a,
-    inset 0 0 0 2px #7adeba;
-  transform: translateY(2px);
-}
-#quickTools #fishTool.strike {
-  animation: bite20 0.45s steps(2) 3;
-}
+#quickTools #pocket20 {order:2}
+#quickTools #fishTool.strike {animation:bite20 .45s steps(2) 3}
 @keyframes bite20 {
   50% {
     background: #ffeb93;
@@ -2425,12 +2380,6 @@ nav,
 #quickTools {
   transition: opacity 0.55s;
 }
-body.rest20 :is(header, nav, #quickTools) {
-  opacity: 0.22;
-}
-body.rest20 :is(nav, #quickTools):is(:hover, :focus-within) {
-  opacity: 1;
-}
 @media (max-width: 570px) {
   #quickTools {
     gap: 10px;
@@ -2439,9 +2388,6 @@ body.rest20 :is(nav, #quickTools):is(:hover, :focus-within) {
     position: absolute;
     right: 0;
     top: -60px;
-  }
-  #quickTools:has(#tray20:not([hidden])) #local12 {
-    visibility: hidden;
   }
 }
 /* Dialogue plates */
@@ -2898,7 +2844,7 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
   --north:max(env(safe-area-inset-top),clamp(14px,2.6dvh,24px));
   --south:max(env(safe-area-inset-bottom),clamp(12px,3dvh,28px));
 }
-header,nav,#quickTools,#quickTools #tray20,#firstSteps,#rideCaption,#skipLanding,#mission,#msg,
+header,nav,#quickTools,#firstSteps,#rideCaption,#skipLanding,#mission,#msg,
 body :is(#exit,#extra,#play),#fishTag{
   background:var(--hud);border:1px solid #f3dfadcf;border-radius:11px;
   color:var(--shell);box-shadow:var(--float);text-shadow:none;
@@ -2911,14 +2857,12 @@ header h1{font-size:20px;color:var(--shell);line-height:1.16;white-space:normal}
 #sun10{width:30px;margin-right:4px}
 nav,#quickTools{right:var(--gutter);padding:2px 3px;gap:3px;align-items:center}
 #quickTools{bottom:var(--south)}
-#quickTools #tray20{bottom:calc(100% + 12px);padding:4px;gap:5px}
-nav :is(button.shortcut,#full),#quickTools button.shortcut,#quickTools #local12,#quickTools #snap10.ready{
+nav :is(button.shortcut,#full),#quickTools button.shortcut,#quickTools #local12{
   border-radius:7px;background:none;box-shadow:none;color:var(--shell);
   padding:7px;width:39px;height:37px;min-height:37px;outline:0
 }
 nav svg,#quickTools button.shortcut svg{width:22px;height:22px;fill:currentColor}
 nav #book,#quickTools #pocket20{color:var(--mint)}
-#quickTools #snap10.ready:before{border-radius:50%;left:0;top:0;width:12px;font-size:12px;background:none}
 nav .shortcut:after,#quickTools .shortcut:after{
   color:var(--lagoon);background:#ffdf8b;right:0;top:-8px;box-shadow:0 0 0 1px #132b36;
   border-radius:3px;font-size:14px;line-height:14px;width:14px;height:14px
@@ -2987,7 +2931,7 @@ body :is(#exit,#extra,#play,#skipLanding,#mission):is(:hover,:focus-visible){bor
   #compass37{width:66px}
 }
 @media(pointer:coarse){
-  nav :is(button.shortcut,#full),#quickTools button.shortcut,#quickTools #local12,#quickTools #snap10.ready{width:42px;height:43px;min-height:43px}
+  nav :is(button.shortcut,#full),#quickTools button.shortcut,#quickTools #local12{width:42px;height:43px;min-height:43px}
   body #action{min-height:43px;bottom:calc(var(--south) + 66px)}
   #compass37{width:74px;bottom:calc(8% + 126px)}
   #lookPad button{background:var(--hud);border-radius:10px;box-shadow:var(--float)}
@@ -3195,15 +3139,111 @@ body :is(#exit,#extra,#play,#skipLanding,#mission):is(:hover,:focus-visible){bor
   #panel.start9:not(.resetStory)>button:nth-of-type(n+4){font-size:14px}
 }
 
+/* Enamel pins. A dark silhouette and a pale outer edge hold on sand and foliage. */
+body nav,body #quickTools{
+ background:none;border:0;box-shadow:none;padding:0;gap:6px
+}
+body nav :is(button.shortcut,#full),body #quickTools button.shortcut,body #quickTools #local12{
+ background:none;border:0;box-shadow:none;min-width:42px;height:44px;padding:6px;position:relative;inset:auto
+}
+body nav button svg,body #quickTools button.shortcut svg{
+ width:29px;height:29px;color:#fff3c9;overflow:visible;
+ filter:drop-shadow(-2px 0 #102b36) drop-shadow(2px 0 #102b36) drop-shadow(0 -2px #102b36) drop-shadow(0 2px #102b36) drop-shadow(0 1px 1px #ffffdd);
+ transition:transform .13s steps(3)
+}
+nav #book svg,#quickTools #pocket20 svg{color:#70d8c8}
+nav #sound #waves{fill:#ffb54d}
+nav #snap10.ready svg,#quickTools button.ready svg{color:#ffbf32}
+nav #snap10.ready:before{content:'✦';color:#ffd15f;position:absolute;left:0;top:-6px;font-size:18px;text-shadow:0 2px #132839,1px -1px #132839}
+body :is(nav,#quickTools) button:is(:hover,:focus-visible) svg{transform:translateY(-2px) scale(1.1)}
+body :is(nav,#quickTools) button:focus-visible{outline:2px solid #15353c;box-shadow:0 0 0 4px #ffebae}
+body nav .shortcut:after,body #quickTools .shortcut:after{right:-1px;top:-3px;border:1px solid #fff1c9;box-shadow:0 0 0 2px #18313c}
+body #quickTools #fishTool:after{right:-4px;top:-6px}
+body #quickTools #local12{position:relative;top:auto}
+body #exit,body:has(#mission:not([hidden])) #exit,#play:not([hidden]) ~ #exit{top:var(--north)}
+body #mission{left:var(--gutter);transform:none;top:var(--north);max-width:calc(100vw - 234px)}
+body:has(#exit:not([hidden])) #mission{left:calc(var(--gutter) + 109px);max-width:calc(100vw - 348px)}
+body #firstSteps{top:calc(var(--north) + 55px);left:var(--gutter);transform:none}
+@media(max-width:670px){
+ body #mission,body:has(#exit:not([hidden])) #mission{left:var(--gutter);top:calc(var(--north) + 50px);max-width:92vw}
+ body #firstSteps{top:calc(var(--north) + 103px)}
+ body:has(#mission:not([hidden])) #exit,body:has(#exit:not([hidden])) #exit{top:var(--north)}
+ body:has(#mission:not([hidden])) #play,body:has(#play:not([hidden])) #extra,body #extra,body #play{
+  top:calc(var(--north) + 104px);left:auto;right:var(--gutter);transform:none
+ }
+ body:has(#play:not([hidden])) #extra,body #extra{left:var(--gutter);right:auto}
+}
+@media(max-width:550px){
+ body nav,body #quickTools{gap:2px}
+ body #quickTools{max-width:calc(100vw - 88px)}
+ body nav :is(button.shortcut,#full),body #quickTools button.shortcut{width:42px}
+}
+@media(min-width:550px) and (max-width:670px){
+ body #mission,body:has(#exit:not([hidden])) #mission{top:var(--north);left:50%;transform:translateX(-50%);max-width:37vw}
+ body #firstSteps{top:calc(var(--north) + 53px);left:50%;transform:translateX(-50%)}
+ body:has(#mission:not([hidden])) #play,body #play{top:calc(var(--north) + 52px)}
+ body:has(#play:not([hidden])) #extra,body #extra{top:calc(var(--north) + 52px);left:var(--gutter);right:auto}
+}
+#tray20:not([hidden]){
+ position:fixed;inset:0;z-index:450;display:grid;place-items:center;background:#061f3363;touch-action:none
+}
+body:has(#tray20:not([hidden])) :is(#firstSteps,#pad,#action,#msg,#lookPad,nav,#quickTools,#extra,#play,#exit){visibility:hidden}
+.rose{
+ position:relative;width:min(91vw,89dvh,414px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,#143942 0 22%,#ffc657 22% 23%,transparent 23% 66%,#fee2a3 66% 66.6%,#125261 67% 69%,transparent 69%),
+ repeating-conic-gradient(from -29deg,#073741df 0deg 58deg,#fdd889 58deg 60deg);
+ border:3px solid #fff2bb;box-shadow:0 0 0 4px #12404a,0 7px 20px #0b24378c;
+}
+.rose:before{
+ content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:conic-gradient(from calc(var(--heading) - 29deg),#f5bd4c 0deg 58deg,transparent 58deg);
+ mask:radial-gradient(circle,transparent 23%,black 23%);
+}
+.rose button{
+ position:absolute;translate:-50% -50%;width:29%;height:27%;min-height:0;padding:0;margin:0;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ background:none;box-shadow:none;font-size:clamp(13px,4vmin,18px);color:var(--shell);border-radius:35%;
+}
+.rose button svg{width:47%;height:49%;fill:var(--petal);filter:drop-shadow(0 2px #112331) drop-shadow(1px 0 #112331) drop-shadow(-1px -1px #112331)}
+.rose button.chosen{color:#14323b;text-shadow:none}
+.rose button.chosen .pixelWord svg{filter:none}
+.rose button:is(:hover,:focus-visible){outline:none;filter:none}
+.rose button.chosen>svg{transform:scale(1.12);fill:#fff9d6}
+.rose button.hub{top:50%;left:50%;width:30%;height:30%;font-size:15px;color:var(--mint);border-radius:50%}
+.rose button.hub strong{font-size:clamp(14px,4vmin,20px)}
+.rose button.hub:is(:hover,:focus-visible){background:#216463;outline:2px solid var(--mint)}
+.rose button .pixelWord svg{height:.75em;fill:currentColor;filter:none}
+@media(prefers-reduced-motion:no-preference){
+ .rose{animation:openPocket .16s steps(5)}
+ @keyframes openPocket{from{transform:scale(.8) rotate(-9deg);opacity:.35}}
+}
+body #tails[data-cart]{
+ background-color:var(--shell20);
+ background-image:radial-gradient(#ffe7b717 1px,transparent 1px),linear-gradient(120deg,#080e2633,#121727a6 70%,#08142b99),repeating-linear-gradient(135deg,transparent 0 22px,#fff4dc09 22px 24px);
+ background-size:6px 6px,cover,auto
+}
+body #tails #tailScreen{
+ box-shadow:0 0 0 2px #090e24,0 0 0 4px var(--stripe20),0 0 0 7px #121c31,0 4px 0 5px #ffffff44,0 9px 18px #0e102966
+}
+body #tails #tailTop button,body #tails #tailPad button:not(:last-child){
+ background:linear-gradient(#ffffff0c 48%,transparent 48%),#13263b;
+ color:#fff1ce;box-shadow:inset 0 0 0 1px var(--stripe20),0 3px #080f20
+}
+body #tails :is(#tailTop,#tailPad) button:active{transform:translateY(2px);filter:brightness(1.4)}
+body #panel.air9,body #panel.rack10{
+ background:repeating-linear-gradient(135deg,#fffdf005 0 2px,transparent 2px 7px),linear-gradient(155deg,#154650,#142239);
+ border-color:#efc477
+}
+body #panel.air9{background-color:#352342;background-image:linear-gradient(145deg,#70345a,#2b2347 60%,#152033)}
+body #panel.air9 #studio9{box-shadow:0 0 0 2px #150e2c,0 0 0 4px #efa468}
+
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <canvas id="vhs13" width="640" height="480"></canvas>
 <div id="rec13"><button id="tape13">Record</button><button id="zoom13">Zoom · Z</button><button id="quit13">Exit</button></div><div hidden id="dive13"><span id="depth13"></span><button id="rise13">Up</button><button id="sink13">Down</button><button id="land13">Shore</button></div><canvas id="front10" width="320" height="160"></canvas>
-<button hidden id="local12"></button><button hidden id="snap10"></button><header><small>◆ COSTA VIDA</small><h1>Sunbell Cay</h1><div></div><canvas id="sun10" width="34" height="15"></canvas>
-<aside id="clock"></aside></header>
-<button id="compass37" hidden title="Open map" aria-label="Open map"><canvas width="128" height="128"></canvas></button>
+<button hidden id="local12"></button><button hidden id="snap10"></button><button id="compass37" hidden title="Open map" aria-label="Open map"><canvas width="128" height="128"></canvas></button>
 <button id="mission" hidden title="Continue the story (Enter)">
   <canvas id="missionFace" width="64" height="64" aria-hidden="true" hidden></canvas>
   <span id="bearing" aria-hidden="true"></span>
@@ -7965,7 +8005,6 @@ function stageStop(i,goal,label,guest,entering,done){
   const arrive=()=>{
     [x,z]=goal;
     if(building(room)===2)room=sectionAt(x);
-    $('h1').textContent=workplaces[room].name;
     playerMoving=false;
     yaw=pitch=0;
     playerHeading=pi;
@@ -8700,7 +8739,6 @@ function rewards19() {
 function shellBeach() {
   visitLocation(-22, 3);
   keyAway = 'shell';
-  $('h1').textContent = 'Shell Beach';
 }
 function shellSong(j) {
   unlockAudio();
@@ -9538,14 +9576,12 @@ function visitKey() {
   x = keyAway ? 22 : 0;
   z = keyAway ? 2.8 : -1.5;
   trails = [];
-  $('h1').textContent = keyAway ? 'Palm Key' : 'Sunbell Cay';
   message(keyAway ? 'Welcome to Palm Key' : 'Back at the pier');
 }
 function artRoom() {
   gallery = !gallery;
   x = gallery ? 0 : -3;
   z = gallery ? 1.5 : 12.6;
-  $('h1').textContent = gallery ? 'West Gallery' : 'GPG';
   note(72);
 }
 const pierBike=[7.72,19.18,pi/2];
@@ -9949,7 +9985,6 @@ function travel(i) {
   keys = {};
   $('#exit').hidden = i < 0;
   $('#play').textContent = i < 0 ? '' : document.body.classList.contains('touch20')?'Arcade':'Arcade · G';
-  $('h1').textContent = i < 0 ? 'Sunbell Cay' : workplaces[i].name;
   note(67);
 }
 function closest() {
@@ -10219,7 +10254,7 @@ function notes() {
     '<section><strong>Interact</strong><br>Approach someone or an object, then press E or tap the prompt. Doors face the pier. Q leaves a building. R returns to the pier.</section>' +
     '<section><strong>Career broadcast</strong><br>Interview Yingtao, Filippo and Tony at Pareto, interview Esteban at GPG, record Melany at Amazon and add one McKinsey report. Go live at Amazon. Gold diamonds mark projects, green marks visited exhibits and blue marks equipment. Blue dots mark islanders, gold diamonds mark busts.</section>' +
     '<section><strong>Arcade</strong><br>Use E at the cabinet on the right or G to play. V opens all games. Arrows select, E or Space confirms, Esc pauses. T opens Tide Tails.</section>' +
-    '<section><strong>Tools</strong><br>J Journal · I Pocket · P Photo · K Camcorder · L CD player · M Sound · H Hide interface. Progress saves in this browser when storage is available.</section>',
+    '<section><strong>Tools</strong><br>J Journal · P Pocket · C Photo · K Camcorder · L CD player · M Sound · H Hide interface. Progress saves in this browser when storage is available.</section>',
     [
       ['Map', journal],
       ['Close', closePanel],
@@ -10333,9 +10368,12 @@ onkeydown = (e) => {
     }
     return;
   }
-  if (!busy() && !game && !arrival && !camcorder && !tide.active && !e.repeat) {
-    if (e.code === 'KeyI') return openPocket(tray20.hidden);
-    if (e.code === 'Escape' && !tray20.hidden) return openPocket(false);
+  if (!tray20.hidden) return wheelKey(e);
+  if (!busy() && !game && !arrival && !camcorder && !tide.active && !activity && !hidden && !fishing &&
+      (e.code==='KeyP'||e.code==='KeyI')) {
+    e.preventDefault();
+    if(!e.repeat)openPocket(true);
+    return;
   }
   if (activeView === 'album13' && e.code === 'KeyM') {
     if (!e.repeat) toggle();
@@ -10432,7 +10470,7 @@ onkeydown = (e) => {
 
     if (e.code === 'KeyY' && room < 0 && !keyAway) return waveHello();
   }
-  if (!tide.active && !busy() && e.code === 'KeyP' && !e.repeat) return takePhoto();
+  if (!tide.active && !busy() && e.code === 'KeyC' && !e.repeat) return takePhoto();
   if (activeView === 'rack10' && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) {
     e.preventDefault();
     return carousel(shelf + (['ArrowLeft','ArrowUp'].includes(e.code) ? -1 : 1));
@@ -10531,7 +10569,7 @@ onkeydown = (e) => {
   if (e.code == 'KeyM') toggle();
   if (e.code == 'KeyH') {
     hidden = !hidden;
-    for (let el of document.querySelectorAll('nav,header,#msg,#action,#exit,#play,#extra'))
+    for (let el of document.querySelectorAll('nav,#msg,#action,#exit,#play,#extra'))
       el.style.visibility = hidden ? 'hidden' : '';
   }
   if (e.code == 'KeyR') {
@@ -10539,7 +10577,6 @@ onkeydown = (e) => {
     if (gallery) artRoom();
     if (room >= 0) travel(-1);
     keyAway = false;
-    $('h1').textContent = 'Sunbell Cay';
     x = 0;
     z = 0.45;
   }
@@ -10782,7 +10819,7 @@ const tide = (() => {
     }
     let bob = walk ? R(sin(walk * 2)) : 0;
     for (let i = 0; i < 8; i++) {
-      let h = R(2 * sin(now * 11 + i * 0.24));
+      let h = R((id?1.5:3) * sin(now * (id?5:15) + i * 0.24));
       p(-10 - i, -10 - H(i * 0.63) + h, 3, 3, D);
       p(-10 - i, -10 - H(i * 0.63) + h, 2, 2, i > 5 ? bib : coat);
     }
@@ -10838,7 +10875,7 @@ const tide = (() => {
     f(9, -16, 7, 2, id ? bib : '#62403d');
     f(9, -14, 6, 1, bib);
     f(15, -17, 3, 2, D);
-    f(13, -13, 2, walk ? 3 : 2, '#ff7e82');
+    f(13, -13, 2, walk ? 3 : 2+R(sin(now*(id?6:12))), '#ff7e82');
   }
   function portrait(x, y, i) {
     let tan = i ? '#e4a566' : '#bf6332',
@@ -10882,11 +10919,14 @@ const tide = (() => {
       oval(a - 1, y - 3, 1, 1, '#ffffff');
       r(a + 2, y + 1, 1, 1, W);
       oval(a, y - 10, 4, 1, bib);
+      if((now+i*1.4)%3.2<.16){
+        oval(a,y-1,6,6,tan);r(a-4,y-1,9,2,D);
+      }
       oval(a + s * 4, y + 6, 4, 1, '#ef8663');
     }
     oval(x, y + 11, 13, 10, i ? bib : shade);
     oval(x, y + 14, 8, 6, D);
-    oval(x, y + 17, 5, 4, '#f67783');
+    oval(x, y + 17+sin(now*(i?4:9)), 5, 4, '#f67783');
     oval(x - 5, y + 9, 6, 4, i ? bib : '#675150');
     oval(x + 5, y + 9, 6, 4, i ? bib : '#675150');
     oval(x, y + 6, 5, 3, D);
@@ -11418,6 +11458,32 @@ const tide = (() => {
   function levelDraw(dt) {
     let m = R(q.cam);
     backdrop(m, q.zone);
+    // Far bank, behind the playable platforms.
+    for(let j=0;j<3;j++){
+      const a=((j*115-m*.32+34500)%345)-52;
+      if(q.zone===1){
+        r(a,67,12,28,'#79cdcb');
+        for(let k=0;k<7;k++)r(a+2+k%3*3,67+(now*23+k*7)%23,2,5,'#b4f1db');
+        oval(a+6,95,10,2,'#c2edcb');
+      }else{
+        const shade=themes[q.zone][4],sun=themes[q.zone][2];
+        r(a-7,71,14,24,shade);r(a-6,72,3,23,themes[q.zone][3]);
+        if(q.zone===2)r(a-10,68,20,4,shade);
+        else{
+          oval(a,71,8,7,shade);r(a-1,59,2,9,shade);
+          r(a+1,59+sin(now*4),7,3,sun);
+          for(let k of [-4,0,4])r(a+k,74,2,4,sun);
+        }
+      }
+    }
+    for(let j=0;j<12;j++){
+      const x=(j*43-m*.52+now*6+26000)%260-10,y=35+j*23%61+sin(now*2+j)*5;
+      if(q.zone===3)star(x,y,Y,1+R(sin(now*3+j)));
+      else if(j%3===0){
+        r(x,y,1,3,D);
+        for(let a of [-2,1])r(x+a,y+sin(now*12),2,2,j%2?'#ff9f92':W);
+      }
+    }
     vista(m, q.zone);
     for (let b of q.list) {
       let x = R(b.x - m);
@@ -11579,8 +11645,13 @@ const tide = (() => {
     logo();
     panelAt(53, 53, 134, 12);
     center('OLIVIA + POPEYE', 57, W);
-    portrait(79, 98, 0);
-    portrait(159, 98, 1);
+    portrait(79,97-4*Math.abs(sin(now*4)),0);
+    portrait(159,97+sin(now*3),1);
+    r(0,122,240,4,'#ba5f47');r(0,121,240,2,Y);
+    for(let x of [65,93,145,173]){
+      oval(x,121,7,4,D);oval(x,120,6,4,x<120?W:'#ffce92');
+      for(let a of [-2,2])r(x+a,121,1,2,'#bb815e');
+    }
     panelAt(16, 124, 208, 29);
     center(
       saveData.flag || saveData.at ? 'CONTINUE  /  STAGE ' + (saveData.at + 1) : 'START ADVENTURE',
@@ -12045,6 +12116,22 @@ const tide = (() => {
           p(1, -13, 3, 1, D);
         }
       }
+      if(front){
+        if((phase+i*.61)%3.3<.13)for(let a of [-3,2])p(a,-15,1,1,skin);
+        p(-4,-9,1,4,'#ffffff66');
+        if(id===0&&i===0){
+          p(-3,-7,6,3,W);p(-2,-9,4,3,W);p(0,-6,2,1,F);
+          p(-5,-19,2,2,W);p(-4,-20,1,2,O);
+        }
+        if(id===1){
+          for(let a of [-6,4])p(a,-15,2,4,[M,Y,F][i%3]);
+          p(-1,-12,2,1+R(Math.abs(sin(phase*9))),D);
+          p(-3,-8,2,1,Y);p(-2,-7,1,1,W);
+        }
+      }else if(id===4){
+        p(-6,-19,12,4,F);p(-4,-21,8,3,F);p(-4,-20,4,1,W);
+        p(-6,-16,12,1,Y);p(-4,-10,8,2,F);p(-7,-9+kick,4,2,F);
+      }
     }
     function bg(z = 0) {
       backdrop(phase * 9, z);
@@ -12402,13 +12489,21 @@ const tide = (() => {
       [cafeScene, concert, ruins, null, streets, sea][id](true);
       if (mode === 'title') {
         C.save();
-        C.translate(60, 41 + Math.round(2 * Math.sin(now * 2)));
-        drawCover(C, id, now);
-        C.restore();
+        C.translate(0,-7);
+        disk(17, 10, 206, 39, c);
         disk(18, 11, 204, 37, D);
+        for(let x of [28,212]){
+          star(x,20,W,2+R(sin(phase*4)));
+          r(x-1,32,3,3,c);
+        }
         center('SUNBELL   /   0' + (id + 1), 16, c);
         titleText(titles6[id], 25, W);
+        C.restore();
         disk(30, 121, 180, 31, D);
+        for(let x of [41,199]){
+          const a=x+(x<120?1:-1)*R(sin(phase*5)*2);
+          for(let k=-3;k<=3;k++)r(a+(x<120?-1:1)*Math.abs(k),131+k,2,1,c);
+        }
         center(rec.done ? 'PLAY AGAIN' : rec.stage ? 'CONTINUE' : 'START', 126, c, 2);
         center('X   STAGE SELECT', 141);
         return;
@@ -12547,10 +12642,26 @@ const tide = (() => {
       }
     }
     function cafeScene(title) {
-      r(0, 0, 240, 160, '#713a46');
-      for (let j = 0; j < 12; j++)
-        for (let k = 0; k < 17; k++) r(k * 15, j * 14, 14, 13, (j + k) % 2 ? '#db9c6a' : '#edb87e');
-      r(0, 0, 240, 42, !title && u.shift ? '#fb9870' : '#6acdda');
+      const dusk=!title&&u.shift;
+      r(0,0,240,160,'#ae6255');
+      for(let y=48;y<160;y+=16)for(let x=0;x<240;x+=16){
+        const floral=(x+y)%32;
+        r(x,y,15,15,floral?'#ce7956':'#efb678');
+        r(x,y,15,1,'#ffd08a');
+        if(floral){
+          for(let d of [-4,2]){
+            r(x+6,y+7+d,3,3,'#eb9a63');
+            r(x+7+d,y+6,3,3,'#eb9a63');
+          }
+          r(x+7,y+7,1,1,W);
+        }
+      }
+      r(0,0,240,29,dusk?'#fb9870':'#84e5ef');
+      r(0,29,240,11,dusk?'#a45774':'#238e9b');
+      for(let j=0;j<44;j++)r((j*41+phase*6)%250-9,30+j%9,3+j%7,1,'#fffac781');
+      const sail=(phase*7)%260-12;
+      for(let j=0;j<9;j++)r(sail-j*.7,23+j,1+j*.7,1,W);
+      r(sail-8,33,12,2,F);
       for (let j = 0; j < 14; j++) {
         r(j * 18, 0, 17, 14, j % 2 ? F : W);
         oval(j * 18 + 8, 14, 8, 4, j % 2 ? F : W);
@@ -12558,17 +12669,30 @@ const tide = (() => {
       for (let x of [12, 222]) palm2(x, 53, 1);
       r(0, 41, 240, 10, '#733442');
       r(0, 40, 240, 4, '#ffc483');
+      for(let x=0;x<240;x+=12){
+        r(x,45,11,4,'#b66343');r(x+2,46,1,1,Y);
+        r(x,41,6,2,W);
+        if(dusk)oval(x,18,2,2,Y);
+      }
       counter.forEach(([x, y], k) => {
+        if(title&&y>90)return;
         let ok = title || k <= lv + 1;
         disk(x - 15, y - 12, 30, 24, ok ? '#9a5042' : '#6b5256');
         r(x - 13, y - 10, 26, 18, ok ? '#e58c4b' : '#867079');
-        if (ok) food(x, y, k);
+        if(ok){
+          oval(x,y+5,10,3,'#83404d');oval(x,y+3,10,3,W);
+          food(x,y,k);
+          if(k===0)for(let j=0;j<3;j++){
+            const a=(phase*1.3+j/3)%1;
+            r(x+sin(a*6)*2,y-6-a*9,2,2,'#fff7d8bd');
+          }
+        }
         else center('-', y - 1, W, 1, x);
       });
       if (title) {
-        avatar(120, 111, 0, 2);
+        avatar(120, 111, 0, 2, phase*5);
         for (let j = 0; j < 4; j++) {
-          let x = 49 + j * 47;
+          let x = 36 + j * 48 + (j>=2?24:0);
           disk(x - 13, 98, 26, 19, D);
           food(x, 108 + 2 * sin(phase * 3 + j), j);
         }
@@ -12694,7 +12818,7 @@ const tide = (() => {
           pop('GUEST LEFT', 0);
         }
         let x = seats[j];
-        avatar(x, 43, o.who, 1, 0);
+        avatar(x, 43, o.who, 1, phase*4+j);
         disk(x - 28, 1, 56, 21, D);
         meter(x - 26, 18, 52, o.life, o.life < 0.22 ? F : M);
         o.need.forEach((k, l) => food(x + (l - (o.need.length - 1) / 2) * 13, 10, k));
@@ -12726,7 +12850,10 @@ const tide = (() => {
       u.tray.forEach((k, l) => food(91 + l * 19, 150, k));
     }
     function concert(title) {
-      r(0, 0, 240, 160, '#201841');
+      ['#191947','#362267','#5b2c84','#ad4178','#ef677f','#ff9967'].forEach((col,j)=>r(0,j*15,240,15,col));
+      oval(118,52,30,30,'#ffcf71');
+      for(let j=0;j<8;j++)r(87,45+5*j,62,1+H(j/3),'#ed5978');
+      for(let j=0;j<26;j++)star(j*37%240,j*13%44,W,sin(j+phase*3)>.84?1:0);
       let s = title ? lv : u.singer,
         n = title ? phase : tm;
       for (let j = 0; j < 36; j++) {
@@ -12742,6 +12869,12 @@ const tide = (() => {
         oval(x, 83, 25, 4, '#684297');
       }
       r(0, 89, 240, 71, '#392460');
+      for(let x=-200;x<=440;x+=40)line(120+(x-120)*.25,90,x,159,'#844192');
+      for(let j=0;j<8;j++)r(0,90+((j+n*2)%8)**2,240,1,'#844192');
+      for(let x of [27,184])for(let i=0;i<6;i++){
+        let h=3+R(6*(1+sin(n*5+i*.7)));
+        for(let j=0;j<h;j++)r(x+i*5,84-j*2,4,1,j>10?F:j>6?Y:M);
+      }
       r(0, 88, 240, 2, M);
       for (let j = 0; j < 16; j++) r(8 + j * 15, 91, 11, 2, j % 2 ? F : Y);
       for (let x of [13, 227]) {
@@ -12755,7 +12888,7 @@ const tide = (() => {
       for (let j = 0; j < (lv === 5 ? 6 : 3); j++) {
         let i = lv === 5 ? j : (s + j + 5) % 6,
           x = lv === 5 ? 43 + 31 * j : 120 + (j - 1) * 48;
-        avatar(x, 85 + R(2 * sin(n * 9 + j)), i, i === s ? 2 : 1, n * 8);
+        avatar(x, (title ? 91 : 85) + R(2 * sin(n * 9 + j)), i, i === s ? 2 : 1, n * 8);
         if (i === s) {
           r(x + 9, 63, 2, 23, D);
           oval(x + 8, 63, 3, 3, W);
@@ -12893,6 +13026,10 @@ const tide = (() => {
       word(u.hit + '/' + u.total, 229, 8, M, 1, 2);
       if (u.flash > tm) center(u.call, 28, u.call === 'MISS' || u.call === 'EXTRA' ? F : W, 2);
       r(0, 98, 240, 62, D);
+      if(u.flash>tm&&u.call!=='MISS'&&u.call!=='EXTRA'){
+        r(39,99,12,38,'#54ecdc35');
+        for(let j=0;j<4;j++)star(45+sin(phase*7+j*1.57)*13,118+sin(phase*7+(j+1)*1.57)*17,M,1);
+      }
       r(0, 119, 240, 1, B);
       for (let b of u.beats) {
         let x = 45 + (b.t - tm) * 97;
@@ -13115,35 +13252,60 @@ const tide = (() => {
         r(x - 2, 117, 18, 7, Y);
       }
       if (title) {
-        for (let j = 0; j < 3; j++) statue(69 + 51 * j, 95 + 2 * sin(phase * 4 + j), j, 2);
+        for(let j=0;j<3;j++){
+          const x=69+51*j;
+          disk(x-20,110,40,16,'#633955');r(x-18,110,36,3,Y);
+          for(let a=-14;a<=14;a+=7)r(x+a,114,3,6,'#bb725a');
+          statue(x,87+3*sin(phase*3+j),j,j===1?3:2);
+          star(x+17,73+7*sin(phase*3+j),W,2);
+        }
         return;
       }
-      r(0, 0, 240, 160, '#332742');
-      for (let j = 0; j < 54; j++) r((j * 43) % 240, (j * 67) % 160, 1, 1, '#8a584b');
+      r(0,0,240,160,'#252242');
+      for(let x=0;x<240;x+=12)for(let y=0;y<160;y+=12){
+        if(x>19&&x<188&&y>9&&y<138)continue;
+        r(x,y,11,11,'#363252');r(x+3,y+3,5,5,'#53405d');
+        r(x+4,y+4,3,3,'#2f294d');
+      }
+      for(let y of [4,155]){
+        r(17,y,185,1,'#b9734a');
+        for(let x=20;x<202;x+=10)star(x,y,Y,1);
+      }
+      for(let y of [45,124]){
+        r(8,y,4,14,'#9c5146');r(4,y,12,3,Y);
+        for(let j=0;j<12;j++){
+          const w=6-H(j/2),x=10+R(sin(phase*8+j*.32)*j*.25);
+          r(x-w,y-j-1,w*2,1,j<6?Y:O);
+          if(j<5)r(x-2,y-j-1,4,1,W);
+        }
+        for(let j=0;j<3;j++)r(10+sin(j+phase*3)*5,y-11-(phase*9+j*4)%12,1,1,Y);
+      }
     }
     function statue(x, y, j, z = 1) {
       let h = (a, b, w, d, c) => r(x + a * z, y + b * z, w * z, d * z, c);
-      h(-7, 5, 14, 3, D);
-      h(-6, 4, 12, 3, '#ba9584');
-      h(-4, 1, 8, 4, W);
-      h(-6, -1, 12, 3, '#eacda4');
-      h(-4, -8, 8, 8, '#b48268');
-      h(-3, -8, 6, 7, W);
-      h(-2, -5, 1, 2, B);
-      h(1, -5, 1, 2, B);
-      h(-4, -9, 8, 3, j === 2 ? O : '#ddaf81');
-      if (j === 0) {
-        h(-3, -2, 6, 3, '#c6a28d');
-        h(-2, 0, 4, 2, '#c6a28d');
+      const mid='#dcb99b',low='#926473',stone='#fff1ca';
+      h(-7,5,14,3,D);h(-6,4,12,3,low);h(-6,4,12,1,stone);
+      h(-5,5,9,1,mid);h(-4,1,8,3,mid);h(-3,1,4,3,W);
+      h(-7,0,14,2,D);h(-6,-1,12,3,mid);h(-6,0,4,2,W);
+      h(3,0,3,1,stone);h(3,1,1,2,low);h(4,0,1,1,low);
+      h(-5,-8,10,7,D);h(-4,-9,8,9,low);h(-4,-7,7,6,mid);
+      h(-3,-6,5,5,stone);h(-1,-4,1,2,mid);
+      for(let a of [-3,1]){h(a,-5,2,1,low);h(a+1,-5,1,1,D)}
+      h(-1,-2,2,1,low);
+      for(let a=-4;a<=3;a+=2){
+        let b=-9+Math.abs(a+1)%3;
+        h(a,b,2,2,mid);h(a,b,1,1,W);
+        if(j===0){h(a,-2+H((4-Math.abs(a))/2),2,2,mid);h(a,-2,1,1,stone)}
       }
-      if (j === 1) {
-        h(-5, -6, 2, 6, Y);
-        h(3, -6, 2, 6, Y);
-        h(-1, -11, 4, 2, W);
-      }
-      if (j === 2) {
-        h(-5, -7, 10, 2, Y);
-        h(0, -11, 6, 2, F);
+      if(j===1){
+        for(let a of [-5,3]){
+          h(a,-7,2,6,low);h(a,-6,1,5,mid);h(a,-2,1,1,Y);
+          h(a,-9,2,2,Y);h(a+1,-10,1,1,W);
+        }
+        h(-1,-10,2,2,Y);h(-1,-9,1,1,W);
+      }else if(j===2){
+        h(-4,-9,8,3,O);h(-5,-7,10,1,Y);h(-2,-9,1,3,W);
+        h(-2,-10,7,1,F);h(4,-9,2,2,F);h(1,-7,1,3,Y);
       }
     }
     function templeFrame() {
@@ -13176,6 +13338,10 @@ const tide = (() => {
           r(x, y, 19, 3, '#f9be74');
           r(x + 3, y + 5, 13, 7, '#b77152');
           r(x + 5, y + 7, 8, 2, '#7b4244');
+          for(let a of [1,15]){
+            r(x+a,y+4,2,9,'#df9565');r(x+a+2,y+4,1,9,'#703849');
+          }
+          r(x+1,y+14,18,1,'#cb7857');
         }
         if (k === '.') {
           oval(x + 10, y + 10, 9, 7, D);
@@ -13185,6 +13351,7 @@ const tide = (() => {
         }
         if (k === '~') {
           r(x, y, 19, 18, '#65ccd7');
+          star(x+3+(phase*7+i)%13,y+5,W,1);
           for (let m = 0; m < 3; m++) line(x + 1 + m * 4, y + 13, x + 8 + m * 4, y + 6, '#bffaff');
         }
         if (k === '!') {
@@ -13241,6 +13408,14 @@ const tide = (() => {
       r(x - 1, y, 3, 2, F);
     }
     function bike(x, y) {
+      oval(x+2,y+5,11,11,'#29153355');
+      for(let k of [-1,1]){
+        r(x+k*6-2,y+5+k*4*sin(phase*18),4,3,D);
+        for(let i=0;i<4;i++){
+          const a=(phase*3+i/4)%1;
+          r(x+k*(3+6*a),y+11+a*14,3,2,'#fff7c793');
+        }
+      }
       for (let j of [-8, 7]) {
         oval(x, y + j, 3, 7, D);
         r(x - 1, y + j - 4, 2, 9, '#b8b6a9');
@@ -13293,15 +13468,32 @@ const tide = (() => {
         }
         r(69 + ((i * 39) % 110), y + 4, 7, 1, '#ffe5be48');
       }
-      for (let j = 0; j < 4; j++) {
-        let y = ((d + j * 59) % 236) - 40;
-        for (let a of [17, 218]) {
-          oval(a, y + 13, 14, 5, K);
-          r(a - 2, y - 1, 5, 14, '#8f4b38');
-          oval(a, y, 14, 12, '#217150');
-          oval(a - 3, y - 4, 11, 10, '#6dbc3f');
-          oval(a - 5, y - 8, 7, 5, '#bddd54');
-          star(a, y - 6, Y, 1);
+      for(let a of [21,219]){
+        for(let i=0;i<12;i++){
+          let y=(d+i*16)%192-16;
+          r(a-17,y,34,15,lv===4?'#717196':'#dd9867');
+          r(a-16,y,32,2,'#fff4bd55');
+          r(a+(i%2?9:-9),y,1,15,'#ad6562');
+        }
+        for(let j=0;j<5;j++){
+          const y=(d+j*58)%290-62;
+          oval(a,y+14,17,6,'#44234666');
+          r(a-2,y,5,14,'#894542');r(a-2,y,2,10,'#d18350');
+          for(let k=0;k<7;k++){
+            const angle=k*.9+.1*sin(phase*3+j);
+            for(let m=0;m<15;m+=2){
+              const x=a+Math.cos(angle)*m*1.25,b=y+sin(angle)*m-6*sin(m*.22),w=m>10?2:4;
+              oval(x,b+2,w,w,K);
+              oval(x,b,w,w-1,k%2?'#89c54c':'#4faa57');
+              r(x,b-1,2,1,'#bee664');
+            }
+          }
+          for(let k=-1;k<=1;k++)oval(a+k*4,y+3-Math.abs(k)*2,2,2,O);
+          r(a-12,y+27,24,8,'#824346');r(a-13,y+26,26,4,K);
+          for(let k=0;k<6;k++)star(a-10+k*4,y+26+sin(k+phase*3)*2,k%2?F:Y,1);
+          if(lv===4){
+            oval(a,y+26,15,15,'#ffe49333');r(a-2,y+23,5,6,W);
+          }
         }
       }
       if (title) {
@@ -13361,13 +13553,17 @@ const tide = (() => {
         r(h - 16, y - 23, 32, 38, W);
         r(h - 12, y - 16, 9, 12, M);
         r(h + 3, y - 15, 8, 15, '#99613f');
+        r(h-8,y-16,1,12,W);r(h-12,y-11,9,1,W);
+        r(h-15,y-16,2,12,K);r(h-2,y-16,2,12,K);
+        r(h-14,y-4,13,3,O);r(h+5,y-9,2,2,Y);
+        r(h-16,y+2,32,13,a.side>0?'#d06451':'#399a94');
         for (let j = 0; j < 10; j++) r(h - 18 + j, y - 25 - j * 2, 36 - 2 * j, 2, j % 2 ? O : F);
         r(x - 1, y, 3, 17, D);
         disk(x - 8, y - 7, 16, 12, a.done ? M : hot === a ? Y : F);
         r(x - 5, y - 4, 10, 2, D);
         if (!a.done) {
           r(x - 2, y - 16, 2, 10, D);
-          r(x, y - 16, 7, 5, Y);
+          for(let k=0;k<8;k++)r(x+k,y-16+sin(phase*8-k*.5),1,5,Y);
           envelope(x - a.side * 15, y, hot === a ? Y : W);
         }
         if (hot === a) {
@@ -13416,6 +13612,9 @@ const tide = (() => {
           }
         }
       }
+      if(u.boost>tm)for(let i=0;i<12;i++){
+        r(u.x+(i%2?1:-1)*(6+i),116+(phase*130+i*7)%40,1,9,i%2?Y:W);
+      }
       bike(u.x, 110);
       for (let f of u.flight) {
         let v = (tm - f.at) * 3.5;
@@ -13440,6 +13639,16 @@ const tide = (() => {
       r(0, 53, 240, 107, seaColor);
       r(0, 53, 240, 2, '#94e6df');
       let d = title ? phase * 0.32 : u.d;
+      for(let j=0;j<23;j++){
+        const x=j*11, height=R((1+sin(j*.78))*6)+2;
+        r(x,53-height,12,height,themes[z][3]);
+        r(x,51-height,7,2,themes[z][3]);
+      }
+      for(let j=0;j<7;j++)r(0,55+3*j*j,240,2+j*5,j<3?'#aaffec33':'#17256721');
+      for(let j=0;j<30;j++){
+        const a=(j*.23+d*.23)%1,x=(j*41+sin(phase*2+j)*4)%245,y=55+a*a*107;
+        for(let k=0;k<4;k++)r(x+k*5,y+sin(k*1.6+phase*2)*a*3,5,1,'#7fffe95e');
+      }
       for (let i = 0; i < 71; i++) {
         let f = (i * 0.131 + d * 0.35) % 1,
           x = 120 + (rand(i) * 2 - 1) * (42 + f * 158),
@@ -13462,6 +13671,12 @@ const tide = (() => {
       if (title) skiff(120, 106, 16 * sin(phase * 3));
     }
     function skiff(x, y, v) {
+      for(let k of [-1,1])for(let i=0;i<30;i++){
+        const a=x+k*(12+i*.69+sin(i*.5-phase*9)*2)-v*i*.019;
+        r(a-4,y+i,9,1,'#a6ffe455');
+        if((i+H(phase*24))%8<6)r(a,y+i,3,1,W);
+        if(i<12)r(x+k*(14+i),y-5*sin(i*.28)+sin(phase*12+i),2,1,W);
+      }
       for (let j = 0; j < 8; j++) {
         let a = (phase * 2 + j / 8) % 1;
         for (let k of [-1, 1]) r(x + k * (7 + a * 16), y + a * 26, 2, 3, M);
@@ -13469,11 +13684,16 @@ const tide = (() => {
       for (let i = 0; i < 9; i++) r(x - 17 + i * 1.4, y + i, 34 - 2.8 * i, 1, i < 4 ? F : '#6f3a48');
       r(x - 1, y - 35, 2, 35, D);
       for (let j = 0; j < 25; j++) {
-        let w = 1 + j * 0.58;
+        let w = 1 + j * .58 + sin(j*.13)*(2+sin(phase*5));
         r(x - w + v * (1 - j / 26) * 0.25, y - 31 + j, w, 1, j % 9 < 2 ? Y : W);
         r(x + 2, y - 29 + j, w * 0.75, 1, j % 7 ? W : O);
       }
-      r(x, y - 35, 11, 4, F);
+      for(let i=0;i<14;i++){
+        let a=y-36+sin(i*.55-phase*8)*1.5;
+        r(x+i,a,1,i>10?3:5,F);r(x+i,a,1,1,Y);
+      }
+      r(x-14,y+1,28,1,Y);
+      for(let a of [-8,0,8])r(x+a,y+3,2,2,D);
     }
     function boatStart() {
       let gates = [],
@@ -14934,6 +15154,9 @@ function booth(s, t) {
     );
   r(185, 6, 13, 13, cream);
   r(182, 9, 19, 7, cream);
+  for(let j=0;j<9;j++)r((j*39+t*4)%274-33,4+j*7%15,11+j*2,2,'#fff7df82');
+  r(82,6,2,20,ink);r(80,12,6,1,ink);
+  r(81,5,4,3,S(t*5)>0?pink:cream);
   for (let i = 0; i < 38; i++) {
     let h = 4 + Math.floor(12 * Math.abs(S(i * 3.4)));
     r(i * 7, 30 - h, 6, h, '#484577');
@@ -14954,6 +15177,15 @@ function booth(s, t) {
       b = p?.job ? Math.round(S(t * 9 + i)) : 0;
     r(x, 28, 57, 45, ink);
     r(x + 2, 30, 53, 39, '#343054');
+    for(let a=3;a<52;a+=6){
+      r(x+a,31,3,24,'#4b3f69');r(x+a,31,1,24,'#685177');
+    }
+    for(let a of [8,18]){
+      r(x+a-3,59,7,7,ink);r(x+a-2,60,5,5,'#ada1ad');
+      const angle=p?.job?t*6:0;
+      for(let j=0;j<3;j++)r(x+a+S(angle+j*2.09)*2,62+Math.cos(angle+j*2.09)*2,2,2,ink);
+    }
+    for(let j=0;j<7;j++)r(x+29+j*3,60,2,4,p?.job&&j<4+3*S(t*4+i)?j>4?pink:mint:ink);
     r(x + 4, 57, 49, 10, wood);
     r(x + 3, 56, 51, 2, '#ffc081');
     if (!p) {
@@ -14969,6 +15201,12 @@ function booth(s, t) {
     r(x + 21, y + 4, 2, 2, ink);
     r(x + 9, y - 4, 12, 2, col);
     r(x + 8, y + 2, 5, 6, col);
+    if(i===0)r(x+5,y+6,5,9,ink);
+    if(i===1){r(x+15,y+3,10,1,ink);r(x+17,y+4,1,1,cream)}
+    if(i===2){r(x+12,y-5,10,4,col);r(x+15,y,12,2,col)}
+    if(i===3)for(let k=0;k<3;k++)r(x+6+k*5,y-5-k%2,4,4,ink);
+    r(x+9,y+3,2,3,cream);
+    if(p.job)r(x+26+b,y+14,5,3,'#ffca89');
     r(x + 19, 53, 9 + b, 3, '#ffc389');
     r(x + 28, 34, 23, 17, ink);
     r(x + 30, 36, 19, 13, '#114056');
@@ -15928,15 +16166,6 @@ function updateOverlay(ms) {
       if (n >= words.length) finishDialogue();
     }
   }
-  if (!busy() && !game) {
-    let clock = $('#sun10').getContext('2d'),
-      { o, r } = pixelBrush(clock);
-    clock.clearRect(0, 0, 34, 15);
-    for (let j = 0; j <= 30; j++) r(j + 2, 13 - 10 * S((j * pi) / 30), 1, 1, '#8ad5d0');
-    let a = (state.time * pi) / 300;
-    o(3 + a * 9, 12 - 8 * S(a), 3, 3, evening > 0.5 ? '#efffff' : '#ffca58');
-    if (evening > 0.5) o(5 + a * 9, 11 - 8 * S(a), 2, 2, '#192d50');
-  }
 }
 const postcardViews = [
   [
@@ -16148,7 +16377,7 @@ function postcardAlbum() {
   showPage(
     'paper10',
     'Postcards  ·  ' + postcardViews.filter((v, i) => has('card' + i)).length + '/7',
-    '<section>A gold camera marks a collectible view. Elsewhere, P saves a snapshot.</section>' +
+    '<section>A gold camera marks a collectible view. Elsewhere, C saves a snapshot.</section>' +
       postcardViews
         .map((v, i) =>
           has('card' + i)
@@ -16415,7 +16644,6 @@ function visitLocation(X, Z) {
   z = Z;
   state.bike = false;
   trails = [];
-  $('h1').textContent = 'Sunbell Cay';
 }
 function nearbyActivity() {
   if (isUnderwater()) return ['Dive map', diveMap];
@@ -16841,7 +17069,6 @@ function morning() {
   gallery = keyAway = false;
   x = 0;
   z = 2;
-  $('h1').textContent = 'Sunbell Cay';
   closePanel();
   save();
   message('Morning at Sunbell Cay  ◆  Thank you for playing');
@@ -16860,7 +17087,6 @@ function endDive() {
   x = h.x;
   z = h.z + 6;
   trails = [];
-  $('h1').textContent = h.name;
   canvas.animate?.([{ opacity: 0.12 }, { opacity: 1 }], { duration: 480 });
 }
 function startDive() {
@@ -16989,9 +17215,6 @@ function surfaceHUD(dt) {
   let wet = isUnderwater();
   $('#dive13').hidden = !wet || busy() || !!game || hidden;
   if (!busy() && room < 0 && !keyAway && !game) {
-    let h = coastalTerrain(x, z)?.h,
-      name = wet ? 'Port of Selene' : h?.name || 'Sunbell Cay';
-    if ($('h1').textContent !== name) $('h1').textContent = name;
     if (wet) {
       let y =
         swimHeight + dt * 3.9 * ((K('Space') || swimUp) - (K('ShiftLeft') || K('ShiftRight') || swimDown));
@@ -17703,8 +17926,8 @@ document.body.append(dock);
 // Two-tone enamel pictograms for the permanent corner tools.
 const toolArt={
   J:'<path fill="#fff0be" d="M3 4h7v1h4V4h7v14h-7v1h-4v-1H3z"/><path fill="#08726e" d="M11 6h2v12h-2zM5 8h4v1H5zm0 3h4v1H5z"/><path fill="#ea6942" d="M15 3h3v9l-1-1h-2z"/>',
-  I:'<path fill="#e38b47" d="M5 8h14v10H5z"/><path fill="#ffce64" d="M4 8h16v5H4zm6 4h4v4h-4z"/><path fill="#124854" d="M11 13h2v2h-2z"/>',
-  P:'<path fill="#ef7046" d="M4 7h3v2H4z"/><path fill="#4bccc0" d="M10 10h4v1h1v4h-1v1h-4v-1H9v-4h1z"/><path fill="#fffdda" d="M10 11h2v2h-2z"/>',
+  P:'<path fill="#e38b47" d="M5 8h14v10H5z"/><path fill="#ffce64" d="M4 8h16v5H4zm6 4h4v4h-4z"/><path fill="#124854" d="M11 13h2v2h-2z"/>',
+  C:'<path fill="#ef7046" d="M4 7h3v2H4z"/><path fill="#4bccc0" d="M10 10h4v1h1v4h-1v1h-4v-1H9v-4h1z"/><path fill="#fffdda" d="M10 11h2v2h-2z"/>',
   Space:'<path fill="#ff9362" d="M1 7l6 3v4l-6 3zM11 7h4v2h-4z"/>'
 };
 function shortcut(button, key, label, path, fn) {
@@ -17726,16 +17949,8 @@ function tool(key, label, path, fn) {
 }
 shortcut($('#book'), 'J', 'Journal', 'M2 3h8v1h4V3h8v17h-8v1h-4v-1H2zM5 6v11h5V6zm9 0v11h5V6z');
 shortcut($('#sound'), 'M', 'Sound');
-dock.append(
-  shortcut($('#snap10'), 'P', 'Photo', 'M2 6h5l2-3h6l2 3h5v15H2zm5 4v6h2v2h6v-2h2v-6h-2V8H9v2zm3 1h4v4h-4z'),
-);
-tool('K', 'Camcorder', 'M2 5h14v14H2zm15 5 6-4v12l-6-4z', openCamcorder);
-tool('L', 'Music', 'M8 4l13-2v16h-2v2h-5v-5h4V7l-7 1v12H9v2H3v-5h5z', () => musicPlayer());
-tool(
-  'V',
-  'Arcade',
-  'M4 6h16v3h2v11h-5v-4H7v4H2V9h2zm3 2v2H5v2h2v2h2v-2h2v-2H9V8zm8 3h2v2h-2zm3-3h2v2h-2z',
-  arcadeList,
+$('nav').prepend(
+  shortcut($('#snap10'), 'C', 'Photo', 'M2 6h5l2-3h6l2 3h5v15H2zm5 4v6h2v2h6v-2h2v-6h-2V8H9v2zm3 1h4v4h-4z'),
 );
 const activityTool = $('#local12');
 dock.prepend(activityTool);
@@ -17772,44 +17987,91 @@ let fishing = null,
 const fishingTool = tool('Space', 'Cast a line', 'M1 7l6 3 5-4h7l5 6-5 6h-7l-5-4-6 3zm15 2v3h3V9z', useRod);
 fishingTool.id = 'fishTool';
 fishingTool.hidden = true;
-// Keep actions that depend on the player's position outside the pocket.
-const tray20 = document.createElement('div');
-tray20.id = 'tray20';
-tray20.hidden = true;
-const pocket20 = tool(
-  'I',
-  'Pocket',
-  'M8 2h8v4h5v15H3V6h5zm2 2v2h4V4zM5 8v4h6v-2h2v2h6V8zm0 6v5h14v-5h-6v2h-2v-2z',
-  () => openPocket(tray20.hidden),
-);
-pocket20.id = 'pocket20';
-pocket20.setAttribute('aria-controls', 'tray20');
-pocket20.setAttribute('aria-expanded', 'false');
-for (const key of ['K', 'L', 'V']) tray20.append(dock.querySelector('[data-key="' + key + '"]'));
-dock.append(tray20);
-function openPocket(open) {
-  tray20.hidden = !open;
-  pocket20.setAttribute('aria-expanded', String(open));
+// The quick actions stay on the shore HUD. This wheel is for tools usable anywhere.
+const tray20=document.createElement('div');
+tray20.id='tray20';
+tray20.hidden=true;
+tray20.setAttribute('role','dialog');
+tray20.setAttribute('aria-modal','true');
+tray20.setAttribute('aria-label','Pocket');
+const pocket20=tool('P','Pocket','M8 2h8v4h5v15H3V6h5zm2 2v2h4V4zM5 8v4h6v-2h2v2h6V8zm0 6v5h14v-5h-6v2h-2z',()=>openPocket(tray20.hidden));
+pocket20.id='pocket20';
+pocket20.setAttribute('aria-controls','tray20');
+pocket20.setAttribute('aria-expanded','false');
+tray20.innerHTML='<div class="rose"><button type="button" class="hub" aria-label="Close pocket"><strong>Pocket</strong><span>Close</span></button></div>';
+const rose=tray20.firstElementChild,hub=rose.firstElementChild;
+const pocketItems=[
+  ['Arcade','V',arcadeList,'M5 8h14v2h2v9h-4v-3H7v3H3v-9h2z','#ff8266','M7 9h2v2h2v2H9v2H7v-2H5v-2h2zM15 12h2v2h-2zm2-3h2v2h-2z'],
+  ['Music','L',musicPlayer,'M8 5l13-3v15h-2v2h-5v-5h4V8l-7 1v11H9v2H3v-5h5z','#a2ebe0'],
+  ['Video','K',openCamcorder,'M2 6h14v13H2zm15 4 6-4v13l-6-4z','#9cc8ff','M5 9h8v6H5z'],
+  ['Map','',()=>compass.click(),'M2 5l7-3 7 3 6-3v16l-6 3-7-3-7 3z','#9dd68c','M8 4h2v13H8zM15 6h2v13h-2z'],
+  ['Cards','',postcardAlbum,'M1 4h22v16H1z','#ffcb63','M3 6l9 7 9-7v3l-9 7-9-7z'],
+  ['Help','',notes,'M2 4h8v2h4V4h8v16h-8v1h-4v-1H2z','#ffbca4','M11 7h2v12h-2zM4 8h5v2H4zm0 4h5v2H4zm11-4h5v2h-5z']
+];
+let wheelIndex=0;
+const slices=pocketItems.map(([label,key,run,shape,color,detail],j)=>{
+  const b=document.createElement('button'),a=T*j/6;
+  b.type='button';
+  b.style.setProperty('--petal',color);
+  b.style.left=50+34*S(a)+'%';
+  b.style.top=50-34*C(a)+'%';
+  b.setAttribute('aria-label',(['Arcade','Music','Camcorder','Map','Postcards','Help'][j])+(key?' ('+key+')':''));
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+shape+'"/>'+(detail?'<path fill="#143e43" d="'+detail+'"/>':'')+'</svg><span>'+label+'</span>';
+  b.onclick=()=>{openPocket(false);run()};
+  b.onpointerenter=()=>selectTool(j);
+  b.onfocus=()=>selectTool(j);
+  rose.append(b);
+  return b;
+});
+document.body.append(tray20);
+function selectTool(index,focus=false){
+  wheelIndex=(index+slices.length)%slices.length;
+  slices.forEach((b,j)=>b.classList.toggle('chosen',wheelIndex===j));
+  rose.style.setProperty('--heading',wheelIndex*60+'deg');
+  if(focus)slices[wheelIndex].focus({preventScroll:true});
 }
-let awake20 = performance.now();
+function openPocket(open){
+  if(open===!tray20.hidden)return;
+  releaseWalk();
+  tray20.hidden=!open;
+  pocket20.setAttribute('aria-expanded',String(open));
+  if(open)selectTool(wheelIndex,true);
+  else if(tray20.contains(document.activeElement))pocket20.focus({preventScroll:true});
+}
+hub.onclick=()=>openPocket(false);
+tray20.onpointerdown=e=>{if(e.target===tray20){e.preventDefault();openPocket(false)}};
+function wheelKey(e){
+  e.preventDefault();
+  if(e.repeat)return;
+  const k=e.code;
+  if(['Escape','KeyP','KeyI'].includes(k))return openPocket(false);
+  if(['Enter','Space','KeyE'].includes(k))return (document.activeElement===hub?hub:slices[wheelIndex]).click();
+  const shortcutIndex=pocketItems.findIndex(([,key])=>key&&k==='Key'+key);
+  if(shortcutIndex!==-1)return slices[shortcutIndex].click();
+  if(k==='Tab'){
+    const items=[...slices,hub],j=items.indexOf(document.activeElement);
+    return items[(j+(e.shiftKey?-1:1)+items.length)%items.length].focus();
+  }
+  if(['ArrowRight','ArrowDown','KeyD','KeyS'].includes(k))selectTool(wheelIndex+1,true);
+  if(['ArrowLeft','ArrowUp','KeyA','KeyW'].includes(k))selectTool(wheelIndex-1,true);
+}
+rose.onpointermove=rose.onclick=e=>{
+  if(e.target!==rose)return;
+  const rect=rose.getBoundingClientRect(),dx=e.clientX-rect.left-rect.width/2,dy=e.clientY-rect.top-rect.height/2;
+  if(Math.hypot(dx,dy)<rect.width*.16)return;
+  selectTool(Math.round(Math.atan2(dx,-dy)*slices.length/T));
+  if(e.type==='click')slices[wheelIndex].click();
+};
 function wake20(e) {
-  awake20 = performance.now();
-  if (document.body.classList.contains('rest20')) document.body.classList.remove('rest20');
   if (e.type === 'pointerdown') {
     document.body.classList.toggle('touch20', e.pointerType === 'touch');
-    if (!dock.contains(e.target)) openPocket(false);
+    if (!dock.contains(e.target)&&!tray20.contains(e.target)) openPocket(false);
   }
   if (e.type === 'keydown') document.body.classList.remove('touch20');
 }
 document.body.classList.toggle('touch20', !!window.matchMedia?.('(pointer: coarse)').matches);
-for (const event of ['pointerdown', 'pointermove', 'keydown', 'wheel'])
+for (const event of ['pointerdown', 'keydown'])
   window.addEventListener(event, wake20, { passive: true, capture: true });
-function restHud(ms) {
-  const idle = dock.hidden || playerMoving || fishing || !tray20.hidden || !$('#action').hidden;
-  if (idle) awake20 = ms;
-  if (dock.hidden && !tray20.hidden) openPocket(false);
-  document.body.classList.toggle('rest20', ms - awake20 > 5200);
-}
 function cartridge20(el, id) {
   const [shell, stripe] = [
     ['#773b33', '#ffcf84'],
@@ -18096,6 +18358,7 @@ function miniMap(){
 function drawShortcuts() {
   miniMap();
   const off = busy() || game || hidden || arrival || camcorder;
+  pocket20.hidden=!!fishing;
   if (game || activity || fishing) steps.hidden = true;
   lookPad.hidden = !!(busy() || game || hidden || arrival || activity || !tray20.hidden);
   dock.hidden = !!off;
@@ -18114,12 +18377,12 @@ function drawShortcuts() {
   snap.classList.toggle('ready', near >= 0 || inView19() >= 0);
   const title =
     inView19() >= 0
-      ? wild19[inView19()][0] + ' (P)'
+      ? wild19[inView19()][0] + ' (C)'
       : near < 0
-        ? 'Save snapshot (P)'
+        ? 'Save snapshot (C)'
         : has('card' + near)
-          ? 'View postcard (P)'
-          : 'Collect postcard (P)';
+          ? 'View postcard (C)'
+          : 'Collect postcard (C)';
   if (snap.title !== title) {
     snap.title = title;
     snap.setAttribute('aria-label', title);
@@ -18140,7 +18403,7 @@ function frame(ms) {
   if (fishing && !canFish()) stowRod();
   drawShortcuts();
   trackMission();
-  restHud(ms);
+  if ((dock.hidden || fishing) && !tray20.hidden) openPocket(false);
   updateOverlay(ms);
   if (activeView === 'album13') updateDisc();
   let local = !busy() && !game && !hidden && nearbyActivity();
@@ -18179,7 +18442,7 @@ function frame(ms) {
   if (opt && extra.textContent !== opt[0]) extra.textContent = opt[0];
   $('#play').hidden = room < 0 || busy() || gallery;
   $('#exit').hidden = room < 0 || busy();
-  if (!busy()) {
+  if (!busy() && tray20.hidden) {
     islandMotion += dt;
     state.time = (state.time + dt * 300 / cycleSeconds) % 300;
     coworkers.forEach((n) => advance(n, dt));
@@ -18218,7 +18481,6 @@ function frame(ms) {
       pedalPhase=(pedalPhase+Math.hypot(x-oldX,z-oldZ)*1.65)%T;
     if(building(room)===2&&!gallery&&sectionAt(x)!==room){
       room=sectionAt(x);
-      $('h1').textContent=workplaces[room].name;
     }
 
     playerMoving = Math.hypot(u, v) > 0.03;
@@ -18230,17 +18492,6 @@ function frame(ms) {
     }
   }
   tickFishing(dt);
-  let hour = 5.5 + state.time / 18,
-    h = Math.floor(hour);
-  updateLabel(
-    $('#clock'),
-    (has('lantern12') ? '★  ' : '') +
-      ['Dawn', 'Morning', 'Noon', 'Afternoon', 'Sunset', 'Night'][Math.floor(state.time / 50)] +
-      '  ·  ' +
-      h +
-      ':' +
-      String(Math.floor(hour * 60) % 60).padStart(2, '0'),
-  );
   let hit = closest();
   if (room >= 0 && hit?.label === 'Play ' + titles[room]) $('#play').hidden = true;
   if (hit?.label === 'Cay OS') extra.hidden = true;
