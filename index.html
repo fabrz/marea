@@ -3203,13 +3203,71 @@ body.vhs13 #shots59{display:flex;align-items:center;gap:7px}
 }
 @media(max-width:365px){#shots59 canvas{display:none}}
 
+body #fishTag:not([hidden]){
+ display:flex;align-items:center;gap:10px;top:var(--north);left:var(--gutter);transform:none;
+ padding:6px 13px 6px 6px;border:2px solid #ffdda0;background:#113e48f5;border-radius:12px;
+ box-shadow:0 0 0 2px #153443,0 5px #0b253d85;color:#fff2d5;font-size:16px;line-height:1.4
+}
+body #fishTag canvas{position:static;display:block;width:114px;height:54px;border-radius:6px;image-rendering:pixelated}
+#fishTag strong{display:block;font-size:18px;color:#ffdc7e}
+#fishTag.bite60{background:#8f352a;border-color:#ffdb6d}
+body #fishTag.bite60:after{content:'';position:absolute;bottom:-1px;left:3%;width:var(--left);max-width:94%;height:4px;background:#ffd86e}
+body #dive13:not([hidden]){
+ top:var(--north);left:var(--gutter);right:auto;display:grid;gap:6px;z-index:4;
+ background:#113746e8;border:2px solid #ffda91;box-shadow:0 0 0 2px #153443,0 4px #102b3e77;border-radius:12px;padding:6px;text-shadow:none
+}
+body #dive13 button{font-size:15px;margin:0;min-height:32px;padding:5px 8px;background:#245d60;color:#fff6cb;border:0;box-shadow:0 2px #0c2935;border-radius:6px;touch-action:none;text-shadow:none}
+body #dive13 #chart60{display:flex;gap:8px;align-items:center;text-align:left;padding:1px;background:none;box-shadow:none;line-height:1.4}
+#chart60 canvas{position:static;display:block;width:48px;height:48px}
+#chart60 strong{display:block;font-size:17px;color:#ffda81}
+#dive13>div{display:flex;gap:5px}
+#dive13>div button{flex:1}
+body #dive13 button:active,body #dive13 #land13{background:#ffcd70;color:#123748}
+body #dive13 button:focus-visible{outline:2px solid #ffdf92}
+body #dive13 button>*{pointer-events:none}
+body #panel:is(.note60,.dive60,.shore60){
+ background:repeating-linear-gradient(#fff1cb 0 26px,#f5e3ba 26px 27px);border:3px solid #13434a;
+ border-radius:11px;box-shadow:0 0 0 3px #f7cb81,0 7px 0 4px #112f3b;color:#163e46;text-shadow:none;text-align:center;font-size:18px
+}
+body #panel:is(.note60,.dive60,.shore60) h2{font-size:22px;color:#944235;border-bottom:2px dashed #cf9f65;text-align:left;margin-bottom:12px}
+body #panel:is(.note60,.dive60) h2:before{color:#dd8142}
+body #panel:is(.note60,.dive60,.shore60) .pixelWord svg,#chart60 .pixelWord svg{filter:none}
+body #panel:is(.note60,.dive60,.shore60) button{font-size:16px;padding:8px 10px;background:#1e5859;color:#fff4d7;border-radius:6px;text-shadow:none;box-shadow:0 3px #102f3a;margin:4px}
+body #panel:is(.note60,.dive60)>button:first-of-type,body #panel.dive60 #sites60 button[aria-pressed=true]{background:#ffca65;color:#193847}
+body #panel:is(.note60,.dive60,.shore60) button:is(:hover,:focus-visible){outline:2px solid #be7236;outline-offset:2px}
+body #panel:is(.note60,.dive60,.shore60) :is(section,p){font-size:17px;line-height:1.4}
+.plot60{display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center}
+#panel.dive60 #selene60{cursor:pointer;pointer-events:auto;position:static;display:block;width:100%;height:auto;border:4px solid #1a4b53;border-radius:9px;image-rendering:pixelated}
+#sites60{display:grid;gap:3px}
+body #panel.dive60 #sites60 button{text-align:left;margin:3px 0;line-height:1.3}
+.find60{display:flex;align-items:center;gap:16px;text-align:left}
+.find60 strong{color:#16635b}
+#panel.note60 canvas{width:22%;height:auto;position:static;rotate:-4deg;border:5px solid #fff9de;box-shadow:0 2px 4px #73524477;image-rendering:pixelated}
+#panel.shore60 #shoal19 div{background:#ead5a6;padding:5px;border-radius:6px;text-align:left;font-size:16px}
+#panel.shore60 #shoal19 canvas{position:static;border-radius:5px}
+@media(max-width:650px){
+ body #panel:is(.dive60,.note60,.shore60){padding:10px}
+ .plot60{grid-template-columns:1fr;gap:4px}
+ #panel.dive60 #selene60{width:clamp(144px,25dvh,230px);margin:auto}
+ body #panel.dive60 #sites60 button{font-size:15px;padding:4px 8px;min-height:36px;margin:1px}
+ body #panel.dive60 section{font-size:15px;margin:7px 0}
+ #panel.dive60 #sites60{gap:4px}
+ #panel.shore60 #shoal19{grid-template-columns:1fr}
+ body #fishTag:not([hidden]),body #dive13:not([hidden]){top:65px;left:10px}
+ body #fishTag canvas{width:95px;height:45px}
+}
+@media(max-height:490px){
+ body #dive13:not([hidden]),body #fishTag:not([hidden]){top:8px;scale:.85;transform-origin:top left}
+}
+
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <canvas id="vhs13" width="640" height="480"></canvas>
 <div id="finder59"><div id="cameraName59">Sunbell Optical</div><button id="traveler59">Hide traveler</button><i aria-hidden="true"></i></div>
-<div id="rec13"><button id="shots59">Album</button><button id="zoom13">Zoom · Z</button><button id="still59">Photo · C</button><button id="tape13">Record</button><button id="quit13">Exit</button></div><div hidden id="dive13"><span id="depth13"></span><button id="rise13">Up</button><button id="sink13">Down</button><button id="land13">Shore</button></div><canvas id="front10" width="320" height="160"></canvas>
+<div id="rec13"><button id="shots59">Album</button><button id="zoom13">Zoom · Z</button><button id="still59">Photo · C</button><button id="tape13">Record</button><button id="quit13">Exit</button></div><div hidden id="dive13"><button id="chart60" aria-label="Open dive chart"><canvas width="60" height="60"></canvas><span><strong id="depth13"></strong><span id="goal60"></span></span></button><div><button id="rise13" title="Space">Rise</button><button id="sink13" title="Shift">Dive</button><button id="land13" title="Q">Shore</button></div></div>
+<canvas id="front10" width="320" height="160"></canvas>
 <button hidden id="local12"></button><button hidden id="snap10"></button><button id="compass37" hidden title="Open map" aria-label="Open map"><canvas width="128" height="128"></canvas></button>
 <button id="mission" hidden title="Continue the story (Enter)">
   <canvas id="missionFace" width="64" height="64" aria-hidden="true" hidden></canvas>
@@ -3503,10 +3561,12 @@ vec3 ray=normalize(forward*lens+right*uv.x+up*uv.y);
 
 if(wet13>.5){
 float D=length(eye-p);
-vec3 deep=vec3(.015,.16,.29),surface=vec3(.14,.8,.83);
+vec3 deep=vec3(.018,.17,.33),surface=vec3(.17,.87,.84);
 float h=smoothstep(-.6,.93,ray.y);
 vec3 sea=mix(deep,surface,.23*h+.42*h*h+.22*eye.y/10.);
-float shafts=noise(vec2(atan(ray.z,ray.x)*14.+t*.16,ray.y*.45+t*.06));
+vec2 beam=vec2(ray.x+.32*ray.y,ray.z+.19*ray.y);
+float shafts=noise(beam*vec2(14.,3.)+eye.xz*.08+t*.09);
+float streak=smoothstep(.49,.89,noise(beam*vec2(33.,6.)+eye.xz*.1-t*.06));
 vec3 rgb=sea;
 if(kind<0.){
 if(ray.y>.01){
@@ -3518,12 +3578,20 @@ rgb+=vec3(.36,.43,.29)*pow(max(0.,dot(ray,normalize(vec3(-.36,1.,.13)))),28.);
 }else{
 vec2 a=floor((p.xz+p.y*.56)*22.)/22.;
 float w=noise(a*1.43+.47*sin(a.yx*.94+t*.88));
-float c=1.-smoothstep(.006,.075,abs(w-.5));
-rgb=col*vec3(.55,.92,.93)*(.58+.24*noise(a*2.)+.33*c);
-rgb=mix(rgb,sea,1.-exp(-D*.069));
-if(kind==11.)rgb+=col*.59;
+float ripple=noise(a*.78+sin(a.yx*.77-t*.59));
+float caustic=1.-smoothstep(.012,.085,abs(w*.63+ripple*.37-.51));
+float grain=noise(a*3.);
+vec3 pigment=col;
+if(kind==3.){
+ float ridge=sin(a.y*7.+sin(a.x*1.81)+3.*ripple);
+ pigment*=.94+.1*ridge;
 }
-rgb+=vec3(.09,.21,.18)*shafts*shafts*h;
+if(kind==7.)pigment*=.83+.17*grain;
+rgb=pigment*vec3(.88,1.,.98)*(.76+.13*grain+.28*caustic+.12*ripple);
+rgb=mix(rgb,sea,1.-exp(-max(0.,D-3.)*.056));
+if(kind==11.)rgb+=col*.48;
+}
+rgb+=vec3(.12,.24,.19)*(.64*shafts*shafts+.31*streak)*(.23+h);
 gl_FragColor=vec4(floor(rgb*64.+.5)/64.,1.);return;}
 // A warm horizon between the sea and the ultramarine sky.
 vec3 mist=mix(vec3(.83,.958,.98),vec3(1.,.653,.433),dusk);
@@ -5472,9 +5540,134 @@ function ruin() {
 const underwaterRange = chunk(() => {
   tri([-1, -1, 0], [3, -1, 0], [-1, 3, 0], 'ffffff', -1);
   ruin();
+  reefGarden();
 });
 seed = coastSeed;
+// Garden clusters are baked into Selene, only the ribbons and shoals move.
+function reefGarden(){
+  for(let j=0;j<56;j++){
+    const a=j*2.4,r=6+(j*17%16),X=r*C(a),Z=8+r*S(a);
+    if(Math.abs(X)<5.8&&Z>0)continue;
+    coralPatch(X,Z,j);
+  }
+  for(const s of [-1,1]){
+    for(let j=0;j<5;j++)coralPatch(s*(3.5+.51*C(j*4)),j*3-4,j+4);
+    for(let i=0;i<11;i++){
+      const X=(i-5)*.94;
+      box(X,6.45,16+s*4.135,.78,.28,.09,i%2?'178da1':'eb943d');
+      box(X,6.49,16+s*4.19,.18,.18,.06,'ffe89b');
+    }
+    for(let j=0;j<3;j++){
+      const X=-11+s*(1.68-.15*j),Z=8+j*1.15;
+      box(X,.51,Z,.18,.08,1.38,'bd7242');
+      box(X,.69,Z,.18,.045,1.38,'f1ae5e');
+    }
+  }
+  for(let j=0;j<14;j++){
+    const z=7+j*.24;
+    box(-11,.07,z,3.85-.08*Math.abs(j-7),.06,.225,j%2?'984e35':'a66244');
+  }
+  for(let i=0;i<14;i++){
+    const X=-6+i*.9,Z=6.8+.48*C(i);
+    for(let k=0;k<5;k++){
+      const a=k*T/5+i;
+      tri([X-.065,.058,Z],[X+.065,.058,Z+.08],[X+.245*C(a),.1,Z+.245*S(a)],i%2?'ee815c':'ffa33c');
+    }
+  }
+}
+function coralPatch(X,Z,j){
+  const h=.35+.14*S(j),col=['ff6459','eb729d','ffb952','bd76de'][j%4];
+  cone(X,0,Z,1.06,.65,h,'406e80',8);
+  for(let n=-3;n<=3;n++){
+    const x=X+n*.16,z=Z+.24*C(n+j),y=h+.51+.35*S(n*7+j);
+    cone(X+n*.09,h-.06,z,.067,.04,y-h+.06,col,5,0,n*.07);
+    for(const s of [-1,1]){
+      cone(x,y-.09,z,.046,.028,.21,col,5,0,s*.113,.034);
+      cone(x+s*.113,y+.12,z+.034,.036,.018,.05,'ffd8a5',5);
+    }
+  }
+  for(let k=0;k<6;k++){
+    const x=X+.56*C(k),z=Z+.53*S(k),y=h+.18+.24*S(j*k);
+    cone(x,h-.08,z,.102,.115,y-h+.08,'ed9a35',7);
+    cone(x,y,z,.126,.118,.04,'ffd376',7);
+    cone(x,y+.04,z,.073,.07,.01,'994557',7);
+  }
+}
+function reefMotion(t){
+  for(let i=0;i<48;i++){
+    const X=3.8*S(i*32)+(i%2?6:-6),Z=-5+(i*17%29);
+    for(let k=0;k<3;k++){
+      const blade=(j,s)=>[X+k*.19+s*.068*(1-j*.22)+.12*j*S(t*1.3+i+j*.39+k),.1+j*(.29+.14*S(i+k)),Z+.16*k];
+      for(let j=0;j<4;j++)quad(blade(j,-1),blade(j,1),blade(j+1,1),blade(j+1,-1),['1a7e70','24a78a','72cf8b','d2ed8b'][j]);
+    }
+  }
+  if(!camcorder?.noTraveler)for(let j=0;j<13;j++){
+    const f=(t*.48+j*.31)%1;
+    const X=x+.48*S(playerHeading)+.13*S(t*3+j)+f*.2,Z=z-.48*C(playerHeading)+.13*C(j);
+    const y=swimHeight+.34+f*3.4,r=.024+.022*C(j*4)+f*.018;
+    if(y<10){
+      cone(X,y,Z,r,r*.6,r*1.45,'85d5e6',6);
+      box(X-r*.48,y+r,Z-r*.4,r*.56,r*.45,r*.53,'e4fff7',11);
+    }
+  }
+}
+// Body rings share a local spine. Tail sway increases towards the fork.
+function reefFish(X,Y,Z,a,size,id,t,pitch=0){
+  const dx=S(a),dz=C(a),cp=C(pitch),sp=S(pitch),kick=S(t*9);
+  const deep=[.19,.21,.26,.16,.31,.2,.37][id],col=species19[id][2].slice(1);
+  const trim=['47728b','ff8b27','bc3439','1b537e','ed963b','155f75','fbbb56'][id];
+  const p=(u,v,w=0)=>{
+    const d=(u*cp-v*sp)*size,l=size*(w+.26*kick*Math.max(0,-u-.18));
+    return [X+d*dx+l*dz,Y+size*(u*sp+v*cp),Z+d*dz-l*dx];
+  };
+  let prev;
+  for(const [i,[u,r]] of [[-.45,.17],[-.25,.65],[-.08,.96],[.1,1],[.26,.76],[.42,.22]].entries()){
+    const ring=[];
+    for(let j=0;j<8;j++)ring.push(p(u,deep*r*C(j*pi/4),.132*r*S(j*pi/4)));
+    if(prev)for(let j=0;j<8;j++){
+      const k=(j+1)%8;
+      const stripe=(id===5||id===6||id===2)&&i%2===0;
+      quad(prev[j],prev[k],ring[k],ring[j],j===3||j===4?'ffe8b9':j===0||j===7||stripe?trim:col,0,.91+.09*C(j));
+    }
+    prev=ring;
+  }
+  for(const s of [-1,1]){
+    tri(p(-.38,0),p(-.7,s*.22),p(-.605,0),trim);
+    tri(p(.08,0,s*.135),p(-.18,-.07,s*.21),p(-.08,-.11,s*.11),trim);
+    const eye=p(.262,.058,s*.106);
+    box(eye[0],eye[1],eye[2],size*.066,size*.061,size*.066,'18374b');
+  }
+  tri(p(-.24,deep*.65),p(-.17,deep+.115),p(.15,deep*.86),trim);
+}
+function divePack(){
+  box(0,.54,.23,.48,.44,.22,'143751');
+  for(const s of [-1,1]){
+    const x=.126*s;
+    cone(x,.46,.32,.087,.113,.09,'11697a');
+    cone(x,.55,.32,.113,.113,.45,'f8b438');
+    cone(x,1,.32,.113,.044,.082,'fbe9b1');
+    for(const y of [.61,.91])cone(x,y,.32,.116,.116,.05,'1e4056');
+    box(x,1.08,.32,.067,.061,.067,'253952');
+  }
+  joint([.12,1.1,.32],[.33,1.12,.14],.028,.029,'153145');
+  joint([.33,1.12,.14],[.27,1.16,-.22],.029,.026,'153145');
+}
+function diveMask(){
+  cone(0,.421,0,.372,.31,.182,'116973',12);
+  cone(0,.603,0,.31,.16,.086,'2bafa6',12);
+  cone(0,.26,0,.37,.36,.076,'1d4251',12);
+  for(const s of [-1,1]){
+    box(.154*s,.166,-.318,.313,.25,.074,'ffb433');
+    box(.154*s,.19,-.36,.26,.2,.025,'123950');
+    box(.154*s,.208,-.379,.22,.157,.016,'218aa3');
+    seam(.15*s-.06,.245,.15*s+.03,.343,-.395,.033,'b6ffeb');
+  }
+  box(0,.077,-.308,.14,.087,.1,'162f40');
+}
+
 function drawMarineLife(t) {
+  if(quietCast?.matches)t=0;
+  reefMotion(t);
   for (let j = 0; j < 100; j++) {
     let a = j * 2.4,
       dx = -9 + 4 * C(a) * S(2 * j),
@@ -5499,17 +5692,32 @@ function drawMarineLife(t) {
       X = (i < 16 ? 5 : 12) + 6 * C(a) + S(3 * i),
       Y = 2 + S(i * 3.71) + 0.21 * S(t * 4 + i) + (i < 16 ? 0 : 2.5),
       Z = 7 + 6 * S(a) + C(i * 4);
-    let k = i % 3 === 0 ? 'ffab36' : i % 3 === 1 ? '4cbfff' : 'ffde78';
-    cone(X, Y, Z, 0.19, 0.14, 0.17, k, 5, 0, 0, 0, 0.52);
-    tri([X + 0.12, Y + 0.11, Z], [X + 0.39, Y + 0.28, Z + 0.059 * S(t * 11)], [X + 0.39, Y - 0.06, Z], k);
+    reefFish(X,Y,Z,-a,.48+.13*C(i*7),i<16?5:i%3===0?4:3,t+i);
   }
-  let X = -1 + 7 * C(t * 0.21),
-    Y = 3.1 + 0.46 * S(t * 0.63);
-  cone(X, Y, 5, 0.74, 0.41, 0.34, '509966', 9, 0, 0, 0, 0.81);
-  cone(X, Y - 0.08, 5, 0.68, 0.69, 0.08, 'ffdb87');
-  cone(X - 0.78, Y, 5, 0.21, 0.16, 0.22, '8cc965');
-  for (let k of [-1, 1])
-    tri([X - 0.45, Y, 5], [X + 0.33, Y, 5], [X - 0.6, Y + 0.24 * S(t * 2), 5 + k * 1.21], '66a978');
+  // Hawksbill gliding above the mosaic. Orient the shell along the tangent.
+  {
+    const u=t*.21,X=-1+7*C(u),Y=3.1+.46*S(3*u),Z=5+3*S(u);
+    const heading=Math.atan2(-7*S(u),3*C(u)),dx=S(heading),dz=C(heading);
+    const point=(d,h,b)=>[X+d*dx+b*dz,Y+h,Z+d*dz-b*dx];
+    const stroke=S(t*2);
+    cone(X,Y-.1,Z,.57,.64,.14,'ffdb87',10);
+    cone(X,Y+.04,Z,.64,.36,.26,'347e63',10);
+    cone(X,Y+.3,Z,.36,.15,.08,'a6bd63',10);
+    joint(point(.46,.01,0),point(.85,.08,0),.13,.19,'74b476');
+    cone(...point(.88,-.01,0),.17,.13,.23,'98d17a');
+    for(const side of [-1,1]){
+      cone(...point(.95,.097,.145*side),.044,.037,.076,'102f40',6);
+      for(let i=-1;i<=1;i++){
+        const q=i*.91;
+        tri(point(.31*S(q),.316,.31*C(q)*side),point(.6*S(q-.36),.086,.6*C(q-.36)*side),point(.6*S(q+.36),.086,.6*C(q+.36)*side),'87af58');
+      }
+      const tip=point(.06+.17*C(t*2),.5*stroke,1.23*side);
+      const elbow=point(.49,.17*stroke,.82*side);
+      tri(point(.47,0,.26*side),elbow,point(.03,0,.41*side),'78bf83');
+      tri(point(.03,0,.41*side),elbow,tip,'4ea982');
+      tri(point(-.25,0,.38*side),point(-.84,-.07*stroke,.61*side),point(-.54,0,.06*side),'73b872');
+    }
+  }
   let a = t * 0.082,
     H = 7.3 + 0.43 * S(t * 0.41),
     U = 12 * C(a),
@@ -5530,7 +5738,8 @@ function drawMarineLife(t) {
     tri(pt(0.7, 0, 0), pt(1.9, 0, 0), pt(-0.53, -0.2, k * 2.5), '36618b');
   }
   tri(pt(-0.7, 0.27, 0), pt(0.51, 0.27, 0), pt(-0.57, 1.67, 0), '284667');
-  for (let [X, Z] of diveSites) {
+  for (const [j,[X,Z]] of diveSites.entries()) {
+    if(has('ruin13'+j)&&diveGoal!==j)continue;
     if (Math.hypot(x - X, z - Z) > 2.8) {
       let y = 2.6 + 0.15 * S(t * 2);
       cone(X, y, Z, 0.013, 0.16, 0.24, 'ffde6c', 4, 11);
@@ -7028,6 +7237,10 @@ function castHead(n,t,talk,wave,wind){
       facets(j*.115,.117+.027*C(j*3),.23,.087,.081,.22,hair);
     }
     for(const s of castSides)box(s*.293,.311,0,.085,.24,.37,hair);
+    if(isUnderwater()){
+      diveMask();
+      return;
+    }
     cone(0,.49,0,.399,.365,.137,'116573',12);
     cone(0,.627,0,.367,.238,.104,'43bcac',12);
     cone(0,.725,0,.239,.086,.049,'69d7b7',12);
@@ -7088,7 +7301,7 @@ function costume(n,t,wind){
   cone(0,.471,0,.319,.314,.046,hero?'b82734':trim,10,0,0,0,.74);
   cone(0,.97,0,.143,.138,.168,n.skin);
   if(hero){
-    fieldPack(t,wind);
+    if(isUnderwater())divePack();else fieldPack(t,wind);
     cone(0,.935,0,.267,.236,.13,goldThread,9,0,0,0,.89);
     tri([-.173,.987,-.226],[.147,.987,-.226],[.04,.786,-.257],goldThread);
     box(0,.54,-.223,.026,.29,.032,'8a3036');
@@ -7137,6 +7350,15 @@ function castLegs(s,phase,moving,cycle,sit,hip,hero,run){
   const toe=cycle?-.115+.125*s*C(phase):sit?-.42:f*(run ? .313:.224);
   const knee=cycle ? .62+.084*f:sit ? .463:foot*.55+hip*.54;
   const reach=cycle?toe-.17:sit?-.4:toe*.52-.038-foot*.61;
+  if(hero&&isUnderwater()){
+    const ankle=[x,.038,.21*f];
+    joint([x,hip,0],[x,.285,.07*f-.04],.12,.1,'1e4657');
+    joint([x,.285,.07*f-.04],ankle,.102,.081,'174252');
+    joint(ankle,[x,-.24,.32*f],.092,.127,'ffa33b');
+    for(const k of [-1,1])joint([x,.06,.21*f],[x+.134*k,-.33,.36*f],.028,.025,'145467');
+    quad([x-.115,-.19,.3*f],[x+.115,-.19,.3*f],[x+.14,-.38,.37*f],[x-.14,-.38,.37*f],'ffca52');
+    return;
+  }
   const jointK=[x,knee,reach];
   joint([x,hip,cycle ? .078:0],jointK,.119,.105,pants);
   joint(jointK,[x,foot+.094,toe],.105,.093,pants);
@@ -7158,6 +7380,10 @@ function castArms(n,s,t,phase,gesture,sit,talk,beat,run){
     ex+=s*.11*lift;ey+=.16*lift;hx+=s*.32*lift;hy+=.43*lift;hz-=.14*lift;
   }else if(wave){
     ex=.51;ey=1;ez=-.083;hx=.537+.12*S(t*12);hy=1.269;hz=-.151;
+  }else if(gesture==='swim'){
+    const stroke=phase*.5+s*.24;
+    ex=s*(.46+.12*C(stroke));ey=1+.2*S(stroke);ez=-.18;
+    hx=s*(.59+.23*C(stroke));hy=1.12+.32*S(stroke);hz=-.25-.11*C(stroke);
   }else if(s===1&&gesture==='rod'){
     hy=.93;hz=-.45;ez=-.19;
   }else if(sit){
@@ -8644,7 +8870,7 @@ function weather19() {
     ((!state.season || state.season === 'Auto') && state.time > 117 && state.time < 143)
   );
 }
-function catchFish() {
+function coastalSpecies(){
   const h = coastalTerrain(x, z)?.h;
   const id = weather19()
     ? 3
@@ -8659,6 +8885,9 @@ function catchFish() {
             : Math.abs(x) < 2 && z < 16
               ? 1
               : 0;
+  return id;
+}
+function catchFish(id=coastalSpecies()) {
   const log = (state.fish19 ??= {});
   log[id] = (log[id] || 0) + 1;
   return species19[id][0];
@@ -8689,15 +8918,11 @@ function field19() {
       ['Close', closePanel],
     ],
   );
+  panel.classList.add('shore60');
   panel.querySelectorAll('#shoal19 canvas').forEach((cv, i) => {
-    const { r, o, line } = pixelBrush(cv.getContext('2d')),
-      c = state.fish19?.[i] ? species19[i][2] : '#997e68';
-    r(0, 0, 46, 24, '#244965');
-    for (let k = 0; k < 9; k++) r(4 + k, 4 + k, 1, 17 - 2 * k, c);
-    o(24, 12, 13, 6 + (i % 3), c);
-    o(31, 10, 2, 2, '#172439');
-    line(17, 15, 28, 15, '#fff1bb');
-    if (i % 2) for (let k = 0; k < 3; k++) r(17 + k * 4, 7, 2, 6, '#36707a');
+    const c=cv.getContext('2d');
+    c.fillStyle='#135161';c.fillRect(0,0,46,24);
+    fishPrint(c,23,12,i,0,!state.fish19?.[i]);
   });
 }
 const wild19 = [
@@ -17000,7 +17225,7 @@ function followPlayer() {
   const wet=isUnderwater(),base=wet?swimHeight:groundHeight(x,z);
   const tilt=pitch-.34,dx=-C(tilt)*S(yaw),dy=-S(tilt),dz=-C(tilt)*C(yaw);
   const scene=wet||gallery ? null : cameraScenes[building(room)+1];
-  let safe=scene?armLimit(scene,x,base+1.12,z,dx,dy,dz):4.08;
+  let safe=scene?armLimit(scene,x,base+1.12,z,dx,dy,dz):wet?4.65:4.08;
   if(gallery){
     for(const [d,space] of [[dx,4.8-x],[-dx,4.8+x],[dz,9.8-z],[-dz,z-.2],[dy,4.8-base-1.12]])
       if(d>0)safe=Math.min(safe,space/d);
@@ -17012,7 +17237,7 @@ function followPlayer() {
   armScene=scene;
   // Close to a wall, lift the pivot above the traveler's head.
   const lift=Math.max(0,1-armLength/1.6)*.95;
-  setCamera(x+armLength*dx,base+1.12+armLength*dy+lift,z+armLength*dz,yaw,tilt+(guidedWalk ? .19 : guidedRide?.pan ?? .08));
+  setCamera(x+armLength*dx,base+1.12+armLength*dy+lift,z+armLength*dz,yaw,tilt+(wet ? -.095 : guidedWalk ? .19 : guidedRide?.pan ?? .08));
 }
 function drawTraveler(t) {
   if(camcorder?.noTraveler)return;
@@ -17027,8 +17252,8 @@ function drawTraveler(t) {
     playerHeading,
     t,
     false,
-    bike ? 'cycle' : fishing ? 'rod' : waveUntil > performance.now() ? 'wave' : '',
-    bike ? pedalPhase : wet ? move || t * 2 : move,
+    wet ? 'swim' : bike ? 'cycle' : fishing ? 'rod' : waveUntil > performance.now() ? 'wave' : '',
+    bike ? pedalPhase : wet ? swimBeat : move,
     h,
     !wet,
   );
@@ -17036,7 +17261,7 @@ function drawTraveler(t) {
     // Rotate around the waist into a swimming pose while keeping the kick cycle.
     const s = S(playerHeading),
       c = C(playerHeading),
-      angle = 1.22 + 0.09 * S(t * 2);
+      angle = 1.22 + 0.054 * S(swimBeat) + .23*((K('ShiftLeft') || K('ShiftRight') || swimDown) - (K('Space') || swimUp));
     for (let i = start; i < floatCount; i += STRIDE) {
       const a = vertexBuffer[i] - x,
         b = vertexBuffer[i + 2] - z;
@@ -17615,6 +17840,9 @@ function isUnderwater() {
   return diving && !scenicView && !activity && room < 0 && !keyAway;
 }
 function endDive() {
+  if(shoreView)[yaw,pitch,playerHeading]=shoreView;
+  shoreView=null;
+  swimUp=swimDown=0;
   diving = false;
   releaseWalk();
   let h = coastalIslands[1];
@@ -17632,6 +17860,10 @@ function startDive() {
   x = 0;
   z = -6;
   swimHeight = 3.6;
+  diveGoal=nextRuin();
+  swimUp=swimDown=0;
+  shoreView=[yaw,pitch,playerHeading];
+  yaw=0;pitch=0;playerHeading=pi;
   state.bike = false;
   releaseWalk();
   trails = [];
@@ -17646,48 +17878,127 @@ function encounter() {
     label: 'Explore ' + pick[2],
     fn: () => {
       gain('ruin13' + i);
-      say(pick[2], [pick[3]]);
+      if(diveGoal===i)diveGoal=nextRuin();
+      ruinNote(i);
     },
   };
 }
-function diveMap() {
-  showPage(
-    'paper10',
-    'Port of Selene',
-    '<section>Swim toward the gold markers. Hold Space to rise or Shift to descend. Q takes you back to the bay.</section>' +
-      diveSites
-        .map(
-          ([X, Z, name], i) =>
-            '<section>' +
-            (has('ruin13' + i) ? '★ ' : '◇ ') +
-            name +
-            '  ·  ' +
-            Math.round(Math.hypot(X - x, Z - z)) +
-            ' m</section>',
-        )
-        .join(''),
-    [
-      ...diveSites.map(([X, Z, name]) => [
-        name,
-        () => {
-          const bearing = Math.atan2(X - x, Z - z) - yaw;
-          const turn = Math.round(Math.atan2(S(bearing), C(bearing)) * 180 / pi);
-          closePanel();
-          message(name + ' · ' + (Math.abs(turn) < 10 ? 'Straight ahead' :
-            'Turn ' + (turn < 0 ? 'left ' : 'right ') + Math.abs(turn) + '°'));
-        },
-      ]),
-      [
-        'Surface',
-        () => {
-          closePanel();
-          endDive();
-        },
-      ],
-      ['Swim', closePanel],
-    ],
-  );
+let diveGoal=-1,swimBeat=0,shoreView;
+const ruinNames=['Dolphin mosaic','Temple','Wreck','Baths','Grotto'];
+function nextRuin(){
+  let best=-1,d=Infinity;
+  diveSites.forEach(([X,Z],i)=>{
+    const dist=Math.hypot(X-x,Z-z);
+    if(!has('ruin13'+i)&&dist<d){d=dist;best=i}
+  });
+  return best;
 }
+function diveReadout(){
+  const cv=$('#chart60 canvas'),c=cv.getContext('2d'),{o,line}=pixelBrush(c);
+  const target=diveSites[diveGoal],d=target?Math.hypot(x-target[0],z-target[1]):0;
+  const a=target?Math.atan2(target[0]-x,target[1]-z)-yaw:-yaw;
+  updateLabel($('#depth13'),(10-swimHeight).toFixed(1)+' m  ·  F Chart');
+  updateLabel($('#goal60'),target?ruinNames[diveGoal]+' · '+Math.round(d)+' m':'Selene · 5 / 5');
+  o(30,30,29,29,'#ffe29f');o(30,30,26,26,'#14374b');
+  for(let j=0;j<24;j++){
+    const q=j*T/24;
+    line(30+21*S(q),30-21*C(q),30+24*S(q),30-24*C(q),j%6?'#76bdb5':'#fff0c0');
+  }
+  c.save();c.translate(30,30);c.rotate(a);
+  for(let j=0;j<17;j++){
+    const w=Math.floor(j*.37);
+    c.fillStyle='#fe8260';c.fillRect(-w,16-j,2*w+1,1);
+    c.fillStyle='#ffda69';c.fillRect(-w,j-17,2*w+1,1);
+  }
+  o(0,0,3,3,'#fff7db');c.restore();
+}
+function ruinIcon(c,i,X,Y,s){
+  c.save();c.translate(X,Y);c.scale(s,s);
+  const {r,o,line}=pixelBrush(c),stone='#ffe3a0',red='#f78055',shade='#c48653',dark='#143747';
+  if(i===0){
+    for(let k=0;k<4;k++){
+      const col=k%2?'#ffb653':'#b8efe0';
+      r(-14+k,-14+k,29-2*k,29-2*k,col);
+    }
+    o(0,0,10,10,'#35888b');
+    o(1,-1,7,3,dark);line(5,0,10,2,dark,2);line(-6,0,-8,5,dark,2);
+    r(-3,-6,3,4,dark);r(4,-2,1,1,stone);
+  }else if(i===1||i===3){
+    for(let j=-12;j<=12;j+=8){
+      r(j-1,-6,4,17,stone);r(j+2,-6,1,17,shade);r(j-2,-7,6,3,'#fff1c5');
+      if(i===3&&j<12)for(let k=0;k<8;k++)r(j+k,-6,1,7-Math.round(5*S(k*pi/8)),stone);
+    }
+    if(i===1)for(let j=0;j<8;j++)r(-2*j,-15+j,4*j+1,1,red);
+    r(-15,-8,31,2,stone);r(-15,10,31,3,shade);r(-15,10,31,1,stone);
+  }else if(i===2){
+    for(const a of [-1,1]){o(8*a,-3,4,6,shade);o(8*a,-3,2,4,dark)}
+    o(0,1,8,11,red);r(-4,-11,9,7,red);r(-6,-13,13,3,stone);r(-8,0,17,3,dark);r(-4,11,9,2,shade);
+    for(let j=-6;j<8;j+=4)r(j,1,2,1,stone);
+  }else{
+    o(0,1,15,13,'#6d9dac');o(0,6,10,11,dark);
+    for(let j=-2;j<=2;j++){
+      r(j*4,-5,2,6+3*S(j),'#89dddd');o(j*4,5+3*C(j),1,1,'#84ffff');
+    }
+  }
+  c.restore();
+}
+function drawDiveChart(){
+  const cv=$('#selene60'),c=cv.getContext('2d'),{r,o,line,type}=pixelBrush(c);
+  const px=X=>100+3.25*X,py=Z=>100-3.25*(Z-9);
+  r(0,0,200,200,'#11384b');
+  for(let k=0;k<6;k++)o(100,100,86-8*k,86-8*k,['#dfbe81','#126078','#137589','#208d94','#23999b','#32a5a1'][k]);
+  for(let j=0;j<200;j+=20){r(j,0,1,200,'#fffbe21c');r(0,j,200,1,'#fffbe21c')}
+  for(let j=0;j<60;j++){
+    const a=T*j/60;
+    o(100+92*S(a),100+92*C(a),j%5?0:1,j%5?0:1,'#fddc97');
+  }
+  type('N',98,1,'#ffeec2');
+  const target=diveSites[diveGoal];
+  if(target)for(let k=0;k<24;k+=2)r(px(x+(target[0]-x)*k/24),py(z+(target[1]-z)*k/24),2,2,'#ffdd6a');
+  diveSites.forEach(([X,Z],i)=>{
+    const u=px(X),v=py(Z),col=has('ruin13'+i)?'#8af9cb':'#ffe797';
+    o(u,v,13,13,i===diveGoal?'#ff994d':col);o(u,v,11,11,'#15384a');
+    ruinIcon(c,i,u,v,.58);
+    r(u+8,v-15,9,11,col);type(String(i+1),u+10,v-13,'#142f47');
+  });
+  cv.onclick=e=>{
+    const u=e.offsetX*cv.width/cv.clientWidth,v=e.offsetY*cv.height/cv.clientHeight;
+    let best=19,site=-1;
+    diveSites.forEach(([X,Z],i)=>{
+      const d=Math.hypot(px(X)-u,py(Z)-v);
+      if(d<best){site=i;best=d}
+    });
+    if(site>=0)$('#sites60').children[site].click();
+  };
+  c.translate(px(x),py(z));c.rotate(yaw);
+  o(0,0,5,5,'#fff7da');
+  for(let j=0;j<12;j++)r(-Math.floor(j/2),j-8,2*Math.floor(j/2)+1,1,'#ec453b');
+}
+function ruinNote(i){
+  const count=diveSites.filter((_,j)=>has('ruin13'+j)).length;
+  showPage('note60',diveSites[i][2],
+    '<div class="find60"><canvas width="80" height="80"></canvas><div><strong>Selene · '+count+' / 5 explored</strong><p>'+diveSites[i][3]+'</p></div></div>',
+    [['Keep swimming',closePanel],['Dive chart',diveMap],['Surface',()=>{closePanel();endDive()}]]);
+  const c=$('.find60 canvas').getContext('2d');
+  c.fillStyle='#115a6b';c.fillRect(0,0,80,80);ruinIcon(c,i,40,40,2);
+  panel.querySelector('button').focus({preventScroll:true});
+}
+function diveMap(){
+  showPage('dive60','Port of Selene',
+    '<div class="plot60"><canvas id="selene60" width="200" height="200" aria-label="Selene dive chart, north up"></canvas><div id="sites60"></div></div>'+
+    '<section>Pick a site. Follow the gold needle.<br>Space ↑ · Shift ↓ · Q for shore</section>',
+    [['Swim',closePanel],['Surface',()=>{closePanel();endDive()}]]);
+  diveSites.forEach(([X,Z,name],i)=>{
+    const b=document.createElement('button');
+    b.textContent=(i+1)+'. '+name+' · '+Math.round(Math.hypot(X-x,Z-z))+' m'+(has('ruin13'+i)?' · Seen':'');
+    b.setAttribute('aria-pressed',String(i===diveGoal));
+    b.onclick=()=>{diveGoal=i;closePanel()};
+    $('#sites60').append(b);
+  });
+  drawDiveChart();
+  $('#sites60 button[aria-pressed=true]')?.focus({preventScroll:true});
+}
+
 function showCoastalMap() {
   showPage(
     'paper10',
@@ -17724,7 +18035,8 @@ function showCoastalMap() {
 }
 function surfaceHUD(dt) {
   let wet = isUnderwater();
-  $('#dive13').hidden = !wet || busy() || !!game || hidden;
+  $('#dive13').hidden = !wet || busy() || !!game || hidden || !!camcorder;
+  if(wet&&!busy())swimBeat+=dt*(playerMoving?6.2:2.5);
   if (!busy() && room < 0 && !keyAway && !game) {
     if (wet) {
       let y =
@@ -17736,7 +18048,7 @@ function surfaceHUD(dt) {
       if (Math.hypot(x + 9, z - 23) < 5.7) y = swimHeight > 6 ? Math.max(8, y) : Math.min(4.8, y);
       let nextAltitude = Math.max(floor, Math.min(9.8, y));
       if (nextAltitude >= swimHeight || isClear(x, z, diveObstacles, nextAltitude)) swimHeight = nextAltitude;
-      updateLabel($('#depth13'), (10 - swimHeight).toFixed(1) + ' m');
+      if(!$('#dive13').hidden)diveReadout();
     }
   }
 }
@@ -18359,16 +18671,12 @@ function bindCoastalControls() {
     updateLabel($('#traveler59'),camcorder.noTraveler?'Show traveler':'Hide traveler');
   };
   $('#quit13').onclick = closeCamcorder;
-  $('#rise13').onpointerdown = (e) => {
-    e.target.setPointerCapture(e.pointerId);
-    swimUp = 1;
-  };
-  $('#sink13').onpointerdown = (e) => {
-    e.target.setPointerCapture(e.pointerId);
-    swimDown = 1;
-  };
-  $('#rise13').onlostpointercapture = () => (swimUp = 0);
-  $('#sink13').onlostpointercapture = () => (swimDown = 0);
+  $('#chart60').onclick=diveMap;
+  for(const [id,set] of [['rise13',v=>swimUp=v],['sink13',v=>swimDown=v]]){
+    const b=$('#'+id);
+    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);set(1)};
+    b.onlostpointercapture=b.onpointercancel=b.onpointerup=()=>set(0);
+  }
   $('#land13').onclick = endDive;
 }
 
@@ -18560,7 +18868,51 @@ const fishingTag = document.createElement('div');
 fishingTag.id = 'fishTag';
 fishingTag.setAttribute('role', 'status');
 fishingTag.hidden = true;
+fishingTag.innerHTML='<canvas width="114" height="54" aria-hidden="true"></canvas><div><strong></strong><span class="sub60"></span></div>';
 document.body.append(fishingTag);
+function fishPrint(c,x,y,id,t,dim=false){
+  const {o,r,line}=pixelBrush(c),ink='#10374a',scale=dim?'#887e72':species19[id][2];
+  const trim=dim?'#c4b799':['#5e879b','#ff8a35','#c94544','#1d5281','#de8d39','#086873','#de6443'][id];
+  const h=[6,7,8,5,9,6,10][id],f=Math.round(2*S(t*9));
+  for(let j=0;j<10;j++)r(x-20+j,y-7+j*.6+f,1,15-j*1.2,j<2?ink:trim);
+  for(let j=0;j<10;j++)r(x-7+j,y-h-3+j*.4,1,6,trim);
+  o(x+1,y,15,h+1,ink);o(x+1,y,14,h,scale);
+  o(x+2,y+h*.51,11,h*.38,dim?'#ddcda7':'#fff1bb');
+  for(let j=0;j<3;j++){
+    if([2,5,6].includes(id))line(x-7+j*5,y-h+1,x-5+j*5,y+1,trim,2);
+    else r(x-7+4*j,y-3,2,1,'#fff4c2');
+  }
+  if(id===3||id===1)line(x-11,y,x+7,y-1,trim,2);
+  o(x-2,y+2,4,2,trim);o(x+10,y-1,3,3,'#fff6cb');o(x+11,y-1,2,2,ink);r(x+11,y-2,1,1,'#fff');
+}
+function castDisplay(f){
+  const cv=fishingTag.firstChild,c=cv.getContext('2d'),{r,o,line}=pixelBrush(c);
+  const t=f.time,still=quietCast?.matches,w=still?0:t;
+  const u=f.result?1:smooth((t-.6)/(f.bite-.6)),id=f.species;
+  r(0,0,114,54,'#ffcd83');r(0,10,114,44,'#207e89');r(0,25,114,29,'#136278');r(0,40,114,14,'#0c495e');
+  for(let j=0;j<22;j++){
+    r(j*6,10+S(w*3+j),6,2,'#b0f7dc');
+    r(j*13%114,14+j*17%34,1,1,'#85cecb');
+    const a=j%2?j:114-j;
+    line(a,54,a+S(w+j)*4,48-6*S(j),j%2?'#49bb88':'#fa8062',2);
+  }
+  if(f.caught){
+    c.save();c.translate(58,27);c.scale(2,2);fishPrint(c,0,0,id,w);c.restore();
+  }else{
+    const y=f.strike?18+2*S(w*17):9+S(w*4);
+    line(10,-1,73,y,'#fff6cf');line(73,y,73,y+22,'#fff4ca');
+    o(73,y,4,6,'#ff6549');r(69,y,9,3,'#fff6bf');o(73,y+21,2,2,'#ffce58');
+    const X=f.result?51-88*(t-f.end):-20+76*u;
+    fishPrint(c,X,y+22+3*S(w*4),id,w);
+  }
+  const main=f.caught?species19[id][0]:f.result||(f.strike?'Reel in!':t<.65?'Casting…':'Watch the float');
+  const sub=f.caught?state.fishCount+' released':f.result?'Try another cast':f.strike?'Space or tap':'Wait for the dip';
+  updateLabel(fishingTag.querySelector('strong'),main);
+  updateLabel(fishingTag.querySelector('.sub60'),sub);
+  fishingTag.classList.toggle('bite60',f.strike);
+  fishingTag.style.setProperty('--left',f.strike?(1-(t-f.bite)/1.65)*100+'%':'0%');
+}
+
 
 function openSea(X, Z) {
   if (Math.hypot(X, Z - 46) < 34.18 || Math.hypot(Math.abs(X) - 22, Z - 6) < 6.18) return false;
@@ -18632,7 +18984,7 @@ function useRod() {
     if (fishing.result) return;
     if (fishing.time < 0.62) return;
     if (fishing.strike) {
-      const fish = catchFish();
+      const fish = catchFish(fishing.species);
 
       state.fishCount = (state.fishCount || 0) + 1;
       save();
@@ -18645,7 +18997,7 @@ function useRod() {
   }
   const target = castTarget();
   if (!target) return;
-  fishing = { ...target, time: 0, bite: 2.8 + Math.random() * 3, strike: false, originX: x, originZ: z };
+  fishing = { ...target, species:coastalSpecies(), time: 0, bite: 2.8 + Math.random() * 3, strike: false, originX: x, originZ: z };
   playerHeading = pi - target.a;
   waveUntil = 0;
   note(55);
@@ -18666,7 +19018,7 @@ function tickFishing(dt) {
     const f = fishing;
     f.time += dt;
     if (f.result) {
-      if (f.time - f.end > 1.5) stowRod();
+      if (f.time - f.end > (f.caught?2.6:1.5)) stowRod();
     } else if (f.time >= f.bite + 1.65) finishCast('It got away');
     else if (f.time >= f.bite && !f.strike) {
       f.strike = true;
@@ -18682,9 +19034,8 @@ function tickFishing(dt) {
     fishingTool.title = title;
     fishingTool.setAttribute('aria-label', title);
   }
-  const text = fishing?.result || (strike ? '!  Reel in' : '');
-  fishingTag.hidden = !text || hidden;
-  if (text) updateLabel(fishingTag, text);
+  fishingTag.hidden=!fishing||hidden;
+  if(!fishingTag.hidden)castDisplay(fishing);
 }
 function drawFishing() {
   const f = fishing,
@@ -18740,14 +19091,24 @@ function drawFishing() {
       box(f.X, y + 0.21, f.Z, 0.126, 0.41, 0.126, 'ffcd43');
     }
   }
+  if(cast===1){
+    const age=f.result?(f.caught?t-f.end-1.28:2):f.strike?t-f.bite:t-.65;
+    if(age>=0&&age<.6){
+      const u=age/.6,d=f.caught?1.3:0;
+      for(let j=0;j<15;j++){
+        const r=.14+u*(.48+.28*C(j*3));
+        const a=j*2.4;
+        cone(f.X-d*dx+r*C(a),.05+(.32+.2*S(j))*S(pi*u),f.Z-d*dz+r*S(a),.043,.017,.105*(1-u),'bafff5',4,11);
+      }
+    }
+  }
   if (f.caught) {
     const leap = (t - f.end) / 1.35;
     if (leap < 1) {
       const X = f.X - dx * leap * 1.3,
         Z = f.Z - dz * leap * 1.3,
         Y = 0.04 + 1.65 * S(leap * pi);
-      cone(X, Y, Z, 0.18, 0.04, 0.44, '8adfe7', 8, 0, -dx * 0.44, -dz * 0.44);
-      cone(X, Y, Z, 0.08, 0.21, 0.25, 'ffb441', 6, 0, dx * 0.26, dz * 0.26);
+      reefFish(X,Y,Z,f.a+pi,.88,f.species,t,1.1*C(leap*pi));
     }
   }
 }
@@ -18893,7 +19254,7 @@ function frame(ms) {
   if (activeView === 'album13') updateDisc();
   if(activeView==='desk' && !quietCast?.matches)animateCay(ms);
   let local = !busy() && !game && !hidden && nearbyActivity();
-  $('#local12').hidden = !local || local[0] === 'Wave';
+  $('#local12').hidden = !local || local[0] === 'Wave' || isUnderwater() || !!fishing;
   if (local) labelActivity(local[0]);
   let dt = Math.max(0, Math.min(0.05, (ms - last) / 1000));
   last = ms;
@@ -18981,7 +19342,7 @@ function frame(ms) {
   let hit = closest();
   if (room >= 0 && hit?.label === 'Play ' + titles[room]) $('#play').hidden = true;
   if (hit?.label === 'Cay OS') extra.hidden = true;
-  $('#action').hidden = !hit || busy();
+  $('#action').hidden = !hit || busy() || !!fishing || (isUnderwater() && hit.fn===diveMap);
   if (hit) updateLabel($('#action'), (document.body.classList.contains('touch20')?'':'E  ·  ') + hit.label);
   $('#msg').hidden = busy() || !!hit;
 
