@@ -2919,6 +2919,35 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
   #panel.welcomeShow.inspection{bottom:4%;max-height:92dvh}
   #panel.inspection .turntable{position:sticky;top:0;align-self:start}
 }
+#panel.start9 button:nth-of-type(3){width:calc(100% - 8px);color:var(--milk)}
+#panel.start9 button:nth-of-type(2),#panel.start9 button:nth-of-type(3){min-height:38px;font-size:17px}
+#panel.onRoute button:first-of-type:focus-visible{outline:none;filter:none}
+#panel.dialog.onRoute:has(.face10) .choice11 button:first-child{
+  background:#ffda81;color:#12203d;padding:8px 12px;text-align:center;box-shadow:inset 0 -3px #c87e45;
+  min-height:42px;font-size:17px;border-radius:2px;
+}
+#panel.dialog.onRoute:has(.face10) .choice11 button:first-child:before{display:none}
+#panel.dialog.onRoute:has(.face10) .choice11{gap:7px}
+#panel.dialog.onRoute:has(.face10) .choice11 button:last-child{font-size:15px;text-align:center;color:var(--foam);padding:5px}
+#panel.dialog.onRoute:has(.face10) .choice11 button:last-child:before{display:none}
+#panel.dialog.onRoute:has(.face10) .choice11 button:focus-visible:not(:first-child){outline:2px solid var(--foam)}
+#panel.onRoute .routeProgress{margin-bottom:12px}
+@media(max-width:630px) and (min-height:481px){
+  #panel.inspection.onRoute .turntable{width:min(100%,30dvh,272px)}
+  #panel.inspection.onRoute .displayActions button{padding-inline:7px;font-size:15px}
+}
+@media(max-height:510px){
+  #panel.dialog.onRoute:has(.face10) .speech11 p{font-size:16px;line-height:1.23}
+}
+#panel .routeProgress{display:flex;gap:5px;margin-top:9px}
+.routeProgress i{height:6px;flex:1;background:#375776}
+.routeProgress .taken{background:var(--foam)}
+.routeProgress .current{background:var(--gold)}
+#panel.inspection.onRoute .displayActions button:first-child{font-size:17px}
+@media(max-height:540px){
+ #panel.start9 button:nth-of-type(n){min-height:30px;padding:4px;font-size:15px;margin-block:3px}
+ #panel.start9 section{margin:6px 0}
+}
 #mission {
  position:fixed;width:max-content;max-width:94vw;left:50%;top:4%;transform:translateX(-50%);margin:0;
  display:flex;align-items:center;gap:11px;padding:7px 13px 8px 10px;
@@ -2948,6 +2977,27 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
  #firstSteps{top:calc(4% + 123px)}
 }
 
+/* Keep the room controls clear of the guided shortcut on compact screens. */
+body:has(#exit:not([hidden])) #firstSteps{display:none}
+@media(max-width:620px){
+  #mission{top:calc(4% + 108px);font-size:15px}
+  #missionFace{width:33px;height:33px}
+  #firstSteps{top:calc(4% + 170px)}
+  body:has(#mission:not([hidden])) :is(#extra,#exit,#play){
+    top:calc(4% + 170px);padding:5px 4px;width:29%;font-size:14px;
+    min-height:38px;overflow-wrap:anywhere
+  }
+  body:has(#mission:not([hidden])) #play{right:35.5%}
+}
+@media(min-width:621px) and (max-width:850px){
+  #mission{top:calc(4% + 110px);max-width:46vw;font-size:15px}
+  #extra{max-width:23vw}
+}
+@media(max-height:510px) and (min-width:621px){
+  #mission{top:4%;max-width:42vw}
+  #missionFace{display:none}
+  #firstSteps{top:calc(4% + 60px)}
+}
 #compass37{position:fixed;left:3%;bottom:4%;width:clamp(102px,11vw,142px);aspect-ratio:1;padding:0;border:3px solid #ffebba;background:#21668a;border-radius:50%;box-shadow:0 0 0 3px #172b44,0 4px 0 3px #10213966;overflow:hidden;cursor:pointer;min-height:0}
 #compass37 canvas{position:static;display:block;width:100%;height:100%;image-rendering:pixelated}
 #compass37[hidden],body:has(#panel:not([hidden])) #compass37{display:none}
@@ -2965,7 +3015,7 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
 <button hidden id="local12"></button><button hidden id="snap10"></button><header><small>◆ COSTA VIDA</small><h1>Sunbell Cay</h1><div></div><canvas id="sun10" width="34" height="15"></canvas>
 <aside id="clock"></aside></header>
 <button id="compass37" hidden title="Open map" aria-label="Open map"><canvas width="128" height="128"></canvas></button>
-<button id="mission" hidden title="Open story journal (J)">
+<button id="mission" hidden title="Continue the story (Enter)">
   <canvas id="missionFace" width="64" height="64" aria-hidden="true" hidden></canvas>
   <span id="bearing" aria-hidden="true"></span>
   <span><span id="chapter"></span><span id="objective"></span></span>
@@ -3861,7 +3911,7 @@ const team=[4,5,3,1];
 const workplaceOf=i=>i===0||i===1||i===2?i:3;
 const isReport=i=>i===0||i===2;
 const storyOrder=[4,5,3,2,1,0];
-const reportId=i=>i===2?(state.reports?.[2]?.[0]??2):workplaceOf(i);
+const reportId=i=>airing?.curated&&isReport(i)?highlights[i].site:i===2?(state.reports?.[2]?.[0]??2):workplaceOf(i);
 const reportCut=i=>workplaces[reportId(i)].cuts[state.reports?.[i]?.[1]??0];
 const brandArt = [
   [
@@ -6395,7 +6445,8 @@ function renderWorld() {
         cone(X,h,Z,0,.14,.19,'70f2ef',6,11);
         cone(X,h+.19,Z,.14,0,.19,cream,6,11);
       }
-      drawTraveler(performance.now() / 1000);
+      if(interviewShot)person(interviewShot);
+      else drawTraveler(performance.now() / 1000);
       drawMovingGeometry();
     }
 
@@ -6578,7 +6629,8 @@ function arrivalChatter(t) {
   arrival.cue = cue;
   const cap=$('#welcome19')||document.createElement('div');
   cap.id='welcome19';
-  cap.textContent=tapeOrder.some(onTape)?'Costa Vida FM  ·  Continue your profile':cue===1?'Costa Vida FM  ·  How does Fabián build a team?':'First stop  ·  Pareto AI, left of the pier';
+  cap.textContent=!guidedArrival?(cue===1?'Sunbell Cay · Costa Rica':'Explore freely · J for the map'):
+    completedStops()||state.interview?'Costa Vida FM · Welcome back':cue===1?'Costa Vida FM · How does Fabián build a team?':'First stop · Pareto AI';
   if(!cap.isConnected)document.body.append(cap);
   if(cue===1)soundscape(1,false);
 }
@@ -6807,7 +6859,167 @@ function makeTurntable(){
   return {mount,render};
 }
 let turntable;
-function inspectWork(id,k){
+// The six guided stops use the same exhibits, dialogue and recordings as free play.
+const highlights={
+  4:{site:3,k:0,topic:0,label:'Yingtao',title:'Building a team'},
+  5:{site:3,k:7,topic:2,label:'Filippo',title:'Paying the experts'},
+  3:{site:3,k:5,topic:2,label:'Tony',title:'Rescuing a deadline'},
+  2:{site:4,k:1,label:'GPG',title:'Launching software'},
+  1:{site:1,k:0,topic:1,label:'Melany',title:'Teaching Alexa'},
+  0:{site:0,k:0,label:'McKinsey',title:'Finding a market'}
+};
+let guidedArrival=false,interviewShot=null;
+function routeVoice(){
+  return state.replayStop==null?nextVoice():storyOrder[state.replayStop];
+}
+function completedStops(){
+  return state.replayStop??storyOrder.filter(onTape).length;
+}
+function routeButton(){
+  const i=routeVoice();
+  if(i===undefined)return 'Go to studio';
+  return (isReport(i)?'Visit ':'Meet ')+highlights[i].label;
+}
+function beginGuide(){
+  if(homecoming() && state.replayStop==null){
+    state.replayStop=0;
+    delete state.interview;
+  }
+  save();
+  if(!entered){
+    guidedArrival=true;
+    enterIsland();
+  }else routeIntro();
+}
+function guideKeys(){
+  panel.classList.add('onRoute');
+  panel.querySelector('button')?.focus({preventScroll:true});
+}
+function routeIntro(){
+  const count=completedStops();
+  if(count||state.interview)return resumeGuide();
+  show('Costa Vida FM',
+    '<p>You’re making a radio profile of Fabián Barzuna. Collect four interviews and two project reports. Then hear your show on the air.</p>'+
+    '<div class="firstFriend"><canvas width="64" height="64"></canvas><div><strong>First stop · Pareto AI</strong>Yingtao worked with Fabián on a team of at least fifty experts.</div></div>'+
+    '<p>We’ll take you to each stop. '+(window.matchMedia?.('(pointer: coarse)').matches?'Tap the gold button':'Press E or click the gold button')+' to continue.</p>',
+    [['Meet Yingtao',resumeGuide],['Explore freely',leaveGuide]]);
+  panel.className='welcomeShow';
+  paintGuide(panel.querySelector('canvas'),4);
+  guideKeys();
+}
+function leaveGuide(){
+  const besideExhibit=interviewShot||panel.classList.contains('inspection');
+  closePanel(true);
+  if(besideExhibit && room>=0){
+    x=sectionX(room);z=1.75;yaw=pitch=0;playerHeading=pi;armScene=null;
+  }
+  trackMission();
+  firstSteps();
+}
+function moveToStop(i){
+  const {site,k}=highlights[i];
+  steps.hidden=true;
+  if(room!==site||gallery||keyAway||diving){
+    visitLocation(0,3);
+    travel(site);
+  }
+  const [a,b]=workSpots[site][k],side=b<1?-1:1;
+  x=sectionX(site)+a;z=b-1.92*side;
+  if(!canWalk(x,z)){x=sectionX(site);z=1.75}
+  yaw=side<0?pi:0; pitch=0;playerHeading=pi-yaw;
+  state.bike=false;playerMoving=false;armScene=null;
+  releaseWalk();
+}
+function resumeGuide(){
+  unlockAudio();
+  const i=routeVoice();
+  if(i===undefined)return studioGuide();
+  moveToStop(i);
+  if(state.interview?.i===i && !isReport(i))
+    return guidedInterview(i,state.interview.page,state.interview.answer);
+  const {site,k,label,title}=highlights[i];
+  const count=completedStops();
+  const following=storyOrder.find(v=>v!==i&&!onTape(v));
+  const to=state.replayStop==null?following:storyOrder[count+1];
+  const primary=isReport(i)
+    ? ['Save report → '+(to===undefined?'Studio':sites[building(highlights[to].site)][2]),()=>commitStop(i)]
+    : ['Talk to '+label+' →',()=>guidedInterview(i,0)];
+  const progress='<div class="routeProgress" aria-hidden="true">'+storyOrder.map((v,j)=>
+    '<i class="'+(j<count?'taken':j===count?'current':'')+'"></i>').join('')+'</div>';
+  inspectWork(site,k,{title,progress,primary,count});
+  guideKeys();
+}
+function guidedInterview(i,page,answer){
+  const {topic,site,k}=highlights[i], n=folk[i];
+  const [, ...lines]=memories[i][topic],last=page===lines.length-1;
+  const replies=storyReplies[''+i+topic]||[];
+  const prompt=replies[page];
+  const previous=replies[page-1];
+  const line=(Array.isArray(previous)?previous[answer]?.[1]:null)??lines[page];
+  state.interview={i,page,answer};
+  save();
+  const options=last?[['Save interview & continue →',()=>commitStop(i)]]:
+    (Array.isArray(prompt)?prompt:[[prompt||'Continue →']]).map(([text],j)=>[text,()=>guidedInterview(i,page+1,j)]);
+  options.push(['Explore freely',leaveGuide]);
+  show(n.name+' · '+sites[building(site)][2],'<p>'+line+'</p>',options);
+  panel.className='dialog';
+  const [a,b]=workSpots[site][k],side=b<1?-1:1;
+  interviewShot={...n,X:sectionX(site)+a+side*1.55,Z:b-side*.6,angle:side>0?0:pi,step:0,route:[1]};
+  attachFace(i,line);
+  arrangeChoices();
+  showPageCount((page+1)+' / '+lines.length);
+  guideKeys();
+  narrate(line,i);
+  if(!last)warmVoice(lines[page+1],i);
+}
+function commitStop(i){
+  const {site,k,topic}=highlights[i];
+  if(!isReport(i))gain('story'+i+topic);
+  if(state.replayStop!=null)state.replayStop++;
+  else{
+    if(isReport(i))(state.reports??={})[i]=[site,k];
+    (state.excerpts??={})[i]=topic??null;
+    gain('reel'+i);
+  }
+  delete state.interview;
+  save();
+  note(76);
+  resumeGuide();
+}
+function studioGuide(){
+  visitLocation(0,3);
+  travel(1);
+  z=3.9;yaw=0;pitch=0;
+  const replay=state.replayStop!=null;
+  const draft=state.draft19||[];
+  const order=!replay && draft.length===6 && new Set(draft).size===6 && draft.every(i=>tapeOrder.includes(i))?draft:tapeOrder;
+  showPage('paper10','Ready to broadcast',
+    '<canvas class="print18" id="deck18" width="240" height="69"></canvas>'+
+    '<section>6/6 recordings saved. Your show is ready at Amazon. Follow along with captions or listen with sound.</section>',
+    [['Play broadcast',()=>runBroadcast(order,null,true)],
+      ...(replay?[]:[['Edit mix',()=>openMix(true,studioGuide)]]),['Explore freely',leaveGuide]]);
+  drawTape(order);
+  guideKeys();
+}
+function finishBroadcast(a){
+  if(!a.curated)state.mix18=a.order.slice(0,6);
+  const premiere=!homecoming();
+  gain('aired18');
+  if(a.guided){
+    delete state.replayStop;
+    delete state.interview;
+    gain('reunion');
+    save();
+    showPage('paper10','Show complete',
+      '<section>Your six recordings are on the air. You can now reach Fabián, ask him about his work or explore the island at your own pace.</section>',
+      [['Résumé & contact',showDesktop],['Meet Fabián',findFabian],['Explore freely',leaveGuide],['Replay show',()=>runBroadcast(a.order.slice(0,6),null,true,a.curated)]]);
+    guideKeys();
+  }else{
+    save();
+    if(premiere)homePostcard();else homeOptions();
+  }
+}
+function inspectWork(id,k,guide=null){
   const job=workplaces[id], i=guestAt(id), report=isReport(i);
   gain(artifactKey(id,k));
   const opts=[];
@@ -6820,9 +7032,12 @@ function inspectWork(id,k){
   else if(!report)opts.push(['Interview '+folk[i].name,()=>talk(folk[i])]);
   opts.push(['Keep exploring',closePanel]);
   const title=paper?'Research':job.role;
-  show(artifactNames[id][k],
+  if(guide)opts.splice(0,opts.length,guide.primary,['Explore freely',leaveGuide]);
+  const slug=guide ? sites[building(id)][2]+' · '+title+' · '+guide.count+'/6 recorded' :
+    sites[building(id)][2]+' · '+title+' · '+foundAt(id)+'/'+job.cuts.length+' exhibits found';
+  show(guide?guide.title:artifactNames[id][k],
     '<div class="displayCase"><div class="turntable"></div><div>'+
-    '<div class="slug">'+sites[building(id)][2]+' · '+title+' · '+foundAt(id)+'/'+job.cuts.length+' found</div>'+
+    '<div class="slug">'+slug+'</div>'+(guide?guide.progress:'')+
     '<p>'+job.cuts[k][3]+'</p><div class="displayActions">'+(paper?paperLink(paper):'')+'</div></div></div>',opts);
   panel.className='welcomeShow fieldDesk inspection';
   panel.querySelector('.displayActions').append(...panel.querySelectorAll(':scope > button'));
@@ -6839,7 +7054,7 @@ function inspectWork(id,k){
 function fieldDesk(id){
   const job=workplaces[id],i=guestAt(id),report=isReport(i);
   const opts=report ? job.cuts.map((cut,k)=>[artifactNames[id][k],()=>inspectWork(id,k)])
-    : team.filter(n=>workplaceOf(n)===id).map(n=>[(onTape(n)?'✓ ':'')+'Interview '+folk[n].name,()=>talk(folk[n])]);
+    : team.filter(n=>workplaceOf(n)===id).sort((a,b)=>Number(onTape(a))-Number(onTape(b))).map(n=>[(onTape(n)?'✓ ':'')+'Interview '+folk[n].name,()=>talk(folk[n])]);
   if(building(id)===2)for(const j of [2,5,4])if(j!==id)opts.push([sections[j]+' reports',()=>fieldDesk(j)]);
   if(id===3)opts.push(['Visit Marilyn · Research →',()=>visitPerson(9)]);
   opts.push(['Explore the room',closePanel]);
@@ -6848,6 +7063,7 @@ function fieldDesk(id){
   show(job.office,'<div class="workBrand"><canvas></canvas></div><p>'+hint+'</p>',opts);
   panel.className='welcomeShow fieldDesk';
   drawMark(panel.querySelector('canvas'),id);
+  panel.querySelector('button').focus({preventScroll:true});
 }
 function careerBook() {
   showPage('paper10', 'Four workplaces · 25 exhibits',
@@ -6888,7 +7104,12 @@ const mission = $('#mission');
 const bearing = $('#bearing');
 const objective = $('#objective');
 const chapter = $('#chapter');
-mission.onclick = () => journal();
+function storyShortcut(){
+  if(homecoming()&&state.replayStop==null)return findFabian();
+  if(!completedStops()&&!state.interview)return routeIntro();
+  resumeGuide();
+}
+mission.onclick=storyShortcut;
 
 // Guide across the bridge centerline, including the trip back to Sunbell.
 function bridgeTarget(X,Z){
@@ -6909,59 +7130,31 @@ function bridgeTarget(X,Z){
 function trackMission() {
   const unavailable = !entered || arrival || busy() || hidden || game || activity || airing ||
     camcorder || fishing || scenicView || gallery || keyAway || diving || !tray20.hidden;
-  if (unavailable || (homecoming() && state.visits18)) {
-    mission.hidden = true;
+  if(unavailable || (homecoming() && state.visits18 && state.replayStop==null)){
+    mission.hidden=true;
     return;
   }
-  const next = nextVoice();
-  const atDesk = room === 1 && next === undefined && !homecoming();
-  // Use the exit itself for directions inside small rooms.
-  if (room >= 0) {
-    const destination = next === undefined ? 1 : workplaceOf(next);
-    const inWing = building(room)===2 && building(destination)===2;
-    const leave = inWing || homecoming() || destination === room || !onTape(workplaces[room].guest);
-    updateLabel($('#exit'), leave ? 'Leave · Q' : 'Leave for ' + workplaces[destination].name + ' · Q');
-  }
-  const targetRoom=next===undefined ? 1 : workplaceOf(next);
-  if(room>=0 && next!==undefined && building(room)===targetRoom){
-    paintGuide(missionFace,next);
-    updateLabel(chapter,workplaces[room].name);
-    updateLabel(objective,isReport(next)?'Choose a project report':'Interview '+folk[next].name);
-    const angle=Math.atan2(sectionX(room)-1.22-x,2.72-z)-yaw;
-    bearing.style.transform='rotate('+angle+'rad)';
-    bearing.classList.remove('near');
-    mission.hidden=Math.hypot(x-sectionX(room)+.75,z-2.18)<1.5;
-    return;
-  }
-  if (room >= 0 && (!atDesk || innerWidth <= 850)) {
-    mission.hidden = true;
-    return;
-  }
-  let title, task, X, Z, radius;
-  if (homecoming()) {
-    title = 'Interview complete';
-    task = 'Meet Fabián at the pier';
-    X = -2; Z = 16.8; radius = 1.85;
-  } else if (next !== undefined) {
-    const id = workplaceOf(next);
-    title = 'Radio show  ·  ' + tapeOrder.filter(onTape).length + '/6';
-    task = 'Enter ' + sites[building(id)][2];
-    X = sites[building(id)][0]; Z = sites[building(id)][1] - 2.35; radius = 2.23;
-  } else {
-    title = 'Radio show  ·  6/6 clips';
-    task = atDesk ? 'Prepare broadcast' : 'Enter Amazon studio';
-    X = sites[1][0]; Z = sites[1][1] - 2.35; radius = 2.23;
-  }
-  paintGuide(missionFace, homecoming() ? 6 : next);
-  updateLabel(chapter, title);
-  updateLabel(objective, task);
-  const nearby = atDesk || Math.hypot(X - x, Z - z) <= radius;
-  const [guideX,guideZ]=bridgeTarget(X,Z);
-  const angle = Math.round((Math.atan2(guideX - x, guideZ - z) - yaw) * 180 / pi);
-  bearing.classList.toggle('near', nearby);
-  const turn = nearby ? '' : 'rotate(' + angle + 'deg)';
-  if (bearing.style.transform !== turn) bearing.style.transform = turn;
-  mission.hidden = nearby && room < 0 && !homecoming();
+  const done=homecoming()&&state.replayStop==null;
+  const i=routeVoice();
+  const target=done?-1:i===undefined?1:highlights[i].site;
+  const here=room>=0&&building(room)===building(target);
+  const [X,Z]=done?[-2,16.8]:sites[building(target)];
+  const [a,b]=room<0?bridgeTarget(X,done?Z:Z-2.35):
+    here&&i!==undefined?workSpots[target][highlights[i].k].map((v,k)=>k?v:v+sectionX(target)):
+    here?[-.75,2.18]:[0,-3.76];
+  paintGuide(missionFace,done?6:i);
+  updateLabel(chapter,done?'Profile complete':'Recordings '+completedStops()+'/6 · '+sites[building(target)][2]);
+  const ongoing=completedStops()||state.interview;
+  const key=window.matchMedia?.('(pointer: coarse)').matches?'':' · Enter';
+  const task=state.interview&&state.interview.i===i?'Resume · '+folk[i].name:
+    (ongoing?'Resume':'Start')+' · '+routeButton();
+  updateLabel(objective,(done?'Meet Fabián':task)+key);
+  if(room>=0)updateLabel($('#exit'),'Leave · Q');
+  const near=Math.hypot(a-x,b-z)<2;
+  bearing.classList.toggle('near',near);
+  const turn=near?'':'rotate('+Math.round((Math.atan2(a-x,b-z)-yaw)*180/pi)+'deg)';
+  if(bearing.style.transform!==turn)bearing.style.transform=turn;
+  mission.hidden=false;
 }
 
 function lead() {
@@ -7380,16 +7573,22 @@ let airing = null,
 // One stand-alone excerpt per topic. Older tapes retain their original sound cues.
 const excerptPages = [[3,1,1], [1,3,1,2], [1,1,1], [1,3,1], [1,3,1], [1,3,1,1,3]];
 function clipLine(i){
+  if(airing?.curated && i!==6){
+    const {site,k,topic}=highlights[i];
+    return isReport(i)?workplaces[site].cuts[k][3]:memories[i][topic][excerptPages[i][topic]];
+  }
   if(isReport(i))return reportCut(i)[3];
   if(i===6)return radioLines[6];
   const k=state.excerpts?.[i]??0;
   return memories[i][k]?.[excerptPages[i][k]] || memories[i][0][1];
 }
 function clipTitle(i){
+  if(airing?.curated && isReport(i))return workplaces[highlights[i].site].cuts[highlights[i].k][1];
   if(isReport(i))return reportCut(i)[1];
   return memories[i]?.[state.excerpts?.[i]]?.[0] || tapeNames[i];
 }
 function saveRecording(i,topic,back){
+  if(state.interview?.i===i)delete state.interview;
   (state.excerpts??={})[i]=topic;
   gain('reel'+i);save();
   const count=tapeOrder.filter(onTape).length,n=nextVoice();
@@ -7442,7 +7641,7 @@ function drawTape(order) {
     o(x, 34, 3, 3, ink);
   }
   r(65, 12, 110, 44, ink);
-  type('RADIO MAREA', 87, 17, ivory);
+  type('COSTA VIDA', 90, 17, ivory);
   for (let j = 0; j < 6; j++) {
     const id = order[j],
       x = 71 + 17 * j;
@@ -7517,7 +7716,7 @@ function spliceTape(
     refresh(a, dest);
   };
   if (order.length === 6 && !canAir) opts.push(['Go to Amazon studio', visitStudio]);
-  if (order.length === 6 && canAir) opts.push(['Go live  ·  111.1 FM', () => runBroadcast(order)]);
+  if (order.length === 6 && canAir) opts.push(['Go live  ·  111.1 FM', () => runBroadcast(order,null,back===studioGuide)]);
   if (order.length >= 2)
     opts.push([
       'Preview join',
@@ -7594,17 +7793,24 @@ function openMix(studio, back) {
   const list = [...new Set([...(state.draft19 || []), ...tapeOrder])].filter(i => tapeOrder.includes(i) && onTape(i));
   spliceTape(list, list.length - 1, studio || has('aired18'), back);
 }
-function runBroadcast(order, preview = null) {
+function runBroadcast(order, preview = null, guided = false, curated=guided&&state.replayStop!=null) {
   unlockAudio();
   const settings = mixSettings();
   show(
     preview ? 'Soundcheck' : '111.1 FM',
     '<div id="airLabel"></div><p id="airWords"></p><canvas id="mixDeck" width="252" height="56"></canvas><div id="vu18"></div>',
-    [['Stop', preview || (() => tapeDesk())]],
+    guided ? [['Next clip',()=>{
+      if(airing.index>=6)return finishBroadcast(airing);
+      stopNarration();
+      airing.elapsed=33;
+      airing.duration=0;
+    }],['Finish show',()=>finishBroadcast(airing)]] : [['Stop', preview || (() => tapeDesk())]],
   );
   panel.className = 'onAir18';
   activeView = 'onAir18';
+  if(guided)guideKeys();
   airing = {
+    guided,curated,
     order: preview ? order : [...order, 6],
     preview,
     step: preview ? 5 : 5.6,
@@ -7775,18 +7981,19 @@ function broadcastFrame(ms) {
       a.preview();
       return;
     }
-    state.mix18 = a.order.slice(0, 6);
-    const premiere = !has('aired18');
-    gain('aired18');
-    save();
-    if (premiere) homePostcard();
-    else homeOptions();
-    return;
+    return finishBroadcast(a);
   }
   const i = a.order[index],
     t = a.elapsed;
   if (a.index !== index) {
     a.index = index;
+    if(a.guided){
+      updateLabel(panel.querySelector('h2'),index===6?'Costa Vida FM · Closing':'Costa Vida FM · '+(index+1)+'/6');
+      if(index===6){
+        updateLabel(panel.querySelector('button'),'Finish show →');
+        panel.querySelector('button:last-child').hidden=true;
+      }
+    }
     a.duration = Math.max(a.step, clipLine(i).length / 17 + 1);
     a.spoken = false;
     warmVoice(clipLine(i), isReport(i)?6:i);
@@ -8671,7 +8878,7 @@ function journal(tab = 0) {
   const count = tapeOrder.filter(onTape).length;
   const headline = homecoming() && !state.visits18 ? 'Fabián is home · by the pier'
     : has('aired18') ? 'Profile broadcast complete' : 'Career broadcast';
-  const action = lead();
+  const action = homecoming()&&state.replayStop==null?lead():[routeButton()+' →',storyShortcut];
   show(
     'Sunbell Cay',
     '<section class="lead25"><strong>' + headline + '</strong>Recordings ' + count +
@@ -8787,7 +8994,7 @@ function journal(tab = 0) {
 function notes() {
   show(
     'Help · Controls',
-    '<section><strong>Explore</strong><br>WASD to walk · Shift to run · Arrow keys to look. Press E by the bicycle near the pier. B parks or mounts it. The turquoise dot marks the parked bike. Follow the gold arrow to your next story, or select the mission to open the journal. On touchscreens use the movement pad and camera arrows.</section>' +
+    '<section><strong>Explore</strong><br>WASD to walk · Shift to run · Arrow keys to look. Press E by the bicycle near the pier. B parks or mounts it. The turquoise dot marks the parked bike. Tap the mission or press Enter to join the guided story. Use Esc to explore again. J opens the journal. On touchscreens use the movement pad and camera arrows.</section>' +
     '<section><strong>Interact</strong><br>Approach someone or an object, then press E or tap the prompt. Doors face the pier. Q leaves a building. R returns to the pier.</section>' +
     '<section><strong>Career broadcast</strong><br>Interview Yingtao, Filippo and Tony at Pareto, choose one GPG report, record Melany at Amazon and add one McKinsey report. Go live at Amazon. Gold diamonds mark projects, green marks visited exhibits and blue marks equipment. Blue dots mark islanders, gold diamonds mark busts.</section>' +
     '<section><strong>Arcade</strong><br>Use E at the cabinet on the right or G to play. V opens all games. Arrows select, E or Space confirms, Esc pauses. T opens Tide Tails.</section>' +
@@ -9011,9 +9218,16 @@ onkeydown = (e) => {
     return productionGame.keys(e);
   }
   if (activeView === 'start9' && e.code === 'KeyJ') return;
-  if (activeView === 'start9' && e.code === 'Enter' && document.activeElement?.tagName !== 'BUTTON') {
+  if(!busy()&&tray20.hidden&&!mission.hidden&&!game&&!activity&&!camcorder&&!fishing&&!e.repeat&&e.code==='Enter'){
     e.preventDefault();
-    return enterIsland();
+    return mission.click();
+  }
+  if(busy()&&(activeView==='start9'||panel.classList.contains('onRoute'))&&
+     ['Enter','KeyE','Space'].includes(e.code)){
+    e.preventDefault();
+    if(e.repeat)return;
+    const selected=panel.contains(document.activeElement)?document.activeElement:null;
+    return (selected?.matches('button:not([hidden]),a[href]')?selected:panel.querySelector('button'))?.click();
   }
 
   if (activeView === 'radio9' && ['ArrowLeft', 'ArrowRight'].includes(e.code)) {
@@ -9067,7 +9281,7 @@ onkeydown = (e) => {
   }
   if (e.code === 'KeyJ') return $('#book').onclick();
   if (busy()) {
-    if (e.code === 'Escape') closePanel();
+    if (e.code === 'Escape') panel.classList.contains('onRoute')?leaveGuide():closePanel();
     else if (['KeyE', 'Enter', 'Space'].includes(e.code)) {
       if (next) {
         e.preventDefault();
@@ -12284,6 +12498,7 @@ function unlockAudio() {
     } catch {}
 }
 function resetView() {
+  interviewShot=null;
   airing = null;
   cutCue();
   activity = null;
@@ -12306,7 +12521,8 @@ function showPage(kind, title, body, opts) {
 function showTitle() {
   releaseWalk();
   showPage('start9', 'COSTA VIDA', '<section>Fabián Barzuna  ·  Costa Rica</section>', [
-    [entered ? 'Return to Sunbell Cay' : 'Explore the island', enterIsland],
+    [homecoming()&&state.replayStop==null?'Replay guided story':completedStops()||state.interview?'Continue story · '+completedStops()+'/6':'Start guided story',beginGuide],
+    [entered ? 'Return to island' : 'Explore freely', enterIsland],
     ['Résumé & contact', showDesktop],
 
     [
@@ -12346,7 +12562,7 @@ skipLanding.onclick = land;
 function enterIsland() {
   unlockAudio();
   closePanel(true);
-  if (entered) return;
+  if (entered) { firstSteps();return; }
   entered = true;
   state.landed = true;
   state.bike = false;
@@ -12372,7 +12588,7 @@ steps.id = 'firstSteps';
 steps.hidden = true;
 document.body.append(steps);
 function firstSteps() {
-  if (state.walked && state.looked) {
+  if (room>=0 || (state.walked && state.looked)) {
     steps.hidden = true;
     return;
   }
@@ -12382,19 +12598,6 @@ function firstSteps() {
     !state.looked && 'Arrows to look'].filter(Boolean).join('  ·  ');
   steps.replaceChildren(hint);
   steps.hidden = false;
-}
-function welcomeShow() {
-  state.careerIntro=true;
-  const touch = window.matchMedia?.('(pointer: coarse)').matches;
-  show('Costa Vida FM',
-    '<p>Produce a short radio profile of Fabián’s work. Start with his most recent team.</p>'+
-    '<div class="firstFriend"><canvas width="64" height="64" aria-hidden="true"></canvas>'+
-    '<div><strong>Pareto AI · Yingtao</strong>Follow the arrow to the green dome. '+
-    (touch?'Tap Enter, then Radio desk.':'Press E at the door and again at the radio desk.')+'</div></div>'+
-    '<p>Record three interviews at Pareto. Then visit GPG, Amazon and McKinsey. Gold diamonds mark projects you can inspect.</p>',
-    [[touch ? 'Let’s go' : 'Let’s go  ·  E', () => closePanel(true)]]);
-  panel.className = 'welcomeShow';
-  paintGuide(panel.querySelector('canvas'),4);
 }
 function land() {
   if (!arrival) return;
@@ -12409,11 +12612,13 @@ function land() {
   playerHeading = pi;
   playerMoving = false;
   releaseWalk();
-  if (!state.careerIntro && !homecoming() && !tapeOrder.some(onTape))
-    welcomeShow();
+  if (guidedArrival){
+    guidedArrival=false;
+    routeIntro();
+  }
   gain('card6');
   trackMission();
-  firstSteps();
+  if(!busy())firstSteps();
   save();
 }
 function smooth(a) {
@@ -12492,7 +12697,7 @@ function renderLanding(ms) {
   if (arrival) {
     arrivalFrame(ms);
     if (!arrival) {
-      [room, diving, gallery, keyAway, hidden] = prev;
+      hidden=prev[4];
       return;
     }
   } else {
@@ -16883,7 +17088,10 @@ function frame(ms) {
       : Math.min(1.69, (1.12 * canvas.width) / canvas.height + 0.22),
   );
   g.uniform1f(uniformLocation('t'), ms * 0.001);
-  followPlayer();
+  if(interviewShot){
+    const side=interviewShot.Z<2?-1:1;
+    setCamera(interviewShot.X-.39*side,2.12,interviewShot.Z-2.7*side,side<0?pi:0,-.22);
+  }else followPlayer();
 
   g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
   renderWorld();
