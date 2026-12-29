@@ -3210,7 +3210,7 @@ body #panel.dive60 #sites60 button{text-align:left;margin:3px 0;line-height:1.3}
 <body>
 <canvas id="c"></canvas>
 <canvas id="vhs13" width="640" height="480"></canvas>
-<div id="finder59"><div id="cameraName59">Sunbell Optical</div><button id="traveler59">Hide traveler</button><i aria-hidden="true"></i></div>
+<div id="finder59"><div id="cameraName59">Sunbell Optical</div><button id="traveler59">Hide Kapil</button><i aria-hidden="true"></i></div>
 <div id="rec13"><button id="shots59">Album</button><button id="zoom13">Zoom · Z</button><button id="still59">Photo · C</button><button id="tape13">Record</button><button id="quit13">Exit</button></div><div hidden id="dive13"><button id="chart60" aria-label="Open dive chart"><canvas width="60" height="60"></canvas><span><strong id="depth13"></strong><span id="goal60"></span></span></button><div><button id="rise13" title="Space">Rise</button><button id="sink13" title="Shift">Dive</button><button id="land13" title="Q">Shore</button></div></div>
 <canvas id="front10" width="320" height="160"></canvas>
 <button hidden id="local12"></button><button hidden id="snap10"></button><button id="compass37" hidden title="Open map" aria-label="Open map"><canvas width="128" height="128"></canvas></button>
@@ -7044,7 +7044,7 @@ function advance(n, dt) {
 }
 // The cast shares a small joint rig. Models face -Z, with feet at local Y=0.
 const quietCast=window.matchMedia?.('(prefers-reduced-motion: reduce)');
-const travelerStyle={i:-1,skin:'e5a071',hair:'342339',shirt:'e0503d'};
+const travelerStyle={i:-1,skin:'b86d45',hair:'191827',shirt:'fff2d8'};
 const castInk='241d36', linen='fff3d5', goldThread='ffbe48';
 const castStyle={
   // height, accent stitching, highlight, stride, characteristic head tilt
@@ -7114,13 +7114,17 @@ function castHead(n,t,talk,wave,wind){
   const {skin,hair,i}=n,hero=i===-1,long=i===1||i===4||i===9;
   const [,,shine]=castStyle[i]||[1,'ffca55','674039'];
   const blink=!quietCast?.matches&&((t+i+20)%(3.47+.135*i))<.132;
-  const smile=wave||i===9||i===4||i===1||i===3||speakerPortrait?.i===i&&[1,2,4].includes(speakerPortrait.mood);
+  const smile=hero||wave||i===9||i===4||i===1||i===3||speakerPortrait?.i===i&&[1,2,4].includes(speakerPortrait.mood);
   facets(0,0,0,.316,.27,.592,skin);
   facets(0,.16,.135,.337,.191,.447,hair);
   for(const s of castSides){
     const x=s*.14;
     facets(s*.312,.168,-.018,.054,.079,.14,skin);
-    box(x,.38+.013*S(t*2+s),-.284,.122,.024,.018,hair);
+    if(hero){
+      const y=.386+.008*S(t*2+s);
+      seam(x-.066*s,y,x+.023*s,y+.013,-.284,.025,hair);
+      seam(x+.023*s,y+.013,x+.076*s,y-.004,-.284,.019,hair);
+    }else box(x,.38+.013*S(t*2+s),-.284,.122,.024,.018,hair);
     if(blink){
       seam(x-.047,.292,x+.047,.292,-.295,.023,castInk);
     }else{
@@ -7129,7 +7133,10 @@ function castHead(n,t,talk,wave,wind){
       box(x-.014,.304,-.302,.036,.037,.01,linen);
       if(long)box(x+s*.043,.332,-.29,.046,.017,.014,castInk);
     }
-    box(.199*s,.192,-.275,.071,.027,.014,i===3?'c36951':'ef886c');
+    if(hero){
+      seam(.109*s,.125,.127*s,.15,-.269,.014,'914831');
+      facets(.309*s,.267,-.04,.031,.136,.218,hair,.97);
+    }else box(.199*s,.192,-.275,.071,.027,.014,i===3?'c36951':'ef886c');
     if(i===5||i===2){
       const count=i===5?12:8;
       for(let k=0;k<count;k++){
@@ -7179,26 +7186,19 @@ function castHead(n,t,talk,wave,wind){
       }else box(.291*s,.151,-.304,.037,.076,.035,goldThread);
     }
   }else if(hero){
+    if(isUnderwater()){diveMask();return}
+    // Kapil’s short taper and swept forelock.
+    facets(0,.425,.016,.351,.316,.231,hair,.79);
+    facets(0,.535,.028,.318,.294,.157,'242333',.63,.023);
     for(let j=-2;j<=2;j++){
-      facets(j*.125,.411+.021*C(j*4),-.23,.084,.081,.164,hair,.6,-.053);
-      facets(j*.115,.117+.027*C(j*3),.23,.087,.081,.22,hair);
+      const rise=.257-.054*Math.abs(j);
+      facets(j*.117,.461,-.19,.105,.122,rise,hair,.44,.053,.05);
+      facets(j*.108,.54,-.136,.084,.135,rise-.031,'282839',.28,.066,.062);
     }
-    for(const s of castSides)box(s*.293,.311,0,.085,.24,.37,hair);
-    if(isUnderwater()){
-      diveMask();
-      return;
+    for(const s of castSides){
+      seam(.175*s,.55,.17*s+.052,.614,-.31,.017,'414155');
+      facets(.291*s,.336,.034,.057,.196,.194,'222130',.8);
     }
-    cone(0,.49,0,.399,.365,.137,'116573',12);
-    cone(0,.627,0,.367,.238,.104,'43bcac',12);
-    cone(0,.725,0,.239,.086,.049,'69d7b7',12);
-    cone(0,.774,0,.055,.05,.035,goldThread);
-    cone(0,.506,-.267,.344,.357,.043,'14465a',12,0,0,0,.8);
-    cone(0,.549,-.267,.357,.326,.025,'2a9b94',12,0,0,0,.8);
-    box(0,.626,-.347,.127,.091,.028,linen);
-    box(0,.639,-.365,.044,.055,.018,'ef6546');
-    box(0,.505,.383,.248,.069,.037,'153951');
-    box(.05,.51,.406,.061,.064,.02,goldThread);
-    for(let k=-2;k<=0;k++)box(.03*k,.531,.407,.014,.017,.01,linen);
   }else{
     facets(0,.432,0,.348,.314,.199,hair);
     for(let j=-2;j<=2;j++){
@@ -7225,33 +7225,24 @@ function fieldPack(t,wind){
     box(.249*s,.76,.285,.07,.031,.168,'44c4ad');
     seam(.19*s,.683,.22*s,.995,-.202,.055,sea);
   }
-  // A compass patch, rolled map and a swinging brass zipper.
-  tri([-.062,.682,.538],[0,.746,.538],[0,.618,.538],linen);
-  tri([.062,.682,.539],[0,.746,.539],[0,.618,.539],sun);
+  // A stitched initial on the field bag, facing the chase camera.
+  box(0,.612,.485,.172,.135,.021,'10394b');
+  seam(.042,.626,.042,.734,.5,.026,linen);
+  for(const y of [.63,.73])seam(.042,.68,-.042,y,.5,.026,linen);
   seam(.15,.772,.15+.031*S(t*7)*wind,.702,.557,.028,'ff6442');
   box(0,.938,.344,.513,.079,.122,linen);
   for(const s of castSides)box(.153*s,.935,.344,.037,.09,.13,'994634');
-  // Two ends of the neckerchief trail independently beside the bag.
-  for(const s of castSides){
-    let a=[-.211,1.055,.147];
-    for(let k=1;k<=4;k++){
-      const b=[-.212-(.059+s*.011)*k,1.06-k*(.074-.046*wind)+.024*S(t*5-k+s),.145+k*(.044+wind*.066)+s*.031];
-      joint(a,b,.049,.043,k===3?'fff094':s===1?sun:'f78133');
-      a=b;
-    }
-  }
 }
 function costume(n,t,wind){
   const {i,shirt}=n,hero=i===-1,trim=castStyle[i]?.[1]||goldThread;
   const jacket=i===2||i===3;
   cone(0,.475,0,i===4 ? .351:.314,.265,.52,shirt,10,0,0,0,.735);
-  cone(0,.471,0,.319,.314,.046,hero?'b82734':trim,10,0,0,0,.74);
+  cone(0,.471,0,.319,.314,.046,hero?'dec6a4':trim,10,0,0,0,.74);
   cone(0,.97,0,.143,.138,.168,n.skin);
   if(hero){
     if(isUnderwater())divePack();else fieldPack(t,wind);
-    cone(0,.935,0,.267,.236,.13,goldThread,9,0,0,0,.89);
-    tri([-.173,.987,-.226],[.147,.987,-.226],[.04,.786,-.257],goldThread);
-    box(0,.54,-.223,.026,.29,.032,'8a3036');
+    cone(0,.958,0,.19,.165,.052,'e6d1b3',12);
+    cone(0,.976,0,.184,.158,.034,shirt,12);
     return;
   }
   if(jacket){
@@ -7359,10 +7350,22 @@ function castArms(n,s,t,phase,gesture,sit,talk,beat,run){
   }else if(run&&!cycle){hy+=.19;hz-=.124;}
   const elbow=[ex,ey,ez],hand=[hx,hy,hz];
   joint([s*.235,.928,0],elbow,.12,.092,shirt);
-  const cuff=elbow.map((v,j)=>v+(hand[j]-v)*(hero ? .2:.65));
-  joint(elbow,cuff,.096,.09,hero?'ff8450':shirt);
-  joint(cuff,hand,.079,.064,skin);
-  if(s===-1)box(cuff[0],cuff[1]-.022,cuff[2],.167,.042,.16,hero?goldThread:castInk);
+  if(hero){
+    const wrist=f=>elbow.map((v,j)=>v+(hand[j]-v)*f);
+    joint(elbow,hand,.084,.067,skin);
+    joint(elbow,wrist(.13),.1,.098,'ead5b6');
+    if(s===1){
+      joint(wrist(.54),wrist(.82),.089,.086,'a73137');
+      const [u,v,w]=wrist(.68);
+      facets(u+.057,v-.045,w,.051,.058,.094,castInk);
+      box(u+.102,v-.018,w,.013,.037,.055,'56768a');
+    }
+  }else{
+    const cuff=elbow.map((v,j)=>v+(hand[j]-v)*.65);
+    joint(elbow,cuff,.096,.09,shirt);
+    joint(cuff,hand,.079,.064,skin);
+    if(s===-1)box(cuff[0],cuff[1]-.022,cuff[2],.167,.042,.16,castInk);
+  }
   facets(hx,hy-.076,hz,.082,.084,.159,skin);
   box(hx-s*.068,hy-.018,hz-.031,.045,.072,.072,skin);
 }
@@ -7858,8 +7861,8 @@ function arrivalChatter(t){
     line(23,28,23,34,ink,2);r(17,34,14,2,ink);
   }
   label.textContent=cue===1?'COSTA RICA  /  INBOUND':guidedArrival?'COSTA VIDA FM':'FIELD JOURNAL';
-  const title=cue===1?'Sunbell Cay':!guidedArrival?'Explore freely · J for journal':
-    completedStops()||state.interview?'Welcome back, reporter':'First interview · Yingtao at Pareto AI';
+  const title=cue===1?'Welcome to Sunbell Cay, Kapil!':!guidedArrival?'Explore freely · J for journal':
+    completedStops()||state.interview?'Welcome back, Kapil':'First interview · Yingtao at Pareto AI';
   text.append(label,title);cap.replaceChildren(post,text);
   if(!cap.isConnected)document.body.append(cap);
   cap.animate?.([{opacity:0,translate:'-14px -8px',scale:1.18},{opacity:1,translate:'0 0',scale:1}],{duration:260,easing:'ease-out'});
@@ -18590,7 +18593,7 @@ function openCamcorder() {
   $('#shots59').disabled=false;
   lastPrint59();
   $('#zoom13').textContent='1x · Z';
-  updateLabel($('#traveler59'),'Hide traveler');
+  updateLabel($('#traveler59'),'Hide Kapil');
   $('#still59').textContent='Photo · C';
   document.body.classList.remove('record59');
 }
@@ -18741,7 +18744,7 @@ function bindCoastalControls() {
   $('#still59').onclick=takePhoto;
   $('#traveler59').onclick=()=>{
     camcorder.noTraveler=!camcorder.noTraveler;
-    updateLabel($('#traveler59'),camcorder.noTraveler?'Show traveler':'Hide traveler');
+    updateLabel($('#traveler59'),camcorder.noTraveler?'Show Kapil':'Hide Kapil');
   };
   $('#quit13').onclick = closeCamcorder;
   $('#chart60').onclick=diveMap;
