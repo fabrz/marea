@@ -3322,6 +3322,90 @@ body #panel.paper10.log55 {
  #panel.log55 .collection55 div:first-child{grid-column:span 2}
 }
 
+/* The title and the ticket sit on top of the live view from the lookout. */
+body:has(#panel.start9:not([hidden])):after{
+ content:'';position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 0 6px #fff2c7,inset 0 0 0 8px #422e3640,inset 0 0 7vw #1933585c
+}
+body #front10{inset:auto 0 0 auto;width:min(100vw,186vh);height:auto;image-rendering:pixelated}
+body #panel.start9:not(.resetStory){
+ --ticket:#fff2c9;position:fixed;left:6vw;top:50%;bottom:auto;transform:translateY(-50%);
+ width:clamp(330px,35vw,453px);max-width:94vw;max-height:96dvh;background:none;border:none;
+ box-shadow:none;padding:7px 10px 14px;overflow:auto;scrollbar-width:thin;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;
+}
+body #panel.start9:not(.resetStory)[hidden]{display:none}
+#panel.start9:not(.resetStory) h2{
+ grid-column:1/-1;overflow:visible;margin:0 0 6px;padding:0;filter:drop-shadow(1px 4px 0 #17323b77);
+ background:none;border:0;display:block
+}
+#panel.start9:not(.resetStory) h2:after{display:none}
+body #panel.start9:not(.resetStory) canvas.crest10{width:min(100%,43vh * 2);margin:auto;image-rendering:pixelated}
+#panel.start9:not(.resetStory) .pass56{
+ grid-column:1/-1;grid-row:2/8;border:3px solid #153743;border-radius:10px;
+ background:repeating-linear-gradient(120deg,#e86b45 0 13px,#ffefbf 13px 25px,#25817a 25px 38px,#ffefbf 38px 50px) top/100% 7px no-repeat,
+ repeating-linear-gradient(transparent 0 21px,#eac28744 21px 22px),var(--ticket);
+ box-shadow:0 4px #ce9151,0 7px #143642;pointer-events:none
+}
+body #panel.start9:not(.resetStory) section{
+ grid-column:1/-1;grid-row:2;position:relative;margin:18px 16px 3px;color:#143e45;
+ text-shadow:none;font-size:18px;line-height:1.25;text-align:center;padding:0 0 8px;border-bottom:2px dashed #c48e58
+}
+body #panel.start9:not(.resetStory)>button:nth-of-type(n){
+ position:relative;margin:0 16px;padding:7px 5px;min-height:39px;width:auto;grid-column:1/-1;
+ color:#fff4cd;background:#16575c;box-shadow:inset 0 -3px #113941,inset 0 1px #7bbbb0;
+ font-size:18px;text-shadow:none;border-radius:5px;line-height:1.2
+}
+body #panel.start9:not(.resetStory)>button:nth-of-type(1){
+ grid-row:3;background:#ffc552;color:#163541;box-shadow:inset 0 3px #ffe595,inset 0 -4px #db8046,0 0 0 2px #85442c;
+ font-size:21px;min-height:46px
+}
+body #panel.start9:not(.resetStory)>button:nth-of-type(2){grid-row:4}
+body #panel.start9:not(.resetStory)>button:nth-of-type(3){grid-row:5}
+body #panel.start9:not(.resetStory)>button:nth-of-type(n+4){
+ grid-column:1;grid-row:6;margin-right:0;background:#234455;font-size:16px;min-height:32px
+}
+body #panel.start9:not(.resetStory)>button:nth-of-type(5){grid-column:2;margin:0 16px 0 0}
+body #panel.start9:not(.resetStory) .titleFooter{
+ grid-column:1/-1;grid-row:7;margin:0 16px 7px;border-top:2px dashed #c48e58;padding-top:4px
+}
+body #panel.start9:not(.resetStory) .titleFooter small{color:#673e31;font-size:13px;text-shadow:none}
+body #panel.start9:not(.resetStory) .titleFooter button{color:#84392b;background:none;box-shadow:none;text-shadow:none}
+body #panel.start9:not(.resetStory) button:is(:hover,:focus-visible){outline:2px solid #c3482d;outline-offset:1px;filter:brightness(1.1)}
+@media(max-aspect-ratio:1/1){
+ body #front10{width:122vw}
+ body #panel.start9:not(.resetStory){width:min(94vw,394px);left:50%;top:max(2dvh,env(safe-area-inset-top));transform:translateX(-50%)}
+ body #panel.start9:not(.resetStory) canvas.crest10{width:min(92%,39dvh)}
+}
+@media(max-height:620px),(max-width:390px){
+ body #panel.start9:not(.resetStory){gap:5px 7px}
+ body #panel.start9:not(.resetStory)>button:nth-of-type(n){font-size:16px;min-height:34px;padding:5px 3px}
+ body #panel.start9:not(.resetStory)>button:nth-of-type(n+4){font-size:14px;min-height:30px}
+ body #panel.start9:not(.resetStory) section{font-size:16px;padding-bottom:5px}
+ body #panel.start9:not(.resetStory) canvas.crest10{width:min(96%,48dvh)}
+}
+@media(max-height:450px) and (orientation:landscape){
+ body #panel.start9:not(.resetStory){width:323px;left:3vw;gap:4px 6px}
+ body #panel.start9:not(.resetStory) canvas.crest10{width:min(41vh,190px)}
+ body #panel.start9:not(.resetStory)>button:nth-of-type(n){min-height:30px;font-size:15px;padding-block:3px}
+}
+body.landing:before,body.landing:after{
+ content:'';position:fixed;left:0;right:0;top:0;height:4.5dvh;z-index:4;background:#102731;pointer-events:none;
+ animation:cinema56 7s both
+}
+body.landing:after{top:auto;bottom:0}
+@keyframes cinema56{0%,100%{height:0}12%,82%{height:4.5dvh}}
+body.landing #skipLanding{bottom:max(6dvh,env(safe-area-inset-bottom));font-size:15px;padding:5px 10px;min-height:32px}
+body.landing #welcome19{
+ left:4vw;top:max(7dvh,env(safe-area-inset-top));bottom:auto;max-width:92vw;transform:none;
+ background:#fff0c8;color:#153d43;border:2px solid #183844;border-radius:4px;
+ padding:8px 14px 10px 11px;box-shadow:0 3px 0 #a4693b,0 5px #193647;
+ font-size:clamp(16px,2.3vw,23px);text-shadow:none;
+ display:flex;align-items:center;gap:12px;rotate:-1.5deg
+}
+#welcome19 small{display:block;font-size:.72em;color:#af432f;margin-bottom:4px}
+#welcome19 canvas{position:static;width:46px;height:46px;flex:none;rotate:-12deg;image-rendering:pixelated}
+@media(max-width:450px){body.landing #welcome19{font-size:16px;gap:7px}#welcome19 canvas{width:35px;height:35px}}
+
 </style>
 </head>
 <body>
@@ -7271,6 +7355,9 @@ function castArms(n,s,t,phase,gesture,sit,talk,beat,run){
   let ex=.355*s,ey=.727,ez=-swing*.53,hx=.364*s,hy=.545+Math.abs(swing)*.32,hz=-.076-swing;
   if(cycle){
     ey=.817;ez=-.249;hx=.302*s;hy=.867;hz=-.376;
+  }else if(gesture==='hop'){
+    const lift=S(pi*arrival.hop);
+    ex+=s*.11*lift;ey+=.16*lift;hx+=s*.32*lift;hy+=.43*lift;hz-=.14*lift;
   }else if(wave){
     ex=.51;ey=1;ez=-.083;hx=.537+.12*S(t*12);hy=1.269;hz=-.151;
   }else if(s===1&&gesture==='rod'){
@@ -7770,16 +7857,38 @@ const prizes19 = [
   ['HARBOR CRUISE', 'HIDDEN BEACH', 'PALM KEY FERRY'],
   ['STUDIO OUTTAKES', 'HALF SPEED MONITOR', 'FESTIVAL BROADCAST'],
 ];
-function arrivalChatter(t) {
-  const cue = t < 0.45 ? 0 : t < 3.55 ? 1 : 2;
-  if (!cue || cue === arrival.cue) return;
-  arrival.cue = cue;
+function arrivalChatter(t){
+  const cue=t<.38?0:t<3.78?1:t<6.54?2:3;
+  if(!cue||cue===arrival.cue)return;
+  arrival.cue=cue;
+  if(cue===3){$('#welcome19')?.remove();return}
   const cap=$('#welcome19')||document.createElement('div');
   cap.id='welcome19';
-  cap.textContent=!guidedArrival?(cue===1?'Sunbell Cay · Costa Rica':'Explore freely · J for the map'):
-    completedStops()||state.interview?'Costa Vida FM · Welcome back':cue===1?'Costa Vida FM · How does Fabián build a team?':'First stop · Pareto AI';
+  const post=document.createElement('canvas'),text=document.createElement('div'),label=document.createElement('small');
+  post.width=post.height=48;
+  post.setAttribute('aria-hidden','true');
+  const {o,line,r}=pixelBrush(post.getContext('2d')),ink=cue===1?'#b44631':'#126c6e';
+  for(let j=0;j<2;j++)for(let k=0;k<100;k++){
+    const a=k*T/100;
+    r(23+(22-j*4)*C(a),23+(22-j*4)*S(a),2,2,ink);
+  }
+  if(cue===1){
+    for(let j=0;j<13;j++)r(23-j*.7,11+j,1+j*.7,1,ink);
+    line(25,12,25,26,ink,2);line(27,17,33,24,ink,2);
+    for(let j=0;j<4;j++)r(12+j,26+j,24-2*j,1,ink);
+    for(let j=0;j<22;j++)r(13+j,32+S(j*.7),1,2,ink);
+  }else{
+    o(23,20,7,10,ink);o(23,20,4,7,'#fff0c8');
+    for(let j=0;j<4;j++)r(20,15+j*3,7,1,ink);
+    line(23,28,23,34,ink,2);r(17,34,14,2,ink);
+  }
+  label.textContent=cue===1?'COSTA RICA  /  INBOUND':guidedArrival?'COSTA VIDA FM':'FIELD JOURNAL';
+  const title=cue===1?'Sunbell Cay':!guidedArrival?'Explore freely · J for journal':
+    completedStops()||state.interview?'Welcome back, reporter':'First interview · Yingtao at Pareto AI';
+  text.append(label,title);cap.replaceChildren(post,text);
   if(!cap.isConnected)document.body.append(cap);
-  if(cue===1)soundscape(1,false);
+  cap.animate?.([{opacity:0,translate:'-14px -8px',scale:1.18},{opacity:1,translate:'0 0',scale:1}],{duration:260,easing:'ease-out'});
+  if(cue===1)soundscape(7,false);
 }
 function about19() {
   const intro =
@@ -9256,6 +9365,17 @@ function soundscape(i, score) {
       );
   }
   ambient = true;
+  if(i===7){
+    // All sounds share the landing bus so skipping cancels future footsteps.
+    sound(550,0,4,.11,'noise',.6);
+    sound(88,0,3.2,.07,'triangle',.12,46);
+    for(let k=0;k<5;k++)sound(1550,.4*k,.64,.038,'noise',.16);
+    for(const offset of [3.25,4.15,4.79,5.12,5.39,5.63,5.9,6.23]){
+      sound(182,offset,.14,.075,'triangle',.007,76);
+      sound(900,offset,.081,.038,'noise',.005);
+    }
+    return;
+  }
   if (settings?.fade) sound(580, 0, 7.4, 0.095, 'noise', 3.6);
   if (i === 0) {
     for (const t of [0.03, 0.26]) sound(305, t, 0.15, 0.15, 'triangle', 0.004, 135);
@@ -14267,6 +14387,9 @@ function showTitle() {
     ],
   ]);
   crest();
+  const pass=document.createElement('div');
+  pass.className='pass56';pass.setAttribute('aria-hidden','true');
+  panel.querySelector('h2').after(pass);
   const byline = document.createElement('small');
   byline.textContent = '© 2026 Fabián Barzuna';
   const footer = document.createElement('div');
@@ -14369,11 +14492,74 @@ function arrivalFrame(ms) {
   arrival.hop = hop;
   x = 0;
   z = (arrival.boatZ + 0.88) * (1 - hop) + (-2.12 + 4.97 * walkIn) * hop;
-  const pan = smooth((t - 1) / 6),
-    side = -4.65 * (1 - pan);
-  const cz = z - 4.6 + 0.85 * pan;
-  setCamera(side, 4.5 - 0.91 * pan, cz, -Math.atan2(side, z - cz + 1), -0.34 + 0.01 * pan);
-  if (t >= 3.55 && t < 5.96) setCamera(-3.25, 2.42, 13.3, -0.45, -0.14);
+  // Ease alongside the bow for the hop, then settle into the normal chase camera.
+  const approach=smooth(t/3.85),settle=smooth((t-3.96)/3.04);
+  const theta=(.82+.30*approach)*(1-settle);
+  const range=(7.54-1.84*approach)*(1-settle)+3.74*settle;
+  const height=3.96-.97*approach+1.58*smooth((t-2.6)/1.2)-.96*settle;
+  const tilt=.24-.041*approach+.225*smooth((t-2.6)/1.2)-.094*settle;
+  setCamera(-range*S(theta),height,z-range*C(theta),theta-.13*(1-settle),-tilt);
+}
+// The launch slows into the berth. Spray travels outward from the bow.
+function launchTrim(t,q,bob){
+  const blue='163849',red='ea4b34',gold='ffbb42',white='fff4cb';
+  const B=(a,h,b,w,y,d,k)=>box(a,h+bob,q+b,w,y,d,k);
+  for(let i=-5;i<=5;i++){
+    const d=Math.sqrt(1-(i/6)**2)*2.74;
+    B(i*.18,.851,0,.17,.015,d,i%2?'ca8451':'db995d');
+  }
+  for(let s of [-1,1]){
+    B(s*.85,.89,-.74,.078,.09,.72,gold);
+    B(s*.85,1.35,-.74,.06,.06,.66,blue);
+    B(s*.85,2.24,-.74,.086,.1,.75,blue);
+    for(let j=0;j<3;j++){
+      const a=j*.68-.85;
+      cone(s*1.08,.73+bob,q+a,.086,.09,.18,white,7);
+      cone(s*1.08,.78+bob,q+a,.093,.093,.06,red,7);
+    }
+    const boxX=s*.59;
+    B(boxX,.875,-.94,.44,.33,.42,'b75e38');
+    B(boxX,1.2,-.94,.46,.045,.44,gold);
+    for(let u of [-.12,.12])B(boxX+u,.875,-.94,.045,.375,.46,white);
+    const speed=arrival.cruise?1:1-smooth(t/3.8);
+    if(speed>0)for(let j=0;j<29;j++){
+      const a=(j/29+.61*t)%1,size=(1-a)*speed;
+      const X=s*(.87+1.82*a+.12*S(j*5)),Z=q+.66-5.2*a;
+      box(X,.094+.045*S(3*t+j),Z,.055+.19*size,.022,.06+.57*size,j%3?'caffec':'7cd6d4');
+      if(j%2===0)box(X,.12+.49*size*Math.abs(S(6*t+j)),Z,.082*size,.07*size,.12*size,white);
+    }
+  }
+  // Life ring on the transom.
+  for(let i=0;i<16;i++){
+    const a=T*i/16;
+    B(.19*C(a),1.43+.19*S(a),-1.135,.104,.105,.092,i%4<2?white:red);
+  }
+  B(0,.88,-1.32,.35,.12,.23,blue);
+  for(let j=-4;j<=4;j++){
+    B(.22*j,2.29,-1.34,.219,.11,.055,j%2?red:white);
+    B(.22*j,2.25,-1.34,.156,.045,.055,j%2?red:white);
+  }
+  B(.72,2.44,-.99,.038,.85,.038,blue);
+  B(.72,3.29,-.99,.075,.075,.075,gold);
+  const flag=(j,v)=>[.72+.12*S(t*8-j*.75)*j/9,3.21+bob-.36*v*(1-j/11)+.035*S(j*.6+t*6),q-1-j*.09];
+  const stripes=['153f84',white,red,red,white,'153f84'];
+  for(let i=0;i<10;i++)for(let j=0;j<6;j++)
+    quad(flag(i,j/6),flag(i+1,j/6),flag(i+1,(j+1)/6),flag(i,(j+1)/6),stripes[j]);
+}
+function coastFlight(t){
+  for(let i=0;i<4;i++){
+    const x=-4+t*3-i*1.7,z=-6+1.6*t+i*1.3,y=4.15+.35*S(t*2+i)+.27*i;
+    const flap=.38*S(t*6+i*2);
+    const p=(a,h,b)=>[x+a,y+h,z+b];
+    box(x,y,z,.31,.099,.105,'fffde2');
+    box(x+.158,y+.025,z+.03,.091,.049,.06,'ffad31');
+    for(let s of [-1,1]){
+      const elbow=p(.01,.14+flap*.5,s*.35),tip=p(-.14,flap,s*.7);
+      tri(p(.13,0,0),elbow,p(-.16,0,0),'fff6cf');
+      tri(p(-.16,0,0),elbow,tip,'fafbea');
+      tri(tip,p(-.09,flap-.025,s*.57),p(-.23,flap-.04,s*.81),'243956');
+    }
+  }
 }
 function drawLaunch() {
   const { elapsed: t, boatZ: q, bob, hop } = arrival;
@@ -14389,25 +14575,24 @@ function drawLaunch() {
     box(j * 0.85, 0.87 + bob, q - 1.04, 0.065, 1.55, 0.07, 'ffddac');
     for (let a = 0; a < 3; a++)
       cone(j * 1.08, 0.56 + bob, q - 0.85 + 0.68 * a, 0.13, 0.13, 0.23, '15263a', 7);
-    for (let a = 0; a < 14; a++) {
-      let u = (a / 14 + t * 0.72) % 1;
-      if (t < 3.65) box(j * (0.85 + u * 1.05), 0.073, q - 0.4 - u * 3, 0.1, 0.022, 0.24 * (1 - u), 'c5ffff');
-    }
   }
+  launchTrim(t,q,bob);
+  if(!arrival.cruise)coastFlight(t);
   for (let j = -4; j <= 4; j++)
     box(0.22 * j, 2.38 + bob, q - 0.8, 0.221, 0.09, 1.1, j % 2 ? 'e65239' : cream);
   box(0, 1 + bob, q - 0.85, 1.8, 0.26, 0.36, '94523e');
   box(0, 1.26 + bob, q - 0.86, 0.62, 0.49, 0.09, '193b5b');
   for (let a = 0; a < 5; a++)
     box(0, 1.33 + bob + a * 0.07, q - 0.92, 0.43 - 0.014 * a * a, 0.052, 0.03, a < 2 ? 'ff9e56' : 'ffdb7a');
-  const step = !arrival.cruise && t > 4.55 && t < 6.94 ? t * 9 : 0;
+  // Tie the gait to distance, so the feet stop when the traveler does.
+  const step=!arrival.cruise&&t>4.55 ? 7*pi*smooth((t-4.55)/2.45) : 0;
   drawHero(
     x,
     z,
     pi,
     t,
     false,
-    t < 2.3 ? 'wave' : '',
+    t < 2.3 ? 'wave' : (!arrival.cruise && hop>0 && hop<1 ? 'hop' : ''),
     step,
     0.85 + bob * (1 - hop) + 0.01 * hop + 0.41 * S(pi * hop),
     false,
@@ -14429,8 +14614,9 @@ function renderLanding(ms) {
       return;
     }
   } else {
-    const t = (ms - scenicView.start) / 1000;
-    setCamera(-8, 11.6 + 0.48 * S(t * 0.25), -3, 0.16 + 0.09 * S(t * 0.105), -0.27);
+    const t = quietCast?.matches?0:(ms - scenicView.start) / 1000;
+    const narrow=canvas.width<canvas.height;
+    setCamera(-8+1.8*S(t*.13),10.4+.41*S(t*.31),-4,narrow ? .33 : .018+.046*S(t*.14),narrow ? .31 : -.225);
   }
   g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
   renderWorld();
@@ -16007,6 +16193,7 @@ function drawTitleScreen(t) {
   if (!cv) return;
   let c = cv.getContext('2d'),
     { r, o, line } = pixelBrush(c);
+  if(quietCast?.matches)t=0;
   c.clearRect(0, 0, 320, 160);
   for (let j = 0; j < 4; j++) o(254, 180 + j * 7, 145, 57, ['#4e873f', '#8dc441', '#609938', '#285636'][j]);
   for (let i = 0; i < 125; i++) {
@@ -16018,23 +16205,29 @@ function drawTitleScreen(t) {
       r(x, y - 5, 2, 2, '#fff1a8');
     }
   }
-  let jump = Math.max(0, S(t * 1.8) - 0.5) * 9;
-  dogArt(c, 226 + Math.round(4 * S(t * 1.8)), 135 - jump, 0, t, true);
+  // Olivia follows a blue morpho above the flowers.
+  const fx=223+24*S(t*.89),fy=83+6*S(t*1.8)+3*S(t*3);
+  const span=1+Math.round(3*Math.abs(S(t*10)));
+  for(const s of [-1,1]){
+    o(fx+s*span,fy-2,span,4,'#132843');
+    o(fx+s*span,fy-2,span-1,3,'#46c9fa');
+    o(fx+s*span*.7,fy+2,2,2,'#30478f');
+    r(fx+s*span,fy-4,1,2,'#fff6bc');
+  }
+  r(fx,fy-2,1,6,'#0c2941');
+  const jump=Math.max(0,1-Math.abs(fx-226)/8)*Math.max(0,S(t*6))*8;
+  dogArt(c,226+Math.round(4*S(t*.89)),135-jump,0,t,true);
   dogArt(c, 262, 135, 1, t, true);
-  for (let i = 0; i < 22; i++) r(305 + i, 34 + i * 6, 18, 7, i % 2 ? '#542d39' : '#733d39');
-  for (let i = 0; i < 12; i++)
-    for (let j = 0; j < 35; j++) {
-      let a = i * 0.51,
-        d = j * (S(a) > 0.47 ? 1.7 : 3.3);
-      line(
-        316 + d * C(a),
-        33 + d * S(a) + d * d * 0.003,
-        316 + d * C(a) + j * 0.25,
-        33 + d * S(a) + d * d * 0.003 + S(j * 0.09) * 15 + S(t + a) * 2,
-        ['#114240', '#17644b', '#42833a'][i % 3],
-        3,
-      );
+  // Hibiscus and wind-bent leaves frame the lookout.
+  for(const [x,y] of [[298,143],[181,156],[214,151],[279,158],[315,135]]){
+    for(let j=-2;j<=2;j++){
+      const dx=6*j+S(t*2+x),dy=-15+2*j*j;
+      line(x,y,x+dx,y+dy,'#103f3c',5);
+      line(x,y,x+dx,y+dy-1,j%2?'#3f984c':'#237049',3);
     }
+    for(let j=0;j<5;j++)o(x+4*S(T*j/5),y+4*C(T*j/5),3,3,j%2?'#fd6549':'#d8413f');
+    o(x,y,2,2,'#fff2a8');
+  }
 }
 function badges() {
   // Compass, island palm, postcard, speaker and microphone.
@@ -16066,29 +16259,64 @@ function badges() {
   }
 }
 function crest() {
-  if(!panel.classList.contains("resetStory"))badges();
-  let cv = document.createElement('canvas');
-  cv.width = 254;
-  cv.height = 55;
-  cv.className = 'crest10';
-  let c = cv.getContext('2d'),
-    { r, o, type, line } = pixelBrush(c);
-  o(217, 20, 19, 19, '#ffad50');
-  for (let j = 0; j < 6; j++) r(197, 19 + j * 3, 41, 1, '#183550');
-  for (const [x,y,k] of [[11,14,'#0c1631'],[7,10,'#0c1631'],[10,12,'#ffbb52'],[9,9,'#fff5cb']]) {
-    type('COSTA',x,y,k,4);
-    type('VIDA',x+132,y,k,4);
+  if(!panel.classList.contains('resetStory'))badges();
+  const cv=document.createElement('canvas');
+  cv.width=212;cv.height=103;cv.className='crest10';
+  const c=cv.getContext('2d'),{r,o,line}=pixelBrush(c);
+  const ink='#123544',deep='#125560',paper='#fff7d4',sun='#ffc451';
+  // The stepped shadows and cut corners are part of the lettering.
+  const glyphs={
+    C:['011110','111111','110011','110000','110000','110011','111111','011110'],
+    O:['011110','111111','110011','110011','110011','110011','111111','011110'],
+    S:['011111','111111','110000','111110','011111','000011','111111','111110'],
+    T:['111111','111111','001100','001100','001100','001100','001100','001100'],
+    A:['001100','011110','110011','110011','111111','111111','110011','110011'],
+    V:['110011','110011','110011','110011','110011','011110','011110','001100'],
+    I:['1111','1111','0110','0110','0110','0110','1111','1111'],
+    D:['111110','111111','110011','110011','110011','110011','111111','111110']
+  };
+  function titleLine(word,X,Y,size,colors){
+    const strokes=[];
+    for(let ch of word){
+      glyphs[ch].forEach((row,j)=>{
+        for(let k=0;k<row.length;k++)if(row[k]==='1'){
+          const a=X+k*size;
+          strokes.push([a+Math.floor((7-j)*.76),Y+j*size-Math.round((a-105)*.065),j]);
+        }
+      });
+      X+=(glyphs[ch][0].length+1)*size;
+    }
+    for(const [pad,dy,col] of [[4,4,paper],[4,0,paper],[3,4,ink],[3,0,ink],[1,3,deep],[0,2,colors[2]],[0,0,null]]){
+      for(const [x,y,j] of strokes)r(x-pad,y+dy-pad,size+pad*2,size+pad*2,col||colors[j<4?0:1]);
+    }
+    for(const [x,y,j] of strokes)if(j===0)r(x,y,size,1,'#ffffff');
   }
-  for(let j=0;j<241;j++) r(j+6,46+2*S(j*.093),2,2,'#79e4cd');
-  for(let j=0;j<2;j++){
-    const x=233+j*9,y=7+j*7;
-    line(x,y,x+4,y+3,'#fffadb',2);
-    line(x+4,y+3,x+9,y-2,'#fffadb',2);
+  o(165,32,30,30,paper);o(165,32,28,28,sun);
+  for(let i=0;i<6;i++)r(142,28+i*5,48-i,3,'#f7884e');
+  for(const [x,y] of [[175,12],[190,6],[189,21]]){
+    line(x,y,x+5,y+3,ink,2);line(x+5,y+3,x+11,y-2,ink,2);
   }
-  panel.querySelector('h2').replaceChildren(cv);
-  panel.querySelector('h2').setAttribute('aria-label', 'Costa Vida');
+  titleLine('COSTA',30,13,4,[paper,'#ffda70','#f0863e']);
+  titleLine('VIDA',44,48,5,['#bffff0','#5ee1c6','#2196a3']);
+  for(let j=0;j<155;j++){
+    const h=91+3*S(j*.074)-.023*j;
+    r(28+j,h,2,8,paper);r(28+j,h+1,2,6,ink);r(28+j,h+2,2,2,'#70e3d4');
+  }
+  for(const [x,y,z] of [[30,67,1],[174,77,.72]]){
+    for(let i=0;i<5;i++){
+      const a=T*i/5;
+      line(x,y,x+22*C(a),y+18*S(a),ink,5);
+      line(x,y,x+22*C(a),y+18*S(a),'#5ca44c',3);
+    }
+    for(let k=0;k<3;k++)for(let i=0;i<5;i++){
+      const a=T*i/5;
+      o(x+9*z*S(a),y-9*z*C(a),Math.round((10-k*1.5)*z),Math.round((10-k*1.5)*z),[paper,ink,i%2?'#fa5849':'#ff7651'][k]);
+    }
+    o(x,y,5,5,'#c03938');line(x,y,x+6,y-7,sun,2);o(x+6,y-7,2,2,paper);
+  }
+  const h=panel.querySelector('h2');
+  h.replaceChildren(cv);h.setAttribute('aria-label','Costa Vida');
 }
-
 let shelf = 0;
 const portraitColors = ['#c74949', '#9858ba', '#b97532', '#349157', '#d55042', '#168ca9', '#bf3974'];
 function drawCover(c, i, t = 0) {
