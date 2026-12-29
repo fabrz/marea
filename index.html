@@ -3406,6 +3406,59 @@ body.landing #welcome19{
 #welcome19 canvas{position:static;width:46px;height:46px;flex:none;rotate:-12deg;image-rendering:pixelated}
 @media(max-width:450px){body.landing #welcome19{font-size:16px;gap:7px}#welcome19 canvas{width:35px;height:35px}}
 
+body #panel:is(.final57,.onAir18){
+  top:auto;bottom:3vh;transform:translateX(-50%);width:min(94vw,766px);
+  padding:14px 20px 16px;max-height:64vh;overflow:auto
+}
+body #panel:is(.studio57,.final57){
+  border-radius:6px;padding-top:20px;
+  background:repeating-linear-gradient(120deg,#c45341 0 15px,#fff1cd 15px 23px,#216762 23px 38px,#fff1cd 38px 46px) top/100% 7px no-repeat,
+  repeating-linear-gradient(#fff2ce 0 26px,#f4e3bc 26px 27px)
+}
+body #panel.studio57{width:min(91vw,560px)}
+body #panel.studio57 #deck18{width:min(100%,384px);margin:15px auto;transform:rotate(-2deg);filter:drop-shadow(2px 4px #55362744)}
+body #panel.final57 h2{margin:0 0 6px;padding:0;border:0;color:#a64034}
+body #panel.final57 section{margin:0 0 10px;font-size:18px;line-height:1.35}
+body #panel.final57 strong{white-space:nowrap;color:#a64034}
+body #panel.final57 .choice11{grid-template-columns:repeat(6,1fr);gap:6px}
+body #panel.final57 .choice11 button{grid-column:span 2;font-size:16px;padding:6px 3px;min-height:32px}
+body #panel.final57 .choice11:has(.wide11) button:nth-child(-n+2){grid-column:span 3}
+body #panel:is(.studio57,.final57) .choice11 button:first-child{background:#ffc358;color:#163d40;box-shadow:inset 0 -3px #de903f,0 2px #593b30}
+body #panel.onAir18{background:linear-gradient(115deg,#164e50,#092737 68%);border:2px solid #eeb05b;box-shadow:0 0 0 3px #173639,0 7px 0 #13263488; border-radius:9px}
+body #panel.onAir18 h2{font-size:16px;border:none;color:#ffd67e;padding:3px 0}
+body #panel.onAir18 h2:before{content:'';display:inline-block;margin-right:9px;width:9px;height:9px;background:#ff7059;box-shadow:0 0 8px coral;border-radius:50%}
+#panel.onAir18 #airLabel{font-size:19px;color:#93efe0}
+#panel.onAir18 #airWords{font-size:clamp(18px,2.5vw,23px);color:#fff1d0;line-height:1.38;margin:9px 0 11px}
+body #panel.onAir18 #mixDeck{float:left;width:min(36%,202px);margin:0 16px 0 0}
+body #panel.onAir18 #vu18{height:3px;margin:0 0 10px;background:#ffbe51;box-shadow:0 0 5px #ffbe5177}
+body #panel.onAir18 button{float:right;margin:4px 0 3px 10px}
+@media(max-width:620px){
+ body #panel:is(.final57,.onAir18){padding:15px 12px 12px}
+ body #panel.onAir18 h2{float:none;margin-bottom:5px}
+ body #panel.onAir18 #mixDeck{width:104px;margin:8px 0 0}
+ body #panel.onAir18 button{padding:6px;font-size:15px;margin-left:6px}
+ body #panel.final57 .choice11{grid-template-columns:1fr 1fr}
+ body #panel.final57 .choice11 button:nth-child(n){grid-column:auto}
+ body #panel.final57 .choice11 button.wide11:first-child{grid-column:1/-1}
+}
+@media(max-height:475px){
+ body #panel:is(.final57,.onAir18){padding:10px 12px 7px}
+ body #panel.final57 section,body #panel.onAir18 #airWords{font-size:16px;margin:4px 0}
+}
+body #panel.paper10:is(.studio57,.final57) .choice11 button:first-child:is(:hover,:focus-visible){background:#ffda85;color:#14353b}
+body #panel.final57 h2:after{content:none}
+body #panel.final57 #seal57{float:right;width:106px;height:70px;margin:-4px 0 0 10px;transform:rotate(-9deg);image-rendering:pixelated}
+@media(prefers-reduced-motion:no-preference){
+ body #panel.final57 #seal57{animation:ink57 .32s 1.75s backwards}
+}
+@keyframes ink57{from{opacity:0;transform:scale(1.8) rotate(-14deg)}75%{opacity:1;transform:scale(.9) rotate(-9deg)}}
+@media(max-width:620px){
+ body #panel.final57 .choice11:has(.wide11) button:nth-child(2){grid-column:auto}
+ body #panel.final57 .choice11:has(.wide11) button:first-child{grid-column:1/-1}
+ body #panel.final57 #seal57{width:77px;height:51px}
+}
+@media(max-width:365px){body #panel.onAir18 #mixDeck{width:70px}}
+
 </style>
 </head>
 <body>
@@ -7402,7 +7455,7 @@ function drawCast(n,X,Z,A,time,sit,gesture,phase,H,shade){
   const i=n.i,hero=i===-1,cycle=gesture==='cycle',moving=!cycle&&!!phase;
   const [scale,,,pace,tilt]=castStyle[i]||[1,null,null,1,0];
   const calm=quietCast?.matches,t=calm?0:time,clock=t*pace+i*4;
-  const engaged=speakerPortrait?.i===i;
+  const engaged=speakerPortrait?.i===i || (airing && airing.order[airing.index]===(i===7?6:i) && !reportOnTape(i));
   const talk=!calm&&engaged&&(!!dialogueReveal||!!activeSpeech);
   const beat=calm?0:Math.pow(Math.max(0,C(clock*(engaged?2.18:1.17)+.55*S(clock*2))),2);
   const run=hero&&moving&&playerRunning&&!sit,wind=calm?0:cycle||run?1:moving ? .58:.11;
@@ -7692,7 +7745,7 @@ function renderWorld() {
   });
   floatCount = 0;
   let animationSeconds = performance.now() / 1000;
-  if (activity?.kind !== 'festival') {
+  if (activity?.kind !== 'festival' && scenicView?.shot!==-3) {
     coworkers.forEach((n) => {
       person(n);
     });
@@ -8431,29 +8484,122 @@ function studioGuide(){
   const order=!replay && draft.length===6 && new Set(draft).size===6 && draft.every(i=>tapeOrder.includes(i))?draft:tapeOrder;
   showPage('paper10','Ready to broadcast',
     '<canvas class="print18" id="deck18" width="240" height="69"></canvas>'+
-    '<section>6/6 recordings saved. Your show is ready at Amazon. Follow along with captions or listen with sound.</section>',
+    '<section>Six recordings, one show. You’re in the Amazon studio. Press play to hear your mix with captions.</section>',
     [['Play broadcast',()=>runBroadcast(order,null,true)],
       ...(replay?[]:[['Edit mix',()=>openMix(true,studioGuide)]]),['Explore freely',leaveGuide]]);
+  panel.classList.add('studio57');
   drawTape(order);
   guideKeys();
 }
 function finishBroadcast(a){
   if(!a.curated)state.mix18=a.order.slice(0,6);
-  const premiere=!homecoming();
   gain('aired18');
   if(a.guided){
     delete state.replayStop;
     delete state.interview;
-    gain('reunion');
-    save();
-    showPage('paper10','Show complete',
-      '<section>Your six recordings are on the air. You can now reach Fabián, ask him about his work or explore the island at your own pace.</section>',
-      [['Résumé & contact',showDesktop],['Meet Fabián',findFabian],['Explore freely',leaveGuide],['Replay show',()=>runBroadcast(a.order.slice(0,6),null,true,a.curated)]]);
-    guideKeys();
-  }else{
-    save();
-    if(premiere)homePostcard();else homeOptions();
   }
+  gain('reunion');
+  save();
+  showFinale(a);
+}
+// Sign off where the trip began. Keep the player's actual clock and location intact.
+const host57={i:7,X:0,Z:14,skin:'cd905f',shirt:'274573',hair:'412e32'};
+function airSpace(){
+  return Math.max(.28,Math.min(.8,((panel.offsetTop||innerHeight*.66)-10)/innerHeight));
+}
+function showFinale(a){
+  const order=a.order.slice(0,6);
+  const opts=[['Résumé & contact',showDesktop],['Meet Fabián',findFabian],
+    ['Save postcard',()=>saveFinale(order,a.curated)],['Replay show',()=>runBroadcast(order,null,a.guided,a.curated)],
+    ['Explore freely',leaveGuide]];
+  if(!a.guided)opts.push(['Remix',()=>spliceTape(order.slice(),5,true)]);
+  showPage('paper10','Show complete',
+    '<section>These people know me from different chapters of my life. You’re the first to get us all on one pier. Thanks for listening. <strong>— Fabián</strong></section>',opts);
+  panel.classList.add('final57');
+  const seal=document.createElement('canvas');
+  seal.id='seal57';seal.width=106;seal.height=70;
+  panel.prepend(seal);
+  const c=seal.getContext('2d'),ink='#b24b38';
+  const {type,r,o}=pixelBrush(c);
+  o(71,35,34,34,ink);o(71,35,31,31,'#fff1cc');
+  o(71,35,28,28,ink);o(71,35,27,27,'#ffedbd');
+  type('COSTA',57,12,ink);type('VIDA',60,51,ink);
+  o(71,34,11,11,'#ed8151');
+  for(let j=0;j<3;j++){
+    r(54,34+5*j,35,3,'#227372');
+    for(let k=0;k<50;k++)r(k,24+9*j+Math.round(3*S(k*.17)),1,2,ink);
+  }
+  scenicView={shot:-3,start:performance.now()};
+  guideKeys();
+}
+function renderFinale(ms,photo=false){
+  const old=[room,diving,gallery,keyAway,hidden,state.time,evening];
+  try{
+    room=-1;
+    diving=gallery=keyAway=false;
+    hidden=true;
+    const still=photo||quietCast?.matches;
+    const t=still?3.5:Math.max(0,(ms-scenicView.start)/1000);
+    const reveal=1-Math.pow(1-Math.min(1,t/3.2),3);
+    state.time=224;
+    climate(ms);
+    evening=.36;
+    const aspect=canvas.width/canvas.height,lens=Math.min(1.52,aspect*1.26);
+    const space=photo?1:airSpace();
+    const distance=Math.max(4.85*lens/aspect,1.9*lens/space);
+    for(const [name,v] of Object.entries({lens,t:still?4:ms*.001,dusk:.93,night:.32,rain:0}))
+      g.uniform1f(uniformLocation(name),v);
+    setCamera(.51*(1-reveal),2.14+.45*reveal,14-(2+(distance-2)*reveal),0,
+      -Math.atan((1-space)/lens)-.13*reveal);
+    g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+    renderWorld();
+    floatCount=0;
+    const cast=[4,5,9,null,host57,3,2,1];
+    cast.forEach((id,j)=>{
+      const x=(j-3.5)*1.02,z=14+.053*x*x;
+      const wave=(t+8-j*.36)%8<2.3?'wave':'';
+      if(id===null)drawHero(x,z,-x*.085,t,false,wave,0,.84,false);
+      else drawCast(id===host57?id:folk[id],x,z,-x*.085,t,false,wave,0,.84,false);
+    });
+    drawDog(0,{x:-1.15+.18*S(t*2),z:13.05,a:pi+.25*S(t)},false,t);
+    drawDog(1,{x:1.16,z:13.1,a:pi+.16},false,t);
+    pierLights(t);
+    // A short shower of flower petals after the camera clears the dock.
+    if(!still && t>1 && t<10){
+      for(let j=0;j<70;j++){
+        const age=t-1-(j%15)*.28;
+        if(age<=0||age>4.8)continue;
+        const x=5*S(j*27)+.24*S(4*age+j),y=5-age*.92,z=12.1+S(j);
+        box(x,y,z,.032+.064*Math.abs(C(age*5+j)),.038,.045,['fff3b1','ff8662','ffb6aa'][j%3],11);
+      }
+    }
+    drawMovingGeometry();
+  }finally{
+    [room,diving,gallery,keyAway,hidden,state.time,evening]=old;
+  }
+}
+function saveFinale(order,curated){
+  const card=document.createElement('canvas');
+  card.width=1080;card.height=738;
+  const c=card.getContext('2d');
+  c.fillStyle='#fff0cb';c.fillRect(0,0,1080,738);
+  try{
+    setRenderSize(1032,574);
+    renderFinale(performance.now(),true);
+    c.drawImage(canvas,24,24);
+  }finally{resize()}
+  c.fillStyle='#16414c';c.font='bold 46px Cay,monospace';
+  c.fillText('Costa Vida FM',30,657);
+  c.fillStyle='#b94638';c.font='30px Cay,monospace';
+  c.fillText('SUNBELL CAY   /   111.1',631,654,420);
+  c.fillStyle='#265b60';c.font='25px Cay,monospace';
+  c.fillText(order.map(i=>i===0?'McKinsey':curated?folk[i].name:clipName(i)).join('  /  ')+'  /  Fabián',30,699,1020);
+  for(let i=0;i<36;i++){
+    c.fillStyle=i%2?'#d85442':'#137479';
+    c.fillRect(i*30,726,20,12);
+  }
+  const link=document.createElement('a');
+  link.download='Costa-Vida-FM.png';link.href=card.toDataURL();link.click();
 }
 function inspectWork(id,k,guide=null){
   const job=workplaces[id], i=guestAt(id), report=isReport(i);
@@ -9044,7 +9190,7 @@ function tapeDesk(back = closePanel) {
   const order = prepared ? draft : available;
   if (n < 6) opts.push(lead());
   else if (has('aired18')) {
-    opts.push(['Meet Fabián', findFabian], ['Replay your broadcast', () => runBroadcast(state.mix18 || order)]);
+    opts.push(['Meet Fabián', findFabian], ['Replay your broadcast', () => runBroadcast(state.mix18 || order)],['Ending postcard',()=>showFinale({order:state.mix18||order})]);
   } else if (room === 1) opts.push(['Go live', () => runBroadcast(order)]);
   else opts.push(['Go to Amazon studio', visitStudio]);
   if (n >= 2) opts.push(['Edit mix', () => openMix(room === 1, again)]);
@@ -9405,11 +9551,7 @@ function soundscape(i, score) {
   }
 }
 
-const shots18=[
-  [0,0,2,2.55,0,-.08,84],[1,0,2,2.4,0,-.04,104],[2,0,1,2.6,0,-.08,162],
-  [3,16,5,2.48,0,-.06,89],[3,0,1,2.4,0,-.08,103],[3,-16,5,2.52,0,-.07,82],
-  [-1,-10,6,12,.3,-.27,217]
-];
+const airTimes=[84,104,162,89,103,82,217];
 function broadcastFrame(ms) {
   const a = airing;
   const dt = Math.min(0.75, Math.max(0, (ms - a.last) / 1000));
@@ -9432,9 +9574,10 @@ function broadcastFrame(ms) {
     t = a.elapsed;
   if (a.index !== index) {
     a.index = index;
-    if(a.guided){
+    if(!quietCast?.matches)canvas.animate?.([{opacity:.65},{opacity:1}],{duration:340});
+    if(!a.preview){
       updateLabel(panel.querySelector('h2'),index===6?'Costa Vida FM · Closing':'Costa Vida FM · '+(index+1)+'/6');
-      if(index===6){
+      if(a.guided&&index===6){
         updateLabel(panel.querySelector('button'),'Finish show →');
         panel.querySelector('button:last-child').hidden=true;
       }
@@ -9456,7 +9599,7 @@ function broadcastFrame(ms) {
   mixDeck(a.order, index, progress);
   const old = [room, diving, gallery, keyAway, hidden, state.time, evening, scenicView];
   try {
-    const [, X, Z, H, A, P, u] = shots18[i], r=i===2?reportId(i):shots18[i][0];
+    const u=airTimes[i],r=i===6?-1:reportId(i);
     room = r;
     diving = gallery = keyAway = false;
     hidden = true;
@@ -9471,9 +9614,37 @@ function broadcastFrame(ms) {
     }))
       g.uniform1f(uniformLocation(name), v);
     const drift = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : Math.min(1, t / a.duration) - 0.5;
-    setCamera(X+sectionX(r), H + drift * 0.19, Z, A + drift * 0.18, P);
+    let exhibit;
+    const guest=i===6?host57:reportOnTape(i)?null:guestActor(i);
+    if(guest){
+      const lens=Math.min(1.3,1.1*canvas.width/canvas.height);
+      const space=airSpace();
+      const distance=Math.max(1.8,.93*lens/space);
+      const angle=drift*.23;
+      g.uniform1f(uniformLocation('lens'),lens);
+      setCamera(guest.X-distance*S(angle),.82+1.34*(castStyle[guest.i]?.[0]||1),
+        guest.Z-distance*C(angle),angle,-Math.atan((1-space)/lens));
+    }else{
+      const k=a.curated?highlights[i].k:state.reports?.[i]?.[1]??0;
+      const [u,v]=workSpots[r][k];
+      const lens=Math.min(1.32,canvas.width/canvas.height);
+      g.uniform1f(uniformLocation('lens'),lens);
+      setCamera(u+sectionX(r)-drift,2.94,v-Math.max(3.2,1.56*lens/airSpace()),drift*.24,
+        -.19-Math.atan((1-airSpace())/lens));
+      exhibit=[r,k,u+sectionX(r),v];
+    }
     g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
     renderWorld();
+    if(exhibit){
+      floatCount=0;
+      workshop.animate(...exhibit,ms*.001);
+      drawMovingGeometry();
+    }
+    if(guest){
+      floatCount=0;
+      drawCast(guest,guest.X,guest.Z,0,ms/1000,false,'',0,.82,true);
+      drawMovingGeometry();
+    }
   } finally {
     [room, diving, gallery, keyAway, hidden, state.time, evening, scenicView] = old;
   }
@@ -14599,6 +14770,7 @@ function drawLaunch() {
   );
 }
 function renderLanding(ms) {
+  if(scenicView?.shot===-3)return renderFinale(ms);
   const prev = [room, diving, gallery, keyAway, hidden];
   room = -1;
   diving = gallery = keyAway = false;
@@ -17463,6 +17635,10 @@ function drawActivityActors(s) {
     drawHero(-0.64, 14.17, 0.85, t, false, t < 6 ? 'wave' : '');
     drawDog(0, { x: 2.6 * S(t * 2), z: 13.3 + 0.6 * C(t * 2), a: t * 2 + 1.57 }, true, t);
     drawDog(1, { x: -1.13, z: 13.55, a: 0.57 }, false, t);
+    pierLights(t);
+  }
+}
+function pierLights(t){
     for (let j = 0; j < 17; j++) {
       let X = (j - 8) * 0.65,
         Y = 4.5 + 0.66 * (X / 5) ** 2;
@@ -17498,7 +17674,6 @@ function drawActivityActors(s) {
         }
       }
     }
-  }
 }
 function festivalText(s, t) {
   let step = t < 6 ? 0 : t < 12 ? 1 : t < 19 ? 2 : t < 26 ? 3 : 4 + Math.floor((t - 26) / 4);
