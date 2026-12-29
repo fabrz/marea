@@ -2814,6 +2814,36 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
 #panel.fieldDesk button{font-size:17px;margin:6px 8px 4px 0}
 #panel.fieldDesk .firstFriend{margin-bottom:10px}
 #panel.fieldDesk button:last-child{font-size:16px}
+#panel .paperButton {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  vertical-align:middle;
+  min-height:44px;
+  max-width:100%;
+  margin:8px 10px 6px 0;
+  padding:7px 14px 9px;
+  font:17px/1.2 Cay,monospace;
+  color:var(--ink);
+  background:#ffcb69;
+  box-shadow:inset 0 3px #fff0ac,inset 0 -4px #c47345,0 0 0 2px var(--ink),0 3px var(--ink);
+  border-radius:2px;
+  text-shadow:none;
+  text-decoration:none;
+  touch-action:manipulation;
+}
+#panel .paperButton .pixelWord svg{filter:none}
+#panel .paperButton:is(:hover,:focus-visible){background:#ffe59c;outline:3px solid #39b9bc;outline-offset:3px}
+#panel .paperButton:active{translate:0 2px}
+#panel.fieldDesk:has(.paperButton) button:first-of-type{
+  background:#2e6085;color:var(--milk);box-shadow:var(--edge)
+}
+#panel.fieldDesk:has(.paperButton) button:first-of-type:is(:hover,:focus-visible){background:#267e8c}
+#panel.fieldDesk:has(.paperButton) button{vertical-align:middle;min-height:44px}
+@media(max-width:600px){
+  #panel.fieldDesk .paperButton{display:flex;margin-right:0;font-size:16px}
+}
 @media(max-width:650px),(max-height:530px){
  #panel.fieldDesk{font-size:16px}
  #panel.fieldDesk button{font-size:16px}
@@ -4870,19 +4900,18 @@ function drawMarineLife(t) {
   }
 }
 // Exhibit captions are editorial summaries. Only the interviews represent colleagues.
-// Keep paper IDs stable for saved discoveries. LEAP's original author list is on v1.
 const research=[
-  ['LEAPBench','Who learned faster?', 'Two models reach the same score. One got there on try four, the other on try thirty. Which would you rather pay to run? Fabián and Marilyn coauthored the original LEAP preprint, which follows progress across 55 tasks.', '2605.15341v1'],
+  ['LEAPBench','Who learned faster?', 'Two models finish with the same score. One got there on try four, the other on try thirty. Fabián and Marilyn explored that difference in the original LEAP paper (v1). The revision asks whether knowing the science helps a model learn from feedback.', '2605.15341'],
   ['AttuneBench','What would you say next?', 'Imagine telling a friend you had a bad day. Do you want advice, or a minute to vent? In 200 conversations, participants told researchers how they felt and what they wanted next. Predicting their preferred reply revealed differences that emotion labels missed.', '2605.21739'],
-  ['Metacognition','Would you bet on that answer?', 'Ask several models how sure they are. They often agree on which questions look difficult, even when their chances of getting them right differ. Pareto’s study of 19 models asks what that confidence really measures.', 'https://pareto.ai/blog/llm-metacognition-shared-and-shallow'],
-  ['Model debate','Who has the better evidence?', 'You have to settle a dispute about a story you haven’t read. Two models have read it, and each argues for a different answer. Listening to the debate helped human judges pick the right answer more often in this study.', '2402.06782'],
-  ['Shared knowledge','Who keeps the facts straight?', 'A map says the bridge is open. Someone who lives nearby says it washed out. How could an AI check when each claim was made? A workshop brought researchers together to propose an open way to share knowledge and maintain it over time.', '2506.16596']
+  ['Metacognition','Would you bet on that answer?', 'Two models disagree. One sounds much more confident. Should you take its word for it? Across six tests, the models largely agreed on which questions looked hard. Confidence gave little guidance about which model would get a particular answer right.', '2605.24299'],
+  ['SelfDx','When should an assistant push back?', 'Imagine two people describing the same symptoms. One suggests a harmless explanation. The other leaves the question open. SelfDx checks whether an assistant gets swayed by the first guess, even when the situation calls for caution.', '2610.27518'],
+  ['Synthetic training tasks','How far can one task go?', 'An expert writes a task and a way to check the answer. Could a model create useful variations? The team replaced some new hand-written tasks with screened variations. Overall performance held up across ten tests.', '2606.03800']
 ];
 const firstPaper=8;
 function paperAt(id,k){return id===3?research[k-firstPaper]:null}
-function paperLink(p){
-  const url=p[3].startsWith('https:')?p[3]:'https://arxiv.org/abs/'+p[3];
-  return '<a style="display:inline-block;color:inherit;text-decoration:underline;padding:.45em 0" target="_blank" rel="noopener noreferrer" href="'+url+'">'+(url.includes('arxiv.org')?'Read on arXiv':'Read Pareto’s study')+' ↗</a>';
+function paperLink([name,,,id]){
+  return '<a class="paperButton" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/'+id+'" aria-label="Read '+name+' on arXiv (opens in a new tab)">'+
+    '<span>Read on arXiv</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M0 3h6v2H2v9h9v-4h2v6H0zM8 0h8v8h-2V4l-7 7-2-2 7-7H8z"/></svg></a>';
 }
 const caseFiles={
   3:[
@@ -4910,7 +4939,8 @@ const artifactNames = [
   ['Equipment shipment','Network rack']
 ];
 for(const [id,items] of Object.entries(caseFiles))artifactNames[id].push(...items.map(item=>item[0]));
-const artifactKey = (id,k) => 'workpiece'+id+'-'+k;
+// Replaced studies have their own keys so previous visitors can discover them.
+const artifactKey = (id,k) => id===3 && k>=firstPaper+3 ? 'paper-'+paperAt(id,k)[3] : 'workpiece'+id+'-'+k;
 const foundAt = id => artifactNames[id].filter((_,k)=>has(artifactKey(id,k))).length;
 // Coordinates follow the work areas, in the same order as the journal entries.
 const workSpots=[
@@ -5323,12 +5353,12 @@ function officeFurniture(i) {
         ['         #','     #### ','    #     ',' ###      ','#         '],
         ['######    ','#    #    ','## #######',' #  #    #','    #### #'],
         ['   ####   ',' ##  # ## ','#   #    #','#  #     #','   ##     '],
-        [' #      # ','###    ###',' #  ##  # ','###    ###','###    ###'],
-        ['####  ####','#   ##   #','# # ## # #','#   ##   #','####  ####']
+        ['    ##    ','    ##    ',' ######## ','    ##    ','    ##    '],
+        ['###    ###','# #  ### #','### #  ###','    ###   ','       ###']
       ][j];
       for(const [row,line] of glyph.entries())for(const [col,ch] of [...line].entries())
         if(ch==='#')box(a+(col-4.5)*.128,2.97-row*.12,b-.13,.127,.117,.025,hue,11);
-      letters3D(['LEAP','ATTUNE','CONFIDENCE','DEBATE','KNOWLEDGE'][j],a,2.18,b-.14,.031,cream);
+      letters3D(['LEAP','ATTUNE','CONFIDENCE','SELFDX','RLVR'][j],a,2.18,b-.14,.031,cream);
       for(let q=0;q<3;q++)box(a-.57+.05*q,1.83+.032*q,b-.37,.65,.031,.3,q===2?hue:cream);
     }else if(k===4||k===7){
       for(let j=-1;j<=1;j++){
@@ -7449,7 +7479,7 @@ memories[9]=[
     'I trusted Fabián with those conversations. He could get everyone talking about the exact sentence that bothered them. That gave us something we could fix.'],
   ['Which paper should I start with?', 'I’d start with LEAP. See that graph that looks like steps? Each step is an attempt that went a little better than the last one.',
     'Think of two students who both get full marks. One needed a hint. The other needed a whole afternoon of tutoring. You’d never know from the grades.',
-    'We wanted to see what happened between the first attempt and the last. You can read the original paper at that desk.']
+    'We wanted to see what happened between the first attempt and the last. The desk links to the revised study. Pick v1 under Submission history to see the paper Fabián and I worked on.']
 ];
 const introductions = [
   'You’re looking for Fabián? Here, take the chair in the shade.',
@@ -8546,7 +8576,14 @@ onkeydown = (e) => {
     if (!e.repeat) calTap(stamp(e));
     return;
   }
-  if (busy() && e.code==='Enter' && e.target?.matches?.('a[href]')) return;
+  if (busy() && e.target?.matches?.('a.paperButton')) {
+    if(e.code==='Enter')return;
+    if(e.code==='Space'){
+      e.preventDefault();
+      if(!e.repeat)e.target.click();
+      return;
+    }
+  }
   if (busy() && !e.repeat && !tuning) {
     let opts = Array.from(panel.querySelectorAll('a[href],button:not([hidden])')),
       at = opts.indexOf(document.activeElement);
