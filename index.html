@@ -3159,7 +3159,7 @@ shader(
   g.FRAGMENT_SHADER,
   common +
     `
-uniform vec2 spots[8];
+uniform vec2 spots[13];
 uniform sampler2D cedar,beach,meadow,pavers,plaster,ceramic,weave,shingles;
 float hash(vec2 a){vec3 h=fract(a.xyx*.1031);h+=dot(h,h.yzx+33.33);return fract((h.x+h.y)*h.z);}
 float noise(vec2 a){vec2 u=fract(a),i=floor(a);u=u*u*(3.-2.*u);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);}
@@ -3302,7 +3302,7 @@ color*=1.-.18*rain;
 }else{
 vec3 grade=inside==2.?vec3(.73,.88,1.05):inside==3.?vec3(1.,.98,.87):inside==5.?vec3(.87,1.,.93):inside==6.?vec3(.83,.93,1.):vec3(1.08,.89,.74);
 float spot=0.;
-for(int j=0;j<8;j++){
+for(int j=0;j<13;j++){
   vec2 delta=(p.xz-spots[j])*vec2(1.,1.25);
   spot=max(spot,1.-smoothstep(.38,2.24,dot(delta,delta)));
 }
@@ -4870,6 +4870,20 @@ function drawMarineLife(t) {
   }
 }
 // Exhibit captions are editorial summaries. Only the interviews represent colleagues.
+// Keep paper IDs stable for saved discoveries. LEAP's original author list is on v1.
+const research=[
+  ['LEAPBench','Who learned faster?', 'Two models reach the same score. One got there on try four, the other on try thirty. Which would you rather pay to run? Fabián and Marilyn coauthored the original LEAP preprint, which follows progress across 55 tasks.', '2605.15341v1'],
+  ['AttuneBench','What would you say next?', 'Imagine telling a friend you had a bad day. Do you want advice, or a minute to vent? In 200 conversations, participants told researchers how they felt and what they wanted next. Predicting their preferred reply revealed differences that emotion labels missed.', '2605.21739'],
+  ['Metacognition','Would you bet on that answer?', 'Ask several models how sure they are. They often agree on which questions look difficult, even when their chances of getting them right differ. Pareto’s study of 19 models asks what that confidence really measures.', 'https://pareto.ai/blog/llm-metacognition-shared-and-shallow'],
+  ['Model debate','Who has the better evidence?', 'You have to settle a dispute about a story you haven’t read. Two models have read it, and each argues for a different answer. Listening to the debate helped human judges pick the right answer more often in this study.', '2402.06782'],
+  ['Shared knowledge','Who keeps the facts straight?', 'A map says the bridge is open. Someone who lives nearby says it washed out. How could an AI check when each claim was made? A workshop brought researchers together to propose an open way to share knowledge and maintain it over time.', '2506.16596']
+];
+const firstPaper=8;
+function paperAt(id,k){return id===3?research[k-firstPaper]:null}
+function paperLink(p){
+  const url=p[3].startsWith('https:')?p[3]:'https://arxiv.org/abs/'+p[3];
+  return '<a style="display:inline-block;color:inherit;text-decoration:underline;padding:.45em 0" target="_blank" rel="noopener noreferrer" href="'+url+'">'+(url.includes('arxiv.org')?'Read on arXiv':'Read Pareto’s study')+' ↗</a>';
+}
 const caseFiles={
   3:[
     ['Overnight roster','Who actually started?', 'Fabián could reach past contributors quickly. On one urgent assignment he brought 100 experts together overnight. By the end of the second day, 75 were producing work.'],
@@ -4877,7 +4891,8 @@ const caseFiles={
     ['Review ledger','What did a good answer cost?', 'An answer could take an hour to write and another hour of a specialist’s time to review. Fabián counted review and rework when setting rates and client prices. He managed six figures in monthly costs.'],
     ['Recovery calendar','Two deadlines in trouble', 'Two engagements worth $1.53 million had fallen behind. Fabián changed when contributors handed in their work so reviewers could send it back while people were still available. Both projects recovered.'],
     ['Matching index','Finding the right specialty', 'Who can start this week? A list of 140,000 leads can look reassuring. For a new study, Fabián started with the 10,000+ active experts. Matching credentials with earlier work and reviewer notes halved the time it took to assemble a team.'],
-    ['Payment slips','Who checked the answer?', 'When an expert wrote an answer and another checked it, both needed to appear in the pay run. Fabián automated the weekly reconciliation so the team could focus on discrepancies.']
+    ['Payment slips','Who checked the answer?', 'When an expert wrote an answer and another checked it, both needed to appear in the pay run. Fabián automated the weekly reconciliation so the team could focus on discrepancies.'],
+    ...research,
   ],
   1:[
     ['QA console','Why two labels?', 'Two identical requests can mean different things in different conversations. Fabián wrote Python checks to flag suspicious mismatches for a linguist. Catching them earlier cut rework by 40%.'],
@@ -4902,7 +4917,8 @@ const workSpots=[
   [[-4.48,6.2],[4.45,12.45]],
   [[4.85,7.5],[-4.53,11.86],[-11,8],[11,9]],
   [[-4.89,6.48],[4.78,11.65]],
-  [[-4.5,12],[3.85,7.74],[-12,8.1],[-18.75,12],[-25.5,7.9],[12,8.1],[18.75,12],[25.5,7.9]],
+  [[-4.5,12],[3.85,7.74],[-12,8.1],[-18.75,12],[-25.5,7.9],[-12,.4],[-18.75,.4],[-25.5,.4],
+   [12,9],[18.75,11.5],[25.5,9],[25.5,.5],[14,.5]],
   [[-3.5,7.7],[5,12.52]],
   [[4.79,6.78],[-4.56,11.56]]
 ];
@@ -4964,9 +4980,10 @@ function annex(i,s,wall,beam,accent){
     box(a,6.12,b,w,.38,.22,beam);
     plant(edge-s*.86,b);
   }
-  const label=lab?(s<0?'DELIVERY':'OPERATIONS'):(s<0?'QA':'STUDIO');
-  box(a,4.04,14.78,lab?8:4,1.22,.17,beam);
-  letters3D(label,a,4.65,14.66,lab?.108:.083,'ffdf87');
+  const label=lab?(s<0?'OPERATIONS':'RESEARCH'):(s<0?'QA':'STUDIO');
+  const signX=lab?a-s*3.25:a;
+  box(signX,4.04,14.78,lab?8:4,1.22,.17,beam);
+  letters3D(label,signX,4.65,14.66,lab?.108:.083,'ffdf87');
   box(s*(7+w/2),.822,4.67,w+1,.019,2.12,lab?'2e7064':'6d284b',finish.rug);
   for(const b of [3.62,5.72])box(s*(7+w/2),.845,b,w+1,.01,.065,'ffcc71');
   for(let j=0;j<(lab?3:1);j++){
@@ -5061,15 +5078,7 @@ function hall(i){
     const y=i===2?3.59:4.58;
     box(0,y-.43,14.43,5.2,.86,.12,ink);
     letters3D(sections[i],0,y,14.32,.082,'ffdd83');
-    if(i===2)for(const side of [-1,1]){
-      const a=side*6.3;
-      for(const offset of [-1.84,1.84])cone(a+offset,4.81,6.54,.035,.035,1.62,beam);
-      box(a,4.16,6.54,4.26,.86,.16,ink);
-      box(a,4.16,6.54,4.31,.068,.19,gold);
-      letters3D(side<0?'TELECOM':'SOFTWARE',a,4.62,6.43,.063,'fff2ac');
-      const b=a+1.77*side;
-      tri([b,4.43,6.42],[b,4.81,6.42],[b+side*.26,4.62,6.42],gold,11);
-    }
+
   }
   function rug(x,z,w,d,c){
     for(let j=0;j<3;j++)box(x,.818+.01*j,z,w-j*.29,.009,d-j*.29,j===1?gold:c,j===2?finish.rug:0);
@@ -5304,7 +5313,24 @@ function officeFurniture(i) {
     const [a,b]=workSpots[i][k];
     desk(a,b,2.52);
     exhibit(a,b,'work',artifactNames[i][k],k);
-    if(k===4||k===7){
+    const front=floatCount;
+    const paper=paperAt(i,k);
+    if(paper){
+      const j=k-firstPaper, hue=[cyan,'fa93a6',gold,'bba3ff','95ed94'][j];
+      // Backlit museum plaques with a pixel illustration on each workbench.
+      panel(a,1.87,b,2.16,1.33);
+      const glyph=[
+        ['         #','     #### ','    #     ',' ###      ','#         '],
+        ['######    ','#    #    ','## #######',' #  #    #','    #### #'],
+        ['   ####   ',' ##  # ## ','#   #    #','#  #     #','   ##     '],
+        [' #      # ','###    ###',' #  ##  # ','###    ###','###    ###'],
+        ['####  ####','#   ##   #','# # ## # #','#   ##   #','####  ####']
+      ][j];
+      for(const [row,line] of glyph.entries())for(const [col,ch] of [...line].entries())
+        if(ch==='#')box(a+(col-4.5)*.128,2.97-row*.12,b-.13,.127,.117,.025,hue,11);
+      letters3D(['LEAP','ATTUNE','CONFIDENCE','DEBATE','KNOWLEDGE'][j],a,2.18,b-.14,.031,cream);
+      for(let q=0;q<3;q++)box(a-.57+.05*q,1.83+.032*q,b-.37,.65,.031,.3,q===2?hue:cream);
+    }else if(k===4||k===7){
       for(let j=-1;j<=1;j++){
         const h=j===0?6:3;
         for(let n=0;n<h;n++)box(a+j*.67,1.82+n*.085,b,.59,.075,.72,n%2?cream:trim);
@@ -5316,6 +5342,11 @@ function officeFurniture(i) {
       monitor(a,b,i===1?(k===2?'chart':'calendar'):['list','map','','calendar','chart'][k-2]);
       box(a,1.84,b-.34,1.21,.068,.24,cream);
       for(let j=-4;j<=4;j++)box(a+j*.12,1.908,b-.34,.092,.01,.115,ink);
+    }
+    // Desks on the entrance wall face the center aisle.
+    if(i===3 && b<1)for(let p=front;p<floatCount;p+=STRIDE){
+      vertexBuffer[p]=2*a-vertexBuffer[p];
+      vertexBuffer[p+2]=2*b-vertexBuffer[p+2];
     }
   }
   // A separate coin-op cabinet, with a tiny pixel scene for its cartridge.
@@ -5540,6 +5571,9 @@ let folk = [
 }));
 
 const coworkers=team.map(i=>folk[i]);
+// 6 is the host, 7 and 8 are the dogs. Marilyn stays inside the research wing.
+const marilyn=folk[9]={i:9,name:'Marilyn',job:'Pareto Research',X:11,Z:5.85,shirt:'292738',hair:'301f25',skin:'ce8e66',angle:0,step:0,route:[]};
+const colleagues=[...coworkers,marilyn];
 // ── Collision tests and islander navigation ──
 function isClear(a, b, blocks, height = -Infinity, padding = 0) {
   for (let i = 0; i < blocks.length; i++) {
@@ -5564,7 +5598,7 @@ function canWalk(a, b) {
   return room < 0
     ? ((Math.abs(a) < 1.28 && b > -2.9 && b < 15) || Math.hypot(a, b - 46) < 33.8) && isClear(a, b, outblocks)
     : Math.abs(a) < (building(room)===2?21.54:room===3?29.04:room===1?14.04:6.54) && b > -3.12 && b < 13.81 &&
-      isClear(a,b,building(room)===2?gpgBlocks:rooms[room].blocks);
+      (room!==3||Math.hypot(a-marilyn.X,b-marilyn.Z)>.72) && isClear(a,b,building(room)===2?gpgBlocks:rooms[room].blocks);
 }
 function path(n, X, Z) {
   let start = [Math.round(n.X), Math.round(n.Z)],
@@ -5660,7 +5694,7 @@ function person(n) {
     box(s * 0.15, b + 1.44, -0.31, 0.125, 0.026, 0.02, hair);
     box(s * 0.31, b + 1.2, -0.11, 0.085, 0.13, 0.11, skin);
   }
-  if (i === 1 || i === 4) {
+  if (i === 1 || i === 4 || i===9) {
     box(0, b + 0.91, 0.258, 0.75, 0.72, 0.2, hair);
     for (const s of [-1, 1]) {
       for (let j = 0; j < 4; j++) {
@@ -5712,6 +5746,15 @@ function person(n) {
       cone(0, b + 1.76, 0, 0.36, 0.29, 0.23, 'ffdc89');
       cone(0, b + 1.77, 0, 0.37, 0.36, 0.074, shirt);
     }
+  }
+  if(i===9){
+    for(const s of [-1,1]){
+      box(.33*s,b+.72,.12,.123,.46,.31,hair);
+      box(.055*s,b+1.185,-.297,.04,.024,.022,cream);
+      box(.15*s,b+.64,-.22,.026,.32,.03,'60daca');
+    }
+    box(0,b+.53,-.25,.35,.2,.04,cream);
+    box(0,b+.65,-.28,.35,.07,.03,'248c90');
   }
   if (i == 3) box(-0.3, b + 0.32, 0.08, 0.23, 0.38, 0.39, wood);
   if (!n.route.length && Math.hypot(n.X - x, n.Z - z) > 2.5) {
@@ -5917,7 +5960,7 @@ function drawDog(i, me, walk, time) {
   }
 }
 const floorLights=sites.map((_,site)=>{
-  const points=new Float32Array(16).fill(-100);
+  const points=new Float32Array(26).fill(-100);
   let j=0;
   for(const id of floorSections(site))for(const obj of rooms[id].objects){
     if(obj.id==='work'){points[j++]=obj.X;points[j++]=obj.Z}
@@ -5961,6 +6004,14 @@ function renderWorld() {
       }
       for(const id of parts){
         displayLights(id);
+      }
+      if(room===3){
+        const {X,Z}=marilyn;
+        marilyn.angle=Math.atan2(x-X,Z-z);
+        person(marilyn);
+        const h=3.1+.06*S(islandMotion*3);
+        cone(X,h,Z,0,.14,.19,'70f2ef',6,11);
+        cone(X,h+.19,Z,.14,0,.19,cream,6,11);
       }
       drawTraveler(performance.now() / 1000);
       drawMovingGeometry();
@@ -6098,7 +6149,7 @@ function say(name, lines, end = closePanel, replies = [], finalChoices = null) {
     show(name, '<p>' + line + '</p>', ending || options);
     panel.className = 'dialog';
     trinket(name);
-    const who = coworkers.find((v) => name.startsWith(v.name));
+    const who = colleagues.find((v) => name.startsWith(v.name));
     const speaker = who?.i ?? (name.startsWith('Fabián') || name.includes('postcard from') ? 6 : null);
     if (speaker !== null) {
       narrate(line, speaker);
@@ -6194,11 +6245,11 @@ function peoplePage() {
   show(
     'Former colleagues',
     '',
-    coworkers.map(n=>[n.name+' · '+n.job,()=>profile19(n.i)]).concat([['Close', closePanel]]),
+    colleagues.map(n=>[n.name+' · '+n.job,()=>profile19(n.i)]).concat([['Close', closePanel]]),
   );
   notebook(1);
-  [...panel.querySelectorAll('.choice11 button')].slice(0, coworkers.length).forEach((b, index) => {
-    const i=team[index];
+  [...panel.querySelectorAll('.choice11 button')].slice(0, colleagues.length).forEach((b, index) => {
+    const i=colleagues[index].i;
     const cv = document.createElement('canvas');
     cv.width = cv.height = 64;
     const label = document.createElement('span'),
@@ -6217,10 +6268,11 @@ function peoplePage() {
   const note = document.createElement('p');
   note.className = 'inspiration';
   note.textContent =
-    'Melany, Tony, Yingtao and Filippo shared recommendations for Fabián. Their island roles and dialogue are fictionalized. The cast uses AI-generated voices.';
+    'Melany, Tony, Yingtao, Filippo and Marilyn shared recommendations for Fabián. Their island roles and dialogue are fictionalized. The cast uses AI-generated voices.';
   panel.append(note);
 }
 const connections = {
+  9:'Worked with Fabián on research at Pareto AI',
   1: 'Worked with Fabián at Amazon Linguistic Services',
   3: 'Worked with Fabián on a frontier AI project',
   4: 'Worked with Fabián on data annotation at Pareto AI',
@@ -6228,6 +6280,12 @@ const connections = {
 };
 let selectedVisit = null;
 function visitPerson(i) {
+  if(i===9){
+    visitLocation(0,3);
+    travel(3);
+    x=marilyn.X-1.88; z=marilyn.Z+.86; yaw=pi/2; playerHeading=pi-yaw;
+    return;
+  }
   const n = folk[i];
   const [a, b] = [0, 1, 2, 3, 4, 5, 6, 7]
     .map((j) => [n.X + 1.55 * S((j * T) / 8 - yaw), n.Z - 1.55 * C((j * T) / 8 - yaw)])
@@ -6279,12 +6337,14 @@ function inspectWork(id,k){
     (state.reports??={})[i]=[id,k];
     saveRecording(i,null,()=>fieldDesk(id));
   }]);
-  if(!report)opts.push(['Interview '+folk[i].name,()=>talk(folk[i])]);
+  const paper=paperAt(id,k);
+  if(paper)opts.push(['Ask Marilyn',()=>talk(marilyn)]);
+  else if(!report)opts.push(['Interview '+folk[i].name,()=>talk(folk[i])]);
   opts.push(['Keep exploring',closePanel]);
   show(artifactNames[id][k],
     '<div class="workBrand"><canvas aria-label="'+job.name+'"></canvas></div>'+
-    '<div class="slug">'+job.role+' · '+foundAt(id)+'/'+job.cuts.length+' found</div>'+
-    '<p>'+job.cuts[k][3]+'</p>',opts);
+    '<div class="slug">'+(paper?'Research':job.role)+' · '+foundAt(id)+'/'+job.cuts.length+' found</div>'+
+    '<p>'+job.cuts[k][3]+'</p>'+(paper?paperLink(paper):''),opts);
   panel.className='welcomeShow fieldDesk';
   drawMark(panel.querySelector('canvas'),id);
 }
@@ -6293,15 +6353,16 @@ function fieldDesk(id){
   const opts=report ? job.cuts.map((cut,k)=>[artifactNames[id][k],()=>inspectWork(id,k)])
     : team.filter(n=>workplaceOf(n)===id).map(n=>[(onTape(n)?'✓ ':'')+'Interview '+folk[n].name,()=>talk(folk[n])]);
   if(building(id)===2)for(const j of [2,5,4])if(j!==id)opts.push([sections[j]+' reports',()=>fieldDesk(j)]);
+  if(id===3)opts.push(['Visit Marilyn · Research →',()=>visitPerson(9)]);
   opts.push(['Explore the room',closePanel]);
   const hint=report?'Choose one project for the broadcast. You can also inspect the gold diamonds in person.':
-    'Ask about a project, then record a story. '+(id===3?'Collect one from each of the three colleagues.':'Melany worked with Fabián at Amazon.');
+    'Ask about a project. '+(id===3?'Choose a story from each of the three interviews. Marilyn’s research wing is on the right.':'Melany worked with Fabián at Amazon.');
   show(job.office,'<div class="workBrand"><canvas></canvas></div><p>'+hint+'</p>',opts);
   panel.className='welcomeShow fieldDesk';
   drawMark(panel.querySelector('canvas'),id);
 }
 function careerBook() {
-  showPage('paper10', 'Four workplaces · 20 exhibits',
+  showPage('paper10', 'Four workplaces · 25 exhibits',
     '<section>Gold diamonds mark project exhibits. Green means you’ve visited. Blue marks equipment and games.</section>',
     siteOrder.map(site=>{
       const name=sites[site][2];
@@ -6321,7 +6382,7 @@ function chapterPage(id){
 
         showPage('paper10', job.office,
           '<div class="workBrand"><canvas aria-label="'+job.name+'"></canvas></div><section><strong>' + job.role + '</strong> · ' + foundAt(id) + '/'+job.cuts.length+' objects found</section>' +
-          job.cuts.map((cut,k) => '<section><strong>' + (has(artifactKey(id,k)) ? '✓ ' : '') + (state.reports?.[building(id)]?.[0]===id && state.reports[building(id)][1]===k?'♪ ':'') + artifactNames[id][k] + '</strong><br>' + cut[3] + '</section>').join(''),
+          job.cuts.map((cut,k) => '<section><strong>' + (has(artifactKey(id,k)) ? '✓ ' : '') + (state.reports?.[building(id)]?.[0]===id && state.reports[building(id)][1]===k?'♪ ':'') + artifactNames[id][k] + '</strong><br>' + cut[3] + (paperAt(id,k)?'<br>'+paperLink(paperAt(id,k)):'') + '</section>').join(''),
           [['Visit workplace', () => {visitLocation(0,3);travel(id)}], ['All workplaces', careerBook], ['Résumé & contact', showDesktop], ['Back to island', closePanel]]);
         drawMark(panel.querySelector('canvas'),id);
 }
@@ -6443,7 +6504,7 @@ function profile19(i) {
     n.name + '  ·  ' + n.job,
     (connections[i] ? '<section class="inspiration">' + connections[i] + '</section>' : '') +
       '<section>' +
-      'Near ' + place + '</section><section>' +
+      (i===9?'Inside Pareto AI · Research wing':'Near ' + place) + '</section><section>' +
       (list.length ? 'Stories & recordings' : 'Stop by and say hello.') +
       '</section>',
     [
@@ -7379,6 +7440,17 @@ const memories = [
     ],
   ],
 ];
+memories[9]=[
+  ['How did you work together?', 'I was on the research side at Pareto. I could tell Fabián what I wanted to find out. Sometimes I had a much harder time explaining what I needed someone to actually do.',
+    'Try writing instructions for an expert sometime. You get halfway through the first example and realize you’ve left a whole decision up to them.',
+    'That’s where I liked having Fabián around. He could work through that first example with the experts and stay with the project until we had data we could use.'],
+  ['What if two experts disagree?', 'I’d want to hear why. Say you ask two people to pick the better answer. One likes how concise it is. The other thinks it skips an important step.',
+    'You can hire a third person to break the tie, but you still haven’t decided how much detail you want.',
+    'I trusted Fabián with those conversations. He could get everyone talking about the exact sentence that bothered them. That gave us something we could fix.'],
+  ['Which paper should I start with?', 'I’d start with LEAP. See that graph that looks like steps? Each step is an attempt that went a little better than the last one.',
+    'Think of two students who both get full marks. One needed a hint. The other needed a whole afternoon of tutoring. You’d never know from the grades.',
+    'We wanted to see what happened between the first attempt and the last. You can read the original paper at that desk.']
+];
 const introductions = [
   'You’re looking for Fabián? Here, take the chair in the shade.',
   'Fabián? We worked together at Amazon. Hang on, let me turn this down a bit.',
@@ -7387,6 +7459,7 @@ const introductions = [
   'Come around this side, out of the wind. You wanted to hear about our work at Pareto?',
   'I worked with Fabián as an expert consultant at Pareto AI. What would you like to know?',
 ];
+introductions[9]='Hi, I’m Marilyn. I’ve got five of our research projects out on these desks. Fabián and I worked on the one with the little staircase.';
 function arrangeChoices(cols = 2) {
   let buttons = Array.from(panel.querySelectorAll(':scope > button'));
   if (!buttons.length) return;
@@ -7485,7 +7558,7 @@ function talk(n, greet = true) {
         storyReplies[i + '' + j],
         () => {
           gain('story' + i + j);
-          if (has('aired18') || (onTape(i)&&state.excerpts?.[i]===j)) return null;
+          if (i===9 || has('aired18') || (onTape(i)&&state.excerpts?.[i]===j)) return null;
           return [
             [onTape(i) ? 'Replace my tape with this story' : 'Record this for the broadcast', () => saveRecording(i, j, back)],
             ['Ask another question', back],
@@ -8039,6 +8112,7 @@ function closest() {
     });
   } else {
     add(0,-3.76,1.8,'Go outside',()=>travel(-1));
+    if(room===3)add(marilyn.X,marilyn.Z,2.5,'Talk to Marilyn',()=>talk(marilyn));
     const guest=guestAt(room);
     if (room === 1 && tapeOrder.every(onTape))
       add(-.75, 2.18, 1.5, has('aired18') ? 'Your broadcast' : 'Prepare broadcast', () => tapeDesk());
@@ -8072,7 +8146,7 @@ function pet(i) {
 function journal(tab = 0) {
   if (!Number.isInteger(tab)) tab = 0;
   let totalStories = memories.reduce((a, list) => a + list.length, 0),
-    stories=team.reduce((n,i)=>n+memories[i].filter((_,j)=>has('story'+i+j)).length,0);
+    stories=[...team,9].reduce((n,i)=>n+memories[i].filter((_,j)=>has('story'+i+j)).length,0);
   let close = ['Close  ·  J', closePanel];
   if (tab === 1) return peoplePage();
   if (tab === 2) return adventurePage();
@@ -8472,8 +8546,9 @@ onkeydown = (e) => {
     if (!e.repeat) calTap(stamp(e));
     return;
   }
+  if (busy() && e.code==='Enter' && e.target?.matches?.('a[href]')) return;
   if (busy() && !e.repeat && !tuning) {
-    let opts = Array.from(panel.querySelectorAll('button:not([hidden])')),
+    let opts = Array.from(panel.querySelectorAll('a[href],button:not([hidden])')),
       at = opts.indexOf(document.activeElement);
     if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.code) && opts.length) {
       e.preventDefault();
@@ -11692,11 +11767,12 @@ function localSpeech(line,i,finished) {
     'Tessa|Zira|Kate',
     'Oliver|Fred|James',
     'Tom|Daniel|David',
+    null,null,'Joanna|Ava|Serena|Samantha',
   ][i];
   v.voice = voices.find((a) => new RegExp(preferred, 'i').test(a.name)) || voices[i % voices.length];
   v.lang = v.voice.lang;
-  v.pitch = [1.08, 1.02, 0.94, 0.91, 1, 1.01, 0.98][i];
-  v.rate = [1, 0.97, 0.91, 1.08, 0.95, 0.92, 1][i];
+  v.pitch = [1.08, 1.02, 0.94, 0.91, 1, 1.01, 0.98,1,1,1.04][i];
+  v.rate = [1, 0.97, 0.91, 1.08, 0.95, 0.92, 1,1,1,.99][i];
   activeSpeech = v;
   v.onend = v.onerror = (event) => {
     if (activeSpeech !== v) return;
@@ -13285,9 +13361,9 @@ function guestPortrait(c, i, t, mood, talking) {
     ink = '#211c34',
     paper = '#fff2d0',
     sides = [-1, 1],
-    long = i === 1 || i === 4,
-    glint = { 1: '#936044', 3: '#63505a', 4: '#42405a', 5: '#60404a' }[i],
-    shade = { 1: '#be7053', 3: '#a3533b', 4: '#ce856c', 5: '#ca7967' }[i];
+    long = i === 1 || i === 4 || i===9,
+    glint = { 1: '#936044', 3: '#63505a', 4: '#42405a', 5: '#60404a', 9:'#644039' }[i],
+    shade = { 1: '#be7053', 3: '#a3533b', 4: '#ce856c', 5: '#ca7967', 9:'#a85e44' }[i];
   if (long) {
     o(32, 35, 24, 29, ink);
     r(8, 31, 48, 27, ink);
@@ -13304,6 +13380,10 @@ function guestPortrait(c, i, t, mood, talking) {
     o(32 + s * 17, 34, 3, 4, skin);
   }
   if (i === 3) for (let j = 0; j < 9; j++) r(24 + j, 55 + j, 17 - 2 * j, 1, paper);
+  if(i===9){
+    for(const s of sides)line(32+s*8,52,32+s*3,62,'#60daca',2);
+    r(27,60,11,4,paper);
+  }
   if (i === 4) {
     line(22, 52, 32, 61, '#ffce66', 2);
     line(42, 52, 32, 61, '#ffce66', 2);
@@ -13427,7 +13507,7 @@ function drawPortrait(c, i, t, mood = 0, talking = false) {
     );
   o(47, 15, 10, 10, '#ffecac');
   for (let j = 0; j < 40; j++) r((j * 37) % 64, (j * 17) % 62, 2, 1, '#fff7cc');
-  if (i > 6) {
+  if (i === 7 || i === 8) {
     c.save();
     c.scale(1.5, 1.5);
     dogArt(c, 21, 41, i - 7, t);
@@ -13850,7 +13930,7 @@ function attachFace(i, line, typed = false) {
   f.className = 'face10';
   panel.style.setProperty(
     '--voice20',
-    ['#ffae76', '#74d9f0', '#dfa0f8', '#ff9781', '#72e6ce', '#bfde77', '#ffd46b'][i],
+    ['#ffae76', '#74d9f0', '#dfa0f8', '#ff9781', '#72e6ce', '#bfde77', '#ffd46b'][i] || '#67e4d5',
   );
   p.before(f);
   speakerPortrait = {
@@ -14441,7 +14521,7 @@ function activities() {
     'Island life',
     '<section>Press F or tap the local prompt. Sit at the pier or a bench, get coffee by the pier, visit the dogs by the hammock, or play the studio keys.</section><section><strong>Fishing · ' +
       (state.fishCount || 0) +
-      ' released</strong><br>Stand by the water and press Space or tap the fish. When the float dips, press again to reel in. Walk away to pack up.</section><section>Press H to hide the interface. Wave with Y near a neighbor.</section><section><strong>Lantern Night · Optional finale</strong><br>Hear all 15 work stories, clear the six arcade games and finish seven Dead Air shifts.<br>' +
+      ' released</strong><br>Stand by the water and press Space or tap the fish. When the float dips, press again to reel in. Walk away to pack up.</section><section>Press H to hide the interface. Wave with Y near a neighbor.</section><section><strong>Lantern Night · Optional finale</strong><br>Hear all 18 work stories, clear the six arcade games and finish seven Dead Air shifts.<br>' +
       (remaining.length
         ? 'Stories left  ·  ' + remaining.map(([n, k]) => n.name + ' ' + k).join(', ') + '<br>'
         : '') +
@@ -14864,7 +14944,7 @@ function festivalText(s, t) {
     'Fabián  ·  “I thought I’d have to introduce you to everyone. They’ve been telling me stories about you all evening.”',
     'Fabián  ·  “Stay for the next song. I want you to hear how it sounds from here.”',
     'COSTA VIDA  ·  A hometown by Fabián Barzuna',
-    'With Melany, Tony, Yingtao and Filippo',
+    'With Melany, Tony, Yingtao, Filippo and Marilyn',
     'And Olivia & Popeye  ·  Always first to the beach',
     'Until the next ferry  ·  Thank you for playing',
   ];
