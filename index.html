@@ -1444,23 +1444,6 @@ body.landing
   :is(#quickTools, header, nav, footer, #msg, #pad, #action, #local12, #extra, #exit, #play, #dive13) {
   display: none !important;
 }
-#rideCaption {
-  position:fixed;
-  top:max(5%,env(safe-area-inset-top));
-  left:50%;
-  transform:translateX(-50%);
-  width:max-content;
-  max-width:90vw;
-  text-align:center;
-  color:#ffe195;
-  background:#103149e8;
-  padding:6px 14px;
-  border:2px solid var(--foam);
-  box-shadow:0 3px #102039;
-  font-size:18px;
-  pointer-events:none;
-  z-index:6;
-}
 #skipLanding {
   position: fixed;
   right: 4%;
@@ -2308,7 +2291,7 @@ body:has(#panel:not([hidden])) #firstSteps {display:none}
   --north:max(env(safe-area-inset-top),clamp(14px,2.6dvh,24px));
   --south:max(env(safe-area-inset-bottom),clamp(12px,3dvh,28px));
 }
-header,nav,#quickTools,#firstSteps,#rideCaption,#skipLanding,#mission,#msg,
+header,nav,#quickTools,#firstSteps,#skipLanding,#mission,#msg,
 body :is(#exit,#extra,#play),#fishTag{
   background:var(--hud);border:1px solid #f3dfadcf;border-radius:11px;
   color:var(--shell);box-shadow:var(--float);text-shadow:none;
@@ -2344,7 +2327,6 @@ nav button:hover,#quickTools button.shortcut:hover,nav button:focus-visible,#qui
 #firstSteps{top:calc(var(--north) + 57px);font-size:14px;padding:3px 9px;border:0}
 #firstSteps small{color:var(--shell)}
 #compass37{left:var(--gutter);bottom:var(--south);width:clamp(84px,8.2vw,110px);border:2px solid var(--shell);box-shadow:var(--brass)}
-#rideCaption{padding:6px 14px;color:var(--sun);font-size:17px}
 #skipLanding{bottom:var(--south);right:var(--gutter);min-height:36px}
 body #exit,body #extra,body #play{
   width:auto;max-width:26vw;padding:5px 10px;min-height:32px;font-size:16px;overflow-wrap:anywhere
@@ -5838,6 +5820,7 @@ function displayLights(i){
     if(!done && work){
       for(let j=0;j<5;j++)box(a+1.04*S(t+j*1.3),1.16+((t*.49+j*.54)%2.48),b-.59,.05,.07,.045,glow,11);
     }
+    if(indoor&&a===indoor.X&&b===indoor.Z&&!busy()&&!camcorder)continue;
     const size=done?.095:.174;
     cone(a,y,b,0,size,size*1.32,glow,6,11);
     cone(a,y+size*1.32,b,size,0,size*1.32,done?glow:work?'fff396':'d3fcff',6,11);
@@ -7069,8 +7052,7 @@ function path(n, X, Z) {
   }
 }
 let panel = $('#panel'),
-  guidedWalk = null,
-  busy = () => !panel.hidden || !!guidedWalk;
+  busy = () => !panel.hidden;
 function advance(n, dt) {
   let phase = Math.floor(((state.time + n.i * 3) % 300) / 50);
   routine19(n, phase);
@@ -7694,12 +7676,15 @@ function renderWorld() {
         const {X,Z}=host;
         host.angle=Math.atan2(x-X,Z-z);
         person(host);
-        const h=3.1+.06*S(islandMotion*3);
-        cone(X,h,Z,0,.14,.19,'70f2ef',6,11);
-        cone(X,h+.19,Z,.14,0,.19,cream,6,11);
+        if(indoor?.X!==X||indoor.Z!==Z){
+          const h=3.1+.06*S(islandMotion*3);
+          cone(X,h,Z,0,.14,.19,'70f2ef',6,11);
+          cone(X,h+.19,Z,.14,0,.19,cream,6,11);
+        }
       }
-      if(guidedWalk?.guest && guidedWalk.guest.i!==2){
-        const n=guidedWalk.guest;
+      drawAisle();
+      if(indoor?.guest && indoor.i!==2 && !interviewShot){
+        const n=indoor.guest;
         n.angle=Math.atan2(x-n.X,n.Z-z);
         person(n);
       }
@@ -8174,7 +8159,7 @@ function beginGuide(){
     delete state.interview;
   }
   save();
-  if(entered&&rideRoute&&!diving&&!keyAway)return closePanel(true);
+  if(entered&&(indoor||rideRoute)&&!gallery&&!diving&&!keyAway)return closePanel(true);
   if(!entered){
     guidedArrival=true;
     enterIsland();
@@ -8197,98 +8182,106 @@ function routeIntro(){
   guideKeys();
 }
 function leaveGuide(){
+  indoor=null;
   closePanel(true);
   trackMission();
   firstSteps();
 }
 // Keep each interview close to its exhibit, facing an open aisle.
 const guestSpots={4:[-2.45,9.65],5:[-22.35,4.65],3:[-9.2,5.3],2:[esteban.X,esteban.Z],1:[1.55,7.45]};
-function exhibitSpot(i){
-  const {site,k}=highlights[i],[a,b]=workSpots[site][k];
-  return [sectionX(site)+a,b+(b<1?1.92:-1.92)];
-}
 function guestActor(i){
   const [X,Z]=guestSpots[i];
   return {...folk[i],X,Z,angle:0,step:0,route:[1]};
 }
-// One approach per entrance. The shop floor is shared by all three GPG sections.
-function entryPath(i,goal){
-  const aisles={
-    4:[[.15,4.35],[-3.9,6.8]],
-    5:[[0,1.3],[-4.6,1.2],[-9,4.55],[-21.2,4.55]],
-    3:[[0,1.3],[-4.6,1.2],[-8,3.3]],
-    2:[[.25,2.6],[3,4.46],[15.6,4.46],[17.83,5.12]],
-    1:[[.15,2.7],[2.6,5.05]],
-    0:[[0,1.25],[-2.35,1.1],[-4.45,2.6]]
+// The route supplies directions only. Build a half-metre grid once per stop
+// from the same collision checks used for walking, including GPG's open floor.
+let indoor=null,roomView=null;
+function aisleMap(X,Z){
+  const cells=new Map(),queue=[];
+  const id=(a,b)=>a*256+b;
+  function add(a,b,next){
+    const key=id(a,b);
+    if(cells.has(key))return;
+    const u=a/2,v=b/2;
+    const node=canWalk(u,v)?{u,v,next}:null;
+    cells.set(key,node);
+    if(node)queue.push(node);
+  }
+  for(let a=Math.round(X*2)-3;a<=X*2+3;a++)
+    for(let b=Math.round(Z*2)-3;b<=Z*2+3;b++)
+      if(Math.hypot(a/2-X,b/2-Z)<=1.7)add(a,b,null);
+  for(const node of queue){
+    const a=node.u*2,b=node.v*2;
+    for(const s of [-1,1]){
+      add(a+s,b,node);
+      add(a,b+s,node);
+    }
+  }
+  return ()=>{
+    let nearest=null,best=Infinity;
+    for(let a=Math.round(x*2)-1;a<=Math.round(x*2)+1;a++)
+      for(let b=Math.round(z*2)-1;b<=Math.round(z*2)+1;b++){
+        const n=cells.get(id(a,b));
+        if(!n)continue;
+        const d=(x-n.u)**2+(z-n.v)**2;
+        if(d<best){nearest=n;best=d}
+      }
+    return nearest;
   };
-  return travelPath([[x,z],...(aisles[i]||[[.2,5]]),goal],4);
 }
-function stageStop(i,goal,label,guest,entering,done){
-  closePanel(true);
-  releaseWalk();
-  steps.hidden=true;
-  state.bike=playerRunning=false;
-  armScene=null;
-  const arrive=()=>{
-    [x,z]=goal;
-    if(building(room)===2)room=sectionAt(x);
-    playerMoving=false;
-    yaw=pitch=0;
-    playerHeading=pi;
-    done();
-  };
-  if(!entering||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return arrive();
-  const path=entryPath(i,goal);
-  guidedWalk={...path,guest,arrive,elapsed:0,duration:.5+path.length/4.1};
-  rideCaption.textContent='◆  '+label;
-  skipLanding.textContent='Skip walk ▸';
-  skipLanding.hidden=rideCaption.hidden=false;
-  document.body.classList.add('landing');
-  walkFrame(0);
+function indoorAction(){
+  if(!indoor||gallery||room<0)return null;
+  const {X,Z,i,guest}=indoor;
+  if(Math.hypot(x-X,z-Z)>2.3)return null;
+  if(i===undefined)return {label:'Prepare broadcast',fn:studioGuide};
+  if(state.interview?.i===i)return {label:'Resume · '+guest.name,fn:()=>meetGuest(i)};
+  return {label:'Inspect · '+highlights[i].title,fn:()=>showStop(i)};
 }
-function finishWalk(){
-  const {arrive}=guidedWalk;
-  guidedWalk=null;
-  skipLanding.hidden=rideCaption.hidden=true;
-  skipLanding.textContent='Skip  ▸';
-  document.body.classList.remove('landing');
-  arrive();
+function indoorBearing(){
+  let node=indoor.path();
+  for(let k=0;k<5&&node;k++)node=node.next;
+  return node?[node.u,node.v]:[indoor.X,indoor.Z];
 }
-function walkFrame(dt){
-  const w=guidedWalk;
-  w.elapsed+=dt;
-  if(w.elapsed>=w.duration)return finishWalk();
-  const d=travelDistance(w,.42);
-  const [a,b]=w.at(d-.28),[c,e]=w.at(d+.28);
-  [x,z]=w.at(d);
-  if(building(room)===2)room=sectionAt(x);
-  playerMoving=true;
-  stridePhase=d*2.78;
-  playerHeading=pi-Math.atan2(c-a,e-b);
-  const [u,v]=w.at(d-1.65),[m,n]=w.at(d+3.15);
-  const aim=Math.atan2(m-u,n-v);
-  yaw=w.elapsed===0?aim:yaw+Math.atan2(S(aim-yaw),C(aim-yaw))*(1-Math.exp(-7*dt));
-  pitch=-.025;
-  islandMotion+=dt;
+function drawAisle(){
+  if(!indoor||busy()||camcorder||gallery)return;
+  const {X,Z}=indoor,t=quietCast?.matches?0:islandMotion*3;
+  const y=3.33+.075*S(t);
+  cone(X,y,Z,0,.22,.3,'ffb636',6,11);
+  cone(X,y+.3,Z,.22,0,.24,'fff6ac',6,11);
+  if(indoorAction())return;
+  let j=0;
+  for(let n=indoor.path();n?.next;n=n.next){
+    if(++j%2||Math.hypot(x-n.u,z-n.v)<.84)continue;
+    const a=n.next.u-n.u,b=n.next.v-n.v;
+    const p=(w,l)=>[n.u+a*l+b*w,.886,n.v+b*l-a*w];
+    for(const s of [-1,1])
+      quad(p(0,.37),p(.44*s,0),p(.44*s,-.23),p(0,.14),'ffcf49',11);
+  }
 }
 function enterStop(i){
   rideRoute=null;
   const site=i===undefined?1:highlights[i].site;
-  const entering=room<0||building(room)!==building(site)||gallery||diving||keyAway;
-  if(entering){
+  if(room<0||building(room)!==building(site)||gallery||diving||keyAway){
     visitLocation(0,3);
     travel(building(site));
-    x=0;z=-1.1;
+    z=-.65;
   }
-  if(i===undefined)return stageStop(i,[0,11.15],'Broadcast studio',null,entering,studioGuide);
-  if(state.interview?.i===i&&!isReport(i))return meetGuest(i,entering);
-  const guest=isReport(i)?null:guestActor(i);
-  stageStop(i,exhibitSpot(i),highlights[i].title,guest,entering,()=>showStop(i));
+  closePanel(true);
+  releaseWalk();
+  steps.hidden=true;
+  state.bike=playerRunning=playerMoving=false;
+  const guest=i===undefined||isReport(i)?null:guestActor(i);
+  const resume=guest&&state.interview?.i===i;
+  const [X,Z]=resume?[guest.X,guest.Z]:i===undefined?[0,13]:
+    [sectionX(site)+workSpots[site][highlights[i].k][0],workSpots[site][highlights[i].k][1]];
+  indoor={i,X,Z,guest,path:aisleMap(X,Z)};
+  if(resume&&indoorAction())meetGuest(i);
 }
-function meetGuest(i,entering=false){
-  const guest=guestActor(i),saved=state.interview?.i===i?state.interview:null;
+function meetGuest(i){
+  const saved=state.interview?.i===i?state.interview:null;
   state.interview=saved||{i,page:0};
-  stageStop(i,[guest.X,guest.Z-1.65],'Meet '+guest.name,guest,entering,()=>guidedInterview(i,state.interview.page,state.interview.answer));
+  releaseWalk();
+  guidedInterview(i,state.interview.page,state.interview.answer);
 }
 // Each leg starts and ends at a door. Reverse the last leg for the studio return.
 const cycleStops=[-1,3,2,1,0];
@@ -8336,11 +8329,6 @@ function travelPath(points,passes){
   }
   return {length,at};
 }
-const rideCaption=document.createElement('div');
-rideCaption.id='rideCaption';
-rideCaption.hidden=true;
-document.body.append(rideCaption);
-
 // A route only draws directions. The normal movement loop owns the bicycle.
 let rideRoute=null;
 function routeAtDoor(){
@@ -8423,12 +8411,6 @@ function drawCycleTrail(t){
   cone(a,y,b-2.55,.02,.24,.32,'ffae37',6,11);
   cone(a,y+.32,b-2.55,.24,.02,.26,'fff193',6,11);
 }
-function travelDistance(r,ramp){
-  const t=r.elapsed,end=r.duration-t,speed=r.length/(r.duration-ramp);
-  if(t<ramp)return speed*t*t/(2*ramp);
-  if(end<ramp)return r.length-speed*end*end/(2*ramp);
-  return speed*(t-ramp/2);
-}
 function showStop(i){
   const {site,k,label,title}=highlights[i];
   const count=completedStops();
@@ -8443,6 +8425,7 @@ function showStop(i){
   guideKeys();
 }
 function guidedInterview(i,page,answer){
+  const previousShot=interviewShot;
   const {topic,site}=highlights[i], n=folk[i];
   const [, ...lines]=memories[i][topic],last=page===lines.length-1;
   const replies=storyReplies[''+i+topic]||[];
@@ -8456,7 +8439,9 @@ function guidedInterview(i,page,answer){
   options.push(['Explore freely',leaveGuide]);
   show(n.name+' · '+sites[building(site)][2],'<p>'+line+'</p>',options);
   panel.className='dialog';
-  interviewShot=guestActor(i);
+  interviewShot=previousShot?.i===i?previousShot:{
+    ...guestActor(i),from:roomView,started:performance.now()
+  };
   interviewShot.angle=-.09;
   attachFace(i,line);
   arrangeChoices();
@@ -8480,6 +8465,7 @@ function commitStop(i){
   resumeGuide();
 }
 function studioGuide(){
+  indoor=null;
   const replay=state.replayStop!=null;
   const draft=state.draft19||[];
   const order=!replay && draft.length===6 && new Set(draft).size===6 && draft.every(i=>tapeOrder.includes(i))?draft:tapeOrder;
@@ -8691,6 +8677,15 @@ const bearing = $('#bearing');
 const objective = $('#objective');
 const chapter = $('#chapter');
 function storyShortcut(){
+  if(indoor&&!gallery){
+    const action=indoorAction();
+    if(action)return action.fn();
+    show('Inside '+sites[building(room)][2],'<p>Follow the gold arrows on foot. At the gold diamond, press E or tap the prompt.</p>',
+      [['Keep walking',()=>closePanel(true)],['Explore freely',leaveGuide]]);
+    panel.className='welcomeShow';
+    guideKeys();
+    return;
+  }
   if(rideRoute&&room<0&&!diving&&!keyAway)return routeMenu();
   if(homecoming()&&state.replayStop==null)return findFabian();
   if(!completedStops()&&!state.interview)return routeIntro();
@@ -8726,7 +8721,7 @@ function trackMission() {
   const target=done?-1:i===undefined?1:highlights[i].site;
   const here=room>=0&&building(room)===building(target);
   const [X,Z]=done?[-2,16.8]:sites[building(target)];
-  const [a,b]=rideRoute?routeBearing():room<0?bridgeTarget(X,done?Z:Z-2.35):
+  const [a,b]=indoor?indoorBearing():rideRoute?routeBearing():room<0?bridgeTarget(X,done?Z:Z-2.35):
     here&&i!==undefined?workSpots[target][highlights[i].k].map((v,k)=>k?v:v+sectionX(target)):
     here?[-.75,2.18]:[0,-3.76];
   paintGuide(missionFace,done?6:i);
@@ -8739,9 +8734,10 @@ function trackMission() {
     Math.hypot(x-rideRoute.points[rideRoute.nearest][0],z-rideRoute.points[rideRoute.nearest][1])):0;
   const riding=state.bike&&!playerMoving&&rideRoute?.nearest===0;
   const hint=riding?(document.body.classList.contains('touch20')?'Left pad to ride':'WASD to ride'):distance+' m · Route';
-  updateLabel(objective,rideRoute?(routeAtDoor()?routeButton()+key:riding?hint:hint+key):(done?'Meet Fabián':task)+key);
+  const targetName=indoor&&(i===undefined?'Broadcast console':state.interview?.i===i?task:'Find · '+highlights[i].title);
+  updateLabel(objective,indoor?targetName:rideRoute?(routeAtDoor()?routeButton()+key:riding?hint:hint+key):(done?'Meet Fabián':task)+key);
   if(room>=0)updateLabel($('#exit'),document.body.classList.contains('touch20')?'Leave':'Leave · Q');
-  const near=Math.hypot(a-x,b-z)<2;
+  const near=indoor?!!indoorAction():Math.hypot(a-x,b-z)<2;
   bearing.classList.toggle('near',near);
   const turn=near?'':'rotate('+Math.round((Math.atan2(a-x,b-z)-yaw)*180/pi)+'deg)';
   if(bearing.style.transform!==turn)bearing.style.transform=turn;
@@ -9172,6 +9168,7 @@ function clipTitle(i){
   return memories[i]?.[state.excerpts?.[i]]?.[0] || tapeNames[i];
 }
 function saveRecording(i,topic,back){
+  if(indoor?.i===i)indoor=null;
   if(state.interview?.i===i)delete state.interview;
   if(i===2 && state.reports)delete state.reports[2];
   (state.excerpts??={})[i]=topic;
@@ -9379,6 +9376,7 @@ function openMix(studio, back) {
   spliceTape(list, list.length - 1, studio || has('aired18'), back);
 }
 function runBroadcast(order, preview = null, guided = false, curated=guided&&state.replayStop!=null) {
+  if(guided||!preview)indoor=null;
   unlockAudio();
   const settings = mixSettings();
   show(
@@ -10583,6 +10581,12 @@ function stopGame() {
   hush();
 }
 function travel(i) {
+  indoor=roomView=null;
+  if(i>=0){
+    yaw=pitch=0;
+    armScene=null;
+    releaseWalk();
+  }
   rideRoute=null;
   placementStart = -Infinity;
   diving = false;
@@ -10609,6 +10613,11 @@ function travel(i) {
   note(67);
 }
 function closest() {
+  const exhibit=indoorAction();
+  if(exhibit)return exhibit;
+  const guest=indoor?.guest;
+  if(guest&&!gallery&&Math.hypot(x-guest.X,z-guest.Z)<1.65)
+    return {label:'Talk to '+guest.name,fn:()=>meetGuest(guest.i)};
   if(routeAtDoor())return {label:'Enter '+sites[rideRoute.target][2],fn:()=>enterStop(rideRoute.i)};
   // Keep the journal destination selected until the player walks away.
   if (selectedVisit) {
@@ -10919,13 +10928,6 @@ let keys = {},
 
 // ── Keyboard, mouse and touch controls ──
 onkeydown = (e) => {
-  if(guidedWalk){
-    if(['Escape','Enter','Space','KeyE'].includes(e.code)){
-      e.preventDefault();
-      if(!e.repeat)finishWalk();
-    }
-    return;
-  }
   if (!tray20.hidden) return wheelKey(e);
   if (!busy() && !game && !arrival && !camcorder && !tide.active && !activity && !hidden && !fishing &&
       (e.code==='KeyP'||e.code==='KeyI')) {
@@ -14538,6 +14540,7 @@ function confirmStoryReset() {
   panel.querySelector('button').focus({preventScroll:true});
 }
 function resetStory() {
+  indoor=null;
   // Only the broadcast and its checkpoints belong to this run.
   state.items = state.items.filter(k => !['aired18','reunion','invite12'].includes(k) && !/^reel[0-5]$/.test(k));
   for (const key of ['interview','replayStop','excerpts','reports','mix18','draft19','visits18','landed'])
@@ -14598,7 +14601,7 @@ skipLanding.id = 'skipLanding';
 skipLanding.textContent = 'Skip  ▸';
 skipLanding.hidden = true;
 document.body.append(skipLanding);
-skipLanding.onclick = () => guidedWalk ? finishWalk() : land();
+skipLanding.onclick = () => land();
 function enterIsland() {
   unlockAudio();
   closePanel(true);
@@ -17282,8 +17285,10 @@ function followPlayer() {
   const lift=Math.max(0,1-armLength/1.6)*.95;
   const riding=state.bike && room<0 && !keyAway && !wet;
   const shoulder=riding?Math.min(.74,.38*canvas.width/canvas.height):0;
-  setCamera(x+armLength*dx+shoulder*C(yaw),base+1.12+armLength*dy+lift,z+armLength*dz-shoulder*S(yaw),
-    yaw,tilt+(wet ? -.095 : guidedWalk ? .19 : riding ? .055 : .08));
+  const pose=[x+armLength*dx+shoulder*C(yaw),base+1.12+armLength*dy+lift,z+armLength*dz-shoulder*S(yaw),
+    yaw,tilt+(wet ? -.095 : riding ? .055 : .08)];
+  if(room>=0&&!gallery)roomView=pose;
+  setCamera(...pose);
 }
 function drawTraveler(t) {
   if(camcorder?.noTraveler)return;
@@ -19385,7 +19390,7 @@ function frame(ms) {
   let dt = Math.max(0, Math.min(0.05, (ms - last) / 1000));
   last = ms;
 
-  if(guidedWalk)walkFrame(dt);
+
 
   if (airing) {
     broadcastFrame(ms);
@@ -19499,7 +19504,16 @@ function frame(ms) {
     const distance=Math.max(1.74,.84/space);
     const lens=Math.min(1.12,1.05*canvas.width/canvas.height);
     const pitch=-Math.atan(Math.min(.65,(1-space)/lens));
-    setCamera(interviewShot.X-.17*side,.82+1.37*scale,interviewShot.Z-distance*side,side<0?pi:0,pitch);
+    const shot=[interviewShot.X-.17*side,.82+1.37*scale,interviewShot.Z-distance*side,side<0?pi:0,pitch];
+    const {from,started}=interviewShot;
+    if(from&&!quietCast?.matches&&ms<started+650){
+      const t=smooth(Math.max(0,(ms-started)/650));
+      for(let k=0;k<5;k++){
+        const d=shot[k]-from[k];
+        shot[k]=from[k]+t*(k===3?Math.atan2(S(d),C(d)):d);
+      }
+    }
+    setCamera(...shot);
   }else followPlayer();
 
   g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
