@@ -1465,6 +1465,23 @@ body.landing
   :is(#quickTools, header, nav, footer, #msg, #pad, #action, #local12, #extra, #exit, #play, #dive13) {
   display: none !important;
 }
+#rideCaption {
+  position:fixed;
+  top:max(5%,env(safe-area-inset-top));
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:90vw;
+  text-align:center;
+  color:#ffe195;
+  background:#103149e8;
+  padding:6px 14px;
+  border:2px solid var(--foam);
+  box-shadow:0 3px #102039;
+  font-size:18px;
+  pointer-events:none;
+  z-index:6;
+}
 #skipLanding {
   position: fixed;
   right: 4%;
@@ -6068,7 +6085,8 @@ function path(n, X, Z) {
   }
 }
 let panel = $('#panel'),
-  busy = () => !panel.hidden;
+  guidedRide = null,
+  busy = () => !panel.hidden || !!guidedRide;
 function advance(n, dt) {
   let phase = Math.floor(((state.time + n.i * 3) % 300) / 50);
   routine19(n, phase);
@@ -6901,7 +6919,7 @@ function routeIntro(){
   show('Costa Vida FM',
     '<p>You’re making a radio profile of Fabián Barzuna. Collect four interviews and two project reports. Then hear your show on the air.</p>'+
     '<div class="firstFriend"><canvas width="64" height="64"></canvas><div><strong>First stop · Pareto AI</strong>Yingtao worked with Fabián on a team of at least fifty experts.</div></div>'+
-    '<p>We’ll take you to each stop. '+(window.matchMedia?.('(pointer: coarse)').matches?'Tap the gold button':'Press E or click the gold button')+' to continue.</p>',
+    '<p>You’ll cycle between workplaces automatically. '+(window.matchMedia?.('(pointer: coarse)').matches?'Tap the gold button':'Press E or click the gold button')+' to continue.</p>',
     [['Meet Yingtao',resumeGuide],['Explore freely',leaveGuide]]);
   panel.className='welcomeShow';
   paintGuide(panel.querySelector('canvas'),4);
@@ -6930,9 +6948,110 @@ function moveToStop(i){
   state.bike=false;playerMoving=false;armScene=null;
   releaseWalk();
 }
+// Each leg starts and ends at a door. Reverse the last leg for the studio return.
+const cycleStops=[-1,3,2,1,0];
+const doors=cycleStops.map(i=>i<0?[0,2.85]:[sites[i][0],sites[i][1]-(i===3?3.35:3.85)]);
+const lanes=[
+  [[0,13.6],[0,17],[-4,19.35]],
+  [[-1,19.35],[8.5,19],[12,20.8]],
+  [[18.9,23.8],[19.6,27],[20,34],[19,45],[17,54],[18,64],[29,75],[32,76.2]],
+  [[32,76.2],[29,75],[18,64],[11,62],[-11,62],[-18,64],[-29,75],[-32,76.2]]
+];
+function cyclePath(from,to){
+  const step=Math.sign(to-from);
+  let points=[doors[from]];
+  for(let j=from;j!==to;j+=step){
+    points.push(...(step>0?lanes[j]:lanes[j-1].slice().reverse()),doors[j+step]);
+  }
+  // Bypass side roads when resuming a save further along the route.
+  for(const [j,left,right] of [[1,1,1],[3,3,3]]){
+    const k=points.indexOf(doors[j]);
+    if(k>0 && k<points.length-1)points.splice(k-left,1+left+right);
+  }
+  // Round corners before measuring distance, keeping speed steady across short segments.
+  for(let pass=0;pass<4;pass++){
+    const curve=[points[0]];
+    for(let j=1;j<points.length;j++){
+      const [a,b]=points[j-1],[c,d]=points[j];
+      curve.push([.75*a+.25*c,.75*b+.25*d],[.25*a+.75*c,.25*b+.75*d]);
+    }
+    points=[...curve,points.at(-1)];
+  }
+  let length=0;
+  const road=points.map(([a,b],j)=>{
+    if(j)length+=Math.hypot(a-points[j-1][0],b-points[j-1][1]);
+    return [a,b,length];
+  });
+  function at(distance){
+    if(distance<=0)return road[0];
+    if(distance>=length)return road.at(-1);
+    const j=road.findIndex(p=>p[2]>=distance);
+    const [a,b,start]=road[j-1],[c,d,end]=road[j],t=(distance-start)/(end-start);
+    return [a+(c-a)*t,b+(d-b)*t];
+  }
+  return {length,at};
+}
+const rideCaption=document.createElement('div');
+rideCaption.id='rideCaption';
+rideCaption.hidden=true;
+document.body.append(rideCaption);
+
 function resumeGuide(){
   unlockAudio();
-  const i=routeVoice();
+  const i=routeVoice(),target=i===undefined?1:building(highlights[i].site);
+  const from=cycleStops.indexOf(building(room)),to=cycleStops.indexOf(target);
+  // Free-roam shortcuts from elsewhere on foot still resume directly.
+  if(from===to || gallery || keyAway || diving || (room<0 && Math.hypot(x,z-2.85)>.5) ||
+     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return enterStop(i);
+  closePanel(true);
+  if(room>=0)travel(-1);
+  releaseWalk();
+  steps.hidden=true;
+  armScene=null;
+  state.bike=playerMoving=true;
+  playerRunning=false;
+  const road=cyclePath(from,to);
+  guidedRide={...road,i,elapsed:0,duration:.95+road.length/9};
+  rideCaption.textContent='◆  '+(i===undefined?'Amazon · Broadcast studio':sites[target][2]);
+  skipLanding.textContent='Skip ride ▸';
+  document.body.classList.add('landing');
+  skipLanding.hidden=rideCaption.hidden=false;
+  rideFrame(0);
+}
+function finishRide(){
+  if(!guidedRide)return;
+  const {i}=guidedRide;
+  guidedRide=null;
+  skipLanding.hidden=rideCaption.hidden=true;
+  skipLanding.textContent='Skip  ▸';
+  document.body.classList.remove('landing');
+  playerMoving=state.bike=false;
+  releaseWalk();
+  enterStop(i);
+}
+function rideFrame(dt){
+  const r=guidedRide;
+  r.elapsed+=dt;
+  if(r.elapsed>=r.duration)return finishRide();
+  // Ease into cruising speed, then coast up to the entrance.
+  const t=r.elapsed,end=r.duration-t,ramp=.75;
+  const speed=r.length/(r.duration-ramp);
+  const d=speed*(t<ramp?t*t/(2*ramp):end<ramp?r.length/speed-end*end/(2*ramp):t-ramp/2);
+  const angle=(back,ahead)=>{
+    const [a,b]=r.at(d-back),[c,e]=r.at(d+ahead);
+    return Math.atan2(c-a,e-b);
+  };
+  [x,z]=r.at(d);
+  pedalPhase=d*1.65%T;
+  playerHeading=pi-angle(.65,.65);
+  const [doorX,doorZ]=r.at(r.length),turn=smooth(1-(r.length-d)/9);
+  yaw=angle(2,4)*(1-turn)+Math.atan2(doorX-x,doorZ+3.85-z)*turn;
+  pitch=-.08+.11*turn;
+  islandMotion+=dt;
+  state.time=(state.time+dt*300/cycleSeconds)%300;
+  coworkers.forEach(n=>advance(n,dt));
+}
+function enterStop(i){
   if(i===undefined)return studioGuide();
   moveToStop(i);
   if(state.interview?.i===i && !isReport(i))
@@ -9105,6 +9224,13 @@ let keys = {},
 
 // ── Keyboard, mouse and touch controls ──
 onkeydown = (e) => {
+  if(guidedRide){
+    if(['Escape','Enter','Space','KeyE'].includes(e.code)){
+      e.preventDefault();
+      if(!e.repeat)finishRide();
+    }
+    return;
+  }
   if (!busy() && !game && !arrival && !camcorder && !tide.active && !e.repeat) {
     if (e.code === 'KeyI') return openPocket(tray20.hidden);
     if (e.code === 'Escape' && !tray20.hidden) return openPocket(false);
@@ -12558,7 +12684,7 @@ skipLanding.id = 'skipLanding';
 skipLanding.textContent = 'Skip  ▸';
 skipLanding.hidden = true;
 document.body.append(skipLanding);
-skipLanding.onclick = land;
+skipLanding.onclick = () => guidedRide ? finishRide() : land();
 function enterIsland() {
   unlockAudio();
   closePanel(true);
@@ -16979,6 +17105,7 @@ function frame(ms) {
   let dt = Math.max(0, Math.min(0.05, (ms - last) / 1000));
   last = ms;
 
+  if(guidedRide)rideFrame(dt);
   if (airing) {
     broadcastFrame(ms);
     requestAnimationFrame(frame);
