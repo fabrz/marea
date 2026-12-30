@@ -2372,6 +2372,8 @@ body :is(#exit,#extra,#play,#skipLanding,#mission):is(:hover,:focus-visible){bor
 }
 #panel:is(.chat11,.dialog) .speech11 p{margin:0;padding:0;font-size:19px;line-height:1.34;word-spacing:.065em}
 #panel:is(.chat11,.dialog) .speech11 p:before{content:none}
+#panel.dialog .hostQuestion{color:#065d60;font-size:16px;line-height:1.25;margin-bottom:5px}
+@media(max-width:540px){#panel.dialog .hostQuestion{padding-left:68px}}
 #panel:is(.chat11,.dialog):has(.face10) .choice11{
   display:flex;align-items:stretch;flex-wrap:wrap;gap:5px 8px;
   padding:7px 0 0;margin:9px 0 0;border-top:1px dashed #c4a16e
@@ -4491,9 +4493,9 @@ const workplaces = [
     question: 'A retailer sells twice as much on the coast as it does inland. Should it open another coastal store?',
     cuts: [
       ['Compare market share', 'Room to grow', 'The coastal market is four times bigger. Even with double the sales, the retailer has won a smaller share of local customers.',
-       'At McKinsey, Fabián built benchmarks for Fortune 500 clients. He used market share and customer behavior to help consultants explain why one business was growing faster than another.'],
+       'At McKinsey, I compared markets for clients looking to expand. Say you sell twice as much on the coast, but the market there is four times bigger. Your share is actually smaller.'],
       ['Map delivery costs', 'The cost of a crossing', 'A longer supply route eats into the margin on each sale. The store near the depot could earn more even with fewer customers.',
-       'Fabián compared supply costs and distribution across markets at McKinsey. He turned the results into charts executives could use when deciding where to expand.']
+       'At McKinsey, I compared delivery costs across markets. A store might sell more on the coast and still earn less if every truck has to cross the mountains.']
     ]
   },
   {
@@ -4521,7 +4523,7 @@ const workplaces = [
     question: 'A research team needs expert judgments by Friday. The inbox is full of applications, but very few answers have passed review. Where do you look?',
     cuts: [
       ['Call past contributors', 'A familiar voice', 'An expert who did well last month is free tonight. She can skip the general test and go straight to training for this task.',
-       'Fabián lined up 100 experts overnight. Within 48 hours, 75 were doing the work. Fabián knew who’d done similar work before. They could skip the general test and go straight into training for this job.'],
+       'On one urgent assignment, a research team needed experts to evaluate AI answers. Fabián lined up 100 people overnight. Within 48 hours, 75 had started. Returning experts could go straight to training for this assignment.'],
       ['Count accepted answers', 'What passed review?', 'Two teams sent the same number of answers. One needed twice as many corrections. Each extra review takes time and costs money.',
        'Two teams each turned in 100 answers. Team B needed twice as many corrections as Team A. Which team cost more per approved answer?']
     ]
@@ -5960,7 +5962,7 @@ function drawMarineLife(t) {
 }
 // Exhibit captions are editorial summaries. Only the interviews represent colleagues.
 const research=[
-  ['LEAPBench','Who learned faster?', 'Two models finish with the same score. One got there on try four, the other on try thirty. Fabián and Marilyn coauthored LEAP, which tracks how much a model improves along the way. That matters when each new attempt costs time and money.', '2605.15341'],
+  ['LEAPBench','Who learned faster?', 'Two models finish with the same score. One got there on try four, the other on try thirty. Fabián and Marilyn coauthored LEAPBench, which tracks how much a model improves along the way. That matters when each new attempt costs time and money.', '2605.15341'],
   ['AttuneBench','What would you say next?', 'Imagine telling a friend you had a bad day. Do you want advice, or a minute to vent? In 200 conversations, participants told researchers how they felt and what they wanted next. Predicting their preferred reply revealed differences that emotion labels missed.', '2605.21739'],
   ['Metacognition','Would you bet on that answer?', 'Two models disagree. One sounds much more confident. Should you take its word for it? Across six tests, the models largely agreed on which questions looked hard. Confidence gave little guidance about which model would get a particular answer right.', '2605.24299'],
   ['SelfDx','When should an assistant push back?', 'Imagine two people describing the same symptoms. One suggests a harmless explanation. The other leaves the question open. SelfDx checks whether an assistant gets swayed by the first guess, even when the situation calls for caution.', '2610.27518'],
@@ -5976,14 +5978,14 @@ const caseFiles={
   3:[
     ['Overnight alarm clock','Who actually started?', 'How long from application to first task? Fabián shortened the wait to about three days. Returning experts could skip a repeat test and still get training on the new brief. The share of applicants who started rose from 5% to 20%.'],
     ['Delivery globe','Which deadlines counted?', 'Once a project went into full production, the team had a firm brief and a deadline. Fabián’s teams delivered 98% of those projects on time. He tracked early trials separately because the customer was still testing the brief.'],
-    ['Review scales','What did a good answer cost?', 'An answer could take an hour to write and another hour of a specialist’s time to review. Fabián counted review and rework when setting rates and client prices. He managed six figures in monthly costs.'],
-    ['Deadline hourglass','Two deadlines in trouble', 'Two projects worth $1.53 million between them were running late. Fabián moved the handoffs earlier so experts could fix mistakes before they signed off for the day. Both projects got back on schedule.'],
+    ['Review scales','What did a good answer cost?', 'When a client buys an answer from Pareto, someone writes it and a specialist checks it. Fabián budgeted for both jobs, including corrections. He managed six figures in monthly costs.'],
+    ['Deadline hourglass','Two deadlines in trouble', 'Two Pareto projects worth $1.53 million together were behind schedule. Fabián moved reviews earlier so experts could fix mistakes before signing off. Both projects got back on track. Tony can tell you why an hour mattered on his project.'],
     ['Recruiter’s magnifying glass','Finding the right specialty', 'Who can start this week? A list of 140,000 leads can look reassuring. For a new study, Fabián started with the 10,000+ active experts. Matching credentials with earlier work and reviewer notes halved the time it took to assemble a team.'],
     ['Payroll register','Who checked the answer?', 'Some contributors barely had time for the job. Others needed several rounds of review. Fabián cut the group by about 30%. The smaller team kept up the same pace, and more of its work passed review.'],
     ...research,
   ],
   1:[
-    ['Review tape deck','Why two labels?', 'Two identical requests can mean different things in different conversations. Fabián wrote Python checks to flag suspicious mismatches for a linguist. Catching them earlier cut rework by 40%.'],
+    ['Review tape deck','Why two labels?', 'Alexa needs to know what the speaker wants. Fabián wrote Python checks to find identical phrases that people had labeled differently. Linguists listened to the conversation to decide if a label was wrong. The team cut rework by 40%.'],
     ['Session clapperboard','A year of recordings','More than 25,000 hours of audio a year, in over ten languages. Fabián tracked how much each team could record and review so he could spot a language falling behind before the next session.']
   ]
 };
@@ -8080,7 +8082,7 @@ function renderWorld() {
 let next = null;
 function homePostcard(){
   gain('reunion');
-  say('Fabián', ['I got to hear what it felt like to work on those projects from the other side of the desk. Thanks for putting that together.', 'I’m by the pier if you’d like to talk about how we built those teams.'],homeOptions);
+  say('Fabián', ['I’m used to telling people what a project was like. Hearing it from the people I worked with is something else. Thanks for putting that show together, Kapil.', 'I’m by the pier if you’d like to talk about how we built those teams.'],homeOptions);
 }
 function homeOptions() {
   const opts = [['Meet Fabián', findFabian], ['Keep exploring', () => {
@@ -8143,7 +8145,7 @@ const storyReplies = {
       ['Close the window?'],
       [
         'Ask if you’re all right.',
-        'I’m fine, thanks! What if you’d just asked me, “Is the air conditioner working again?” And then I said, “It’s cold in here.”',
+        'I’m fine, thanks! Now suppose you’d just asked, “Is the air conditioner working again?” And I said, “It’s cold in here.”',
       ],
     ],
     'Oh, so you’re saying yes?',
@@ -8155,13 +8157,13 @@ const storyReplies = {
   22: ['Why would that matter?', 'Who arranged all that?'],
   30: ['Could you reach him?', 'How did the rest of the team feel?'],
   31: ['Give me an example.', 'Who could you ask?'],
-  32: ['Even an hour mattered?', 'How was Fabián about that?'],
+  32: ['Even an hour mattered?', 'Could you still reach him?'],
   40: ['How big was your group?', 'Did you feel ready to start?'],
   41: ['Which one would you flag?', 'How did Fabián handle it?'],
   42: ['What was he like with everyone?'],
   50: ['Could you dig into the details?', 'When did that matter?'],
   51: ['Would you have to redo them?', 'Who could you take that to?'],
-  52: ['Who set the rates?', 'Did that include review time?'],
+  52: ['Who set the rates?', 'Even if checking took longer?'],
   54: ['What would you look for?', 'Did he follow through?'],
   90: ['Which part was tricky?', 'How did he help?'],
   91: ['Would a third opinion help?', 'What did Fabián do?'],
@@ -8200,7 +8202,7 @@ function say(name, lines, end = closePanel, replies = [], finalChoices = null) {
 }
 const radioLines=[
   '', '', '', '', '', '',
-  'My job was to get the right people in the room, make the work clear and catch problems while we still had time to fix them.'
+  'I’m Fabián. When I lead a project, I like to sit down with someone and try the first task together. That’s usually when I find out what I forgot to explain.'
 ];
 function markShift(result) {
   state.latestShift18 = result;
@@ -8260,7 +8262,7 @@ function arrivalChatter(t){
 }
 function about19(first = true) {
   const intro =
-    'I’m Fabián Barzuna, from Costa Rica. Melany can tell you about Alexa, and Yingtao knows me from Pareto. What are you curious about?';
+    'I’m Fabián Barzuna. At Pareto I put teams together for AI research. Before that I worked on everything from phone systems to Alexa. Where should we start?';
   const notes = [
     [
       'How did you pick a team at Pareto?',
@@ -8270,12 +8272,12 @@ function about19(first = true) {
     ],
     [
       'When did you have to change your mind?',
-      'On one project I ended up making the team smaller. Some people were barely available. With others, a lot of their work kept coming back for another pass.',
+      'At Pareto I once cut a team by about a third. Some experts had very little time to spare. Others kept having to redo the same work.',
       'My worry was how much we could finish with fewer people. We kept up the same pace, and a bigger share of the work passed review.',
     ],
     [
       'What happened after an Alexa recording?',
-      'A reviewer might hear the exact same request twice and find we’d given it two different labels. Sometimes the context explains it. Sometimes we’ve made a mistake.',
+      'For Alexa, we’d listen to a request and label what the speaker wanted. Sometimes the same words got two different labels. I wanted to know why.',
       'We produced over 25,000 hours of audio a year. I wrote checks in Python to flag inconsistencies early, while the language team could still fix them.',
       'We cut the amount of work we had to redo by 40 percent. Ask Melany about the cold room if you want to try one yourself.',
     ],
@@ -8398,10 +8400,10 @@ function guestAt(id){
 // The six guided stops use the same exhibits, dialogue and recordings as free play.
 const highlights={
   4:{site:3,k:0,topic:0,label:'Yingtao',title:'Who started work?'},
-  5:{site:3,k:7,topic:2,label:'Filippo',title:'A smaller team'},
+  5:{site:3,k:4,topic:2,label:'Filippo',title:'The cost of a review'},
   3:{site:3,k:5,topic:2,label:'Tony',title:'Rescuing a deadline'},
   2:{site:2,k:0,topic:1,label:'Esteban',title:'Local crews'},
-  1:{site:1,k:0,topic:1,label:'Melany',title:'A second listen'},
+  1:{site:1,k:2,topic:1,label:'Melany',title:'A second listen'},
   0:{site:0,k:0,label:'McKinsey',title:'Where to expand?'}
 };
 let guidedArrival=false,interviewShot=null;
@@ -8432,13 +8434,14 @@ function guideKeys(){
   panel.classList.add('onRoute');
   panel.querySelector('button')?.focus({preventScroll:true});
 }
+const radioWelcome="Welcome to Costa Vida FM, Kapil! Tonight you’re hosting a show about Fabián Barzuna, a project manager from Costa Rica. Interview five of his teammates and bring back a market report from McKinsey.";
 function routeIntro(){
   const count=completedStops();
   if(count||state.interview)return resumeGuide();
   show('Costa Vida FM',
-    '<p>Kapil, you’re on the air tonight. What’s it like to work with Fabián Barzuna? Bring five interviews and a market report back to the studio for your show.</p>'+
-    '<div class="firstFriend"><canvas width="64" height="64"></canvas><div><strong>First stop · Pareto AI</strong>Fabián once lined up 100 experts overnight. How many started work? Check the card file, then ask Yingtao what it was like on his team.</div></div>'+
-    '<p>Follow the gold arrows to each workplace. '+(window.matchMedia?.('(pointer: coarse)').matches?'Use the left pad to ride. Tap Enter at the door.':'Ride with WASD. Look with the arrow keys. Press E at the door.')+'</p>',
+    '<p>'+radioWelcome+'</p>'+
+    '<div class="firstFriend"><canvas width="64" height="64"></canvas><div><strong>First stop · Pareto AI</strong>Each building tells part of Fabián’s story. Follow the arrows to the expert card file, then ask Yingtao how her team learned to judge AI answers.</div></div>'+
+    '<p>Save each interview for your show. '+(window.matchMedia?.('(pointer: coarse)').matches?'Use the left pad to ride. Tap Enter at the door.':'Ride with WASD. Look with the arrow keys. Press E at the door.')+'</p>',
     [['Ride to Pareto AI',resumeGuide],['Explore freely',leaveGuide]]);
   panel.className='welcomeShow';
   narrate(panel.querySelector('p').textContent,1);
@@ -8452,7 +8455,7 @@ function leaveGuide(){
   firstSteps();
 }
 // Keep each interview close to its exhibit, facing an open aisle.
-const guestSpots={4:[-2.45,9.65],5:[-22.35,4.65],3:[-9.2,5.3],2:[esteban.X,esteban.Z],1:[1.55,7.45]};
+const guestSpots={4:[-2.45,9.65],5:[-22.35,4.65],3:[-9.2,5.3],2:[esteban.X,esteban.Z],1:[-8.25,6.25]};
 function guestActor(i){
   const [X,Z]=guestSpots[i];
   return {...folk[i],X,Z,angle:0,step:0,route:[1]};
@@ -8714,9 +8717,9 @@ function drawCycleTrail(t){
 }
 // Written follow-ups stay separate from the recorded recollections.
 const fieldNotes={
-  4:['Who qualified?', 'I checked past assignments, test scores and notes from reviewers. Across projects, the share of applicants who started work went from 5% to 20%. It usually took about three days to get to that first task.'],
-  5:['What did it cost?', 'I counted the hours spent writing, checking and fixing answers, then worked out the cost per accepted answer. I also automated the weekly payment checks. That left us time to look into anything that didn’t add up.'],
-  3:['How many projects?', 'I was responsible for 21 projects across 15 markets, worth $14.8 million altogether. I used Python and SQL to compare upcoming orders with the hours experts had available. That told me when to start recruiting.'],
+  4:['How did people get started?', 'I checked past assignments, test scores and notes from reviewers. Across projects, the share of applicants who started work went from 5% to 20%. It usually took about three days to get to that first task.'],
+  5:['What did you budget for?', 'I counted the hours spent writing, checking and fixing answers, then worked out the cost per accepted answer. I also automated the weekly payment checks. That left us time to look into anything that didn’t add up.'],
+  3:['How did you plan staffing?', 'I was responsible for 21 projects across 15 markets, worth $14.8 million altogether. I used Python and SQL to compare upcoming orders with the hours experts had available. That told me when to start recruiting.'],
   2:['How did you save time?', 'On the software side, I had over 40 rollouts going at once. We let clerks practice with sample invoices while engineers connected the accounting software. That helped bring a six or seven month rollout down to three or four.'],
   1:['Who reported to you?', 'I started with four linguists. Eventually twelve reported to me. Across nine countries, we had about a hundred people on ten teams. I’d look at the work coming in for each language to see where we needed help.'],
   0:['Open on the coast?', 'Maybe. There’s room to win customers there, but how much would it cost to supply that store? I’d check the delivery routes first. At McKinsey I built comparisons like these for consultants.']
@@ -8726,6 +8729,7 @@ function showStop(i){
   const count=completedStops();
   const following=storyOrder.find(v=>v!==i&&!onTape(v));
   const to=state.replayStop==null?following:storyOrder[count+1];
+  if(!isReport(i))warmVoice(memories[i][highlights[i].topic][0],10);
   const primary=isReport(i)
     ? ['Save report → '+(to===undefined?'Studio':sites[building(highlights[to].site)][2]),()=>commitStop(i)]
     : ['Talk to '+label+' →',()=>meetGuest(i)];
@@ -8736,19 +8740,19 @@ function showStop(i){
 }
 // A follow-up belongs to a conversation, never to the recording or its page count.
 const fieldQuestions={
-  5:['40','Yingtao was in a big group. Did everyone take the same test?',
+  5:['40','Yingtao mentioned fifty experts. Did returning experts have to take the test again?',
     'I’d been through the general test already. If I came back for another job, I could go straight to the examples for that job.',
     'So what still took time?',
-    'Learning what counted as a good answer this time. I could take a tricky one to Fabián and ask him to walk me through the score.'],
-  3:['52','Filippo counted the review time. What did waiting cost you?',
+    'Learning what counted as a good answer on the new job. I could take a tricky one to Fabián and ask him to walk me through the score.'],
+  3:['52','Filippo talked about review time. What did waiting cost you?',
     'Sometimes the better part of a day. I might have kept the afternoon free for corrections. If they came in tomorrow, well, I’d promised tomorrow to somebody else.',
     'Could Fabián get you an answer sooner?',
-    'He moved the handoff earlier. That gave the reviewer time to read what I’d sent while I was still around to fix it.'],
+    'Yes. He changed when we sent work in. The reviewer could read it before I left, and if I needed to fix something I could do it the same day.'],
   2:['32','Tony had to wait for a review. What held your crews up?',
     'You can have a technician at the door at eight on Monday and the phone equipment sitting in a warehouse somewhere.',
     'Would you hold the whole job?',
     'Depends on the job. On the software side Fabián got people practicing with sample invoices while the engineers were still connecting the accounts. That saved us weeks.'],
-  1:['21','Esteban looked for local crews. Did you, too?',
+  1:['21','Esteban told me about finding local crews. Did that matter at Amazon?',
     'Oh, absolutely. Tell me you need a Spanish speaker and I’ll ask where the recording’s going to play. I wouldn’t give someone in Madrid a script written for Mexico without a second look.',
     'Who made that call?',
     'Fabián found people who knew the local usage. Then he had to make sure they had a private place to record and the right device in hand.'],
@@ -8790,7 +8794,7 @@ function guidedInterview(i,page,answer,extra=false){
   const previousShot=interviewShot;
   const {site}=highlights[i], n=folk[i];
   const topic=extra&&i===1?2:highlights[i].topic;
-  const [, ...lines]=memories[i][topic],last=page===lines.length-1;
+  const [opening, ...lines]=memories[i][topic],last=page===lines.length-1;
   const replies=storyReplies[''+i+topic]||[];
   const prompt=replies[page];
   const previous=replies[page-1];
@@ -8812,6 +8816,13 @@ function guidedInterview(i,page,answer,extra=false){
   };
   interviewShot.angle=-.09;
   attachFace(i,line);
+  if (page===0) {
+    const question=document.createElement('div');
+    question.className='hostQuestion';
+    question.textContent='Kapil · '+opening;
+    panel.querySelector('.speech11 p').before(question);
+    selectedQuestion=opening;
+  }
   arrangeChoices();
   showPageCount((page+1)+' / '+lines.length);
   guideKeys();
@@ -8840,7 +8851,7 @@ function studioGuide(){
   const order=!replay && draft.length===6 && new Set(draft).size===6 && draft.every(i=>tapeOrder.includes(i))?draft:tapeOrder;
   showPage('paper10','Ready to broadcast',
     '<canvas class="print18" id="deck18" width="240" height="69"></canvas>'+
-    '<section>All six clips are in. Play the show as it stands, or change the running order.</section>',
+    '<section>Your show has one excerpt from each interview and a report from McKinsey. Fabián gets the last word. Play it now or change the order.</section>',
     [['Play broadcast',()=>runBroadcast(order,null,true)],
       ...(replay?[]:[['Edit mix',()=>openMix(true,studioGuide)]]),['Explore freely',leaveGuide]]);
   panel.classList.add('studio57');
@@ -9097,7 +9108,7 @@ function inspectWork(id,k,guide=null){
     };
     opts.splice(0,opts.length,guide.primary,[question,toggleNote],['Explore freely',leaveGuide]);
   }
-  const body=guide&&id===0&&k===0?'Try a market comparison. A retailer sells twice as much on the coast as it does inland. But the coastal market is four times bigger, so the retailer’s share is actually twice as high inland. Where would you open the next store?':job.cuts[k][3];
+  const body=guide&&id===0&&k===0?'At McKinsey, Fabián compared how companies performed in different markets. Try it. A retailer sells twice as much on the coast as it does inland. But the coastal market is four times bigger, so the retailer’s share is actually twice as high inland. Where would you open the next store?':job.cuts[k][3];
   const slug=guide ? sites[building(id)][2]+' · '+title+' · '+guide.count+'/6 recorded' :
     sites[building(id)][2]+' · '+title+' · '+foundAt(id)+'/'+job.cuts.length+' exhibits found';
   show(guide?guide.title:artifactNames[id][k],
@@ -9687,7 +9698,14 @@ function airHeading(i){
   const office=workplaces[reportId(i)].name;
   if(reportOnTape(i))return office+' · '+clipTitle(i);
   const topic=airing?.curated?highlights[i].topic:state.excerpts?.[i]??0;
-  const cues={11:'“It’s cold.” Request or answer?',21:'Who did Fabián call?',32:'Why does an hour matter?',40:'How big was the group?',52:'How did Fabián set rates?'};
+  const cues={
+    10:'Managing language projects',11:'What did the speaker mean?',12:'Getting a recording ready',13:'Reviewing speech',
+    20:'When could the clerks test the software?',21:'Finding local crews',22:'Switching hospital phone lines',
+    30:'Working on a short AI project',31:'When to send an answer back',32:'Why an hour mattered',
+    40:'Training AI reviewers',41:'Spotting lucky guesses',42:'What kept the team close?',
+    50:'Consulting for Pareto',51:'When scoring rules changed',52:'Paying for review time',
+    53:'Estimating the extra work',54:'Did the team act on feedback?'
+  };
   return folk[i].name+' · '+(cues[''+i+topic]||clipTitle(i));
 }
 function clipTitle(i){
@@ -10195,81 +10213,81 @@ const memories = [
     ],
     [
       'Can you give me a language example?',
-      'All right. Imagine you’re here in the studio with me. I say, “It’s cold in here.” What do you do?',
-      'A lot of people reach for the window. Now let me give you the line just before mine. You asked me, “Is the air conditioner working again?”',
-      'Same recording. Now I’m answering a question. Fabián was good at explaining distinctions like that when he trained people to label speech.',
+      'At Amazon we labeled recordings for Alexa. Fabián used to get us thinking about what a speaker wanted. Try it. I say, “It’s cold in here.” What do you do?',
+      'You’d close it for me. Now suppose you’d just asked, “Is the air conditioner working again?” And I said, “It’s cold in here.”',
+      'Exactly. Fabián taught our Alexa team to listen to what came before. “It’s cold in here” could mean “Close the window,” or “Yes, the air conditioner works.”',
     ],
     [
       'How did a recording session come together?',
       'Say I hand Fabián a script in Spanish. Before he could find a local recording hub, what do you think he’d ask me?',
       'You need people who know how a line would sound where it’s going to be heard. Fabián helped find local teams for each region.',
-      'And there’s the day of the session. Have the right devices arrived? Can the recording be made in private? He coordinated those details for Alexa and Audible.',
+      'On recording days, Fabián made sure the Alexa and Audible teams had the right devices and a private place to record. Imagine discovering a missing microphone with the actor already there.',
       'The wider operation grew from thirty people to a hundred. Ten teams in nine countries. Some days I can barely get six people into this studio.',
     ],
     [
       'Who decided a take was good enough?',
       'Say a name sounds different at the end of a story than it did at the beginning. I’d want to hear both scenes before I asked anyone to read it again.',
       'Fabián helped set the standards for each language. He used the reviews to see who needed more practice and which assignments people were ready for.',
-      'That’s why I liked his training sessions. You could disagree over a label and go back to the recording together.',
+      'Oh, sure. I might hear a mistake and you might hear a perfectly good local pronunciation. Fabián would play both scenes so we could hear what the narrator was doing.',
     ],
   ],
   [
     [
-      'How did the launches get quicker?',
-      'See that little rocket? Getting the software ready was one part of a launch. Sometimes the people who’d actually use it spent weeks waiting for us.',
-      'An engineer had to hook up the accounting system. Fabián figured the clerks could practice approving invoices in the meantime, so we gave them a few samples.',
-      'They’d test it together as soon as the system was connected. By starting training early, Fabián helped cut a six or seven month rollout down to three or four.',
+      'How did you get new software up and running sooner?',
+      'At GPG we’d help clients switch to new accounting software. Their clerks sometimes waited weeks to start training. Fabián wanted to know why.',
+      'We were waiting for an engineer to connect the new software. Fabián asked if the clerks could practice approving invoices in the meantime.',
+      'As soon as the accounts were connected. By then the clerks had practiced on sample invoices. Fabián helped cut a six or seven month software rollout down to three or four.',
     ],
     [
-      'Who handled the installations?',
-      'I’d always start with the same question. Who’s already in town?',
-      'He’d call our local partners. That’s how Fabián found over fifty engineers and technicians across all seven countries in Central America.',
+      'How did you find installation crews at GPG?',
+      'Say a client needs three offices wired by Tuesday. Before we put anyone on a plane, I’d ask one question. Who’s already in town?',
+      'Fabián called local partners when a GPG client needed an installation crew. That’s how he found over fifty engineers and technicians across all seven countries in Central America.',
       'Usually about two weeks to fill a spot. Then we’d be on the phone finding out whether the equipment would get there before they did.',
     ],
     [
-      'When can you switch a phone system?',
+      'When is it safe to replace a client’s phone system?',
       'Depends who’s calling. Think about the main number at a hospital. Would you pick midnight to switch the phones over?',
-      'It sounds like a quiet time, but that might be the very line the night staff use for urgent calls. You’d want to try forwarding a call first.',
+      'A hospital could lose an urgent call while we’re swapping lines. I’d want to hear a test call ring through to the night desk before we unplugged anything.',
       'At GPG, Fabián coordinated the equipment deliveries and the local crews. He’d work out with each customer when it was safe to make the switch.',
     ],
   ],
   [
     [
-      'Did you work with him for long?',
+      'How long did you work with Fabián?',
       'Only a short while. Fabián led a project I was on for a company developing some of the most advanced AI models. Things moved fast.',
       'I had a question for him, then another, then another. I remember thinking how much of his attention I was getting for somebody who had a whole team to look after.',
       'And he kept the rest of us interested right through to the end. I’d have been glad of a little more time with that team.',
     ],
     [
-      'What did you go to him for?',
-      'Guidance, mostly. You know when the instructions make perfect sense until you get to the thing sitting right in front of you?',
+      'What did you need Fabián’s help with?',
+      'I’d ask Fabián about the AI answers we were reviewing. You know when the instructions make perfect sense until you try to use them?',
       'Say the answer’s right, but they’ve skipped a step we asked for. Do I send it back? If I guess wrong, I could have twenty of those to redo.',
-      'On our project I could go back to Fabián as often as I needed to. On a short job, losing even half a day to a question like that matters.',
+      'We had a tight deadline on the AI project Fabián led. When I was unsure whether to send an answer back, I could ask him right away. Half a day mattered on that job.',
     ],
     [
-      'What if a project fell behind?',
-      'You know when I’d start to worry? When I’d finished my part and I was still waiting to hear back.',
-      'Say I turn something in at five and it needs another pass. I’m still here at five past. If nobody spots it until six, you’ve lost me till tomorrow.',
-      'He’d get back to me while I still had the work open. I could usually fix it right there and then.',
+      'How could you tell a project was slipping?',
+      'On the AI project Fabián led, I’d finish an assignment and wait for someone to check it. That’s when I’d start watching the clock.',
+      'Fabián brought the reviews forward on our AI project. Say I turn in an answer at five. At five past, I’m still here to fix it. At six, you’ve lost me till tomorrow.',
+      'I could. I must have asked Fabián a hundred questions. Even with a deadline coming up, he’d get back to me while I still had the work open.',
     ],
   ],
   [
     [
       'What did you work on together?',
-      'We worked on several data annotation projects at Pareto AI. You’re looking at a piece of data and making a judgment about it that another person can use.',
-      'There were at least fifty experts in one group. Imagine explaining a complicated task to that many people, each with a good reason to see it a little differently.',
-      'Fabián could do that. I came away knowing what to do when I sat down with the work on my own.',
+      'At Pareto AI, Fabián led teams of experts like me. We’d read answers from an AI and mark where it got things wrong so researchers could see what to improve.',
+      'In my group at Pareto, Fabián had at least fifty of us learning to judge AI answers. Even on a simple math problem, we could disagree about what deserved full marks.',
+      'I did. Someone would ask the very question I had in mind, and Fabián would walk us all through an example. Then I could do the next one on my own.',
     ],
     [
       'How do you get fifty people to agree?',
-      'Here, try one. You’ve got two answers to a math problem. One gets the right number by accident. The other gets halfway through and stops.',
+      'Try scoring these two answers from an AI. One gets the right number by accident. The other gets the math right halfway through, then stops.',
       'I’d flag the first one. The person next to me might give it full marks. You want to sort that out before we each do another fifty.',
-      'Fabián could make that distinction clear to a whole group. He also set up checks so experts could review doubtful cases before the work went to the lab.',
+      'Fabián taught us to check how the AI got its answer. A lucky guess can look perfect. He made sure we could flag those cases for another expert before we sent them on.',
     ],
     [
       'What do you miss about the team?',
-      'Getting to know the others. You go into a project thinking about the work you’ve signed up for. You don’t expect to meet so many people you’d like to know better.',
-      'Fabián had a lot to do with that. He sounded genuinely happy to be working with us. After a while I found myself looking forward to getting everyone together again.',
+      'The people. Fabián got us talking to each other at Pareto. I’d come in with a question about a task and leave wanting to know more about the person who answered it.',
+      'He sounded genuinely happy to see us. After a while I found myself looking forward to getting everyone together again.',
     ],
   ],
   [
@@ -10283,38 +10301,38 @@ const memories = [
       'What if the instructions changed?',
       'My first question is about the work already on the table. Say you change the way we score an answer. What happens to the twenty I scored yesterday?',
       'Do they still count? If we go back over them, who’s paying for the extra review? Those are the things I’d want settled before I started on number twenty-one.',
-      'Whenever the requirements changed, I could go straight to Fabián for help. He was willing to push back on what could reasonably fit into a job.',
+      'At Pareto I’d go to Fabián if the scoring rules changed. He’d help us figure out what needed another look and whether we could still finish on time.',
     ],
     [
-      'Who handled the money?',
-      'Fabián kept track of our schedules and payments. If I’ve promised someone my Thursday, I’m turning down other work that day. He took that seriously.',
-      'He’d check what other places paid for the same skills. Then he had to work out what to pay contributors and what to charge the customer.',
-      'It’s easy to remember the person who wrote the answer. The one who spent an hour checking it needs to get paid too.',
+      'Who looked after your pay at Pareto?',
+      'I reviewed AI answers at Pareto. Fabián looked after our schedules and payments. If I set Thursday aside for him, I was turning down other work. He understood that.',
+      'At Pareto, Fabián checked what other teams paid experts like us. When he priced a job for a client, he counted the time to write an answer and the time to check it.',
+      'Especially then. Say I write an answer in ten minutes and you spend an hour checking it. We’ve got to pay you for that whole hour.',
     ],
     [
       'What happens when a deadline won’t work?',
-      'Say I’ve booked two days to review a batch. Then the client asks for a written explanation with every score. That changes what fits in two days.',
-      'I’d try a few with a timer running. Then I could show Fabián how much of my afternoon went into the explanations.',
+      'I reviewed AI answers for Fabián at Pareto. Say I’ve set aside two days to score them. Then the client asks me to explain every score in writing.',
+      'When a client added work, I’d time myself reviewing a few AI answers. Then I could show Fabián how much of my afternoon the new instructions would take.',
       'He’d take those numbers back to the team. I liked that I didn’t have to wait until I’d missed the deadline to have that conversation.',
     ],
     [
       'Did anything change when people spoke up?',
-      'Here’s how I tell. Say I point out on Monday that the form gives me nowhere to explain why I chose an answer.',
+      'At Pareto, we used a form to score AI answers. Say I tell Fabián on Monday there’s nowhere to explain why I gave an answer a low score.',
       'On Friday, am I still sending that explanation in a separate message? Or is there room for it on the form?',
-      'I could see Fabián making changes in response to our feedback. That made it worth taking the time to bring things up.',
+      'Yes. Fabián changed the way we worked at Pareto when we flagged a problem. Seeing those changes made it worth speaking up.',
     ],
   ],
 ];
 memories[9]=[
-  ['How did you work together?', 'I could tell Fabián exactly what I wanted to find out. Ask me to write down what an expert should do on Monday morning, though, and I’d get stuck.',
-    'Try writing instructions for an expert sometime. You get halfway through the first example and realize you’ve left a whole decision up to them.',
+  ['How did you work together?', 'At Pareto I’d bring Fabián a research question. Say we want to know which AI answer is more helpful. What do we actually ask an expert to look for?',
+    'Writing the instructions. You get halfway through the first example and realize you’ve left a whole decision up to the person reading it.',
     'That’s where I liked having Fabián around. He could work through that first example with the experts and stay with the project until we had data we could use.'],
   ['What if two experts disagree?', 'I’d want to hear why. Say you ask two people to pick the better answer. One likes how concise it is. The other thinks it skips an important step.',
     'You can hire a third person to break the tie, but you still haven’t decided how much detail you want.',
-    'He’d ask us to point to the sentence we disagreed about. Sometimes it turned out we were reading the instructions two different ways.'],
-  ['Which study should I start with?', 'See the little frog on the stairs? That’s LEAP. Fabián and I worked on that paper together.',
-    'Think of two students who both get full marks. One needed a hint. The other needed a whole afternoon of tutoring. You’d never know from the grades.',
-    'Exactly. We looked at how the models did along the way. If you only had five tries, would you still pick the one that won in the end?']
+    'Fabián would ask each reviewer to point to the exact sentence that bothered them. Sometimes we’d realize the instructions were the problem.'],
+  ['Which study should I start with?', 'See the little frog on the stairs? Start there. Fabián and I worked on a study called LEAPBench. We wanted to see how AI models tackle experiments.',
+    'We tracked how quickly different AI models improved over several tries. Imagine two models get the same result. One gets there in four tries. The other takes thirty.',
+    'Exactly. Every experiment costs time and money. If you can only afford five tries, you’d want to know which model got there in four.']
 ];
 const introductions = [
   '',
@@ -14939,7 +14957,7 @@ let activeView = '',
 // ── Narration, title screen and arrival ──
 const speechEngine = window.speechSynthesis;
 // A clip is keyed by both speaker and exact caption. Revised lines fall back to local speech.
-const recordedLines = new Set('1-10fac962 1-1dd62e40 1-1fbb7d74 1-2b9f1d6d 1-2ef6cf8 1-36a7b0f6 1-3e5adc2a 1-4977fce5 1-5370a60f 1-65184a01 1-698b1595 1-7299332b 1-888527de 1-8bfef1b7 1-967afe3f 1-9ae2b2a4 1-9f2bb967 1-a6838f8 1-a92c7e4e 1-acf7afd0 1-b0a9766b 1-b4f259c1 1-b54e33ae 1-bc2578f2 1-bcebfaf8 1-c3e76469 1-c7a60333 1-c93bf1da 1-cbc9d84e 1-d1a531aa 1-d49297ee 1-d8b835f 1-dc5be92e 1-e0dfc2d1 1-e8acff08 1-f208e476 1-fa906281 1-fa906894 10-14f0b0c7 10-1c7f670c 10-212f98ed 10-27c17f9a 10-27ebafa5 10-2986070 10-2ff9f3df 10-312945a2 10-3357f4bb 10-364f191b 10-371d7b5f 10-3ff10db1 10-403940aa 10-41e87844 10-42cd0e90 10-4656bc22 10-47e9d64c 10-48167e3a 10-4aed0f1c 10-5121f7ee 10-54235cc4 10-549ceffb 10-54c0a382 10-57fd18ba 10-5c4f89d5 10-6380600 10-63c6131f 10-6434b480 10-6a956db7 10-6b7588a2 10-6c844323 10-6db5a386 10-71206c71 10-74e57707 10-74fdc924 10-773413c0 10-79e7f5b1 10-7b22e47 10-7cfd60dc 10-7d71d318 10-7edffc2 10-7f4b6a7d 10-8097dcc0 10-84056db1 10-84da93ed 10-8732d33e 10-87e009f5 10-8cb7bb4a 10-90d021c4 10-98461e92 10-98bc1f41 10-a33b93c 10-a3c2631d 10-a4fd788d 10-a66e2d38 10-a8bc4509 10-abadd8c4 10-ac383924 10-ada5229 10-b399d973 10-ba3cac91 10-bc265e70 10-bf2fe697 10-c0394079 10-c3d61430 10-cb275a6f 10-ce98ea81 10-cec53320 10-d3440089 10-d41bf591 10-d704024f 10-d8c9ad75 10-d98c4387 10-da2bd94 10-dd311edb 10-e067770a 10-e13800c4 10-e1e0903b 10-e4c40e88 10-e61b6667 10-eb388f4b 10-efc0a3f6 10-f45f6460 10-f481a5c8 10-f9423a85 10-fe8ac024 2-27afa66b 2-3f57fafd 2-476f80ce 2-61c0571 2-73578dd3 2-7a293a93 2-86ce21a8 2-b00091f6 2-b50b5d7b 2-cd300426 2-d51a8cc1 2-f624de02 3-1f79596 3-2994a800 3-2a46689b 3-30ef4833 3-3f2af238 3-50bbb2ff 3-65fb5743 3-78265dbc 3-8bd43687 3-b913eb17 3-bf7abe09 3-f6332518 4-2fb03523 4-4d65a997 4-5b817c1e 4-5eed1483 4-5f36f6c0 4-6c998bf5 4-709584ec 4-9cbea491 4-b27a2b03 4-b95f0836 4-da3f6815 4-e0919605 4-e67e887d 5-142f42da 5-1555d408 5-2effa513 5-3e0b8b77 5-431bc32f 5-538b7020 5-69ae8a8e 5-7976d71 5-7b58ae50 5-823d7bae 5-88b483f9 5-a2d79b86 5-bc6fd389 5-c2aa8fdc 5-c7daff77 5-d73d0f96 5-e83abad3 5-f10b0a32 6-15392523 6-15e62759 6-1e14076f 6-20019ca9 6-22287f0b 6-2c842198 6-2f368f62 6-30b1e8c2 6-364482d6 6-38182e1f 6-3c8c4c8b 6-40cdf522 6-43383f15 6-46fa9cf3 6-4c3d0034 6-4fac8832 6-520cdda1 6-5234a91c 6-52f15abd 6-62122127 6-63208ebd 6-8ad992d1 6-903f34bd 6-9d289845 6-9e3a8e58 6-ab40e435 6-abec571a 6-ba77244c 6-bdeb6ed 6-c4745cac 6-c7420aec 6-cb0af9f6 6-d1cfcd5b 6-e5d6d40d 6-e6fa33a9 6-e7d2dccd 6-ea353e20 6-faad55a3 6-fd5e159d 9-12e5fc7e 9-1c2db02 9-282840b 9-303369de 9-32a48b98 9-9ef6c59c 9-b641c01a 9-c31575d6 9-c946a07c 9-cedc3eac 9-d082bc46 9-e635abd6'.split(' '));
+const recordedLines = new Set('1-1994056a 1-1dd62e40 1-1fbb7d74 1-20c5e782 1-2b4e5b26 1-2b9f1d6d 1-2ef6cf8 1-36a7b0f6 1-3e5adc2a 1-407f1751 1-4977fce5 1-5370a60f 1-65184a01 1-698b1595 1-888527de 1-8aed9df 1-8bfef1b7 1-9660218f 1-967afe3f 1-9ae2b2a4 1-a6838f8 1-acf7afd0 1-b0a9766b 1-b4f259c1 1-b54e33ae 1-bc2578f2 1-bcebfaf8 1-c3e76469 1-c93bf1da 1-cbc9d84e 1-d1a531aa 1-d49297ee 1-e0dfc2d1 1-e8acff08 1-f208e476 1-fa146aeb 1-fa906281 1-fa906894 10-14f0b0c7 10-1c7f670c 10-212f98ed 10-27c17f9a 10-27ebafa5 10-2986070 10-2ff9f3df 10-312945a2 10-314c13bc 10-3357f4bb 10-363d4046 10-371d7b5f 10-3ff10db1 10-403940aa 10-41e87844 10-42cd0e90 10-4656bc22 10-47e9d64c 10-48167e3a 10-5121f7ee 10-54235cc4 10-54c0a382 10-57fd18ba 10-5a4ba89f 10-5c4f89d5 10-6380600 10-63c6131f 10-6434b480 10-6a956db7 10-6b7588a2 10-6c844323 10-6db5a386 10-6fee6a3e 10-71206c71 10-74e57707 10-74fdc924 10-79e7f5b1 10-7b22e47 10-7d71d318 10-7edffc2 10-7f4b6a7d 10-8097dcc0 10-84056db1 10-84da93ed 10-85e1f742 10-8732d33e 10-87e009f5 10-8cb7bb4a 10-98461e92 10-98bc1f41 10-a12bbcdc 10-a33b93c 10-a3c2631d 10-a3c44a09 10-a66e2d38 10-a721e82b 10-a8bc4509 10-abadd8c4 10-ac383924 10-ac8d4e28 10-ada5229 10-b399d973 10-b4015864 10-ba3cac91 10-bc265e70 10-bf2fe697 10-c0394079 10-c3d61430 10-c9bb46c4 10-cb275a6f 10-ce98ea81 10-cec53320 10-d3440089 10-d704024f 10-d9295caa 10-d98c4387 10-da2bd94 10-dd311edb 10-e067770a 10-e1e0903b 10-e61b6667 10-efc0a3f6 10-f45f6460 10-f481a5c8 10-f9423a85 10-fe8ac024 2-33598ce1 2-476f80ce 2-5b6699e1 2-73578dd3 2-78ad19b8 2-86ad27d5 2-b00091f6 2-b779f72b 2-cd300426 2-cf48c96a 2-d51a8cc1 2-f624de02 3-2a46689b 3-30ef4833 3-50bbb2ff 3-58bfcff6 3-60de24b3 3-78265dbc 3-8ffd95c3 3-96104f6b 3-a887eb3a 3-bf7abe09 3-d50d0ef9 3-f6332518 4-15a61037 4-2b57886b 4-2fb03523 4-5eed1483 4-5f36f6c0 4-709584ec 4-8f928e53 4-b7caed3b 4-b95f0836 4-c4fa7da5 4-da3f6815 4-fb844f7d 4-fc78d16f 5-142f42da 5-1555d408 5-227d38c 5-332eb894 5-3e0b8b77 5-4f23a5ad 5-74994111 5-7b58ae50 5-813ea3f1 5-88b483f9 5-96875093 5-a2d79b86 5-a87f997 5-bc6fd389 5-c568c58a 5-d73d0f96 5-e83abad3 5-ea765e1d 6-122c0073 6-15392523 6-1e14076f 6-20019ca9 6-2c842198 6-2f368f62 6-30b1e8c2 6-364482d6 6-40cdf522 6-43383f15 6-46fa9cf3 6-4c3d0034 6-4fac8832 6-520cdda1 6-52f15abd 6-62122127 6-732ac670 6-8ad992d1 6-903f34bd 6-926f972b 6-9d289845 6-9e3a8e58 6-a2bc4380 6-ab40e435 6-ba77244c 6-bbb34c23 6-bdeb6ed 6-c4745cac 6-c7420aec 6-cb0af9f6 6-d1cfcd5b 6-d3b3122 6-e4b3b94c 6-e5d6d40d 6-e6fa33a9 6-e7d2dccd 6-ea353e20 6-f112b8e9 6-faad55a3 9-17d3d236 9-282840b 9-32a48b98 9-5ec791 9-66a8414d 9-73e75119 9-8100f966 9-b641c01a 9-c3b0afd7 9-c946a07c 9-d082bc46 9-e635abd6'.split(' '));
 const voiceCache = new Map();
 function voiceKey(line, i) {
   let code = 2166136261;
@@ -14949,7 +14967,7 @@ function voiceKey(line, i) {
 function loadVoice(key) {
   const hit = voiceCache.get(key);
   if (hit) return hit;
-  const request = fetch('./voice/' + key + '.mp3?cast=78')
+  const request = fetch('./voice/' + key + '.mp3?cast=79')
     .then(response => {
       if (!response.ok) throw Error('Voice unavailable');
       return response.arrayBuffer();
@@ -15202,7 +15220,7 @@ function powerOn(){
 }
 function showTitle() {
   releaseWalk();
-  showPage('start9', 'COSTA VIDA', '<section>Fabián Barzuna  ·  Costa Rica</section>', [
+  showPage('start9', 'COSTA VIDA', '<section>Fabián Barzuna · Project manager · Costa Rica</section>', [
     [homecoming()&&state.replayStop==null?'Replay guided story':completedStops()||state.interview?'Continue story · '+completedStops()+'/6':'Start guided story',beginGuide],
     [entered ? 'Return to island' : 'Explore freely', enterIsland],
     ['Résumé & contact', showDesktop],
@@ -15281,7 +15299,7 @@ function enterIsland() {
     yaw=pitch=0;
   }
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return land();
-  warmVoice(introductions[4],4);
+  warmVoice(guidedArrival?radioWelcome:introductions[4],guidedArrival?1:4);
   warmVoice(memories[4][highlights[4].topic][1],4);
   document.body.classList.add('landing');
   skipLanding.hidden = false;
@@ -15722,7 +15740,7 @@ function postOffice(fromDesktop=false){
 }
 
 const broadcastMessage =
-  'Kapil, it’s Fabián. Here’s a question for you. Imagine a hundred shop visits in one day. Sounds like we’re ahead of schedule, right? Now put a pin on the map for each visit. What if they’re all on the same two streets?';
+  'Kapil, it’s Fabián. Say a client needs grocery prices from ten neighborhoods. We’ve visited a hundred shops already. Sounds great, right? Then we open the map. Every shop is on the same two streets.';
 function tuneRadio(delta = 0) {
   unlockAudio();
   station = Math.min(947, Math.max(907, station + delta));
