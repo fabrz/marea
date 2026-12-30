@@ -8120,7 +8120,13 @@ function show(title, body, options = []) {
     el.textContent = label;
     // Speak only actual questions, for both pointer and keyboard selection.
     const question = label.replace(/^[✓◆]\s*/, '');
-    el.onclick = recordedLines.has(voiceKey(question,10)) ? function(event) {
+    const spoken = recordedLines.has(voiceKey(question,10));
+    if (spoken) {
+      const preload = () => warmVoice(question,10);
+      el.addEventListener('focus',preload);
+      el.addEventListener('pointerenter',preload);
+    }
+    el.onclick = spoken ? function(event) {
       selectedQuestion = question;
       try { return fn.call(this,event); }
       finally { selectedQuestion = null; }
@@ -14943,7 +14949,7 @@ function voiceKey(line, i) {
 function loadVoice(key) {
   const hit = voiceCache.get(key);
   if (hit) return hit;
-  const request = fetch('./voice/' + key + '.mp3?cast=76')
+  const request = fetch('./voice/' + key + '.mp3?cast=77')
     .then(response => {
       if (!response.ok) throw Error('Voice unavailable');
       return response.arrayBuffer();
@@ -14992,13 +14998,13 @@ function playLine(line,i,force,finished,onFailure) {
   stopNarration();
   if (state.voiceOff || (!force && muted)) return false;
   const key = voiceKey(line, i);
-  if (!canPlayVoice(key)) return localSpeech(line,i,finished);
+  if (!canPlayVoice(key)) return i === 10 ? (onFailure?.() ?? false) : localSpeech(line,i,finished);
   const take = activeSpeech = {recorded:true, speaker:i};
   const fallback = () => {
     if (take !== activeSpeech) return;
     activeSpeech = null;
     if(onFailure) onFailure();
-    else localSpeech(line,i,finished);
+    else if (i !== 10) localSpeech(line,i,finished);
   };
   take.timeout = setTimeout(fallback, 2400);
   loadVoice(key).then(buffer => {
