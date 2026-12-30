@@ -3208,8 +3208,9 @@ body #panel.dive60 #sites60 button{text-align:left;margin:3px 0;line-height:1.3}
 </style>
 <style>
 /* The glass sits above every surface, including DOM panels and 2D cartridges. */
-html.tube::after {
+html.tube #glass69 {
   content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483647;
+  transition:box-shadow 0s .82s;
   --pitch:3px;
   background:
     radial-gradient(ellipse 87% 69% at 26% -32%,#e5faff30,transparent 100%),
@@ -3217,19 +3218,117 @@ html.tube::after {
     linear-gradient(to bottom,#ecffff0a 0% 28%,transparent 44%,#07061b38 86%,#07061b22) 0 0/100% var(--pitch),
     linear-gradient(90deg,#fa182609 33.33%,#36ff6509 33.33% 66.66%,#3278ff0c 66.66%) 0 0/3px 100%;
   border-radius:5.6% / 7.3%;
-  box-shadow:0 0 0 12vmax #090b11,inset 0 0 0 2px #080a10,
+  box-shadow:0 0 0 var(--rim69,4vmin) #090b11,inset 0 0 0 2px #080a10,
     inset 0 3px 2px #01030bba,inset 0 -4px 2px #9ab0b34d,
     inset 0 0 1.5vmin .4vmin #030613ad,inset 0 0 4vmin #13132859;
 }
-@media(min-height:900px){html.tube::after{--pitch:4px}}
+@media(min-height:900px){html.tube #glass69{--pitch:4px}}
 @media(max-width:600px),(max-height:520px){
-  html.tube::after{border-radius:4% / 3%;--pitch:2px}
+  html.tube #glass69{border-radius:4% / 3%;--pitch:2px}
 }
 body #panel.start9 .titleFooter button {padding-inline:4px;margin:0}
 body #panel.start9 .titleFooter small{flex:1}
+
+/* The entire viewport is the tube face. Its controls retain native hit testing. */
+html {overflow:hidden;background:radial-gradient(ellipse at 45% 0%,#456167,#16232c 58%,#070f18)}
+body {overflow:visible;height:100dvh;transition:transform .85s cubic-bezier(.65,.04,.23,1)}
+html.tube body:has(#panel.start9:not([hidden])) {
+  --rim69:0px;
+  transform:translateY(-1.7vh) scale(.833);
+  transition:none;
+}
+#receiver69 {
+  --side:8vw;--top:4.6vh;--bottom:8.7vh;
+  position:fixed;inset:calc(-1 * var(--top)) calc(-1 * var(--side)) calc(-1 * var(--bottom));
+  pointer-events:none;z-index:2147483645;overflow:hidden;border-radius:3vmin;
+  visibility:hidden;transition:visibility 0s .86s;
+}
+html.tube body:has(#panel.start9:not([hidden])) #glass69,
+html.tube body:has(#panel.start9:not([hidden])) #receiver69 {
+  visibility:visible;transition:none;
+}
+#receiver69:before {
+  content:"";position:absolute;inset:var(--top) var(--side) var(--bottom);
+  border-radius:5.6% / 7.3%;
+  box-shadow:0 0 0 .5vmin #080d10,0 .2vmin 0 1.5vmin #131a20,0 .45vmin .2vmin 1.6vmin #69737b,
+    0 0 0 2vmin #22292f,0 0 0 30vmax #363e45;
+}
+#receiver69:after {
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset 0 2px 1px #b0b9be,inset 0 5px 4px #66747e,inset 0 -1vmin .5vmin #111820,
+    inset 0 0 1.3vmin .25vmin #0c1015;
+  background:linear-gradient(#f1ffe71a,transparent 5%,transparent 92%,#02081830);
+}
+#receiver69 i {
+  position:absolute;top:6%;bottom:8%;width:calc(var(--side) - 4vmin);left:1.6vmin;
+  background:radial-gradient(circle,#0b1016 36%,#56616b 44%,transparent 56%) 0 0/4px 4px,#30373d;
+  border-radius:1vmin;box-shadow:inset 1px 2px 4px #0009,0 1px #ffffff42;
+}
+#receiver69 i+i{left:auto;right:1.6vmin}
+#receiver69 b:before{content:"Sunbell"}
+#receiver69 b {
+  position:absolute;bottom:2.65vh;left:50%;transform:translateX(-50%);
+  color:#d3dadb;font:bold italic 2.55vmin Georgia,serif;letter-spacing:.18em;text-shadow:0 2px 1px #000;
+}
+#receiver69 em {
+  position:absolute;bottom:3vh;left:10%;display:flex;align-items:center;gap:1vmin;
+}
+#receiver69 em:before {
+  content:"";width:2.8vmin;height:2.15vmin;border-radius:.5vmin;
+  background:linear-gradient(#697178,#242b33);box-shadow:0 0 0 2px #14171b,0 2px 0 2px #56626b;
+}
+#receiver69 em:after {
+  content:"";width:.85vmin;height:.85vmin;border-radius:50%;background:#99ffb4;box-shadow:0 0 1vmin #69ff99;
+}
+#receiver69 > span {
+  position:absolute;bottom:3vh;right:12%;width:1.7vmin;height:1.7vmin;border-radius:50%;
+  background:#130e10;border:.38vmin solid #e5dfcf;box-shadow:0 0 0 2px #13181e;
+}
+#receiver69 > span:before,#receiver69 > span:after{
+  content:"";position:absolute;inset:-.38vmin;border:inherit;border-radius:inherit;background:inherit;
+  box-shadow:inherit;left:auto;width:.94vmin;right:3vmin;border-color:#edba46;
+}
+#receiver69 > span:after{right:-3.7vmin;border-color:#de5d50}
+#ignition69 {
+  border-radius:5.6% / 7.3%;overflow:hidden;position:fixed;inset:0;background:#090e13;z-index:2147483646;pointer-events:none;
+  display:grid;place-items:center;
+}
+#ignition69:before{
+  content:"";opacity:0;width:100%;height:100%;background:#edffff;box-shadow:0 0 7vmin #92fff8;
+}
+#ignition69.lit{animation:warmGlass 1.32s both}
+#ignition69.lit:before{animation:beam 1.32s both}
+@keyframes warmGlass{
+  0%,44%{opacity:1} 67%{opacity:.19} 100%{opacity:0}
+}
+@keyframes beam{
+  0%,12%{transform:scale(0);opacity:0}
+  19%{transform:scale(.035,.009);opacity:1}
+  35%{transform:scale(.92,.005);opacity:1}
+  45%{transform:scale(1,.025);opacity:1}
+  58%{transform:scale(1,1);opacity:.67}
+  100%{transform:scale(1);opacity:0}
+}
+@media(max-width:600px),(max-height:520px){
+  #receiver69:before,#ignition69{border-radius:4% / 3%}
+}
+@media(max-aspect-ratio:1/1){
+  html.tube body:has(#panel.start9:not([hidden])){transform:translateY(-1.3vh) scale(.89)}
+  #receiver69{--side:5vw;--top:2vh;--bottom:5vh}
+  #receiver69 i{display:none}
+  #receiver69 b,#receiver69 em,#receiver69 > span{bottom:1.6vh}
+}
+@media(prefers-reduced-motion:reduce){
+  body,#receiver69{transition:none}
+  #ignition69{display:none}
+}
 </style>
 </head>
 <body>
+<div id="receiver69" aria-hidden="true"><i></i><i></i><em></em><b></b><span></span></div>
+<div id="ignition69" aria-hidden="true"></div>
+<div id="glass69" aria-hidden="true"></div>
+<audio id="relay69" src="power.mp3" preload="auto"></audio>
 <canvas id="c"></canvas>
 <canvas id="vhs13" width="640" height="480"></canvas>
 <div id="finder59"><div id="cameraName59">Sunbell Optical</div><button id="traveler59">Hide Kapil</button><i aria-hidden="true"></i></div>
@@ -14680,6 +14779,28 @@ function resetStory() {
   showTitle();
   panel.querySelector('button').focus({preventScroll:true});
 }
+// Play once per page load. A browser may require a real gesture before audio.
+function powerOn(){
+  const curtain=$('#ignition69'), relay=$('#relay69');
+  if(!curtain)return;
+  if(quietCast?.matches || !state.crt || activeView!=='start9')return curtain.remove();
+  curtain.classList.add('lit');
+  curtain.addEventListener('animationend',e=>{if(e.target===curtain)curtain.remove()});
+  if(state.soundPreference===false)return;
+  relay.volume=.78;
+  function gesture(event){
+    document.removeEventListener('click',gesture,true);
+    document.removeEventListener('keydown',gesture,true);
+    if(activeView!=='start9'||!state.crt||state.soundPreference===false)return;
+    if(event.target.closest?.('#panel.start9>button:nth-of-type(4),#panel.start9 .titleFooter'))return;
+    relay.play()?.catch(()=>{});
+  }
+  relay.play()?.catch(error=>{
+    if(error.name!=='NotAllowedError')return;
+    document.addEventListener('click',gesture,true);
+    document.addEventListener('keydown',gesture,true);
+  });
+}
 function showTitle() {
   releaseWalk();
   showPage('start9', 'COSTA VIDA', '<section>Fabián Barzuna  ·  Costa Rica</section>', [
@@ -14691,6 +14812,7 @@ function showTitle() {
       state.soundPreference === false ? 'Sound off' : 'Sound on',
       () => {
         const enable = state.soundPreference === false;
+        if(!enable)$('#relay69').pause();
         if (muted === enable) toggle();
         state.soundPreference = enable;
         save();
@@ -19620,7 +19742,9 @@ function displayTube(){
   }
   tubePass();
 }
+let coldStart=true;
 function frame(ms) {
+  if(coldStart){coldStart=false;powerOn()}
   if (fishing && !canFish()) stowRod();
   drawShortcuts();
   trackMission();
@@ -19651,6 +19775,7 @@ function frame(ms) {
   if (scenicView || arrival) {
     renderLanding(ms);
     displayTube();
+
     requestAnimationFrame(frame);
     return;
   }
@@ -19763,6 +19888,7 @@ function frame(ms) {
   displayTube();
   requestAnimationFrame(frame);
 }
+if(window.location?.hash==='#field'||window.location?.hash==='#studio')$('#ignition69').remove();
 speechEngine?.getVoices();
 if (window.location?.hash === '#field') {
   station = 947;
