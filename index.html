@@ -3206,6 +3206,28 @@ body #panel.dive60 #sites60 button{text-align:left;margin:3px 0;line-height:1.3}
 }
 
 </style>
+<style>
+/* The glass sits above every surface, including DOM panels and 2D cartridges. */
+html.tube::after {
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483647;
+  --pitch:3px;
+  background:
+    radial-gradient(ellipse 87% 69% at 26% -32%,#e5faff30,transparent 100%),
+    radial-gradient(ellipse 78% 78% at center,transparent 54%,#06091e36 84%,#02061391 100%),
+    linear-gradient(to bottom,#ecffff0a 0% 28%,transparent 44%,#07061b38 86%,#07061b22) 0 0/100% var(--pitch),
+    linear-gradient(90deg,#fa182609 33.33%,#36ff6509 33.33% 66.66%,#3278ff0c 66.66%) 0 0/3px 100%;
+  border-radius:5.6% / 7.3%;
+  box-shadow:0 0 0 12vmax #090b11,inset 0 0 0 2px #080a10,
+    inset 0 3px 2px #01030bba,inset 0 -4px 2px #9ab0b34d,
+    inset 0 0 1.5vmin .4vmin #030613ad,inset 0 0 4vmin #13132859;
+}
+@media(min-height:900px){html.tube::after{--pitch:4px}}
+@media(max-width:600px),(max-height:520px){
+  html.tube::after{border-radius:4% / 3%;--pitch:2px}
+}
+body #panel.start9 .titleFooter button {padding-inline:4px;margin:0}
+body #panel.start9 .titleFooter small{flex:1}
+</style>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -3452,19 +3474,19 @@ if (!g) {
 }
 const canBake=g.getParameter(g.MAX_TEXTURE_IMAGE_UNITS)>8;
 let program = g.createProgram();
-function shader(type, s) {
+function shader(type, s, target = program) {
   let h = g.createShader(type);
   g.shaderSource(h, s);
   g.compileShader(h);
   if (!g.getShaderParameter(h, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(h));
-  g.attachShader(program, h);
+  g.attachShader(target, h);
   g.deleteShader(h);
 }
 let common = `precision highp float;
 uniform vec3 eye,forward,right,up;
 
 uniform vec2 size;
-uniform float frameShift,t,lens,dusk,night,rain,bow,inside,phase,crt,wet13;
+uniform float frameShift,t,lens,dusk,night,rain,bow,inside,phase,wet13;
 varying vec3 p,col;
 varying float kind;
 varying vec2 leafUV;
@@ -3726,7 +3748,7 @@ if(night>.01){
 color+=.095*exp(-glare*4.)*(1.-night)*vec3(1.,.73,.41);
 vec2 drops=gl_FragCoord.xy;drops.x+=floor(drops.y*.18);drops.y+=t*340.;
 if(hash(floor(drops/vec2(1.,9.)))>1.-.03*rain)color=mix(color,vec3(.83,.94,1.),.38);}
-color*=1.-crt*(.13*mod(gl_FragCoord.y,2.)+.065*dot(uv,uv));
+
 gl_FragColor=vec4(floor(color*64.+.5)/64.,1.);
 }`,
 );
@@ -6915,6 +6937,16 @@ try {
     JSON.parse(localStorage.getItem('costa.vida.work.1') || localStorage.getItem('marea.postcard.1') || localStorage.getItem('marea.cay.2')),
   );
 } catch {}
+state.crt ??= true;
+function syncTube() {
+  document.documentElement.classList.toggle('tube',state.crt);
+}
+function toggleTube() {
+  state.crt = !state.crt;
+  syncTube();
+  save();
+}
+syncTube();
 if(!state.workEdition){
   state.items=state.items.filter(k=>!['aired18','reunion','invite12'].includes(k)&&!/^reel[0-5]$|^story[02]/.test(k));
   state.excerpts={};
@@ -9734,6 +9766,7 @@ function broadcastFrame(ms) {
       drawCast(guest,guest.X,guest.Z,0,ms/1000,false,'',0,.82,true);
       drawMovingGeometry();
     }
+    displayTube();
   } finally {
     [room, diving, gallery, keyAway, hidden, state.time, evening, scenicView] = old;
   }
@@ -14684,7 +14717,14 @@ function showTitle() {
   const reset = document.createElement('button');
   reset.textContent = 'Reset story';
   reset.onclick = confirmStoryReset;
-  footer.append(byline,reset);
+  const tv = document.createElement('button');
+  function labelTV(){
+    tv.textContent = state.crt ? 'CRT on' : 'CRT off';
+    tv.setAttribute('aria-pressed', String(state.crt));
+  }
+  labelTV();
+  tv.onclick=()=>{toggleTube();labelTV()};
+  footer.append(byline,tv,reset);
   panel.append(footer);
   scenicView = { start: performance.now(), shot: -1 };
 }
@@ -16253,7 +16293,7 @@ function climate(ms) {
     bow: !scenicView && mode === 'Auto' ? Math.max(0, 1 - Math.abs(151 - u) / 9) : 0,
     phase: u / 300,
     inside: building(room) + 1,
-    crt: state.crt ? 1 : 0,
+
   }))
     g.uniform1f(uniformLocation(name), v);
   if (typeof surfGain !== 'undefined' && surfGain && audio && !muted && !game && rain > 0.1)
@@ -16282,7 +16322,7 @@ function timePage() {
       [
         state.crt ? 'CRT on' : 'CRT off',
         () => {
-          state.crt = !state.crt;
+          toggleTube();
           timePage();
         },
       ],
@@ -17908,6 +17948,7 @@ function renderActivity(ms) {
   setCamera(...eye);
   g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
   renderWorld();
+  displayTube();
   [room, x, z, yaw, pitch, gallery, keyAway, hidden, state.time, evening] = prev;
 }
 
@@ -19501,6 +19542,84 @@ function saveSnapshot(){
   if(!quietCast?.matches)(camcorder?.cv||canvas).animate?.([{filter:'brightness(1.85)'},{filter:'none'}],{duration:220});
 }
 
+
+// Resolve the antialiased scene once, after camera captures. Reuse the first
+// sampler and position attribute so even eight-unit WebGL hardware can play.
+function makeTubePass(){
+  const pass=g.createProgram(), target=g.TEXTURE_2D;
+  const sceneTexture=g.getParameter(g.TEXTURE_BINDING_2D);
+  const slot=attributes[0].location;
+  shader(g.VERTEX_SHADER,`
+    attribute vec2 pos;
+    varying vec2 screen;
+    void main(){screen=pos;gl_Position=vec4(pos,0.,1.);}
+  `,pass);
+  shader(g.FRAGMENT_SHADER,`
+    precision highp float;
+    varying vec2 screen;
+    uniform sampler2D imageTV;
+    uniform vec2 pixel;
+    vec3 readTV(vec2 p){return texture2D(imageTV,p).rgb;}
+    void main(){
+      vec2 p=screen;
+      vec2 lens=p*(.995+.037*p.yx*p.yx);
+      vec2 uv=.5+.5*lens;
+      vec2 dx=vec2(pixel.x,0.);
+      vec2 dy=vec2(0.,pixel.y);
+      // Slightly offset electron guns, strongest at the edges of the tube.
+      vec2 drift=p*(.27+.33*dot(p,p))*pixel;
+      vec3 center=readTV(uv);
+      vec3 rgb=vec3(readTV(uv+drift).r,center.g,readTV(uv-drift).b);
+      vec3 nearGlow=.5*(readTV(uv-dx*1.18)+readTV(uv+dx*1.18));
+      vec3 halo=.25*(readTV(uv+dx*3.)+readTV(uv-dx*3.)+readTV(uv+dy*2.)+readTV(uv-dy*2.));
+      rgb=mix(rgb,nearGlow,.19);
+      rgb+=max(halo*halo-.13,0.)*.115*(1.-rgb);
+      float luma=dot(rgb,vec3(.299,.587,.114));
+      rgb=mix(vec3(luma),rgb,1.09);
+      rgb=rgb*vec3(1.096,1.08,1.092)-.012;
+      vec2 edge=smoothstep(vec2(.992),vec2(1.002),abs(lens));
+      gl_FragColor=vec4(mix(rgb,vec3(.023,.029,.046),max(edge.x,edge.y)),1.);
+    }
+  `,pass);
+  g.bindAttribLocation(pass,slot,'pos');
+  g.linkProgram(pass);
+  if(!g.getProgramParameter(pass,g.LINK_STATUS))throw Error(g.getProgramInfoLog(pass));
+  const pixel=g.getUniformLocation(pass,'pixel');
+  const tri=g.createBuffer();
+  g.bindBuffer(g.ARRAY_BUFFER,tri);
+  g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+  const tex=g.createTexture();
+  g.bindTexture(target,tex);
+  for(const key of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(target,key,g.LINEAR);
+  for(const key of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(target,key,g.CLAMP_TO_EDGE);
+  let w=0,h=0;
+  return ()=>{
+    g.bindTexture(target,tex);
+    if(w!==canvas.width||h!==canvas.height){
+      w=canvas.width;h=canvas.height;
+      g.copyTexImage2D(target,0,g.RGB,0,0,w,h,0);
+    }else g.copyTexSubImage2D(target,0,0,0,0,0,w,h);
+    g.useProgram(pass);
+    g.uniform2f(pixel,1/w,1/h);
+    g.disable(g.DEPTH_TEST);
+    g.bindBuffer(g.ARRAY_BUFFER,tri);
+    g.vertexAttribPointer(slot,2,g.FLOAT,false,0,0);
+    g.drawArrays(g.TRIANGLES,0,3);
+    g.enable(g.DEPTH_TEST);
+    g.useProgram(program);
+    g.bindTexture(target,sceneTexture);
+    bind(world);
+  };
+}
+let tubePass;
+function displayTube(){
+  if(!state.crt)return;
+  if(!tubePass){
+    try{tubePass=makeTubePass()}
+    catch(error){console.warn('Using CRT glass only',error);tubePass=()=>{}}
+  }
+  tubePass();
+}
 function frame(ms) {
   if (fishing && !canFish()) stowRod();
   drawShortcuts();
@@ -19531,6 +19650,7 @@ function frame(ms) {
   }
   if (scenicView || arrival) {
     renderLanding(ms);
+    displayTube();
     requestAnimationFrame(frame);
     return;
   }
@@ -19640,6 +19760,7 @@ function frame(ms) {
   if(objectShot||interviewShot)g.uniform1f(uniformLocation('frameShift'),0);
   if (pendingPhoto) saveSnapshot();
   captureFrame(ms);
+  displayTube();
   requestAnimationFrame(frame);
 }
 speechEngine?.getVoices();
