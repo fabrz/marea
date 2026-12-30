@@ -7535,13 +7535,30 @@ function costume(n,t,wind){
     }
   }
 }
-function castLegs(s,phase,moving,cycle,sit,hip,hero,run){
+function castLegs(s,phase,moving,cycle,sit,hip,hero,run,mount){
   const pants=hero?'263856':'303956', shoe=hero?'b33932':'493140';
   let x=s*(cycle ? .17:.134),f=s*S(phase);
-  const foot=cycle ? .358+.125*f:sit ? .005:moving?Math.max(0,s*C(phase))*(run ? .217:.134):0;
-  const toe=cycle?-.115+.125*s*C(phase):sit?-.42:f*(run ? .313:.224);
-  const knee=cycle ? .63+.113*f-.035*s*C(phase):sit ? .463:foot*.55+hip*.54;
-  const reach=cycle?-.276+.074*s*C(phase)-.063*f:sit?-.4:toe*.52-.038-foot*.61;
+  let foot=cycle ? .358+.125*f:sit ? .005:moving?Math.max(0,s*C(phase))*(run ? .217:.134):0;
+  let toe=cycle?-.115+.125*s*C(phase):sit?-.42:f*(run ? .313:.224);
+  let knee=cycle ? .63+.113*f-.035*s*C(phase):sit ? .463:foot*.55+hip*.54;
+  let reach=cycle?-.276+.074*s*C(phase)-.063*f:sit?-.4:toe*.52-.038-foot*.61;
+  if(mount){
+    // Near shoe holds the ground while the far leg clears the rack.
+    const far=s<0, arc=far?S(pi*smooth((mount-.08)/.78)):0;
+    const plant=smooth(far?(mount-.1)/.72:(mount-.43)/.54);
+    x+=s*.036*plant+(far?-.21*arc:.52*arrival.cross*(1-plant));
+    foot=.358*plant+.91*arc;
+    toe=(-.115+.125*s)*plant+.78*arc;
+    knee+=(.63-.035*s-knee)*plant+.43*arc;
+    reach+=(-.276+.074*s-reach)*plant+.46*arc;
+  }
+  if(hero && arrival?.hop>0 && arrival.hop<1){
+    const lift=S(pi*arrival.hop);
+    foot+=(s>0?.17:.09)*lift;
+    toe+=s*.21*lift;
+    knee+=.094*lift;
+    reach-=.16*lift;
+  }
   if(hero&&isUnderwater()){
     const ankle=[x,.038,.21*f];
     joint([x,hip,0],[x,.285,.07*f-.04],.12,.1,'1e4657');
@@ -7602,6 +7619,13 @@ function castArms(n,s,t,phase,gesture,sit,talk,beat,run){
     if(i===5&&lead){hx-=.173*beat;hy+=.307*beat;hz-=.057*beat;ey+=.22*beat;}
     if(i===3&&!lead){hx=.31*s;hy=.645;hz=-.16;ex=.454*s;}
   }else if(run&&!cycle){hy+=.19;hz-=.124;}
+  if(gesture==='mount'){
+    const grip=smooth((arrival.mount-(s<0?.29:0))/.48);
+    hx+=(.303*s-hx-.52*(1-arrival.cross))*grip;
+    hy+=(.846-hy)*grip;hz+=(-.37-hz)*grip;
+    ey+=(.821-ey)*grip;ez+=(-.23-ez)*grip;
+    ex-=.25*(1-arrival.cross)*grip;
+  }
   const elbow=[ex,ey,ez],hand=[hx,hy,hz];
   joint([s*.235,.928,0],elbow,.12,.092,shirt);
   if(hero){
@@ -7635,10 +7659,13 @@ function drawCast(n,X,Z,A,time,sit,gesture,phase,H,shade){
   const beat=calm?0:Math.pow(Math.max(0,C(clock*(engaged?2.18:1.17)+.55*S(clock*2))),2);
   const run=hero&&moving&&playerRunning&&!sit,wind=calm?0:cycle?cadence:run?1:moving ? .58:.11;
   const lift=cycle ? .285+(calm?0:.021*cadence*S(phase*2)):sit?-.13:moving?(run ? .086:.052)*Math.abs(C(phase)):0;
-  const b=lift+(calm?0:.01*S(clock*2.6));
+  const mount=gesture==='mount'?arrival.mount:0;
+  const rise=smooth((mount-.15)/.57);
+  const landing=hero && arrival && !arrival.cruise ? S(pi*smooth((time-4.47)/.31)):0;
+  const b=lift-.073*landing+(calm?0:.01*S(clock*2.6))+.285*rise+.055*S(pi*rise)-.045*S(pi*smooth(mount/.3));
   if(shade)shadow(X,Z,hero ? .43:.48,H+.026,hero?'aa745f':'c09769');
   const start=floatCount;
-  for(const s of castSides)castLegs(s,phase,moving,cycle,sit,b+.533,hero,run);
+  for(const s of castSides)castLegs(s,phase,moving,cycle,sit,b+.533,hero,run,mount);
   const body=floatCount;
   costume(n,t,wind);
   for(const s of castSides)castArms(n,s,t,cycle?0:phase,gesture,sit,talk,beat,run);
@@ -7648,7 +7675,7 @@ function drawCast(n,X,Z,A,time,sit,gesture,phase,H,shade){
   const roll=calm?0:tilt+.022*S(clock*1.77)+(moving ? .032*S(phase):0);
   const turn=calm?0:(!moving&&!cycle ? .108*S(clock*.93):.023*S(phase));
   const stride=cycle ? (calm?0:.036*cadence*S(phase)):moving ? .068*S(phase):calm?0:.016*S(clock);
-  const lean=cycle ? .16+.095*cadence:run ? .14:moving ? .061:0;
+  const lean=landing ? .12*landing : mount ? .16*smooth(mount/.4)+.16*S(pi*mount):cycle ? .16+.095*cadence:run ? .14:moving ? .061:0;
   const c=C(A),s=S(A),cr=C(roll),sr=S(roll),ct=C(turn),st=S(turn),cn=C(nod),sn=S(nod);
   const cl=C(lean),sl=S(lean),cs=C(stride),ss=S(stride);
   for(let k=start;k<floatCount;k+=STRIDE){
@@ -7931,7 +7958,7 @@ function renderWorld() {
   }
   scenery(animationSeconds);
   drawCycleTrail(animationSeconds);
-  if(!state.bike && !keyAway)drawBicycle(...parkedBike,0);
+  if(!state.bike && !keyAway && !arrival?.pickup)drawBicycle(...parkedBike,0);
   if (activity) drawActivityActors(activity);
   else if (arrival) drawLaunch();
   else if (!scenicView) {
@@ -14999,7 +15026,12 @@ function enterIsland() {
   x = 0;
   z = -2.2;
   playerHeading = pi;
-  arrival = { start: performance.now(), elapsed: 0 };
+  arrival = { start: performance.now(), elapsed: 0, pickup:guidedArrival };
+  if(guidedArrival){
+    resetCycle();
+    pedalPhase=wheelPhase=0;
+    yaw=pitch=0;
+  }
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return land();
   warmVoice(introductions[4],4);
   warmVoice(memories[4][highlights[4].topic][1],4);
@@ -15027,6 +15059,7 @@ function firstSteps() {
 }
 function land() {
   if (!arrival) return;
+  if(arrival.pickup)state.bike=true;
   $('#welcome19')?.remove();
   stopNarration();
   cutCue();
@@ -15055,7 +15088,7 @@ function arrivalFrame(ms) {
   const t = (arrival.elapsed = Math.max(0, (ms - arrival.start) / 1000));
   if (arrival.cruise) return sailFrame(t);
   arrivalChatter(t);
-  if (t >= 7) {
+  if (t >= (arrival.pickup ? 9.15 : 7)) {
     land();
     return;
   }
@@ -15065,15 +15098,28 @@ function arrivalFrame(ms) {
   arrival.boatZ = -13 + berth * 8.55;
   arrival.bob = 0.065 * S(t * 3) * (1 - berth * 0.7);
   arrival.hop = hop;
-  x = 0;
-  z = (arrival.boatZ + 0.88) * (1 - hop) + (-2.12 + 4.97 * walkIn) * hop;
-  // Ease alongside the bow for the hop, then settle into the normal chase camera.
+  // Approach the near pedal, leaving the bicycle fixed on the pier.
+  const pickup=arrival.pickup;
+  const mount=arrival.mount=pickup?smooth((t-7)/1.48):0;
+  const cross=arrival.cross=smooth((mount-.14)/.69);
+  x=pickup?-.52*smooth((t-4.55)/1.7)*(1-cross):0;
+  z=(arrival.boatZ+.88)*(1-hop)+(-2.12+4.97*walkIn)*hop;
+  if(mount>.89 && !arrival.bell){
+    arrival.bell=true;
+    note(83,0,.18);note(90,.075,.32);
+  }
+  // Keep the saddle in profile until both feet are on the pedals.
   const approach=smooth(t/3.85),settle=smooth((t-3.96)/3.04);
-  const theta=(.82+.30*approach)*(1-settle);
+  const chase=pickup?smooth((t-7.65)/1.5):0;
+  const theta=(.82+.30*approach)*(1-settle)+(pickup?1.03*settle*(1-chase):0);
   const range=(7.54-1.84*approach)*(1-settle)+3.74*settle;
   const height=3.96-.97*approach+1.58*smooth((t-2.6)/1.2)-.96*settle;
   const tilt=.24-.041*approach+.225*smooth((t-2.6)/1.2)-.094*settle;
-  setCamera(-range*S(theta),height,z-range*C(theta),theta-.13*(1-settle),-tilt);
+  const shoulder=Math.min(.74,.38*canvas.width/canvas.height);
+  setCamera(x-range*S(theta)+shoulder*chase,
+    height+(groundHeight(0,2.85)+1.12+4.08*S(.34)-height)*chase,
+    z-range*C(theta)-(4.08*C(.34)-range)*chase,
+    theta-.13*(1-settle),-tilt+(tilt-.285)*chase);
 }
 // The launch slows into the berth. Spray travels outward from the bow.
 function launchTrim(t,q,bob){
@@ -15160,18 +15206,13 @@ function drawLaunch() {
   for (let a = 0; a < 5; a++)
     box(0, 1.33 + bob + a * 0.07, q - 0.92, 0.43 - 0.014 * a * a, 0.052, 0.03, a < 2 ? 'ff9e56' : 'ffdb7a');
   // Tie the gait to distance, so the feet stop when the traveler does.
-  const step=!arrival.cruise&&t>4.55 ? 7*pi*smooth((t-4.55)/2.45) : 0;
-  drawHero(
-    x,
-    z,
-    pi,
-    t,
-    false,
-    t < 2.3 ? 'wave' : (!arrival.cruise && hop>0 && hop<1 ? 'hop' : ''),
-    step,
-    0.85 + bob * (1 - hop) + 0.01 * hop + 0.41 * S(pi * hop),
-    false,
-  );
+  const stride=smooth((t-4.55)/2.45);
+  const step=!arrival.cruise && stride<1 ? 10*pi*stride : 0;
+  if(arrival.pickup)drawBicycle(0,2.85,pi,0,arrival.mount>.2);
+  const gesture=t<2.3?'wave':arrival.cruise?'':hop>0&&hop<1?'hop':
+    arrival.mount===1?'cycle':arrival.mount>0?'mount':'';
+  drawHero(x,z,pi,t,false,gesture,step,
+    .85+bob*(1-hop)+.01*hop+.41*S(pi*hop),hop===1);
 }
 function renderLanding(ms) {
   if(scenicView?.shot===-3)return renderFinale(ms);
@@ -15187,6 +15228,9 @@ function renderLanding(ms) {
     arrivalFrame(ms);
     if (!arrival) {
       hidden=prev[4];
+      followPlayer();
+      g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+      renderWorld();
       return;
     }
   } else {
