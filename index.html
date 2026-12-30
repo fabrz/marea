@@ -14949,7 +14949,7 @@ function voiceKey(line, i) {
 function loadVoice(key) {
   const hit = voiceCache.get(key);
   if (hit) return hit;
-  const request = fetch('./voice/' + key + '.mp3?cast=77')
+  const request = fetch('./voice/' + key + '.mp3?cast=78')
     .then(response => {
       if (!response.ok) throw Error('Voice unavailable');
       return response.arrayBuffer();
@@ -15014,7 +15014,9 @@ function playLine(line,i,force,finished,onFailure) {
     const source = take.source = audio.createBufferSource();
     const gain = take.gain = audio.createGain();
     source.buffer = buffer;
-    if (airing) airing.duration = Math.max(airing.duration, airing.elapsed + buffer.duration + 0.25);
+    // Keep caption timing for silent playback. Follow the recording when voiced.
+    if (airing && !muted && airing.settings.voice > 0)
+      airing.duration = airing.elapsed + buffer.duration + 0.36;
     gain.gain.value = airing?.settings.voice ?? 1;
     source.connect(gain).connect(master);
     source.onended = () => {
